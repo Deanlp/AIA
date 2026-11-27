@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you — SMME AI Academy</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">AI</span>SMME AI Academy</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap" style="max-width:720px">
+      <h1 id="title">Thank you — you're on the list! 🎉</h1>
+      <p class="lead" id="message">We've received your details and will email you soon.</p>
+      <div class="notice" id="next">
+        <strong>Check your inbox</strong> for an email from us. If you can't see it, look in your Promotions or Spam folder.
+      </div>
+      <div class="btn-row"><a class="btn btn-ghost" href="index.html">Back to the home page</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><strong style="color:#fff">SMME AI Academy</strong></div>
+    <p class="fine">Education, not legal, tax or financial advice. © 2026 SMME AI Academy.</p>
+  </div>
+</footer>
+
+<script>
+  // Tailor the message by interest. Only the interest type is in the URL — never personal details.
+  (function () {
+    var i = new URLSearchParams(location.search).get('i');
+    var copy = {
+      masterclass: ["You're in! 🎉", "Your free seat is saved. We'll email you the masterclass date and joining link. Before the call, think of one question your customers ask you all the time — you'll see why."],
+      kickstart: ["You're on the list", "We'll email you as soon as the next AI Kickstart dates open."],
+      'sprint-brain': ["You're on the list", "We'll email you when the Brain & Assistants Sprint opens."],
+      'sprint-automation': ["You're on the list", "We'll email you when the Automation Sprint opens."],
+      'sprint-agents': ["You're on the list", "We'll email you when the AI Agents Sprint opens."],
+      coaching: ["Thanks for your enquiry", "We'll reply by email, usually within two working days."]
+    };
+    if (copy[i]) {
+      document.getElementById('title').textContent = copy[i][0];
+      document.getElementById('message').textContent = copy[i][1];
+    }
+  })();
+</script>
+</body>
+</html>

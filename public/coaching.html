@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coaching and services — SMME AI Academy</title>
+  <meta name="description" content="Personal AI help for South African small businesses: group clinics, Business Brain reviews, 1:1 coaching and done-for-you setup.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">AI</span>SMME AI Academy</a>
+    <nav class="nav nav-desktop" aria-label="Main">
+      <ul>
+        <li><a href="masterclass.html">Free masterclass</a></li>
+        <li><a href="kickstart.html">AI Kickstart</a></li>
+        <li><a href="sprints.html">Sprints</a></li>
+        <li><a href="coaching.html" aria-current="page">Coaching</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Mobile">
+        <ul>
+          <li><a href="masterclass.html">Free masterclass</a></li>
+          <li><a href="kickstart.html">AI Kickstart</a></li>
+          <li><a href="sprints.html">Sprints</a></li>
+          <li><a href="coaching.html" aria-current="page">Coaching</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Personal help, when you want it</span>
+      <h1>Coaching and services</h1>
+      <p class="lead">Our courses teach and show. When you want someone to look at <em>your</em> Brain, <em>your</em> workflow or <em>your</em> setup, choose the help that fits.</p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid three">
+      <div class="card">
+        <span class="tag">Group · monthly</span>
+        <h3>Implementation clinic</h3>
+        <p>A 90-minute online session for up to about 8 people. Bring your Brain, workflow or question; we work through as many as time allows, in front of the group.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Written or recorded feedback</span>
+        <h3>Business Brain review</h3>
+        <p>Share your Brain pages. We check them for gaps, mistakes and client data that shouldn't be there, and send back clear feedback.</p>
+      </div>
+      <div class="card">
+        <span class="tag">One-on-one · 45–60 min</span>
+        <h3>1:1 coaching session</h3>
+        <p>Focused help with your own business: your Brain, an assistant, an automation, or an agent design.</p>
+      </div>
+      <div class="card">
+        <span class="tag">We do it for you</span>
+        <h3>Done-for-you Business Brain</h3>
+        <p>We interview you for an hour and write your Business Brain for you to check and approve.</p>
+      </div>
+      <div class="card">
+        <span class="tag">We build it with you</span>
+        <h3>Automation or agent setup</h3>
+        <p>One automation or one supervised agent, built in your own tools and documented. You approve it before it runs.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Ongoing</span>
+        <h3>Monthly fix-it support</h3>
+        <p>Automations break when logins expire or apps change. We keep yours running and your Brain up to date.</p>
+      </div>
+    </div>
+    <div class="wrap"><p class="muted" style="margin-top:16px">Prices on request. Coaching covers your use of AI tools, your Business Brain and your workflows — not legal, tax or financial advice.</p></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid two">
+      <div>
+        <h2>How we handle your information</h2>
+        <ul class="ticks">
+          <li>Hide or remove client details before you share your screen or files.</li>
+          <li>We never ask for passwords in a chat. For setup work you give us access you can switch off, and we remove it when we're done.</li>
+          <li>We don't record 1:1 sessions without your written agreement.</li>
+          <li>You approve anything we build. You stay in charge of running it.</li>
+        </ul>
+      </div>
+      <form class="form" action="/api/register" method="post" id="enquire">
+        <h2 class="mt0" style="font-size:1.4rem">Ask about coaching</h2>
+        <input type="hidden" name="interest" value="coaching">
+
+        <label for="c_first_name">First name</label>
+        <input id="c_first_name" name="first_name" type="text" required maxlength="60" autocomplete="given-name">
+
+        <label for="c_email">Email</label>
+        <input id="c_email" name="email" type="email" required maxlength="120" autocomplete="email">
+
+        <label for="c_service">What are you interested in?</label>
+        <select id="c_service" name="service" required>
+          <option value="">Choose one</option>
+          <option>Implementation clinic</option>
+          <option>Business Brain review</option>
+          <option>1:1 coaching session</option>
+          <option>Done-for-you Business Brain</option>
+          <option>Automation or agent setup</option>
+          <option>Monthly fix-it support</option>
+          <option>Not sure yet</option>
+        </select>
+
+        <label for="c_message">Tell us a little about your business <span class="hint">(optional — no client details, please)</span></label>
+        <textarea id="c_message" name="message" maxlength="1000"></textarea>
+
+        <div class="hp" aria-hidden="true">
+          <label for="c_website">Leave this empty</label>
+          <input id="c_website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <label class="check"><input type="checkbox" name="consent_required" value="yes" required>
+          <span>Contact me about my enquiry. See the <a href="privacy.html">privacy notice</a>.</span></label>
+        <label class="check"><input type="checkbox" name="consent_marketing" value="yes">
+          <span><em>Optional:</em> also send me occasional AI tips and course offers.</span></label>
+
+        <button class="btn btn-primary" type="submit">Send my enquiry</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff">SMME AI Academy</strong>
+      <p>Practical, safe AI for South African solopreneurs and small businesses.</p>
+    </div>
+    <ul>
+      <li><a href="masterclass.html">Free masterclass</a></li>
+      <li><a href="kickstart.html">AI Kickstart</a></li>
+      <li><a href="sprints.html">Sprints</a></li>
+      <li><a href="coaching.html">Coaching</a></li>
+    </ul>
+    <ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="privacy.html">Privacy notice</a></li>
+      <li><a href="mailto:hello@example.com">Contact</a></li>
+    </ul>
+    <p class="fine">Education, not legal, tax or financial advice. Prices in South African rand. © 2026 SMME AI Academy.</p>
+  </div>
+</footer>
+</body>
+</html>
