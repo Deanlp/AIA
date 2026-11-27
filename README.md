@@ -3,8 +3,9 @@
 Marketing site for the SMME AI Academy: practical, safe AI training for South African solopreneurs and small businesses.
 
 - **Static site:** plain HTML and CSS in `public/`. There is no build step, no framework and no external fonts, so it is fast on mobile data.
-- **Forms:** one Cloudflare Pages Function, `functions/api/register.js`, stores masterclass sign-ups, "notify me" requests and coaching enquiries in Cloudflare KV.
-- **Hosting:** its own Cloudflare Pages project, separate from any other site.
+- **Forms:** a small Cloudflare Worker script, `src/index.js`, stores masterclass sign-ups, "notify me" requests and coaching enquiries in Cloudflare KV.
+- **Hosting:** its own Cloudflare Worker, named `aia`, in its own Cloudflare account. It is separate from any other site. Settings live in `wrangler.jsonc`.
+- **Address:** https://aia.dean-lepere.workers.dev
 
 Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 
@@ -22,11 +23,12 @@ Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 | `public/thanks.html` | Thank-you page after a form |
 | `public/404.html` | Not-found page |
 | `public/css/styles.css` | All styles |
-| `functions/api/register.js` | Form handler → KV (90-day retention) |
+| `src/index.js` | Worker: form handler → KV (90-day retention); everything else → static pages |
+| `wrangler.jsonc` | Worker settings: name, static pages folder, KV binding, workers.dev address |
 
 ## Preview locally
 
-Open `public/index.html` in a browser. The pages and links work. The forms only work once the site is deployed, because they need the Cloudflare function.
+Open `public/index.html` in a browser. The pages and links work. The forms only work once the site is deployed, because they need the Worker.
 
 ---
 
@@ -42,31 +44,12 @@ git commit -m "Describe the change"
 git push
 ```
 
-## Set up the new Cloudflare site (Pages project)
+## Cloudflare setup (done 2026-11-27)
 
-This is a **new, separate** Pages project. It does not touch your existing site.
-
-1. In the Cloudflare dashboard, go to **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Choose the `Deanlp/AIA` repo. If it isn't listed, give the Cloudflare GitHub app access to it.
-3. Build settings:
-   - Framework preset: **None**
-   - Build command: *(leave empty)*
-   - Build output directory: **`public`**
-   - Root directory: *(leave empty)*. Cloudflare finds `functions/` automatically.
-4. Give the project a name (for example `smme-ai-academy`). It becomes the free address, like `smme-ai-academy.pages.dev`.
-5. **Save and Deploy.**
-
-> If the dashboard no longer shows a separate "Pages" option, Cloudflare may have moved Pages into Workers. Choose the option to deploy a static site with Functions from Git, and use the same settings.
-
-### Switch on the forms (KV storage)
-
-1. In Cloudflare, go to **Storage & Databases** → **KV** → **Create namespace**. Name it `academy-signups`.
-2. In the Pages project, go to **Settings** → **Bindings** → **Add** → **KV namespace**.
-   - Variable name: **`SIGNUPS`** (exactly)
-   - Namespace: `academy-signups`
-3. Add the binding to **Production** (and Preview if you want to test there).
-4. **Redeploy** the latest deployment so the binding takes effect.
-5. Test: submit the masterclass form on the live site. You should land on the thank-you page.
+- **Worker:** `aia`, connected to `Deanlp/AIA` with Workers Builds. Every push to `main` deploys automatically.
+- **KV namespace:** `academy-signups` (data location: Standard). It is bound as `SIGNUPS` in `wrangler.jsonc`, **not** in the dashboard. A dashboard-only binding is replaced on the next deploy, so always change bindings in `wrangler.jsonc`.
+- **Free address:** turned on by `"workers_dev": true`.
+- **Test:** submit the masterclass form on the live site. You should land on the thank-you page, and a `masterclass:` entry should appear in KV.
 
 ### See who signed up
 
@@ -79,7 +62,7 @@ Records delete themselves after **90 days**. Before then, copy anyone who **opte
 
 ### Custom domain (later)
 
-When you have the real brand and domain: **Pages project** → **Custom domains** → **Set up a custom domain**.
+When you have the real brand and domain: **Workers & Pages** → `aia` → **Domains** → add a custom domain.
 
 ---
 

@@ -1,0 +1,25 @@
+// Cloudflare Worker settings for the SMME AI Academy site.
+// Cloudflare reads this file on every deploy from GitHub, so bindings live here,
+// not in the dashboard.
+{
+  "name": "aia",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+
+  // Turn on the free address: https://aia.dean-lepere.workers.dev
+  "workers_dev": true,
+
+  // Static pages
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+
+  // Form sign-ups (KV namespace "academy-signups")
+  "kv_namespaces": [
+    { "binding": "SIGNUPS", "id": "0b5efeb2113e4b359640fb4217a0abc8" }
+  ],
+
+  "observability": { "enabled": true }
+}

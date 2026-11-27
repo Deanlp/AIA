@@ -1,8 +1,12 @@
-// Cloudflare Pages Function: POST /api/register
-// Stores masterclass sign-ups, "notify me" requests and coaching enquiries in KV.
+// SMME AI Academy — Cloudflare Worker.
+// Static pages in /public are served by Cloudflare's asset handling before this
+// script runs. This script only receives requests that don't match a file:
+// the form endpoint (/api/register) and anything else (passed back to assets,
+// which returns the 404 page).
 //
-// Binding required (set in the Cloudflare dashboard):
-//   KV namespace binding named SIGNUPS
+// Bindings (set in wrangler.jsonc):
+//   ASSETS  — the static site
+//   SIGNUPS — KV namespace "academy-signups"
 //
 // Privacy:
 // - Records expire after 90 days (matches the privacy notice).
@@ -25,8 +29,8 @@ function clean(value, max) {
   return value.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 }
 
-function redirect(url, path) {
-  return Response.redirect(new URL(path, url).toString(), 303);
+function redirect(requestUrl, path) {
+  return Response.redirect(new URL(path, requestUrl).toString(), 303);
 }
 
 function errorPage(message, status = 400) {
@@ -44,7 +48,7 @@ function errorPage(message, status = 400) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+async function handleRegister(request, env) {
   let form;
   try {
     form = await request.formData();
@@ -55,7 +59,6 @@ export async function onRequestPost({ request, env }) {
   const interest = clean(form.get("interest"), 40);
 
   // Honeypot: real people never fill the hidden "website" field.
-  // Pretend it worked so bots learn nothing.
   if (clean(form.get("website"), 200) !== "") {
     return redirect(request.url, "/thanks");
   }
@@ -74,10 +77,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!env.SIGNUPS) {
-    return errorPage(
-      "Sign-ups aren't switched on yet. Please email us instead.",
-      503
-    );
+    return errorPage("Sign-ups aren't switched on yet. Please email us instead.", 503);
   }
 
   const now = new Date().toISOString();
@@ -96,7 +96,6 @@ export async function onRequestPost({ request, env }) {
     page: clean(request.headers.get("referer") || "", 200),
   };
 
-  // Key sorts by interest, then time. Readable in the Cloudflare dashboard.
   const key = `${interest}:${now}:${crypto.randomUUID()}`;
 
   try {
@@ -115,9 +114,18 @@ export async function onRequestPost({ request, env }) {
   return redirect(request.url, `/thanks?i=${encodeURIComponent(interest)}`);
 }
 
-export async function onRequest() {
-  return new Response("Method not allowed", {
-    status: 405,
-    headers: { allow: "POST" },
-  });
-}
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/register") {
+      if (request.method !== "POST") {
+        return new Response("Method not allowed", { status: 405, headers: { allow: "POST" } });
+      }
+      return handleRegister(request, env);
+    }
+
+    // Anything else: let the static assets answer (including the 404 page).
+    return env.ASSETS.fetch(request);
+  },
+};
