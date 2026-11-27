@@ -30,40 +30,31 @@ Open `public/index.html` in a browser. The pages and links work. The forms only 
 
 ---
 
-## Set up the new GitHub repo
+## GitHub repo
 
-Git is not installed on this PC, so use GitHub's website, or install Git first (see below).
+The code lives at **https://github.com/Deanlp/AIA**, branch `main`. The local folder is `Documents\Claude\Projects\smme-ai-academy-site`.
 
-**Option A — GitHub website (no Git needed)**
-1. Sign in at github.com. Select **New repository**.
-2. Name it `smme-ai-academy-site`. Make it **Private**. Do not add a README.
-3. On the empty repo page, select **uploading an existing file**.
-4. Drag in the **contents** of this folder: `public`, `functions`, `README.md` and `.gitignore`. Keep the folder structure.
-5. Commit to `main`.
+To publish changes:
 
-**Option B — Git**
-1. Install Git for Windows from git-scm.com.
-2. In this folder, run:
-   ```
-   git init -b main
-   git add .
-   git commit -m "Initial academy site"
-   git remote add origin https://github.com/<your-account>/smme-ai-academy-site.git
-   git push -u origin main
-   ```
+```
+git add .
+git commit -m "Describe the change"
+git push
+```
 
 ## Set up the new Cloudflare site (Pages project)
 
 This is a **new, separate** Pages project. It does not touch your existing site.
 
 1. In the Cloudflare dashboard, go to **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Choose the `smme-ai-academy-site` repo.
+2. Choose the `Deanlp/AIA` repo. If it isn't listed, give the Cloudflare GitHub app access to it.
 3. Build settings:
    - Framework preset: **None**
    - Build command: *(leave empty)*
    - Build output directory: **`public`**
    - Root directory: *(leave empty)*. Cloudflare finds `functions/` automatically.
-4. **Save and Deploy.** You get a free address like `smme-ai-academy-site.pages.dev`.
+4. Give the project a name (for example `smme-ai-academy`). It becomes the free address, like `smme-ai-academy.pages.dev`.
+5. **Save and Deploy.**
 
 > If the dashboard no longer shows a separate "Pages" option, Cloudflare may have moved Pages into Workers. Choose the option to deploy a static site with Functions from Git, and use the same settings.
 
