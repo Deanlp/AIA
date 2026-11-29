@@ -4,6 +4,7 @@
 
 import { esc } from "./markdown.js";
 import { layout, html, redirect, messagePage, readForm, CONTACT } from "./views.js";
+import { TRACKS, trackOf } from "./content.js";
 import {
   hasStore, getUser, putUser, deleteUser, createSession, readSession, endSession,
   hashPassword, verifyPassword, getProgress, tooMany, hit, clearHits, SESSION_TTL,
@@ -95,11 +96,22 @@ export function loginPage(request, { error = "", email = "", status = 200 } = {}
 }
 
 export function signupPage(request, { error = "", values = {}, status = 200 } = {}) {
-  const next = safeNext(new URL(request.url).searchParams.get("next") || values.next);
+  const url = new URL(request.url);
+  const next = safeNext(url.searchParams.get("next") || values.next);
   const v = (k) => esc(values[k] || "");
+  const pre = values.track || (["business", "individual"].includes(url.searchParams.get("track")) ? url.searchParams.get("track") : "");
+  const programme = `<fieldset class="programme">
+    <legend>Which programme are you signing up for?</legend>
+    <label class="prog"><input type="radio" name="track" value="business" required${pre === "business" ? " checked" : ""}>
+      <span><b>AI for your business</b><br><span class="hint">For owners of small businesses: the free Start here course, the AI Kickstart and the sprints.</span></span></label>
+    <label class="prog"><input type="radio" name="track" value="individual" required${pre === "individual" ? " checked" : ""}>
+      <span><b>AI for Everyday Life</b><br><span class="hint">For individuals: use AI safely in your personal life, build a second brain and your own website.</span></span></label>
+    <p class="hint">Your account belongs to one programme. To do both, use a separate account with a different email address.</p>
+  </fieldset>`;
   const form = `${errorBox(error)}
 <form class="form" method="post" action="/account/signup">
   <input type="hidden" name="next" value="${esc(next)}">
+  ${programme}
   <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <label for="first_name">First name</label>
   <input id="first_name" name="first_name" type="text" autocomplete="given-name" required maxlength="60" value="${v("first_name")}">
@@ -107,13 +119,15 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
   <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" value="${v("email")}">
   <label for="password">Password <span class="hint">— at least ${MIN_PASSWORD} characters. A short sentence is easy to remember.</span></label>
   <input id="password" name="password" type="password" autocomplete="new-password" required minlength="${MIN_PASSWORD}">
-  <label for="business_type">What kind of business do you run? <span class="hint">(optional)</span></label>
+  <label for="business_type">What kind of business do you run? <span class="hint">(business programme only, optional)</span></label>
   <select id="business_type" name="business_type">
     <option value="">Choose one</option>
     ${["Trades and services", "Professional practice", "Hospitality", "Retail or online shop", "Creative or content", "Other"]
       .map((o) => `<option${values.business_type === o ? " selected" : ""}>${o}</option>`)
       .join("")}
   </select>
+  <label class="check"><input type="checkbox" name="adult" value="yes" required${values.adult ? " checked" : ""}>
+    <span>I am 18 or older.</span></label>
   <label class="check"><input type="checkbox" name="consent_privacy" value="yes" required${values.consent_privacy ? " checked" : ""}>
     <span>I have read the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>. I agree that the academy keeps my account details and course progress so I can use the learning area.</span></label>
   <label class="check"><input type="checkbox" name="consent_marketing" value="yes"${values.consent_marketing ? " checked" : ""}>
@@ -127,8 +141,12 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
       active: "learn",
       scripts: false,
       body: authShell(
-        "Create your free account",
-        "Your account saves your progress through every course. The free <em>Start here</em> course is open straight away.",
+        "Create your account",
+        pre === "individual"
+          ? "Your account saves your progress through <b>AI for Everyday Life</b>. Enrolled already? You'll enter your access code once, on the course page."
+          : pre === "business"
+          ? "Your account saves your progress through every business course. The free <em>Start here</em> course is open straight away."
+          : "Choose your programme. Your account saves your progress through every course in it.",
         form
       ),
     }),
@@ -145,6 +163,8 @@ export async function handleSignup(request, env) {
     first_name: clean(form.get("first_name"), 60),
     email: clean(form.get("email"), 120).toLowerCase(),
     business_type: clean(form.get("business_type"), 60),
+    track: ["business", "individual"].includes(form.get("track")) ? form.get("track") : "",
+    adult: form.get("adult") === "yes",
     consent_privacy: form.get("consent_privacy") === "yes",
     consent_marketing: form.get("consent_marketing") === "yes",
     next: safeNext(form.get("next")),
@@ -154,10 +174,12 @@ export async function handleSignup(request, env) {
   if (clean(form.get("website"), 200) !== "") return redirect("/learn");
 
   const fail = (error) => signupPage(request, { error, values, status: 400 });
+  if (!values.track) return fail("Please choose which programme you are signing up for.");
   if (!values.first_name) return fail("Please enter your first name.");
   if (!EMAIL_RE.test(values.email)) return fail("Please enter a valid email address.");
   if (password.length < MIN_PASSWORD) return fail(`Please choose a password of at least ${MIN_PASSWORD} characters.`);
   if (password.length > 200) return fail("That password is too long.");
+  if (!values.adult) return fail("Please confirm that you are 18 or older.");
   if (!values.consent_privacy) return fail("Please tick the box to confirm you have read the privacy notice.");
 
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
@@ -172,7 +194,8 @@ export async function handleSignup(request, env) {
     id: crypto.randomUUID(),
     email: values.email,
     first_name: values.first_name,
-    business_type: values.business_type,
+    track: values.track,
+    business_type: values.track === "business" ? values.business_type : "",
     password: await hashPassword(password),
     consent_privacy_at: now,
     consent_marketing: values.consent_marketing,
@@ -227,7 +250,8 @@ ${errorBox(error)}${notice ? `<div class="notice" role="status">${esc(notice)}</
   <dl class="details">
     <dt>Name</dt><dd>${esc(u.first_name)}</dd>
     <dt>Email</dt><dd>${esc(u.email)}</dd>
-    <dt>Business type</dt><dd>${esc(u.business_type || "Not given")}</dd>
+    <dt>Programme</dt><dd>${esc(TRACKS[trackOf(u)].name)}</dd>
+    ${trackOf(u) === "business" ? `<dt>Business type</dt><dd>${esc(u.business_type || "Not given")}</dd>` : ""}
     <dt>Course emails</dt><dd>${u.consent_marketing ? "Yes — you can unsubscribe from any email" : "No"}</dd>
     <dt>Member since</dt><dd>${esc(created)}</dd>
   </dl>

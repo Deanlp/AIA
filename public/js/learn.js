@@ -105,7 +105,11 @@
       b.addEventListener("change", function () {
         status(brain, "Saving…");
         post("/api/brain", { page: b.getAttribute("data-brain"), done: b.checked })
-          .then(function (r) { status(brain, "Saved. " + r.done + " of 12 pages done."); })
+          .then(function (r) {
+            status(brain, "Saved.");
+            var c = brain.querySelector("[data-brain-count]");
+            if (c) c.textContent = r.done + " of " + r.total + " " + r.noun + " done.";
+          })
           .catch(function () { status(brain, "Couldn't save just now. Please try again."); });
       });
     });

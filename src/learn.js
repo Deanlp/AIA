@@ -2,7 +2,7 @@
 // completion record.
 
 import { esc, renderMarkdown } from "./markdown.js";
-import { courses, findCourse, findLesson, BRAIN_PAGES } from "./content.js";
+import { courses, findCourse, findLesson, BRAIN_PAGES, SECOND_BRAIN_PAGES, TRACKS, trackOf, coursesFor } from "./content.js";
 import { layout, html, json, redirect, progressBar, messagePage, readForm, BRAND } from "./views.js";
 import { getProgress, putProgress, tooMany, hit } from "./store.js";
 
@@ -33,10 +33,12 @@ function courseState(progress, slug) {
   return c;
 }
 
-export function canAccess(course, progress, env) {
+// A course is open only to learners in its track (business or individual).
+export function canAccess(course, progress, env, track) {
+  if (course.track !== track) return false;
   if (course.access === "free" || isPreview(env)) return true;
   if (course.access === "member") {
-    return courses().some((c) => c.access === "paid" && progress.courses[c.slug]?.unlocked);
+    return coursesFor(track).some((c) => c.access === "paid" && progress.courses[c.slug]?.unlocked);
   }
   return Boolean(progress.courses[course.slug]?.unlocked);
 }
@@ -61,39 +63,52 @@ function minutes(m) {
   return r ? `${h} h ${r} min` : `${h} h`;
 }
 
+// The page tracker on the dashboard: Business Brain (business) or second brain (individual).
+function trackerFor(track) {
+  return track === "individual"
+    ? { key: "notes", pages: SECOND_BRAIN_PAGES, title: "Your second brain", noun: "notes",
+        intro: "Tick each note once it exists in your own notes folder, is dated and holds no ID numbers, bank details, passwords or other people's private information." }
+    : { key: "brain", pages: BRAIN_PAGES, title: "Your Business Brain", noun: "pages",
+        intro: "Tick each page once it exists in your own Brain folder, is dated and holds no client personal information." };
+}
+
 // ---------- Dashboard ----------
 
 export async function dashboard(request, env, auth) {
   const u = auth.user;
+  const track = trackOf(u);
   const progress = await getProgress(env, u.id);
   const url = new URL(request.url);
-  const all = courses();
+  const all = coursesFor(track);
+  const tr = trackerFor(track);
+  const marks = progress[tr.key] || {};
 
   // "Continue" points at the course the learner touched most recently.
   let cont = null;
   const lastSlug = progress.lastCourse;
-  const order = lastSlug ? [findCourse(lastSlug), ...all].filter(Boolean) : all;
+  const last = findCourse(lastSlug);
+  const order = last && last.track === track ? [last, ...all] : all;
   for (const c of order) {
-    if (c.reference || !canAccess(c, progress, env)) continue;
+    if (c.reference || !canAccess(c, progress, env, track)) continue;
     const s = stats(c, progress);
     if (s.next) { cont = { c, s }; break; }
   }
 
   const totalDone = all.filter((c) => !c.reference).reduce((n, c) => n + stats(c, progress).done, 0);
   const totalLessons = all.filter((c) => !c.reference).reduce((n, c) => n + c.lessons.length, 0);
-  const brainDone = BRAIN_PAGES.filter(([n]) => progress.brain[n]).length;
+  const brainDone = tr.pages.filter(([n]) => marks[n]).length;
 
   const cards = all
     .map((c) => {
       const s = stats(c, progress);
-      const open = canAccess(c, progress, env);
+      const open = canAccess(c, progress, env, track);
       let status, btn;
       if (!open) {
         status = `<span class="pill pill-locked">Needs an access code</span>`;
         btn = `<a class="btn btn-ghost" href="/learn/${c.slug}">See what's inside</a>`;
       } else if (c.reference) {
         status = `<span class="pill">Reference</span>`;
-        btn = `<a class="btn btn-ghost" href="/learn/${c.slug}">Open the toolkit</a>`;
+        btn = `<a class="btn btn-ghost" href="/learn/${c.slug}">Open</a>`;
       } else if (s.complete) {
         status = `<span class="pill pill-done">Complete</span>`;
         btn = `<a class="btn btn-ghost" href="/learn/${c.slug}">Review</a>`;
@@ -105,7 +120,7 @@ export async function dashboard(request, env, auth) {
         btn = `<a class="btn btn-primary" href="/learn/${c.slug}/${c.lessons[0].slug}">Start</a>`;
       }
       return `<div class="card course-card${open ? "" : " locked"}">
-  <div class="course-card-top">${status}<span class="muted small">${c.lessons.length} lessons</span></div>
+  <div class="course-card-top">${status}<span class="muted small">${c.lessons.length} ${c.track === "individual" && !c.reference ? "modules" : c.reference ? "pages" : "lessons"}</span></div>
   <h3><a href="/learn/${c.slug}">${esc(c.title)}</a></h3>
   <p>${esc(c.tagline)}</p>
   ${c.reference ? "" : `${progressBar(s.pct, `${c.title} progress`)}<p class="small muted">${s.done} of ${s.total} lessons done</p>`}
@@ -115,19 +130,21 @@ export async function dashboard(request, env, auth) {
     .join("");
 
   const brain = `<form class="card brain-tracker" method="post" action="/learn/brain" data-brain-form>
-  <h2 class="h3">Your Business Brain</h2>
-  <p class="small">Tick each page once it exists in your own Brain folder, is dated and holds no client personal information. ${brainDone} of ${BRAIN_PAGES.length} pages done.</p>
-  ${progressBar((brainDone / BRAIN_PAGES.length) * 100, "Business Brain pages")}
-  <ul class="brain-list">${BRAIN_PAGES.map(
+  <h2 class="h3">${tr.title}</h2>
+  <p class="small">${tr.intro} <span data-brain-count>${brainDone} of ${tr.pages.length} ${tr.noun} done.</span></p>
+  ${progressBar((brainDone / tr.pages.length) * 100, tr.title)}
+  <ul class="brain-list">${tr.pages.map(
     ([n, name, course]) =>
-      `<li><label><input type="checkbox" name="page_${n}" value="yes" data-brain="${n}"${progress.brain[n] ? " checked" : ""}> <b>${n}</b> ${esc(name)}</label> <span class="muted small">${esc(findCourse(course)?.short || "")}</span></li>`
+      `<li><label><input type="checkbox" name="page_${n}" value="yes" data-brain="${n}"${marks[n] ? " checked" : ""}> <b>${n}</b> ${esc(name)}</label> <span class="muted small">${track === "business" ? esc(findCourse(course)?.short || "") : ""}</span></li>`
   ).join("")}</ul>
-  <button class="btn btn-ghost js-hide" type="submit">Save Brain progress</button>
+  <button class="btn btn-ghost js-hide" type="submit">Save</button>
   <p class="save-status small muted" aria-live="polite"></p>
 </form>`;
 
   const welcome = url.searchParams.get("welcome")
-    ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Start with the free <a href="/learn/start-here">Start here</a> course — it takes about an hour.</div>`
+    ? track === "individual"
+      ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account for <b>AI for Everyday Life</b> is ready. ${isPreview(env) ? "Start with Module 1 below." : "Open the course and enter the access code from your enrolment email to begin."}</div>`
+      : `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Start with the free <a href="/learn/start-here">Start here</a> course — it takes about an hour.</div>`
     : "";
   const preview = isPreview(env)
     ? `<div class="notice notice-info"><b>Pre-launch preview:</b> every course is open while the academy is being tested.</div>`
@@ -135,23 +152,23 @@ export async function dashboard(request, env, auth) {
 
   const body = `<section class="section dash"><div class="wrap">
 ${welcome}${preview}
-<span class="eyebrow">My learning</span>
+<span class="eyebrow">My learning · ${esc(TRACKS[track].name)}</span>
 <h1>Hello, ${esc(u.first_name)}</h1>
 <div class="grid dash-top">
   <div class="card continue">
     ${
       cont
-        ? `<span class="eyebrow">Continue</span><h2 class="h3">${esc(cont.s.next.title)}</h2><p class="muted">${esc(cont.c.title)} · lesson ${cont.s.next.index + 1} of ${cont.s.total}${cont.s.next.minutes ? ` · ${minutes(cont.s.next.minutes)}` : ""}</p><a class="btn btn-primary" href="/learn/${cont.c.slug}/${cont.s.next.slug}">Continue learning</a>`
-        : `<span class="eyebrow">Nice work</span><h2 class="h3">You're up to date</h2><p class="muted">You've finished every lesson you have access to. Want personal help? See <a href="/coaching.html">coaching</a>.</p>`
+        ? `<span class="eyebrow">Continue</span><h2 class="h3">${esc(cont.s.next.title)}</h2><p class="muted">${esc(cont.c.title)} · ${cont.s.next.label ? esc(cont.s.next.label) : `lesson ${cont.s.next.index + 1} of ${cont.s.total}`}${cont.s.next.minutes ? ` · ${minutes(cont.s.next.minutes)}` : ""}</p><a class="btn btn-primary" href="/learn/${cont.c.slug}/${cont.s.next.slug}">Continue learning</a>`
+        : `<span class="eyebrow">Nice work</span><h2 class="h3">You're up to date</h2><p class="muted">${track === "individual" ? "You've finished every module you have access to." : `You've finished every lesson you have access to. Want personal help? See <a href="/coaching.html">coaching</a>.`}</p>`
     }
   </div>
   <div class="card stat-card">
     <div class="stat"><b>${totalDone}</b><span>lessons done</span></div>
-    <div class="stat"><b>${totalLessons}</b><span>lessons in the academy</span></div>
-    <div class="stat"><b>${brainDone}/${BRAIN_PAGES.length}</b><span>Brain pages</span></div>
+    <div class="stat"><b>${totalLessons}</b><span>${track === "individual" ? "lessons in your course" : "lessons in the academy"}</span></div>
+    <div class="stat"><b>${brainDone}/${tr.pages.length}</b><span>${track === "individual" ? "second-brain notes" : "Brain pages"}</span></div>
   </div>
 </div>
-<h2>Your courses</h2>
+<h2>${all.length > 2 ? "Your courses" : "Your course"}</h2>
 <div class="grid three course-grid">${cards}</div>
 ${brain}
 </div></section>`;
@@ -162,10 +179,12 @@ ${brain}
 export async function saveBrainForm(request, env, auth) {
   const form = await readForm(request);
   const progress = await getProgress(env, auth.user.id);
+  const tr = trackerFor(trackOf(auth.user));
+  const marks = (progress[tr.key] ||= {});
   const now = new Date().toISOString();
-  for (const [n] of BRAIN_PAGES) {
-    if (form.get(`page_${n}`) === "yes") progress.brain[n] ||= now;
-    else delete progress.brain[n];
+  for (const [n] of tr.pages) {
+    if (form.get(`page_${n}`) === "yes") marks[n] ||= now;
+    else delete marks[n];
   }
   await putProgress(env, auth.user.id, progress);
   return redirect("/learn");
@@ -173,10 +192,23 @@ export async function saveBrainForm(request, env, auth) {
 
 // ---------- Course page ----------
 
+function otherTrackPage(user, course, track) {
+  const mine = TRACKS[track];
+  const theirs = TRACKS[course.track];
+  return messagePage({
+    title: "This course is in a different programme",
+    message: `<b>${esc(course.title)}</b> is part of <b>${esc(theirs.name)}</b> (${esc(theirs.long)}). Your account is for <b>${esc(mine.name)}</b>, so it only shows that programme's courses. To take ${esc(theirs.name)} as well, create a separate account with a different email address, or email us for help.`,
+    user,
+    status: 403,
+  });
+}
+
 export async function coursePage(request, env, auth, course, { error = "", notice = "" } = {}) {
   const u = auth.user;
   const progress = await getProgress(env, u.id);
-  const open = canAccess(course, progress, env);
+  const track = trackOf(auth.user);
+  if (course.track !== track) return otherTrackPage(u, course, track);
+  const open = canAccess(course, progress, env, track);
   const s = stats(course, progress);
   const ls = progress.courses[course.slug]?.lessons || {};
   const prereq = course.prereq ? findCourse(course.prereq) : null;
@@ -192,7 +224,8 @@ export async function coursePage(request, env, auth, course, { error = "", notic
           const meta = [l.minutes ? minutes(l.minutes) : "", l.quizQuestions ? "quiz" : "", l.tasks ? `${l.tasks} checks` : ""]
             .filter(Boolean)
             .join(" · ");
-          const title = open ? `<a href="/learn/${course.slug}/${l.slug}">${esc(l.title)}</a>` : esc(l.title);
+          const name = `${l.label ? `${esc(l.label)}: ` : ""}${esc(l.title)}`;
+          const title = open ? `<a href="/learn/${course.slug}/${l.slug}">${name}</a>` : name;
           return `<li>${mark}<div><div class="lesson-title">${title}</div><div class="small muted">${esc(l.summary)}${meta ? ` <span class="meta">${meta}</span>` : ""}</div></div></li>`;
         })
         .join("")}</ol>
@@ -211,7 +244,7 @@ export async function coursePage(request, env, auth, course, { error = "", notic
     <input id="code" name="code" type="text" autocomplete="off" required maxlength="40" placeholder="e.g. KICK-NOV26">
     <button class="btn btn-primary" type="submit">Unlock</button>
   </form>
-  <p class="small muted">No code yet? See the <a href="${course.slug === "kickstart" ? "/kickstart.html" : "/sprints.html"}">course page</a> for dates and prices.</p>
+  <p class="small muted">No code yet? See the <a href="${course.track === "individual" ? "/everyday.html" : course.slug === "kickstart" ? "/kickstart.html" : "/sprints.html"}">course page</a> for dates and prices.</p>
 </div>`;
 
   const cta = open
@@ -243,6 +276,7 @@ ${modules}
 }
 
 export async function unlockCourse(request, env, auth, course) {
+  if (course.track !== trackOf(auth.user)) return redirect(`/learn/${course.slug}`);
   const codes = parseCodes(env);
   if (!codes) return redirect(`/learn/${course.slug}`);
   const form = await readForm(request);
@@ -257,10 +291,12 @@ export async function unlockCourse(request, env, auth, course) {
     return coursePage(request, env, auth, course, { error: "That code doesn't unlock this course. Check the code in your booking email." });
   }
   const progress = await getProgress(env, auth.user.id);
+  const track = trackOf(auth.user);
   const now = new Date().toISOString();
-  const targets = list.includes("all") ? courses().filter((c) => c.access === "paid").map((c) => c.slug) : list;
+  const targets = list.includes("all") ? coursesFor(track).filter((c) => c.access === "paid").map((c) => c.slug) : list;
   for (const slug of targets) {
-    if (!findCourse(slug)) continue;
+    const target = findCourse(slug);
+    if (!target || target.track !== track) continue;
     const st = courseState(progress, slug);
     st.unlocked ||= { at: now, code };
   }
@@ -273,7 +309,8 @@ export async function unlockCourse(request, env, auth, course) {
 export async function lessonPage(request, env, auth, course, lesson) {
   const u = auth.user;
   const progress = await getProgress(env, u.id);
-  if (!canAccess(course, progress, env)) return redirect(`/learn/${course.slug}`);
+  const track = trackOf(auth.user);
+  if (!canAccess(course, progress, env, track)) return redirect(`/learn/${course.slug}`);
 
   const ls = progress.courses[course.slug]?.lessons || {};
   const st = ls[lesson.slug] || {};
@@ -290,7 +327,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
             (l) =>
               `<li class="${l.slug === lesson.slug ? "current" : ""}${ls[l.slug]?.done ? " done" : ""}"><a href="/learn/${course.slug}/${l.slug}"${
                 l.slug === lesson.slug ? ' aria-current="page"' : ""
-              }>${esc(l.title)}</a></li>`
+              }>${l.label ? `${esc(l.label)}: ` : ""}${esc(l.title)}</a></li>`
           )
           .join("")}</ol>`
     )
@@ -320,7 +357,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
 <article class="lesson" data-course="${course.slug}" data-lesson="${lesson.slug}">
   <p class="crumbs"><a href="/learn">My learning</a> › <a href="/learn/${course.slug}">${esc(course.short)}</a>${mod.title ? ` › ${esc(mod.title.split(" — ")[0])}` : ""}</p>
   <h1>${esc(lesson.title)}</h1>
-  <p class="lesson-meta">Lesson ${lesson.index + 1} of ${course.lessons.length}${lesson.minutes ? ` · about ${minutes(lesson.minutes)}` : ""}${
+  <p class="lesson-meta">${lesson.label ? `${esc(lesson.label)} · ${lesson.index + 1} of ${course.lessons.length}` : `Lesson ${lesson.index + 1} of ${course.lessons.length}`}${lesson.minutes ? ` · about ${minutes(lesson.minutes)}` : ""}${
     rendered.tasks ? ` · <span data-task-count>${(st.checks || []).length} of ${rendered.tasks} checks ticked</span>` : ""
   }</p>
   ${lesson.summary ? `<p class="lead">${esc(lesson.summary)}</p>` : ""}
@@ -339,7 +376,8 @@ export async function lessonPage(request, env, auth, course, lesson) {
 
 export async function completeLesson(request, env, auth, course, lesson) {
   const progress = await getProgress(env, auth.user.id);
-  if (!canAccess(course, progress, env)) return redirect(`/learn/${course.slug}`);
+  const track = trackOf(auth.user);
+  if (!canAccess(course, progress, env, track)) return redirect(`/learn/${course.slug}`);
   const form = await readForm(request);
   const st = courseState(progress, course.slug);
   const l = (st.lessons[lesson.slug] ||= {});
@@ -364,7 +402,8 @@ export async function progressApi(request, env, auth) {
   const lesson = course && findLesson(course, String(data.lesson || ""));
   if (!lesson) return json({ ok: false, error: "unknown lesson" }, 404);
   const progress = await getProgress(env, auth.user.id);
-  if (!canAccess(course, progress, env)) return json({ ok: false, error: "locked" }, 403);
+  const track = trackOf(auth.user);
+  if (!canAccess(course, progress, env, track)) return json({ ok: false, error: "locked" }, 403);
   const st = courseState(progress, course.slug);
   const l = (st.lessons[lesson.slug] ||= {});
 
@@ -387,12 +426,14 @@ export async function brainApi(request, env, auth) {
   let data;
   try { data = await request.json(); } catch { return json({ ok: false }, 400); }
   const page = String(data.page || "");
-  if (!BRAIN_PAGES.some(([n]) => n === page)) return json({ ok: false }, 404);
+  const tr = trackerFor(trackOf(auth.user));
+  if (!tr.pages.some(([n]) => n === page)) return json({ ok: false }, 404);
   const progress = await getProgress(env, auth.user.id);
-  if (data.done) progress.brain[page] ||= new Date().toISOString();
-  else delete progress.brain[page];
+  const marks = (progress[tr.key] ||= {});
+  if (data.done) marks[page] ||= new Date().toISOString();
+  else delete marks[page];
   await putProgress(env, auth.user.id, progress);
-  return json({ ok: true, done: BRAIN_PAGES.filter(([n]) => progress.brain[n]).length });
+  return json({ ok: true, done: tr.pages.filter(([n]) => marks[n]).length, total: tr.pages.length, noun: tr.noun });
 }
 
 // ---------- Completion record ----------
@@ -400,7 +441,8 @@ export async function brainApi(request, env, auth) {
 export async function recordPage(request, env, auth, course) {
   const u = auth.user;
   const progress = await getProgress(env, u.id);
-  if (!canAccess(course, progress, env)) return redirect(`/learn/${course.slug}`);
+  const track = trackOf(auth.user);
+  if (!canAccess(course, progress, env, track)) return redirect(`/learn/${course.slug}`);
   const s = stats(course, progress);
   if (course.reference || !s.complete) {
     return messagePage({
@@ -435,7 +477,7 @@ ${isNew ? `<div class="notice" role="status"><b>Well done!</b> You've finished e
   <button class="btn btn-primary" type="button" data-print>Print or save as PDF</button>
   <a class="btn btn-ghost" href="/learn">Back to My learning</a>
 </div>
-${course.slug !== "agents" ? `<p class="no-print muted">Ready for more? See <a href="/learn">what's next</a>, or book <a href="/coaching.html">coaching</a> for help with your own setup.</p>` : ""}
+${course.track === "business" && course.slug !== "agents" ? `<p class="no-print muted">Ready for more? See <a href="/learn">what's next</a>, or book <a href="/coaching.html">coaching</a> for help with your own setup.</p>` : ""}
 </div></section>`;
   return html(layout({ title: `Completion record · ${course.short}`, user: u, body }));
 }

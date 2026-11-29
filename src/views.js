@@ -2,6 +2,7 @@
 // Matches the static marketing site: same header, footer and stylesheet.
 
 import { esc } from "./markdown.js";
+import { TRACKS, trackOf } from "./content.js";
 
 export const BRAND = "SMME AI Academy";
 export const CONTACT = "hello@example.com";
@@ -14,8 +15,16 @@ const NAV = [
   ["/about.html", "About", "about"],
 ];
 
+const NAV_INDIVIDUAL = [
+  ["/everyday.html", "AI for Everyday Life", "everyday"],
+  ["/about.html", "About", "about"],
+];
+
 function navItems(active, user) {
-  const items = NAV.map(
+  let nav = NAV;
+  if (!user) nav = [...NAV.slice(0, 4), ["/everyday.html", "For individuals", "everyday"], NAV[4]];
+  else if (trackOf(user) === "individual") nav = NAV_INDIVIDUAL;
+  const items = nav.map(
     ([href, label, key]) =>
       `<li><a href="${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a></li>`
   );
@@ -65,15 +74,18 @@ ${body}
     </div>
     <ul>
       <li><a href="/learn">My learning</a></li>
-      <li><a href="/learn/toolkit">Learner Toolkit</a></li>
-      <li><a href="/coaching.html">Coaching</a></li>
+      ${
+        user && trackOf(user) === "individual"
+          ? `<li><a href="/learn/everyday-resources">Resources</a></li><li><a href="/everyday.html">About the course</a></li>`
+          : `<li><a href="/learn/toolkit">Learner Toolkit</a></li><li><a href="/coaching.html">Coaching</a></li>`
+      }
     </ul>
     <ul>
       <li><a href="/about.html">About</a></li>
       <li><a href="/privacy.html">Privacy notice</a></li>
       <li><a href="mailto:${CONTACT}">Contact</a></li>
     </ul>
-    <p class="fine">Education, not legal, tax or financial advice. Prices in South African rand. © 2026 ${BRAND}.</p>
+    <p class="fine">${TRACKS[user ? trackOf(user) : "business"].disclaimer} © 2026 ${BRAND}.</p>
   </div>
 </footer>
 </body>

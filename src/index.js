@@ -35,6 +35,7 @@ const ALLOWED_INTERESTS = [
   "sprint-automation",
   "sprint-agents",
   "coaching",
+  "everyday",
 ];
 
 const RETENTION_SECONDS = 60 * 60 * 24 * 90; // 90 days

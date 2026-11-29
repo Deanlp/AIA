@@ -54,7 +54,7 @@ function inline(text) {
     const ext = /^https?:/.test(u);
     return `<a href="${ok ? u : "#"}"${ext ? ' rel="noopener" target="_blank"' : ""}>${t}</a>`;
   });
-  s = s.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*\*((?:[^*]|\*(?!\*))+?)\*\*/g, "<strong>$1</strong>");
   s = s.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, "$1<em>$2</em>");
   s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[+i])}</code>`);
   return s;

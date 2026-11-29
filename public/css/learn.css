@@ -168,3 +168,11 @@ li.task input:checked + span { color: var(--muted); text-decoration: line-throug
 
 /* Header link to the learning area */
 .nav-learn { border: 1px solid #44517a; }
+
+/* Programme choice on the sign-up form */
+fieldset.programme { border: 0; padding: 0; margin: 6px 0 4px; }
+fieldset.programme legend { font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.form .prog { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; border: 1px solid #c9ceda; border-radius: 12px; padding: 12px 14px; margin: 0 0 10px; cursor: pointer; }
+.form .prog:has(input:checked) { border-color: var(--amber-dark); background: #fff8ec; }
+.form .prog input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
+.form input[type=password] { width: 100%; padding: 12px; border: 1px solid #c9ceda; border-radius: 10px; font: inherit; background: #fff; }

@@ -32,6 +32,13 @@ Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 
 ## The learning area (`/learn`)
 
+There are **two separate programmes**. At sign-up, each learner chooses one, and their account only ever shows that programme's courses:
+
+- **AI for your business** (SMME courses below), and
+- **AI for Everyday Life** — the course for individuals (R990), with its public page at `public/everyday.html`. Sign-up link: `/account/signup?track=individual`.
+
+Someone who wants both uses a second account with a different email address.
+
 Learners create a free account, then work through the courses online. Progress (lessons done, checklist ticks, quiz scores, Business Brain pages) saves to their account.
 
 | Course | Folder | Lessons | Access |
@@ -41,18 +48,20 @@ Learners create a free account, then work through the courses online. Progress (
 | Brain & Assistants Sprint | `content/brain-assistants/` | 11 | Paid — access code |
 | Automation Sprint | `content/automation/` | 11 | Paid — access code |
 | AI Agents Sprint | `content/agents/` | 10 | Paid — access code |
-| Learner Toolkit (the learner pack) | `content/toolkit/` | 8 | Anyone who unlocked a paid course |
+| Learner Toolkit (the learner pack) | `content/toolkit/` | 8 | Anyone who unlocked a paid business course |
+| **AI for Everyday Life** (individuals) | `content/everyday/` | 10 (Modules 1–9, with 8A/8B) | Paid — access code |
+| Everyday AI Resources | `content/everyday-resources/` | 5 | Anyone who unlocked AI for Everyday Life |
 
 - **Edit lessons** in `content/` (plain Markdown — works in Obsidian). Format and writing rules: `content/README.md`. Course order and descriptions: `src/content.js`.
 - **Pages:** `/learn` dashboard · `/learn/<course>` outline · `/learn/<course>/<lesson>` · `/learn/<course>/record` completion record · `/account` (log out, change password, download data, delete account).
-- **Source research and plans:** `research/` (copied from the vault, `Personal/SMME AI Academy/`).
+- **Source research and plans:** `research/` (copied from the vault, `Personal/SMME AI Academy/`). The individuals course source, including its build brief and internal fact-check list, is in `research/everyday/`; the lessons in `content/everyday/` were converted from it with the "Builder notes" removed.
 
 ### Access codes (switch on before launch)
 
 While no codes are set, **every course is open** ("pre-launch preview" shows on the dashboard). To lock paid courses:
 
 1. Cloudflare → **Workers & Pages** → `aia` → **Settings** → **Variables and Secrets** → **Add** → type **Secret**, name `ACCESS_CODES`.
-2. Value, e.g. `KICK-JAN27=kickstart; SPRINT2-FEB27=brain-assistants; ALL-PILOT=all`. Course names: `kickstart`, `brain-assistants`, `automation`, `agents`, or `all`.
+2. Value, e.g. `KICK-JAN27=kickstart; SPRINT2-FEB27=brain-assistants; LIFE-JAN27=everyday; ALL-PILOT=all`. Course names: `kickstart`, `brain-assistants`, `automation`, `agents`, `everyday`, or `all`. A code only works inside the learner's own programme: `all` unlocks every paid course in *their* programme, never the other one.
 3. Send the code in the booking confirmation. Learners enter it once on the course page. Change codes per cohort; old unlocks stay unlocked.
 
 Secrets survive deploys (unlike dashboard bindings).
@@ -123,7 +132,8 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 - [ ] Masterclass date (currently "to be announced")
 - [ ] Sprint and coaching prices (currently "to be announced" / "on request")
 - [ ] Kickstart payment or booking link, when dates are set
-- [ ] Set the `ACCESS_CODES` secret so paid courses lock
+- [ ] Set the `ACCESS_CODES` secret so paid courses lock (add an `everyday` code before selling AI for Everyday Life)
+- [ ] AI for Everyday Life: payment link (enrolment currently goes through the interest form), the facts in `research/everyday/16 Sources and Fact-Check List.md`, and fresh Cloudflare screenshots for Module 8B
 - [ ] Decide retention for inactive learner accounts (privacy notice placeholder)
 - [ ] Legal content in the lessons (POPIA s19/21/22/69/71/72, CPA, ECTA) reviewed by a POPIA practitioner
 - [ ] Tool names, plans and Rand prices in lessons re-checked (marked "last checked November 2026")

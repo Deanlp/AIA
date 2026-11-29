@@ -121,6 +121,7 @@ export async function getProgress(env, uid) {
   const p = (await getJSON(env, `progress:${uid}`)) || {};
   p.courses = p.courses || {};
   p.brain = p.brain || {};
+  p.notes = p.notes || {};
   return p;
 }
 

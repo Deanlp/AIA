@@ -4,10 +4,13 @@
 // to the right module's `lessons` list as ["url-slug", importName].
 // Lesson titles, times and summaries come from each file's front matter.
 //
+// track: "business" (SMME programme) or "individual" (AI for Everyday Life).
+// Each learner account belongs to one track and only sees that track's courses.
+//
 // access:
 //   "free"    — any signed-in learner
 //   "paid"    — needs an access code for this course (once codes are switched on)
-//   "member"  — open to anyone who has unlocked at least one paid course
+//   "member"  — open to anyone who has unlocked at least one paid course in the same track
 
 import { parseFrontMatter, renderMarkdown } from "./markdown.js";
 
@@ -67,10 +70,26 @@ import toolkit_05 from "../content/toolkit/05-popia-and-ai-checklist.md";
 import toolkit_06 from "../content/toolkit/06-tool-selection-guide.md";
 import toolkit_07 from "../content/toolkit/07-glossary.md";
 import toolkit_08 from "../content/toolkit/08-task-diary-and-time-tracker.md";
+import everyday_01 from "../content/everyday/01-meet-ai.md";
+import everyday_02 from "../content/everyday/02-stay-safe.md";
+import everyday_03 from "../content/everyday/03-ask-well.md";
+import everyday_04 from "../content/everyday/04-the-yes-man-hurdle.md";
+import everyday_05 from "../content/everyday/05-check-before-you-trust.md";
+import everyday_06 from "../content/everyday/06-ai-in-everyday-life.md";
+import everyday_07 from "../content/everyday/07-your-second-brain.md";
+import everyday_08 from "../content/everyday/08-plan-and-build-your-website.md";
+import everyday_09 from "../content/everyday/09-publish-your-website.md";
+import everyday_10 from "../content/everyday/10-your-30-day-plan.md";
+import everyday_res_01 from "../content/everyday-resources/01-prompt-cheat-sheet.md";
+import everyday_res_02 from "../content/everyday-resources/02-templates.md";
+import everyday_res_03 from "../content/everyday-resources/03-glossary.md";
+import everyday_res_04 from "../content/everyday-resources/04-faq.md";
+import everyday_res_05 from "../content/everyday-resources/05-sources.md";
 
 const CATALOGUE = [
   {
     slug: "start-here",
+    track: "business",
     title: "Start here: Teach AI your business",
     short: "Start here",
     access: "free",
@@ -83,6 +102,7 @@ const CATALOGUE = [
   },
   {
     slug: "kickstart",
+    track: "business",
     title: "AI Kickstart",
     short: "Kickstart",
     access: "paid",
@@ -96,6 +116,7 @@ const CATALOGUE = [
   },
   {
     slug: "brain-assistants",
+    track: "business",
     title: "Brain & Assistants Sprint",
     short: "Brain & Assistants",
     access: "paid",
@@ -111,6 +132,7 @@ const CATALOGUE = [
   },
   {
     slug: "automation",
+    track: "business",
     title: "Automation Sprint",
     short: "Automation",
     access: "paid",
@@ -126,6 +148,7 @@ const CATALOGUE = [
   },
   {
     slug: "agents",
+    track: "business",
     title: "AI Agents Sprint",
     short: "AI Agents",
     access: "paid",
@@ -142,6 +165,7 @@ const CATALOGUE = [
   },
   {
     slug: "toolkit",
+    track: "business",
     title: "Learner Toolkit",
     short: "Toolkit",
     access: "member",
@@ -151,6 +175,35 @@ const CATALOGUE = [
     time: "Reference — dip in when you need it",
     modules: [
       { title: "", lessons: [["quick-reference-card", toolkit_01], ["prompt-library", toolkit_02], ["business-brain-template", toolkit_03], ["ai-use-policy-template", toolkit_04], ["popia-and-ai-checklist", toolkit_05], ["tool-selection-guide", toolkit_06], ["glossary", toolkit_07], ["task-diary-and-time-tracker", toolkit_08]] },
+    ],
+  },
+  {
+    slug: "everyday",
+    track: "individual",
+    title: "AI for Everyday Life",
+    short: "Everyday Life",
+    access: "paid",
+    tagline: "Use AI with confidence — safely, honestly and on your own terms. Get useful answers, spot when AI just tells you what you want to hear, build a personal second brain and publish your own website.",
+    result: "Safe AI habits, your own second brain and a live personal website",
+    time: "About 8–10 hours, self-paced. Laptop needed for Module 8.",
+    modules: [
+      { title: "Foundations — do these in order", lessons: [["meet-ai", everyday_01], ["stay-safe", everyday_02], ["ask-well", everyday_03], ["the-yes-man-hurdle", everyday_04], ["check-before-you-trust", everyday_05]] },
+      { title: "Put it to work — any order (Module 7 before Module 8)", lessons: [["ai-in-everyday-life", everyday_06], ["your-second-brain", everyday_07], ["plan-and-build-your-website", everyday_08], ["publish-your-website", everyday_09]] },
+      { title: "Make it a habit", lessons: [["your-30-day-plan", everyday_10]] },
+    ],
+  },
+  {
+    slug: "everyday-resources",
+    track: "individual",
+    title: "Everyday AI Resources",
+    short: "Resources",
+    access: "member",
+    reference: true,
+    tagline: "The prompt cheat sheet, your second-brain templates, the glossary, the FAQ and our sources.",
+    result: "Everything you need to keep going on your own",
+    time: "Reference — dip in when you need it",
+    modules: [
+      { title: "", lessons: [["prompt-cheat-sheet", everyday_res_01], ["templates", everyday_res_02], ["glossary", everyday_res_03], ["faq", everyday_res_04], ["sources", everyday_res_05]] },
     ],
   },
 ];
@@ -169,6 +222,7 @@ function build() {
           course: c.slug,
           module: mi,
           title: meta.title || slug,
+          label: meta.label || "",
           minutes: parseInt(meta.minutes || "0", 10) || null,
           summary: meta.summary || "",
           body,
@@ -198,6 +252,41 @@ export function findCourse(slug) {
 export function findLesson(course, slug) {
   return course.lessons.find((l) => l.slug === slug) || null;
 }
+
+// The two programmes. A learner account belongs to one of them.
+export const TRACKS = {
+  business: {
+    name: "AI for your business",
+    long: "the SMME programme for business owners",
+    landing: "/index.html",
+    disclaimer: "Education, not legal, tax or financial advice. Prices in South African rand.",
+  },
+  individual: {
+    name: "AI for Everyday Life",
+    long: "the course for individuals",
+    landing: "/everyday.html",
+    disclaimer: "This course is general education. It is not legal, financial, medical or tax advice.",
+  },
+};
+
+export function trackOf(user) {
+  return user && user.track === "individual" ? "individual" : "business";
+}
+
+export function coursesFor(track) {
+  return courses().filter((c) => c.track === track);
+}
+
+// Second-brain notes (AI for Everyday Life, Module 7), tracked on the dashboard.
+export const SECOND_BRAIN_PAGES = [
+  ["00", "Start here", "everyday"],
+  ["01", "About me", "everyday"],
+  ["02", "How I want AI to work with me", "everyday"],
+  ["03", "Goals and projects", "everyday"],
+  ["04", "My prompts", "everyday"],
+  ["05", "Decisions and lessons", "everyday"],
+  ["06", "My website (live)", "everyday"],
+];
 
 // Business Brain pages, tracked on the dashboard.
 export const BRAIN_PAGES = [

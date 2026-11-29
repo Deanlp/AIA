@@ -11,7 +11,13 @@ Every lesson in the learning area is one Markdown file in this folder. Edit a fi
 | `brain-assistants/` | Brain & Assistants Sprint | Paid |
 | `automation/` | Automation Sprint | Paid |
 | `agents/` | AI Agents Sprint | Paid |
-| `toolkit/` | Learner Toolkit (the learner pack, online) | Anyone who has unlocked a paid course |
+| `toolkit/` | Learner Toolkit (the learner pack, online) | Anyone who has unlocked a paid business course |
+| `everyday/` | AI for Everyday Life — the separate course for individuals | Paid (access code), individuals' accounts only |
+| `everyday-resources/` | Cheat sheet, templates, glossary, FAQ, sources for individuals | Anyone who has unlocked AI for Everyday Life |
+
+Each course belongs to one programme (`track` in `src/content.js`): business or individual. Learner accounts belong to one programme and never see the other's courses.
+
+Optional front matter: `label: Module 8A` replaces "Lesson 8" in the lesson header and outline.
 
 The order of lessons, the module headings and the course descriptions live in `src/content.js`. To add a lesson: create the file, then add one import line and one entry in `src/content.js`.
 
