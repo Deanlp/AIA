@@ -13,6 +13,10 @@ from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 BRAND = "Life AI Academy"
+# Full address of the live site. Change this when the custom domain is set up,
+# then re-run the script (link previews need full addresses).
+SITE_URL = "https://aia.dean-lepere.workers.dev"
+SHARE_IMAGE = "/img/og-image.jpg"
 CONTACT = "hello@example.com"
 
 SECTIONS = {
@@ -140,6 +144,28 @@ def footer(section):
 </footer>'''
 
 
+def share_tags(html, page):
+    """Link-preview tags for WhatsApp, Facebook, LinkedIn and X."""
+    title = re.search(r"<title>(.*?)</title>", html, re.S)
+    desc = re.search(r'<meta name="description" content="([^"]*)"', html)
+    title = title.group(1).strip() if title else BRAND
+    desc = desc.group(1) if desc else ""
+    url = SITE_URL + "/" + ("" if page == "index.html" else page.replace(".html", ""))
+    img = SITE_URL + SHARE_IMAGE
+    return f"""<!-- share -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{BRAND}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{img}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Life AI Academy: AI training for small businesses and for individuals.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /share -->"""
+
+
 def main():
     for name, section in PAGES.items():
         path = PUBLIC / name
@@ -151,6 +177,11 @@ def main():
         theme = ' class="theme-personal"' if section == "individual" else ""
         html = re.sub(r"<body[^>]*>", f"<body{theme}>", html, count=1)
         html, n2 = re.subn(r'<footer class="site-footer">.*?</footer>', lambda m: footer(section), html, count=1, flags=re.S)
+        tags = share_tags(html, name)
+        if "<!-- share -->" in html:
+            html = re.sub(r"<!-- share -->.*?<!-- /share -->", lambda m: tags, html, count=1, flags=re.S)
+        else:
+            html = html.replace("</head>", "  " + tags + "\n</head>", 1)
         path.write_text(html, encoding="utf-8")
         print(f"{name}: header {'ok' if n1 else 'NOT FOUND'}, footer {'ok' if n2 else 'NOT FOUND'}")
 
