@@ -190,6 +190,10 @@ p { margin: 0 0 1em; }
 }
 .card .price { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin: 8px 0; }
 .card .price small { font-size: .9rem; font-weight: 600; color: var(--muted); }
+/* Cards with an illustration across the top */
+.card-with-art { overflow: hidden; }
+.card-art { position: relative; margin: -22px -22px 16px; background: #fcfbfc; border-bottom: 1px solid var(--line); aspect-ratio: 4 / 3; }
+.card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 .section.dark .card { background: var(--navy-soft); border-color: var(--navy-line); color: var(--on-dark); }
 
 /* Path / steps */
