@@ -134,6 +134,17 @@ p { margin: 0 0 1em; }
 .hero p.lead { font-size: 1.25rem; }
 .hero-meta { color: var(--muted); font-size: .95rem; margin-top: 12px; }
 
+/* Hero with an illustration: beside the text on wide screens, under it on phones */
+.hero-grid { display: grid; gap: 24px; align-items: center; }
+.hero-art { margin: 0; justify-self: center; max-width: 440px; width: 100%; }
+.hero-art img { display: block; width: 100%; height: auto; }
+/* Hero background matches the illustration's cream edges, so there is no visible box */
+.hero.hero-cream { background: #fcf9f1; }
+@media (min-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; }
+  .hero-art { max-width: 520px; justify-self: end; }
+}
+
 /* Buttons */
 .btn {
   display: inline-block; text-decoration: none; font-weight: 700;
