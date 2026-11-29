@@ -234,3 +234,18 @@ details.faq p { margin: 10px 0 0; }
 .mt0 { margin-top: 0; }
 .muted { color: var(--muted); }
 .nav-learn { border: 1px solid #44517a; }
+
+/* ---------- Audience toggle (business / individual) ---------- */
+.audience-bar { background: #151d31; color: #cdd3e1; font-size: .9rem; }
+.audience-bar .wrap { display: flex; justify-content: flex-end; }
+.audience { display: flex; align-items: center; gap: 4px; padding: 6px 0; }
+.audience-label { margin-right: 8px; color: #aab3c7; }
+.audience a { color: #e8ebf3; text-decoration: none; padding: 5px 12px; border-radius: 99px; border: 1px solid transparent; font-weight: 600; }
+.audience a:hover { border-color: #44517a; color: #fff; }
+.audience a[aria-current="true"] { background: var(--amber); color: var(--navy); }
+@media (max-width: 520px) {
+  .audience-bar .wrap { justify-content: center; }
+  .audience-label { display: none; }
+  .audience a { flex: 1; text-align: center; }
+  .audience { width: 100%; }
+}

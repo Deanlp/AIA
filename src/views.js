@@ -16,13 +16,27 @@ const NAV = [
 ];
 
 const NAV_INDIVIDUAL = [
-  ["/everyday.html", "AI for Everyday Life", "everyday"],
+  ["/everyday.html", "The course", "everyday"],
+  ["/safe-ai.html", "Free safety guide", "safe-ai"],
   ["/about.html", "About", "about"],
 ];
 
+const NAV_SIGNED_OUT = [
+  ["/index.html", "For business", "business"],
+  ["/personal.html", "For individuals", "personal"],
+  ["/about.html", "About", "about"],
+];
+
+// The business / individual toggle above the header. Signed-in learners belong
+// to one programme, so they don't see it.
+function audienceBar(user) {
+  if (user) return "";
+  return `<div class="audience-bar"><div class="wrap"><nav class="audience" aria-label="Choose: AI for your business or for yourself"><span class="audience-label">AI training</span><a href="/index.html">For my business</a><a href="/personal.html">For myself</a></nav></div></div>`;
+}
+
 function navItems(active, user) {
   let nav = NAV;
-  if (!user) nav = [...NAV.slice(0, 4), ["/everyday.html", "For individuals", "everyday"], NAV[4]];
+  if (!user) nav = NAV_SIGNED_OUT;
   else if (trackOf(user) === "individual") nav = NAV_INDIVIDUAL;
   const items = nav.map(
     ([href, label, key]) =>
@@ -53,9 +67,10 @@ ${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
 </head>
 <body class="app">
 <a class="skip" href="#main">Skip to content</a>
+${audienceBar(user)}
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/index.html"><span class="brand-mark">AI</span>${BRAND}</a>
+    <a class="brand" href="${user && trackOf(user) === "individual" ? "/personal.html" : "/index.html"}"><span class="brand-mark">AI</span>${BRAND}</a>
     <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user)}</ul></nav>
     <details class="menu">
       <summary>Menu</summary>

@@ -264,7 +264,7 @@ export const TRACKS = {
   individual: {
     name: "AI for Everyday Life",
     long: "the course for individuals",
-    landing: "/everyday.html",
+    landing: "/personal.html",
     disclaimer: "This course is general education. It is not legal, financial, medical or tax advice.",
   },
 };
