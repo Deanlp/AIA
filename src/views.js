@@ -27,23 +27,27 @@ const NAV_SIGNED_OUT = [
   ["/about.html", "About", "about"],
 ];
 
-// The business / individual toggle above the header. Signed-in learners belong
-// to one programme, so they don't see it.
-function audienceBar(user) {
-  if (user) return "";
-  return `<div class="audience-bar"><div class="wrap"><nav class="audience" aria-label="Choose: AI for your business or for yourself"><span class="audience-label">AI training</span><a href="/index.html">For my business</a><a href="/personal.html">For myself</a></nav></div></div>`;
+// The business / individual toggle above the header. Signed out, it switches
+// between the two marketing home pages; logged in, between the two sides of
+// My learning. `side` is "business", "individual" or null.
+function audienceBar(user, side) {
+  const cur = (k) => (side === k ? ' aria-current="true"' : "");
+  const [b, i] = user
+    ? [["/learn?view=business", "Business courses"], ["/learn?view=individual", "Personal course"]]
+    : [["/index.html", "For my business"], ["/personal.html", "For myself"]];
+  return `<div class="audience-bar"><div class="wrap"><nav class="audience" aria-label="Choose: AI for your business or for yourself"><span class="audience-label">${user ? "My learning" : "AI training"}</span><a href="${b[0]}"${cur("business")}>${b[1]}</a><a href="${i[0]}"${cur("individual")}>${i[1]}</a></nav></div></div>`;
 }
 
-function navItems(active, user) {
+function navItems(active, user, side) {
   let nav = NAV;
   if (!user) nav = NAV_SIGNED_OUT;
-  else if (trackOf(user) === "individual") nav = NAV_INDIVIDUAL;
+  else if (side === "individual") nav = NAV_INDIVIDUAL;
   const items = nav.map(
     ([href, label, key]) =>
       `<li><a href="${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a></li>`
   );
   items.push(
-    `<li><a class="nav-learn" href="/learn"${active === "learn" ? ' aria-current="page"' : ""}>My learning</a></li>`
+    `<li><a class="nav-learn" href="/learn${user && side ? `?view=${side}` : ""}"${active === "learn" ? ' aria-current="page"' : ""}>My learning</a></li>`
   );
   if (user) {
     items.push(`<li><a href="/account"${active === "account" ? ' aria-current="page"' : ""}>Account</a></li>`);
@@ -51,9 +55,11 @@ function navItems(active, user) {
   return items.join("");
 }
 
-export function layout({ title, body, user = null, active = "learn", description = "", scripts = true, theme = "" }) {
-  // Individuals' pages use the grey "personal" theme; business pages stay navy.
-  const personal = theme === "personal" || (user && trackOf(user) === "individual");
+export function layout({ title, body, user = null, active = "learn", description = "", scripts = true, theme = "", view = "" }) {
+  // Which side of the academy this page belongs to. Individuals' pages use the
+  // grey "personal" theme; business pages stay navy.
+  const side = view || (theme === "personal" ? "individual" : user ? trackOf(user) : null);
+  const personal = side === "individual";
   return `<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -69,14 +75,14 @@ ${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
 </head>
 <body class="app${personal ? " theme-personal" : ""}">
 <a class="skip" href="#main">Skip to content</a>
-${audienceBar(user)}
+${audienceBar(user, side)}
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${user && trackOf(user) === "individual" ? "/personal.html" : "/index.html"}"><span class="brand-mark">LAIA</span>${BRAND}</a>
-    <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user)}</ul></nav>
+    <a class="brand" href="${personal ? "/personal.html" : "/index.html"}"><span class="brand-mark">LAIA</span>${BRAND}</a>
+    <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user, side)}</ul></nav>
     <details class="menu">
       <summary>Menu</summary>
-      <nav class="nav" aria-label="Mobile"><ul>${navItems(active, user)}</ul></nav>
+      <nav class="nav" aria-label="Mobile"><ul>${navItems(active, user, side)}</ul></nav>
     </details>
   </div>
 </header>
@@ -92,7 +98,7 @@ ${body}
     <ul>
       <li><a href="/learn">My learning</a></li>
       ${
-        user && trackOf(user) === "individual"
+        personal
           ? `<li><a href="/learn/everyday-resources">Resources</a></li><li><a href="/everyday.html">About the course</a></li>`
           : `<li><a href="/learn/toolkit">Learner Toolkit</a></li><li><a href="/coaching.html">Coaching</a></li>`
       }
@@ -102,7 +108,7 @@ ${body}
       <li><a href="/privacy.html">Privacy notice</a></li>
       <li><a href="mailto:${CONTACT}">Contact</a></li>
     </ul>
-    <p class="fine">${TRACKS[user ? trackOf(user) : "business"].disclaimer} © 2026 ${BRAND}.</p>
+    <p class="fine">${TRACKS[side || "business"].disclaimer} © 2026 ${BRAND}.</p>
   </div>
 </footer>
 </body>

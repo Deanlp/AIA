@@ -12,10 +12,10 @@ Every lesson in the learning area is one Markdown file in this folder. Edit a fi
 | `automation/` | Automation Sprint | Paid |
 | `agents/` | AI Agents Sprint | Paid |
 | `toolkit/` | Learner Toolkit (the learner pack, online) | Anyone who has unlocked a paid business course |
-| `everyday/` | AI for Everyday Life — the separate course for individuals | Paid (access code), individuals' accounts only |
+| `everyday/` | AI for Everyday Life — the course for individuals | Paid (access code); Module 1 is a free preview |
 | `everyday-resources/` | Cheat sheet, templates, glossary, FAQ, sources for individuals | Anyone who has unlocked AI for Everyday Life |
 
-Each course belongs to one programme (`track` in `src/content.js`): business or individual. Learner accounts belong to one programme and never see the other's courses.
+Each course belongs to one programme (`track` in `src/content.js`): business or individual. Every learner can see both; the toggle switches between them.
 
 Optional front matter: `label: Module 8A` replaces "Lesson 8" in the lesson header and outline. `free: yes` makes a lesson a free preview: anyone can read it without logging in (nothing is saved), and learners in that programme can use it without an access code.
 

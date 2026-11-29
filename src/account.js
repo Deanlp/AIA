@@ -102,12 +102,12 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
   const v = (k) => esc(values[k] || "");
   const pre = values.track || (["business", "individual"].includes(url.searchParams.get("track")) ? url.searchParams.get("track") : "");
   const programme = `<fieldset class="programme">
-    <legend>Which programme are you signing up for?</legend>
+    <legend>Where would you like to start?</legend>
     <label class="prog"><input type="radio" name="track" value="business" required${pre === "business" ? " checked" : ""}>
       <span><b>AI for your business</b><br><span class="hint">For owners of small businesses: the free Start here course, the AI Kickstart and the sprints.</span></span></label>
     <label class="prog"><input type="radio" name="track" value="individual" required${pre === "individual" ? " checked" : ""}>
       <span><b>AI for Everyday Life</b><br><span class="hint">For individuals: use AI safely in your personal life, build a second brain and your own website.</span></span></label>
-    <p class="hint">Your account belongs to one programme. To do both, use a separate account with a different email address.</p>
+    <p class="hint">One account covers both. After you log in, switch between the business courses and the personal course with the toggle at the top.</p>
   </fieldset>`;
   const form = `${errorBox(error)}
 <form class="form" method="post" action="/account/signup">
@@ -148,7 +148,7 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
           ? "Free with your account: the guide <b>Staying safe with AI</b> and Module 1 of <b>AI for Everyday Life</b>, with your progress saved. Enrolled already? You'll enter your access code once, on the course page."
           : pre === "business"
           ? "Your account saves your progress through every business course. The free <em>Start here</em> course is open straight away."
-          : "Choose your programme. Your account saves your progress through every course in it.",
+          : "One free account covers both programmes and saves your progress in every course.",
         form
       ),
     }),
@@ -176,7 +176,7 @@ export async function handleSignup(request, env) {
   if (clean(form.get("website"), 200) !== "") return redirect("/learn");
 
   const fail = (error) => signupPage(request, { error, values, status: 400 });
-  if (!values.track) return fail("Please choose which programme you are signing up for.");
+  if (!values.track) return fail("Please choose where you would like to start.");
   if (!values.first_name) return fail("Please enter your first name.");
   if (!EMAIL_RE.test(values.email)) return fail("Please enter a valid email address.");
   if (password.length < MIN_PASSWORD) return fail(`Please choose a password of at least ${MIN_PASSWORD} characters.`);
@@ -252,7 +252,7 @@ ${errorBox(error)}${notice ? `<div class="notice" role="status">${esc(notice)}</
   <dl class="details">
     <dt>Name</dt><dd>${esc(u.first_name)}</dd>
     <dt>Email</dt><dd>${esc(u.email)}</dd>
-    <dt>Programme</dt><dd>${esc(TRACKS[trackOf(u)].name)}</dd>
+    <dt>Started with</dt><dd>${esc(TRACKS[trackOf(u)].name)}</dd>
     ${trackOf(u) === "business" ? `<dt>Business type</dt><dd>${esc(u.business_type || "Not given")}</dd>` : ""}
     <dt>Course emails</dt><dd>${u.consent_marketing ? "Yes — you can unsubscribe from any email" : "No"}</dd>
     <dt>Member since</dt><dd>${esc(created)}</dd>
