@@ -141,6 +141,9 @@ p { margin: 0 0 1em; }
 /* Hero background matches the illustration's cream edges, so there is no visible box */
 .hero.hero-cream { background: #fcf9f1; }
 .hero.hero-white { background: #fcfbfc; }
+.hero.hero-ivory { background: #fbfaf5; }
+/* Soften the square edge of illustrations whose background has a faint texture */
+.hero-art.fade img { -webkit-mask-image: radial-gradient(ellipse at center, #000 64%, transparent 74%); mask-image: radial-gradient(ellipse at center, #000 64%, transparent 74%); }
 
 /* Hero with a sign-up form: on phones the order is text, form, picture;
    on wide screens the picture sits under the text, beside the form. */
