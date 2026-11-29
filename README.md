@@ -1,6 +1,6 @@
 # SMME AI Academy — website
 
-Marketing site for the SMME AI Academy: practical, safe AI training for South African solopreneurs and small businesses.
+Marketing site **and logged-in learning area** for the SMME AI Academy: practical, safe AI training for South African solopreneurs and small businesses.
 
 - **Static site:** plain HTML and CSS in `public/`. There is no build step, no framework and no external fonts, so it is fast on mobile data.
 - **Forms:** a small Cloudflare Worker script, `src/index.js`, stores masterclass sign-ups, "notify me" requests and coaching enquiries in Cloudflare KV.
@@ -23,8 +23,56 @@ Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 | `public/thanks.html` | Thank-you page after a form |
 | `public/404.html` | Not-found page |
 | `public/css/styles.css` | All styles |
-| `src/index.js` | Worker: form handler → KV (90-day retention); everything else → static pages |
+| `src/index.js` | Worker router: form handler → KV (90-day retention); `/learn`, `/account`, `/api/progress`; everything else → static pages |
+| `src/account.js`, `src/learn.js`, `src/store.js`, `src/views.js`, `src/markdown.js`, `src/content.js` | Learning area: accounts, courses, progress, storage, page layout, lesson renderer, course catalogue |
+| `content/` | All course lessons (Markdown) |
+| `research/` | Course research, plans and materials (source for the lessons) |
+| `public/css/learn.css`, `public/js/learn.js` | Learning-area styles and small scripts (copy buttons, saved ticks, quizzes) |
 | `wrangler.jsonc` | Worker settings: name, static pages folder, KV binding, workers.dev address |
+
+## The learning area (`/learn`)
+
+Learners create a free account, then work through the courses online. Progress (lessons done, checklist ticks, quiz scores, Business Brain pages) saves to their account.
+
+| Course | Folder | Lessons | Access |
+|---|---|---|---|
+| Start here: Teach AI your business | `content/start-here/` | 4 | Free with an account |
+| AI Kickstart | `content/kickstart/` | 12 | Paid — access code |
+| Brain & Assistants Sprint | `content/brain-assistants/` | 11 | Paid — access code |
+| Automation Sprint | `content/automation/` | 11 | Paid — access code |
+| AI Agents Sprint | `content/agents/` | 10 | Paid — access code |
+| Learner Toolkit (the learner pack) | `content/toolkit/` | 8 | Anyone who unlocked a paid course |
+
+- **Edit lessons** in `content/` (plain Markdown — works in Obsidian). Format and writing rules: `content/README.md`. Course order and descriptions: `src/content.js`.
+- **Pages:** `/learn` dashboard · `/learn/<course>` outline · `/learn/<course>/<lesson>` · `/learn/<course>/record` completion record · `/account` (log out, change password, download data, delete account).
+- **Source research and plans:** `research/` (copied from the vault, `Personal/SMME AI Academy/`).
+
+### Access codes (switch on before launch)
+
+While no codes are set, **every course is open** ("pre-launch preview" shows on the dashboard). To lock paid courses:
+
+1. Cloudflare → **Workers & Pages** → `aia` → **Settings** → **Variables and Secrets** → **Add** → type **Secret**, name `ACCESS_CODES`.
+2. Value, e.g. `KICK-JAN27=kickstart; SPRINT2-FEB27=brain-assistants; ALL-PILOT=all`. Course names: `kickstart`, `brain-assistants`, `automation`, `agents`, or `all`.
+3. Send the code in the booking confirmation. Learners enter it once on the course page. Change codes per cohort; old unlocks stay unlocked.
+
+Secrets survive deploys (unlike dashboard bindings).
+
+### Where learner data lives
+
+In the same KV namespace (`academy-signups`), under separate prefixes: `user:<email>` (password stored as a PBKDF2 hash), `session:<hash>` (30 days), `progress:<id>`, `rl:` (rate limits). To use a separate namespace later, create one and bind it as `ACADEMY` in `wrangler.jsonc` — the code prefers it automatically (existing accounts would need moving).
+
+**Limits to know:**
+- **KV free plan: 1,000 writes a day.** Each tick, quiz, "mark done" and login is a write. Fine for a pilot; for several live cohorts, move to the Workers Paid plan (US$5/month) or D1.
+- **No password-reset email yet.** Learners email you; you delete their `user:` key in KV and ask them to sign up again (progress is lost), or add an email provider and a reset flow.
+- Ticks are saved by position. Adding a checklist item in the middle of a lesson shifts later ticks — add new items at the end.
+
+### Test locally
+
+```
+npx wrangler dev
+```
+
+Then open http://localhost:8787/learn. Put `ACCESS_CODES="TEST=all"` in a `.dev.vars` file to test locked courses.
 
 ## Preview locally
 
@@ -75,6 +123,10 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 - [ ] Masterclass date (currently "to be announced")
 - [ ] Sprint and coaching prices (currently "to be announced" / "on request")
 - [ ] Kickstart payment or booking link, when dates are set
+- [ ] Set the `ACCESS_CODES` secret so paid courses lock
+- [ ] Decide retention for inactive learner accounts (privacy notice placeholder)
+- [ ] Legal content in the lessons (POPIA s19/21/22/69/71/72, CPA, ECTA) reviewed by a POPIA practitioner
+- [ ] Tool names, plans and Rand prices in lessons re-checked (marked "last checked November 2026")
 
 ## Honest-selling rules (from the course plan)
 

@@ -1,0 +1,123 @@
+// SMME AI Academy — learning area. Small progressive enhancements:
+// copy buttons, saved checklists, self-check quizzes, Brain tracker, print.
+(function () {
+  "use strict";
+
+  function post(url, data) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(data),
+      credentials: "same-origin",
+    }).then(function (r) {
+      if (r.status === 401) { window.location.href = "/account/login?next=" + encodeURIComponent(location.pathname); }
+      if (!r.ok) throw new Error("save failed");
+      return r.json();
+    });
+  }
+
+  function status(root, text) {
+    var el = root.querySelector(".save-status") || document.querySelector(".save-status");
+    if (el) el.textContent = text;
+  }
+
+  // Copy buttons on prompts and code blocks
+  document.querySelectorAll("pre[data-copy]").forEach(function (pre) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () {
+      var text = pre.innerText;
+      var done = function () { btn.textContent = "Copied ✔"; setTimeout(function () { btn.textContent = "Copy"; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { btn.textContent = "Select and copy"; });
+      else btn.textContent = "Select and copy";
+    });
+    pre.parentNode.insertBefore(btn, pre);
+  });
+
+  var lesson = document.querySelector("article.lesson");
+  if (lesson) {
+    var course = lesson.getAttribute("data-course");
+    var slug = lesson.getAttribute("data-lesson");
+    var boxes = lesson.querySelectorAll("input[data-task]");
+    var counter = document.querySelector("[data-task-count]");
+    var timer;
+
+    function ticked() {
+      var out = [];
+      boxes.forEach(function (b) { if (b.checked) out.push(parseInt(b.getAttribute("data-task"), 10)); });
+      return out;
+    }
+    function updateCount() {
+      if (counter) counter.textContent = ticked().length + " of " + boxes.length + " checks ticked";
+    }
+    boxes.forEach(function (b) {
+      b.addEventListener("change", function () {
+        updateCount();
+        status(lesson, "Saving…");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          post("/api/progress", { course: course, lesson: slug, checks: ticked() })
+            .then(function () { status(lesson, "Checklist saved."); })
+            .catch(function () { status(lesson, "Couldn't save just now. Your ticks will save next time you tick a box."); });
+        }, 1200);
+      });
+    });
+
+    lesson.querySelectorAll("form.quiz").forEach(function (form) {
+      var btn = form.querySelector("[data-check]");
+      btn.addEventListener("click", function () {
+        var qs = form.querySelectorAll("fieldset.q");
+        var score = 0, answered = 0;
+        qs.forEach(function (q) {
+          var answer = q.getAttribute("data-answer");
+          var picked = q.querySelector("input:checked");
+          q.classList.remove("right", "wrong");
+          q.querySelectorAll(".opt").forEach(function (o) { o.classList.remove("is-answer"); });
+          if (picked) {
+            answered++;
+            if (picked.value === answer) { score++; q.classList.add("right"); } else { q.classList.add("wrong"); }
+            var correct = q.querySelector('input[value="' + answer + '"]');
+            if (correct) correct.closest(".opt").classList.add("is-answer");
+            var ex = q.querySelector(".q-explain");
+            if (ex && ex.textContent.trim()) ex.hidden = false;
+          }
+        });
+        var result = form.querySelector(".quiz-result");
+        if (answered < qs.length) {
+          result.textContent = "Answer all " + qs.length + " questions, then check again.";
+          return;
+        }
+        result.textContent = "You scored " + score + " out of " + qs.length + "." +
+          (score === qs.length ? " Excellent." : " Read the explanations, then try again if you like.");
+        post("/api/progress", { course: course, lesson: slug, quiz: { score: score, total: qs.length } })
+          .catch(function () {});
+      });
+    });
+  }
+
+  // Business Brain tracker on the dashboard
+  var brain = document.querySelector("[data-brain-form]");
+  if (brain) {
+    brain.querySelectorAll(".js-hide").forEach(function (el) { el.hidden = true; });
+    brain.querySelectorAll("input[data-brain]").forEach(function (b) {
+      b.addEventListener("change", function () {
+        status(brain, "Saving…");
+        post("/api/brain", { page: b.getAttribute("data-brain"), done: b.checked })
+          .then(function (r) { status(brain, "Saved. " + r.done + " of 12 pages done."); })
+          .catch(function () { status(brain, "Couldn't save just now. Please try again."); });
+      });
+    });
+  }
+
+  document.querySelectorAll("[data-print]").forEach(function (b) {
+    b.addEventListener("click", function () { window.print(); });
+  });
+})();
+
+// Lesson contents list: open beside the lesson on wide screens, folded on phones.
+(function () {
+  var toc = document.querySelector("details[data-toc]");
+  if (toc && window.matchMedia && window.matchMedia("(min-width: 980px)").matches) toc.open = true;
+})();

@@ -1,0 +1,134 @@
+// HTML layout shared by every page the Worker renders (learning area and account).
+// Matches the static marketing site: same header, footer and stylesheet.
+
+import { esc } from "./markdown.js";
+
+export const BRAND = "SMME AI Academy";
+export const CONTACT = "hello@example.com";
+
+const NAV = [
+  ["/masterclass.html", "Free masterclass", "masterclass"],
+  ["/kickstart.html", "AI Kickstart", "kickstart"],
+  ["/sprints.html", "Sprints", "sprints"],
+  ["/coaching.html", "Coaching", "coaching"],
+  ["/about.html", "About", "about"],
+];
+
+function navItems(active, user) {
+  const items = NAV.map(
+    ([href, label, key]) =>
+      `<li><a href="${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a></li>`
+  );
+  items.push(
+    `<li><a class="nav-learn" href="/learn"${active === "learn" ? ' aria-current="page"' : ""}>My learning</a></li>`
+  );
+  if (user) {
+    items.push(`<li><a href="/account"${active === "account" ? ' aria-current="page"' : ""}>Account</a></li>`);
+  }
+  return items.join("");
+}
+
+export function layout({ title, body, user = null, active = "learn", description = "", scripts = true }) {
+  return `<!doctype html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} — ${BRAND}</title>
+${description ? `<meta name="description" content="${esc(description)}">` : ""}
+<meta name="robots" content="noindex">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/learn.css">
+${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
+</head>
+<body class="app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/index.html"><span class="brand-mark">AI</span>${BRAND}</a>
+    <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user)}</ul></nav>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Mobile"><ul>${navItems(active, user)}</ul></nav>
+    </details>
+  </div>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <strong style="color:#fff">${BRAND}</strong>
+      <p>Practical, safe AI for South African solopreneurs and small businesses.</p>
+    </div>
+    <ul>
+      <li><a href="/learn">My learning</a></li>
+      <li><a href="/learn/toolkit">Learner Toolkit</a></li>
+      <li><a href="/coaching.html">Coaching</a></li>
+    </ul>
+    <ul>
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/privacy.html">Privacy notice</a></li>
+      <li><a href="mailto:${CONTACT}">Contact</a></li>
+    </ul>
+    <p class="fine">Education, not legal, tax or financial advice. Prices in South African rand. © 2026 ${BRAND}.</p>
+  </div>
+</footer>
+</body>
+</html>`;
+}
+
+const SECURITY_HEADERS = {
+  "content-type": "text/html; charset=utf-8",
+  "cache-control": "no-store",
+  "x-frame-options": "DENY",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "same-origin",
+  "content-security-policy":
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'",
+};
+
+export function html(body, status = 200, extra = {}) {
+  return new Response(body, { status, headers: { ...SECURITY_HEADERS, ...extra } });
+}
+
+export function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json", "cache-control": "no-store" },
+  });
+}
+
+export function redirect(location, extraHeaders = {}) {
+  return new Response(null, { status: 303, headers: { location, ...extraHeaders } });
+}
+
+export function progressBar(pct, label) {
+  const p = Math.max(0, Math.min(100, Math.round(pct)));
+  return `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}" aria-label="${esc(
+    label || "Progress"
+  )}"><span style="width:${p}%"></span></div>`;
+}
+
+export function messagePage({ title, message, user, status = 400, backHref = "/learn", backLabel = "Back to My learning" }) {
+  return html(
+    layout({
+      title,
+      user,
+      scripts: false,
+      body: `<section class="section"><div class="wrap narrow"><h1>${esc(title)}</h1><p class="lead">${message}</p><p><a class="btn btn-primary" href="${backHref}">${esc(backLabel)}</a></p></div></section>`,
+    }),
+    status
+  );
+}
+
+// Read a submitted form; an empty or malformed body gives an empty form.
+export async function readForm(request) {
+  try {
+    return await request.formData();
+  } catch {
+    return new FormData();
+  }
+}

@@ -233,3 +233,4 @@ details.faq p { margin: 10px 0 0; }
 .center { text-align: center; }
 .mt0 { margin-top: 0; }
 .muted { color: var(--muted); }
+.nav-learn { border: 1px solid #44517a; }

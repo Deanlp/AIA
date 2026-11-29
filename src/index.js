@@ -1,16 +1,32 @@
 // SMME AI Academy — Cloudflare Worker.
 // Static pages in /public are served by Cloudflare's asset handling before this
-// script runs. This script only receives requests that don't match a file:
-// the form endpoint (/api/register) and anything else (passed back to assets,
-// which returns the 404 page).
+// script runs. This script receives everything that doesn't match a file:
+//   /api/register        marketing forms → KV (unchanged)
+//   /learn/...           the logged-in learning area (courses, lessons, progress)
+//   /account/...         sign up, log in, log out, password, data export, delete
+//   anything else        passed back to assets (which returns the 404 page)
 //
 // Bindings (set in wrangler.jsonc):
-//   ASSETS  — the static site
-//   SIGNUPS — KV namespace "academy-signups"
+//   ASSETS   — the static site
+//   SIGNUPS  — KV namespace "academy-signups" (also holds learner accounts
+//              unless you add a separate ACADEMY namespace)
+// Optional secret:
+//   ACCESS_CODES — turns on access codes for paid courses (see README)
 //
 // Privacy:
-// - Records expire after 90 days (matches the privacy notice).
+// - Form records expire after 90 days (matches the privacy notice).
 // - The redirect only carries the interest type, never personal details.
+
+import {
+  currentUser, loginPage, signupPage, handleSignup, handleLogin, handleLogout,
+  accountPage, handlePassword, handleExport, handleDelete,
+} from "./account.js";
+import {
+  dashboard, saveBrainForm, coursePage, unlockCourse, lessonPage, completeLesson,
+  progressApi, brainApi, recordPage,
+} from "./learn.js";
+import { findCourse, findLesson } from "./content.js";
+import { json, redirect } from "./views.js";
 
 const ALLOWED_INTERESTS = [
   "masterclass",
@@ -29,7 +45,7 @@ function clean(value, max) {
   return value.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 }
 
-function redirect(requestUrl, path) {
+function formRedirect(requestUrl, path) {
   return Response.redirect(new URL(path, requestUrl).toString(), 303);
 }
 
@@ -60,7 +76,7 @@ async function handleRegister(request, env) {
 
   // Honeypot: real people never fill the hidden "website" field.
   if (clean(form.get("website"), 200) !== "") {
-    return redirect(request.url, "/thanks");
+    return formRedirect(request.url, "/thanks");
   }
 
   if (!ALLOWED_INTERESTS.includes(interest)) {
@@ -111,20 +127,99 @@ async function handleRegister(request, env) {
     return errorPage("Something went wrong saving your details. Please try again.", 500);
   }
 
-  return redirect(request.url, `/thanks?i=${encodeURIComponent(interest)}`);
+  return formRedirect(request.url, `/thanks?i=${encodeURIComponent(interest)}`);
+}
+
+// Reject cross-site form posts (SameSite=Lax cookies already block most).
+function sameOrigin(request) {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  return origin === new URL(request.url).origin;
+}
+
+async function route(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  const method = request.method;
+
+  if (path === "/api/register") {
+    if (method !== "POST") {
+      return new Response("Method not allowed", { status: 405, headers: { allow: "POST" } });
+    }
+    return handleRegister(request, env);
+  }
+
+  const isLearn = path === "/learn" || path.startsWith("/learn/");
+  const isAccount = path === "/account" || path.startsWith("/account/");
+  const isApi = path === "/api/progress" || path === "/api/brain";
+  if (!isLearn && !isAccount && !isApi) return null;
+
+  if (method === "POST" && !sameOrigin(request)) {
+    return new Response("Forbidden", { status: 403 });
+  }
+  if (method !== "GET" && method !== "HEAD" && method !== "POST") {
+    return new Response("Method not allowed", { status: 405 });
+  }
+
+  // Public account pages
+  if (path === "/account/login") {
+    if (method === "POST") return handleLogin(request, env);
+    const auth = await currentUser(request, env);
+    return auth ? redirect("/learn") : loginPage(request);
+  }
+  if (path === "/account/signup") {
+    if (method === "POST") return handleSignup(request, env);
+    const auth = await currentUser(request, env);
+    return auth ? redirect("/learn") : signupPage(request);
+  }
+
+  const auth = await currentUser(request, env);
+
+  if (path === "/account/logout" && method === "POST") return handleLogout(request, env, auth);
+
+  if (!auth) {
+    if (isApi) return json({ ok: false, error: "signed out" }, 401);
+    const next = url.pathname + (url.search || "");
+    return redirect(`/account/login?next=${encodeURIComponent(next)}`);
+  }
+
+  // Signed-in only
+  if (path === "/account") return accountPage(request, auth);
+  if (path === "/account/password" && method === "POST") return handlePassword(request, env, auth);
+  if (path === "/account/export") return handleExport(request, env, auth);
+  if (path === "/account/delete" && method === "POST") return handleDelete(request, env, auth);
+
+  if (path === "/api/progress" && method === "POST") return progressApi(request, env, auth);
+  if (path === "/api/brain" && method === "POST") return brainApi(request, env, auth);
+
+  if (path === "/learn") return dashboard(request, env, auth);
+  if (path === "/learn/brain" && method === "POST") return saveBrainForm(request, env, auth);
+
+  const parts = path.split("/").slice(2); // after /learn
+  const course = findCourse(parts[0]);
+  if (!course) return null;
+  if (parts.length === 1) return coursePage(request, env, auth, course);
+  if (parts.length === 2 && parts[1] === "unlock" && method === "POST") return unlockCourse(request, env, auth, course);
+  if (parts.length === 2 && parts[1] === "record") return recordPage(request, env, auth, course);
+  const lesson = findLesson(course, parts[1]);
+  if (!lesson) return null;
+  if (parts.length === 2) return lessonPage(request, env, auth, course, lesson);
+  if (parts.length === 3 && parts[2] === "complete" && method === "POST") return completeLesson(request, env, auth, course, lesson);
+  return null;
 }
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-
-    if (url.pathname === "/api/register") {
-      if (request.method !== "POST") {
-        return new Response("Method not allowed", { status: 405, headers: { allow: "POST" } });
-      }
-      return handleRegister(request, env);
+    try {
+      const res = await route(request, env);
+      if (res) return res;
+    } catch (err) {
+      console.error(err && err.stack ? err.stack : err);
+      return new Response("Something went wrong. Please try again.", {
+        status: 500,
+        headers: { "content-type": "text/plain; charset=utf-8" },
+      });
     }
-
     // Anything else: let the static assets answer (including the 404 page).
     return env.ASSETS.fetch(request);
   },

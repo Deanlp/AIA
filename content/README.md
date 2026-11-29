@@ -1,0 +1,58 @@
+# Course content
+
+Every lesson in the learning area is one Markdown file in this folder. Edit a file, commit and push: the site updates on the next deploy. You can edit these files in Obsidian.
+
+## Folders
+
+| Folder | Course | Access |
+|---|---|---|
+| `start-here/` | Start here: Teach AI your business (the masterclass as a mini-course) | Free with an account |
+| `kickstart/` | AI Kickstart | Paid (access code) |
+| `brain-assistants/` | Brain & Assistants Sprint | Paid |
+| `automation/` | Automation Sprint | Paid |
+| `agents/` | AI Agents Sprint | Paid |
+| `toolkit/` | Learner Toolkit (the learner pack, online) | Anyone who has unlocked a paid course |
+
+The order of lessons, the module headings and the course descriptions live in `src/content.js`. To add a lesson: create the file, then add one import line and one entry in `src/content.js`.
+
+## Lesson format
+
+~~~markdown
+---
+title: What AI is and is not
+minutes: 15
+summary: One sentence shown under the title and in the course outline.
+---
+
+Normal Markdown: ## headings, **bold**, *italic*, lists, tables, [links](https://example.com).
+
+> [!tip] A callout box
+> Types: tip, note, info, warning, danger, example, success.
+
+```prompt
+A prompt box with a Copy button.
+```
+
+- [ ] A tracked checklist item. Ticks are saved to the learner's account.
+~~~
+
+### Self-check quiz
+
+Put a fenced block with the language `quiz`. Leave a blank line between questions.
+
+```quiz
+? The question
+- A wrong option
++ The right option (starts with +)
+- Another wrong option
+> The explanation, shown after the learner checks their answers.
+```
+
+## Rules for writing lessons
+
+- **Plain South African English.** Short sentences. Rand prices with the date checked.
+- **Use the personas:** Sipho (plumber, Soweto), Thandi (bookkeeper, Durban), Marike (guesthouse, Stellenbosch), Lerato (online clothing shop, Gauteng). All fictional.
+- **Every lesson ends with something to do** (a checklist) and, where it helps, a short quiz.
+- **Legal content** always carries "Education, not legal advice" and "verify the section wording".
+- **Changing checklists:** ticks are saved by position (first box, second box …). If you insert a box in the middle of a lesson that learners have already used, their later ticks shift by one. Add new boxes at the end where possible.
+- **Tool details date quickly.** Anything about menus, plans or prices says "last checked" with a month.
