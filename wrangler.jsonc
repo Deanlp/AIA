@@ -1,4 +1,4 @@
-// Cloudflare Worker settings for the SMME AI Academy site.
+// Cloudflare Worker settings for the Life AI Academy site.
 // Cloudflare reads this file on every deploy from GitHub, so bindings live here,
 // not in the dashboard.
 {

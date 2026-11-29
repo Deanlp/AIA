@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
-BRAND = "SMME AI Academy"
+BRAND = "Life AI Academy"
 CONTACT = "hello@example.com"
 
 SECTIONS = {
@@ -91,7 +91,7 @@ def header(section, page):
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{home}"><span class="brand-mark">AI</span>{BRAND}</a>
+    <a class="brand" href="{home}"><span class="brand-mark">LAIA</span>{BRAND}</a>
     <nav class="nav nav-desktop" aria-label="Main">
       <ul>
 {items}

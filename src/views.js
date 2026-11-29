@@ -4,7 +4,7 @@
 import { esc } from "./markdown.js";
 import { TRACKS, trackOf } from "./content.js";
 
-export const BRAND = "SMME AI Academy";
+export const BRAND = "Life AI Academy";
 export const CONTACT = "hello@example.com";
 
 const NAV = [
@@ -70,7 +70,7 @@ ${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
 ${audienceBar(user)}
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${user && trackOf(user) === "individual" ? "/personal.html" : "/index.html"}"><span class="brand-mark">AI</span>${BRAND}</a>
+    <a class="brand" href="${user && trackOf(user) === "individual" ? "/personal.html" : "/index.html"}"><span class="brand-mark">LAIA</span>${BRAND}</a>
     <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user)}</ul></nav>
     <details class="menu">
       <summary>Menu</summary>

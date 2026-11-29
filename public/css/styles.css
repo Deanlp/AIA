@@ -1,4 +1,4 @@
-/* SMME AI Academy — shared styles. Mobile-first, no external fonts (data-light). */
+/* Life AI Academy — shared styles. Mobile-first, no external fonts (data-light). */
 
 :root {
   --navy: #1f2a44;
@@ -74,9 +74,9 @@ p { margin: 0 0 1em; }
 }
 .brand:hover { color: #fff; }
 .brand-mark {
-  width: 30px; height: 30px; border-radius: 8px;
+  min-width: 30px; height: 30px; padding: 0 7px; border-radius: 8px;
   background: var(--amber); color: var(--navy);
-  display: grid; place-items: center; font-weight: 900; font-size: .95rem;
+  display: grid; place-items: center; font-weight: 900; font-size: .8rem; letter-spacing: .04em;
 }
 
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; flex-wrap: wrap; }

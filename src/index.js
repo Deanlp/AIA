@@ -1,4 +1,4 @@
-// SMME AI Academy — Cloudflare Worker.
+// Life AI Academy — Cloudflare Worker.
 // Static pages in /public are served by Cloudflare's asset handling before this
 // script runs. This script receives everything that doesn't match a file:
 //   /api/register        marketing forms → KV (unchanged)
@@ -53,7 +53,7 @@ function formRedirect(requestUrl, path) {
 function errorPage(message, status = 400) {
   const html = `<!doctype html><html lang="en-ZA"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Please check the form — SMME AI Academy</title>
+<title>Please check the form — Life AI Academy</title>
 <link rel="stylesheet" href="/css/styles.css"></head><body>
 <main class="section"><div class="wrap" style="max-width:640px">
 <h1>Please check the form</h1><p class="lead">${message}</p>

@@ -1,4 +1,4 @@
-// SMME AI Academy — learning area. Small progressive enhancements:
+// Life AI Academy — learning area. Small progressive enhancements:
 // copy buttons, saved checklists, self-check quizzes, Brain tracker, print.
 (function () {
   "use strict";

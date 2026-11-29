@@ -1,6 +1,6 @@
-# SMME AI Academy — website
+# Life AI Academy — website
 
-Marketing site **and logged-in learning area** for the SMME AI Academy: practical, safe AI training for South African solopreneurs and small businesses.
+Marketing site **and logged-in learning area** for Life AI Academy (LAIA): practical, safe AI training for South Africans — small business owners and individuals.
 
 - **Static site:** plain HTML and CSS in `public/`. There is no build step, no framework and no external fonts, so it is fast on mobile data.
 - **Forms:** a small Cloudflare Worker script, `src/index.js`, stores masterclass sign-ups, "notify me" requests and coaching enquiries in Cloudflare KV.
@@ -135,7 +135,7 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 
 ## Before going live — replace the placeholders
 
-- [ ] Brand name "SMME AI Academy" (all pages) — still a placeholder
+- [x] Brand name: **Life AI Academy (LAIA)** (Dean, 2026-11-29)
 - [ ] `hello@example.com` (footer on every page, about, privacy)
 - [ ] Privacy notice: Information Officer name, email provider, "last updated" date. **Have it checked by a POPIA practitioner.**
 - [ ] About page: host bio (see the HTML comment)
