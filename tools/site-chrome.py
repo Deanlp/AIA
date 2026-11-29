@@ -148,6 +148,8 @@ def main():
             continue
         html = path.read_text(encoding="utf-8")
         html, n1 = re.subn(r'<a class="skip".*?</header>', lambda m: header(section, name), html, count=1, flags=re.S)
+        theme = ' class="theme-personal"' if section == "individual" else ""
+        html = re.sub(r"<body[^>]*>", f"<body{theme}>", html, count=1)
         html, n2 = re.subn(r'<footer class="site-footer">.*?</footer>', lambda m: footer(section), html, count=1, flags=re.S)
         path.write_text(html, encoding="utf-8")
         print(f"{name}: header {'ok' if n1 else 'NOT FOUND'}, footer {'ok' if n2 else 'NOT FOUND'}")

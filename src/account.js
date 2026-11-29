@@ -140,6 +140,7 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
       title: "Create your account",
       active: "learn",
       scripts: false,
+      theme: pre === "individual" ? "personal" : "",
       body: authShell(
         "Create your account",
         pre === "individual"

@@ -51,7 +51,9 @@ function navItems(active, user) {
   return items.join("");
 }
 
-export function layout({ title, body, user = null, active = "learn", description = "", scripts = true }) {
+export function layout({ title, body, user = null, active = "learn", description = "", scripts = true, theme = "" }) {
+  // Individuals' pages use the grey "personal" theme; business pages stay navy.
+  const personal = theme === "personal" || (user && trackOf(user) === "individual");
   return `<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -65,7 +67,7 @@ ${description ? `<meta name="description" content="${esc(description)}">` : ""}
 <link rel="stylesheet" href="/css/learn.css">
 ${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
 </head>
-<body class="app">
+<body class="app${personal ? " theme-personal" : ""}">
 <a class="skip" href="#main">Skip to content</a>
 ${audienceBar(user)}
 <header class="site-header">
