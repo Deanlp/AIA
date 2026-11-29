@@ -26,6 +26,7 @@ import {
   progressApi, brainApi, recordPage,
 } from "./learn.js";
 import { findCourse, findLesson } from "./content.js";
+import { isAdmin, adminPage, learnersCsv, formsCsv } from "./admin.js";
 import { json, redirect } from "./views.js";
 
 const ALLOWED_INTERESTS = [
@@ -193,7 +194,14 @@ async function route(request, env) {
   }
 
   // Signed-in only
-  if (path === "/account") return accountPage(request, auth);
+  if (path === "/account") return accountPage(request, auth, { env });
+  if (path.startsWith("/account/admin")) {
+    if (!isAdmin(env, auth.user)) return null;
+    if (path === "/account/admin") return adminPage(request, env, auth);
+    if (path === "/account/admin/learners.csv") return learnersCsv(request, env);
+    if (path === "/account/admin/forms.csv") return formsCsv(request, env);
+    return null;
+  }
   if (path === "/account/password" && method === "POST") return handlePassword(request, env, auth);
   if (path === "/account/export") return handleExport(request, env, auth);
   if (path === "/account/delete" && method === "POST") return handleDelete(request, env, auth);

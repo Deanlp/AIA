@@ -85,7 +85,13 @@ export function getUser(env, email) {
 
 export function putUser(env, user) {
   return putJSON(env, `user:${user.email}`, user, {
-    metadata: { kind: "learner", first_name: user.first_name, created: user.created },
+    metadata: {
+      kind: "learner",
+      first_name: user.first_name,
+      track: user.track || "business",
+      consent_marketing: Boolean(user.consent_marketing),
+      created: user.created,
+    },
   });
 }
 
@@ -146,4 +152,22 @@ export async function hit(env, kind, id, windowSeconds) {
 
 export async function clearHits(env, kind, id) {
   await db(env).delete(`rl:${kind}:${await sha256Hex(id)}`);
+}
+
+// ---------- Listing (admin export) ----------
+
+// Every key with a prefix, with its metadata. KV returns up to 1,000 per page.
+export async function listAll(env, prefix) {
+  const out = [];
+  let cursor;
+  do {
+    const page = await db(env).list({ prefix, cursor });
+    out.push(...page.keys);
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return out;
+}
+
+export async function getRaw(env, key) {
+  return getJSON(env, key);
 }

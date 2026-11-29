@@ -79,6 +79,16 @@ While no codes are set, **every course is open** ("pre-launch preview" shows on 
 
 Secrets survive deploys (unlike dashboard bindings).
 
+### Downloading sign-ups (admin)
+
+1. Add a secret `ADMIN_EMAILS` in Cloudflare (same place as `ACCESS_CODES`), with your own email address. Several addresses: separate with commas.
+2. Create a learner account with that email on the site, log in, open **Account** → **Admin: download sign-ups** (`/account/admin`).
+3. Two downloads, both open in Excel or Google Sheets:
+   - **Learners** — name, email, programme, sign-up date, marketing consent, business type, lessons done per course and whether it's unlocked.
+   - **Form sign-ups** — masterclass registrations, "notify me", coaching and course enquiries (these expire after 90 days, so download regularly).
+
+Only email course offers to people with marketing consent = yes (POPIA s69). Anyone not on the admin list gets "not found" for these pages.
+
 ### Where learner data lives
 
 In the same KV namespace (`academy-signups`), under separate prefixes: `user:<email>` (password stored as a PBKDF2 hash), `session:<hash>` (30 days), `progress:<id>`, `rl:` (rate limits). To use a separate namespace later, create one and bind it as `ACADEMY` in `wrangler.jsonc` — the code prefers it automatically (existing accounts would need moving).

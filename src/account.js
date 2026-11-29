@@ -5,6 +5,7 @@
 import { esc } from "./markdown.js";
 import { layout, html, redirect, messagePage, readForm, CONTACT } from "./views.js";
 import { TRACKS, trackOf } from "./content.js";
+import { ADMIN_LINK } from "./admin.js";
 import {
   hasStore, getUser, putUser, deleteUser, createSession, readSession, endSession,
   hashPassword, verifyPassword, getProgress, tooMany, hit, clearHits, SESSION_TTL,
@@ -239,7 +240,7 @@ export async function handleLogout(request, env, auth) {
   return redirect("/index.html", { "set-cookie": clearCookie(request) });
 }
 
-export function accountPage(request, auth, { error = "", notice = "" } = {}) {
+export function accountPage(request, auth, { error = "", notice = "", env = null } = {}) {
   const u = auth.user;
   const created = new Date(u.created).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
   const body = `<section class="section"><div class="wrap narrow">
@@ -257,6 +258,7 @@ ${errorBox(error)}${notice ? `<div class="notice" role="status">${esc(notice)}</
     <dt>Member since</dt><dd>${esc(created)}</dd>
   </dl>
   <form method="post" action="/account/logout"><button class="btn btn-ghost" type="submit">Log out</button></form>
+  ${env ? ADMIN_LINK(env, u) : ""}
 </div>
 
 <div class="card">
