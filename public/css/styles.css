@@ -141,6 +141,17 @@ p { margin: 0 0 1em; }
 /* Hero background matches the illustration's cream edges, so there is no visible box */
 .hero.hero-cream { background: #fcf9f1; }
 .hero.hero-white { background: #fcfbfc; }
+
+/* Hero with a sign-up form: on phones the order is text, form, picture;
+   on wide screens the picture sits under the text, beside the form. */
+.hero-form-grid { display: grid; gap: 24px; }
+.hero-form-grid .hero-art { max-width: 380px; justify-self: center; }
+@media (min-width: 900px) {
+  .hero-form-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 40px; row-gap: 8px; align-items: start; }
+  .hero-form-grid .hero-text { grid-column: 1; grid-row: 1; }
+  .hero-form-grid .hero-form { grid-column: 2; grid-row: 1 / span 2; }
+  .hero-form-grid .hero-art { grid-column: 1; grid-row: 2; max-width: 420px; justify-self: start; }
+}
 @media (min-width: 900px) {
   .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; }
   .hero-art { max-width: 520px; justify-self: end; }
