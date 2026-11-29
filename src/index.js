@@ -180,6 +180,14 @@ async function route(request, env) {
 
   if (!auth) {
     if (isApi) return json({ ok: false, error: "signed out" }, 401);
+    // Free preview lessons (e.g. Module 1) can be read without an account.
+    const [, , cSlug, lSlug, extra] = path.split("/");
+    const pc = cSlug && !extra ? findCourse(cSlug) : null;
+    const pl = pc && lSlug ? findLesson(pc, lSlug) : null;
+    if (pl && pl.free && method !== "POST") {
+      const res = await lessonPage(request, env, null, pc, pl);
+      if (res) return res;
+    }
     const next = url.pathname + (url.search || "");
     return redirect(`/account/login?next=${encodeURIComponent(next)}`);
   }

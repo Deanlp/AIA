@@ -52,9 +52,11 @@
     function updateCount() {
       if (counter) counter.textContent = ticked().length + " of " + boxes.length + " checks ticked";
     }
+    var preview = lesson.hasAttribute("data-preview");
     boxes.forEach(function (b) {
       b.addEventListener("change", function () {
         updateCount();
+        if (preview) { status(lesson, "Preview: create a free account to save your ticks."); return; }
         status(lesson, "Saving…");
         clearTimeout(timer);
         timer = setTimeout(function () {
@@ -91,7 +93,7 @@
         }
         result.textContent = "You scored " + score + " out of " + qs.length + "." +
           (score === qs.length ? " Excellent." : " Read the explanations, then try again if you like.");
-        post("/api/progress", { course: course, lesson: slug, quiz: { score: score, total: qs.length } })
+        if (!preview) post("/api/progress", { course: course, lesson: slug, quiz: { score: score, total: qs.length } })
           .catch(function () {});
       });
     });

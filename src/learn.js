@@ -43,6 +43,12 @@ export function canAccess(course, progress, env, track) {
   return Boolean(progress.courses[course.slug]?.unlocked);
 }
 
+// A lesson marked `free: yes` is a preview: open to anyone in the course's
+// track, and readable without logging in.
+export function canOpenLesson(course, lesson, progress, env, track) {
+  return canAccess(course, progress, env, track) || (lesson.free && course.track === track);
+}
+
 function stats(course, progress) {
   const st = progress.courses[course.slug] || {};
   const ls = st.lessons || {};
@@ -103,9 +109,12 @@ export async function dashboard(request, env, auth) {
       const s = stats(c, progress);
       const open = canAccess(c, progress, env, track);
       let status, btn;
+      const freeLesson = c.lessons.find((l) => l.free);
       if (!open) {
         status = `<span class="pill pill-locked">Needs an access code</span>`;
-        btn = `<a class="btn btn-ghost" href="/learn/${c.slug}">See what's inside</a>`;
+        btn = freeLesson
+          ? `<a class="btn btn-primary" href="/learn/${c.slug}/${freeLesson.slug}">Try ${esc(freeLesson.label || "the first lesson")} free</a>`
+          : `<a class="btn btn-ghost" href="/learn/${c.slug}">See what's inside</a>`;
       } else if (c.reference) {
         status = `<span class="pill">Reference</span>`;
         btn = `<a class="btn btn-ghost" href="/learn/${c.slug}">Open</a>`;
@@ -143,7 +152,7 @@ export async function dashboard(request, env, auth) {
 
   const welcome = url.searchParams.get("welcome")
     ? track === "individual"
-      ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account for <b>AI for Everyday Life</b> is ready. ${isPreview(env) ? "Start with Module 1 below." : "Open the course and enter the access code from your enrolment email to begin."}</div>`
+      ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Your free guide, <a href="/learn/safety-guide/staying-safe-with-ai">Staying safe with AI</a>, is below, and Module 1 of <b>AI for Everyday Life</b> is free to try. ${isPreview(env) ? "" : "Enrolled already? Open the course and enter the access code from your enrolment email."}</div>`
       : `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Start with the free <a href="/learn/start-here">Start here</a> course — it takes about an hour.</div>`
     : "";
   const preview = isPreview(env)
@@ -225,7 +234,7 @@ export async function coursePage(request, env, auth, course, { error = "", notic
             .filter(Boolean)
             .join(" · ");
           const name = `${l.label ? `${esc(l.label)}: ` : ""}${esc(l.title)}`;
-          const title = open ? `<a href="/learn/${course.slug}/${l.slug}">${name}</a>` : name;
+          const title = open || l.free ? `<a href="/learn/${course.slug}/${l.slug}">${name}</a>${!open && l.free ? ` <span class="pill pill-done">Free preview</span>` : ""}` : name;
           return `<li>${mark}<div><div class="lesson-title">${title}</div><div class="small muted">${esc(l.summary)}${meta ? ` <span class="meta">${meta}</span>` : ""}</div></div></li>`;
         })
         .join("")}</ol>
@@ -307,10 +316,13 @@ export async function unlockCourse(request, env, auth, course) {
 // ---------- Lesson page ----------
 
 export async function lessonPage(request, env, auth, course, lesson) {
-  const u = auth.user;
-  const progress = await getProgress(env, u.id);
-  const track = trackOf(auth.user);
-  if (!canAccess(course, progress, env, track)) return redirect(`/learn/${course.slug}`);
+  // Signed-out visitors may read free preview lessons; nothing is saved.
+  const preview = !auth;
+  if (preview && !lesson.free) return null;
+  const u = preview ? null : auth.user;
+  const progress = preview ? { courses: {} } : await getProgress(env, u.id);
+  const track = preview ? course.track : trackOf(u);
+  if (!canOpenLesson(course, lesson, progress, env, track)) return redirect(`/learn/${course.slug}`);
 
   const ls = progress.courses[course.slug]?.lessons || {};
   const st = ls[lesson.slug] || {};
@@ -335,7 +347,17 @@ export async function lessonPage(request, env, auth, course, lesson) {
 
   const quizNote = st.quiz ? `<p class="small muted">Best quiz score so far: ${st.quiz.score} out of ${st.quiz.total}.</p>` : "";
 
-  const doneBox = course.reference
+  const signup = `/account/signup?track=${course.track}&next=${encodeURIComponent("/learn/safety-guide/staying-safe-with-ai")}`;
+  const login = `/account/login?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
+  const previewTop = preview
+    ? `<div class="notice" role="status"><b>Free preview.</b> You're reading ${esc(lesson.label || "this lesson")} without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> to save your progress and get the free guide <em>Staying safe with AI</em>.</div>`
+    : "";
+  const doneBox = preview
+    ? `<div class="complete-box"><h2 class="h3 mt0">Enjoyed ${esc(lesson.label || "this lesson")}?</h2>
+  <p>Create a free account to save your progress and get our free guide, <b>Staying safe with AI</b> — five habits that protect you and your family. It takes a minute.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="${signup}">Create my free account</a><a class="btn btn-ghost" href="${login}">I already have an account</a></div>
+  <p class="small muted">The rest of the course is R990. <a href="/everyday.html">See what's in it</a>.</p></div>`
+    : course.reference
     ? `<div class="complete-box"><p class="muted small">This is a reference page. Come back whenever you need it.</p>${
         next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next: ${esc(next.title)}</a>` : `<a class="btn btn-ghost" href="/learn">Back to My learning</a>`
       }</div>`
@@ -354,8 +376,9 @@ export async function lessonPage(request, env, auth, course, lesson) {
     ${toc}
   </details>
 </aside>
-<article class="lesson" data-course="${course.slug}" data-lesson="${lesson.slug}">
-  <p class="crumbs"><a href="/learn">My learning</a> › <a href="/learn/${course.slug}">${esc(course.short)}</a>${mod.title ? ` › ${esc(mod.title.split(" — ")[0])}` : ""}</p>
+<article class="lesson" data-course="${course.slug}" data-lesson="${lesson.slug}"${preview ? " data-preview" : ""}>
+  ${previewTop}
+  <p class="crumbs">${preview ? `<a href="${TRACKS[course.track].landing}">${esc(TRACKS[course.track].name)}</a>` : `<a href="/learn">My learning</a>`} › <a href="/learn/${course.slug}">${esc(course.short)}</a>${mod.title ? ` › ${esc(mod.title.split(" — ")[0])}` : ""}</p>
   <h1>${esc(lesson.title)}</h1>
   <p class="lesson-meta">${lesson.label ? `${esc(lesson.label)} · ${lesson.index + 1} of ${course.lessons.length}` : `Lesson ${lesson.index + 1} of ${course.lessons.length}`}${lesson.minutes ? ` · about ${minutes(lesson.minutes)}` : ""}${
     rendered.tasks ? ` · <span data-task-count>${(st.checks || []).length} of ${rendered.tasks} checks ticked</span>` : ""
@@ -371,13 +394,13 @@ export async function lessonPage(request, env, auth, course, lesson) {
 </article>
 </div>`;
 
-  return html(layout({ title: `${lesson.title} · ${course.short}`, user: u, body }));
+  return html(layout({ title: `${lesson.title} · ${course.short}`, user: u, body, theme: course.track === "individual" ? "personal" : "" }));
 }
 
 export async function completeLesson(request, env, auth, course, lesson) {
   const progress = await getProgress(env, auth.user.id);
   const track = trackOf(auth.user);
-  if (!canAccess(course, progress, env, track)) return redirect(`/learn/${course.slug}`);
+  if (!canOpenLesson(course, lesson, progress, env, track)) return redirect(`/learn/${course.slug}`);
   const form = await readForm(request);
   const st = courseState(progress, course.slug);
   const l = (st.lessons[lesson.slug] ||= {});
@@ -403,7 +426,7 @@ export async function progressApi(request, env, auth) {
   if (!lesson) return json({ ok: false, error: "unknown lesson" }, 404);
   const progress = await getProgress(env, auth.user.id);
   const track = trackOf(auth.user);
-  if (!canAccess(course, progress, env, track)) return json({ ok: false, error: "locked" }, 403);
+  if (!canOpenLesson(course, lesson, progress, env, track)) return json({ ok: false, error: "locked" }, 403);
   const st = courseState(progress, course.slug);
   const l = (st.lessons[lesson.slug] ||= {});
 

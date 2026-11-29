@@ -70,6 +70,7 @@ import toolkit_05 from "../content/toolkit/05-popia-and-ai-checklist.md";
 import toolkit_06 from "../content/toolkit/06-tool-selection-guide.md";
 import toolkit_07 from "../content/toolkit/07-glossary.md";
 import toolkit_08 from "../content/toolkit/08-task-diary-and-time-tracker.md";
+import safety_01 from "../content/safety-guide/01-staying-safe-with-ai.md";
 import everyday_01 from "../content/everyday/01-meet-ai.md";
 import everyday_02 from "../content/everyday/02-stay-safe.md";
 import everyday_03 from "../content/everyday/03-ask-well.md";
@@ -178,6 +179,17 @@ const CATALOGUE = [
     ],
   },
   {
+    slug: "safety-guide",
+    track: "individual",
+    title: "Free guide: Staying safe with AI",
+    short: "Safety guide",
+    access: "free",
+    tagline: "Five habits that protect you and your family: what never to type into AI, a family safe word, spotting scams and deepfakes, and checking AI answers.",
+    result: "Five safety habits for you and your family",
+    time: "About 10 minutes",
+    modules: [{ title: "", lessons: [["staying-safe-with-ai", safety_01]] }],
+  },
+  {
     slug: "everyday",
     track: "individual",
     title: "AI for Everyday Life",
@@ -223,6 +235,7 @@ function build() {
           module: mi,
           title: meta.title || slug,
           label: meta.label || "",
+          free: /^(yes|true)$/i.test(meta.free || ""),
           minutes: parseInt(meta.minutes || "0", 10) || null,
           summary: meta.summary || "",
           body,

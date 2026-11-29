@@ -61,7 +61,8 @@ Learners create a free account, then work through the courses online. Progress (
 | Automation Sprint | `content/automation/` | 11 | Paid — access code |
 | AI Agents Sprint | `content/agents/` | 10 | Paid — access code |
 | Learner Toolkit (the learner pack) | `content/toolkit/` | 8 | Anyone who unlocked a paid business course |
-| **AI for Everyday Life** (individuals) | `content/everyday/` | 10 (Modules 1–9, with 8A/8B) | Paid — access code |
+| Free guide: Staying safe with AI (individuals) | `content/safety-guide/` | 1 | Free with an individuals account (the sign-up "price") |
+| **AI for Everyday Life** (individuals) | `content/everyday/` | 10 (Modules 1–9, with 8A/8B) | Paid — access code. **Module 1 is a free preview, readable without an account** |
 | Everyday AI Resources | `content/everyday-resources/` | 5 | Anyone who unlocked AI for Everyday Life |
 
 - **Edit lessons** in `content/` (plain Markdown — works in Obsidian). Format and writing rules: `content/README.md`. Course order and descriptions: `src/content.js`.

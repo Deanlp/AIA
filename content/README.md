@@ -17,7 +17,7 @@ Every lesson in the learning area is one Markdown file in this folder. Edit a fi
 
 Each course belongs to one programme (`track` in `src/content.js`): business or individual. Learner accounts belong to one programme and never see the other's courses.
 
-Optional front matter: `label: Module 8A` replaces "Lesson 8" in the lesson header and outline.
+Optional front matter: `label: Module 8A` replaces "Lesson 8" in the lesson header and outline. `free: yes` makes a lesson a free preview: anyone can read it without logging in (nothing is saved), and learners in that programme can use it without an access code.
 
 The order of lessons, the module headings and the course descriptions live in `src/content.js`. To add a lesson: create the file, then add one import line and one entry in `src/content.js`.
 

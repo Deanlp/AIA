@@ -1,5 +1,6 @@
 ---
 label: Module 1
+free: yes
 title: Meet AI: what it is and what it is not
 minutes: 30
 summary: Understand what an AI chatbot really does, choose a tool, and have your first useful conversation.

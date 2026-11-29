@@ -144,7 +144,7 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
       body: authShell(
         "Create your account",
         pre === "individual"
-          ? "Your account saves your progress through <b>AI for Everyday Life</b>. Enrolled already? You'll enter your access code once, on the course page."
+          ? "Free with your account: the guide <b>Staying safe with AI</b> and Module 1 of <b>AI for Everyday Life</b>, with your progress saved. Enrolled already? You'll enter your access code once, on the course page."
           : pre === "business"
           ? "Your account saves your progress through every business course. The free <em>Start here</em> course is open straight away."
           : "Choose your programme. Your account saves your progress through every course in it.",
