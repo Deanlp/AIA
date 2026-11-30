@@ -19,8 +19,8 @@ Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 | `public/safe-ai.html` | Landing page for the free "Stay safe and spot fakes" lesson (Personal Track Lesson 4) |
 | `tools/site-chrome.py` | Rewrites the shared header (with the toggle) and footer on every page |
 | `public/masterclass.html` | Free masterclass + registration form |
-| `public/kickstart.html` | AI Kickstart (R790) + "notify me" form |
-| `public/sprints.html` | Brain & Assistants, Automation and AI Agents sprints + "notify me" form |
+| `public/kickstart.html` | AI Kickstart — Stage 1, self-paced (R1,590) + enrolment form |
+| `public/sprints.html` | Brain & Assistants (Stage 2, R1,990), Automation and AI Agents sprints — all self-paced + enrolment form |
 | `public/coaching.html` | Coaching and services + enquiry form |
 | `public/about.html` | About (host bio is a placeholder) |
 | `public/privacy.html` | Privacy notice (**draft**) |
@@ -76,7 +76,7 @@ While no codes are set, **every course is open** ("pre-launch preview" shows on 
 
 1. Cloudflare → **Workers & Pages** → `aia` → **Settings** → **Variables and Secrets** → **Add** → type **Secret**, name `ACCESS_CODES`.
 2. Value, e.g. `FOUND-JAN27=business-foundation; SPRINT2-FEB27=business-assistants; LIFE-JAN27=personal; ALL-PILOT=all`. Course names: `personal`, `business-foundation`, `business-assistants`, `business-automation`, `advanced-agents`, or `all`. `all` unlocks every paid course in both tracks, so use it only for pilots or yourself. The old names (`kickstart`, `brain-assistants`, `automation`, `agents`, `everyday`) still work and map to the new courses.
-3. Send the code in the booking confirmation. Learners enter it once on the course page. Change codes per cohort; old unlocks stay unlocked.
+3. Send the code in the enrolment confirmation. Learners enter it once on the course page. Change codes per cohort; old unlocks stay unlocked.
 
 Secrets survive deploys (unlike dashboard bindings).
 
@@ -155,7 +155,7 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 - [ ] About page: host bio (see the HTML comment)
 - [ ] Masterclass date (currently "to be announced")
 - [ ] Sprint and coaching prices (currently "to be announced" / "on request")
-- [ ] Kickstart payment or booking link, when dates are set
+- [ ] Payment links for the Kickstart and sprints (enrolment currently goes through the enquiry forms)
 - [ ] Set the `ACCESS_CODES` secret so paid courses lock (add a `personal` code before selling the Personal Track)
 - [ ] AI for Everyday Life: payment link (enrolment currently goes through the interest form), the facts in `research/everyday/16 Sources and Fact-Check List.md`, and fresh Cloudflare screenshots for the weekend website project
 - [ ] Decide retention for inactive learner accounts (privacy notice placeholder)
@@ -172,4 +172,4 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 
 - Add Cloudflare Turnstile to the forms if spam gets past the hidden trap field.
 - Connect an email tool (e.g. Brevo or Mailchimp) to send the masterclass emails automatically.
-- Add payment links (PayFast or Yoco) to the Kickstart page once dates are set.
+- Add payment links (PayFast or Yoco) to the Kickstart and Sprints pages.

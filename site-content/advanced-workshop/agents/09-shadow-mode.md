@@ -45,7 +45,7 @@ Many agents can write their own log at the end of each run (operating rule 7). P
 - The agent did something not on the Job Card. (Stop it. Check access. Re-test.)
 
 > [!info] Want help reading your run log?
-> The group go-live session reviews run logs together. Personal reviews are available as [coaching](/coaching.html).
+> Personal reviews of your run logs before go-live are available as [coaching](/coaching.html).
 
 ## Do it now
 

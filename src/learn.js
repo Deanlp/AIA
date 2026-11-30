@@ -250,14 +250,14 @@ export async function coursePage(request, env, auth, course, { error = "", notic
     ? ""
     : `<div class="card unlock">
   <h2 class="h3">Unlock this course</h2>
-  <p>This is a paid course. When you book, you get an access code by email. Enter it here once and the course stays open in your account.</p>
+  <p>This is a paid course. When you enrol, you get an access code by email. Enter it here once and the course stays open in your account.</p>
   ${error ? `<div class="notice notice-error" role="alert">${esc(error)}</div>` : ""}
   <form class="form flat inline-form" method="post" action="/learn/${course.slug}/unlock">
     <label for="code">Access code</label>
     <input id="code" name="code" type="text" autocomplete="off" required maxlength="40" placeholder="e.g. KICK-NOV26">
     <button class="btn btn-primary" type="submit">Unlock</button>
   </form>
-  <p class="small muted">No code yet? See the <a href="${course.track === "individual" ? "/everyday.html" : course.slug === "business-foundation" ? "/kickstart.html" : "/sprints.html"}">course page</a> for dates and prices.</p>
+  <p class="small muted">No code yet? See the <a href="${course.track === "individual" ? "/everyday.html" : course.slug === "business-foundation" ? "/kickstart.html" : "/sprints.html"}">course page</a> for prices and how to enrol.</p>
 </div>`;
 
   const cta = open
@@ -300,7 +300,7 @@ export async function unlockCourse(request, env, auth, course) {
   const fits = list && (list.includes("all") || list.includes(course.slug));
   if (!fits) {
     await hit(env, "code", auth.user.id, 3600);
-    return coursePage(request, env, auth, course, { error: "That code doesn't unlock this course. Check the code in your booking email." });
+    return coursePage(request, env, auth, course, { error: "That code doesn't unlock this course. Check the code in your enrolment email." });
   }
   const progress = await getProgress(env, auth.user.id);
   const track = trackOf(auth.user);

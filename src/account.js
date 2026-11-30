@@ -132,7 +132,7 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
   <label class="check"><input type="checkbox" name="consent_privacy" value="yes" required${values.consent_privacy ? " checked" : ""}>
     <span>I have read the <a href="/privacy.html" target="_blank" rel="noopener">privacy notice</a>. I agree that the academy keeps my account details and course progress so I can use the learning area.</span></label>
   <label class="check"><input type="checkbox" name="consent_marketing" value="yes"${values.consent_marketing ? " checked" : ""}>
-    <span>Optional: email me about new courses and dates. I can unsubscribe at any time.</span></label>
+    <span>Optional: email me about new courses and offers. I can unsubscribe at any time.</span></label>
   <button class="btn btn-primary" type="submit">Create my account</button>
   <p class="small">Already have an account? <a href="/account/login?next=${encodeURIComponent(next)}">Log in</a>.</p>
 </form>`;

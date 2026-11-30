@@ -19,10 +19,10 @@ export function isAdmin(env, user) {
 
 const FORM_INTERESTS = {
   masterclass: "Free masterclass",
-  kickstart: "AI Kickstart — notify me",
-  "sprint-brain": "Brain & Assistants Sprint — notify me",
-  "sprint-automation": "Automation Sprint — notify me",
-  "sprint-agents": "AI Agents Sprint — notify me",
+  kickstart: "AI Kickstart — enrolment enquiry",
+  "sprint-brain": "Brain & Assistants Sprint — enrolment enquiry",
+  "sprint-automation": "Automation Sprint — enquiry",
+  "sprint-agents": "AI Agents Sprint — enquiry",
   coaching: "Coaching enquiry",
   everyday: "AI for Everyday Life — enrol / question",
 };

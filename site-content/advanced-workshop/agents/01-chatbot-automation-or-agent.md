@@ -10,7 +10,7 @@ summary: "The AI ladder, the agent-or-automation decision tree, and how to pick 
 > **The promise of this sprint:** hire your first digital team member, safely. In about a month, design, build and test one AI agent that handles a real part of your business — under your supervision.
 
 > [!info] Before you start
-> You need: a working automation (or a placement check), your Business Brain v1, and a **paid plan** on your main AI tool, set up before Session A. Agents need connectors and higher limits that free plans don't offer.
+> You need: a working automation (or a placement check), your Business Brain v1, and a **paid plan** on your main AI tool, set up before you start building in Lesson 5. Agents need connectors and higher limits that free plans don't offer.
 
 ## The ladder
 
@@ -53,7 +53,7 @@ The agent that works today is your **main AI assistant with connectors** — Gma
 - [ ] My paid AI plan is set up, with connectors available.
 - [ ] I've written down one agent candidate.
 - [ ] I ran it through the decision tree, and it's not really an automation and not high-stakes.
-- [ ] I've decided whether to book the 1:1 design review.
+- [ ] I've decided whether I want a 1:1 design review (optional [coaching](/coaching.html), sold separately).
 
 ```quiz
 ? The task is the same every time and follows clear rules. What should you build?
