@@ -1,5 +1,5 @@
 ---
-label: Module 6
+label: Lesson 3
 title: AI in everyday life
 minutes: 50
 summary: See how AI helps with real South African life admin, money, learning and family tasks — safely.
@@ -13,7 +13,7 @@ summary: See how AI helps with real South African life admin, money, learning an
 
 ## How to use this module
 
-Each area has an example, a ready prompt, a safety note and a checking level (🟢 low, 🟠 medium, 🔴 high — from Module 5). Skim them all, then try the two that matter most to you.
+Each area has an example, a ready prompt, a safety note and a checking level (🟢 low, 🟠 medium, 🔴 high — from Lesson 4). Skim them all, then try the two that matter most to you.
 
 ## 1. Letters, forms and admin 🟠
 
@@ -53,7 +53,7 @@ I am studying [subject] at [level]. Quiz me on [topic] with ten questions, one a
 
 Other uses: explain a difficult concept three different ways; make a study timetable; practise a language; summarise your own notes into flashcards.
 
-**Safety note:** Follow your institution's rules on AI. Use "think first, then ask" (Module 5): let AI teach and test you, not do the work for you.
+**Safety note:** Follow your institution's rules on AI. Use "think first, then ask" (Lesson 4): let AI teach and test you, not do the work for you.
 
 ## 4. Health questions 🔴
 
@@ -69,7 +69,7 @@ Do not diagnose me.
 
 Other uses: understanding a term your doctor used; making a medication schedule *from your prescription*; preparing questions for a pharmacist.
 
-**Safety note:** AI is not a doctor. Use it to prepare and understand, never to diagnose or to decide on medicine doses. Check with your doctor, nurse or pharmacist. Remember the yes-man hurdle (Module 4): never ask "I don't need to see a doctor, do I?" In an emergency, call for help — do not ask an AI.
+**Safety note:** AI is not a doctor. Use it to prepare and understand, never to diagnose or to decide on medicine doses. Check with your doctor, nurse or pharmacist. Remember the yes-man hurdle (Lesson 5): never ask "I don't need to see a doctor, do I?" In an emergency, call for help — do not ask an AI.
 
 ## 5. Family and school 🟢 / 🟠
 
@@ -105,14 +105,14 @@ Plan a three-day trip from [town] to [place] for [number] people, budget about R
 
 ## Choose your top three
 
-Look at your week. Which three tasks take time, cause stress, or keep getting put off? Those are your best starting points. Write them down — you will use them in Module 9.
+Look at your week. Which three tasks take time, cause stress, or keep getting put off? Those are your best starting points. Write them down — you will use them in Lesson 7.
 
 ## Try it now (20 minutes)
 
 - [ ] Pick one area above that matches a real task this week.
 - [ ] Adapt the prompt with your real (safe) details.
-- [ ] Steer the answer at least once (Module 3).
-- [ ] Check it at the right level (Module 5).
+- [ ] Steer the answer at least once (Lesson 2).
+- [ ] Check it at the right level (Lesson 4).
 - [ ] Use the result — send the letter, stick the budget on the fridge, use the study quiz.
 
 ```quiz

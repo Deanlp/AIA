@@ -110,7 +110,7 @@ Notes: [what worked, what to change]
 
 ---
 
-## Optional: My website (from Module 8B)
+## Optional: My website (from website project part 2)
 
 ```prompt
 # My website

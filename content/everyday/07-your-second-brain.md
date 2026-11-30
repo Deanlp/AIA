@@ -1,5 +1,5 @@
 ---
-label: Module 7
+label: Lesson 6
 title: Your second brain: context that grows over time
 minutes: 60
 summary: Set up a few short notes that you own — and watch every AI tool become more helpful each month.
@@ -25,7 +25,7 @@ AI tools offer three ways to give context. Each has a place:
 | Layer | What it is | Good for | The catch |
 |---|---|---|---|
 | **1. Built-in memory and custom instructions** | The app remembers facts and preferences about you between chats | Everyday convenience | It belongs to the app. You cannot always see exactly what it remembers. If you switch apps, you start over. |
-| **2. Projects or folders in the app** | A workspace in the app where you upload files and instructions | A bigger task (studies, a trip, the website in Module 8) | Still inside one app. |
+| **2. Projects or folders in the app** | A workspace in the app where you upload files and instructions | A bigger task (studies, a trip, the website in the website project) | Still inside one app. |
 | **3. Your second brain** | A small set of notes in files *you* own | Everything, in any tool, for years | You have to keep it up to date (this module shows you an easy way). |
 
 Use all three. But treat **layer 3 as the master copy**. Your notes do not disappear if an app changes its prices, its rules or its memory feature. Some tools now let you import and export memory between apps — useful, but your own notes are still the safest record.
@@ -41,9 +41,9 @@ You do not need a fancy system. Start with six short notes. Templates are in [13
 |---|---|---|---|
 | 00 | **Start here** | A list of your pages and the date you last checked each one | 5 lines |
 | 01 | **About me** | Where you live (town only), your work or studies, your family situation in general terms, your interests, what you are working towards | Half a page |
-| 02 | **How I want AI to work with me** | Language and spelling, tone, length, and your anti-yes-man instruction from Module 4 | 10 lines |
+| 02 | **How I want AI to work with me** | Language and spelling, tone, length, and your anti-yes-man instruction from Lesson 5 | 10 lines |
 | 03 | **Goals and projects** | What you are working on now: a course, saving for something, a trip, a website | A list |
-| 04 | **My prompts** | Prompts that worked well (from Module 3) | A growing list |
+| 04 | **My prompts** | Prompts that worked well (from Lesson 2) | A growing list |
 | 05 | **Decisions and lessons** | Date, decision, reason. "March 2027: chose the bookkeeping diploma over the HR diploma because…" | A growing list |
 
 Later, you can add pages for anything you keep coming back to: a health log for your own use (see the privacy rules below), family history notes, a recipe book, a reading list.
@@ -81,7 +81,7 @@ Here are my second brain notes [paste]. Tidy them: remove duplicates, flag anyth
 
 Then review the suggestions yourself before you replace anything.
 
-**Express** is simply *using* your notes: pasting them into chats, writing your CV from them, or — in Module 8 — writing your website from your "About me" page.
+**Express** is simply *using* your notes: pasting them into chats, writing your CV from them, or — in the website project — writing your website from your "About me" page.
 
 > [!example] What compounding looks like
 > - **Month 1:** Ayesha's "About me" is five lines.
@@ -100,7 +100,7 @@ Whatever you choose: keep one **folder** called "Second brain", and keep a **bac
 
 ## 6. Keep it safe
 
-Your second brain follows the traffic light from Module 2:
+Your second brain follows the traffic light from Lesson 4:
 
 - 🔴 **Never in your notes:** ID numbers, bank and card numbers, passwords, PINs.
 - 🟠 **Think carefully:** health details, money details, other people's private information. If you keep these, keep them in a separate private note, and only share the parts you need with an AI, when you need them.
@@ -137,7 +137,7 @@ Help me write a short "About me" note that I will give to AI tools so they under
 - If you are not sure, say so. Do not invent facts or sources.
 ```
 
-- [ ] Test it: open a new chat, paste both pages, and ask for help with one task from Module 6. Compare with how the AI answered before.
+- [ ] Test it: open a new chat, paste both pages, and ask for help with one task from Lesson 3. Compare with how the AI answered before.
 - [ ] Run the capture loop at the end of that chat. Add the bullets to your notes.
 
 ```quiz

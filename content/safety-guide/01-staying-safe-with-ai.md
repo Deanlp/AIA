@@ -83,4 +83,4 @@ For big decisions, use AI to prepare your questions — then talk to a real pers
 
 ## Want the full picture?
 
-**AI for Everyday Life** turns these habits into skills: asking well, getting honest answers, a personal second brain and your own website. Module 1 is free to try: [Meet AI](/learn/everyday/meet-ai).
+**AI for Everyday Life** turns these habits into skills: asking well, getting honest answers, a personal second brain and your own website. Lesson 1 is free to try: [Meet AI](/learn/everyday/meet-ai).

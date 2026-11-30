@@ -1,5 +1,5 @@
 ---
-label: Module 3
+label: Lesson 2
 title: Ask well: how to get useful answers
 minutes: 45
 summary: Learn one simple method that turns vague answers into useful ones.
@@ -59,7 +59,7 @@ The first answer is a draft. Treat the chat like a conversation with a helper. U
 - "Give me three different versions."
 - "Explain why you chose that."
 
-Only start a new chat when you change topic, or when the chat has gone badly off track. (In Module 4 you will learn one more reason: a long chat can drift towards agreeing with you.)
+Only start a new chat when you change topic, or when the chat has gone badly off track. (In Lesson 5 you will learn one more reason: a long chat can drift towards agreeing with you.)
 
 ## 4. Let the AI interview you
 
@@ -69,17 +69,17 @@ When you do not know what to write, ask the AI to ask *you*:
 I want to [goal]. Before you answer, interview me. Ask me one question at a time, up to seven questions, until you understand my situation. Then give me your answer.
 ```
 
-This works well for big tasks: planning a trip, writing a speech for a wedding, preparing for a job interview, or the "About me" page in Module 7.
+This works well for big tasks: planning a trip, writing a speech for a wedding, preparing for a job interview, or the "About me" page in Lesson 6.
 
 ## 5. Give it the material
 
 AI is far more accurate when it works from material you give it than from its own memory. Paste the letter you received, the job ad, the school newsletter, the recipe. Many tools also let you upload a PDF or a photo.
 
-Remember the traffic light from Module 2: remove red information before you paste or upload.
+Remember the traffic light from Lesson 4: remove red information before you paste or upload.
 
 ## 6. Save what works
 
-When a prompt works well, save it. Keep a note on your phone called "My prompts". In Module 7, this becomes part of your second brain.
+When a prompt works well, save it. Keep a note on your phone called "My prompts". In Lesson 6, this becomes part of your second brain.
 
 ## Try it now (20 minutes)
 

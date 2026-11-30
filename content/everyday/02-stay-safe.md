@@ -1,5 +1,5 @@
 ---
-label: Module 2
+label: Lesson 4A
 title: Stay safe: privacy, scams and deepfakes
 minutes: 40
 summary: Know exactly what to keep out of AI tools, and how to spot the AI-powered scams that are targeting South Africans right now.
@@ -41,7 +41,7 @@ When you type into an AI chatbot, your words go to the company's computers. Depe
 Every major AI tool has a settings page. The names change, but look for these four things:
 
 1. **Training on your chats.** Can you switch off "use my chats to improve the model"? Decide what you prefer.
-2. **Memory.** Does the tool remember facts about you between chats? Can you see, edit and delete what it remembers? (Module 7 covers this in detail.)
+2. **Memory.** Does the tool remember facts about you between chats? Can you see, edit and delete what it remembers? (Lesson 6 covers this in detail.)
 3. **Chat history.** Can you delete old chats? Is there a "temporary" or "incognito" chat?
 4. **Connected apps.** Have you given it access to your email, calendar or files? Only connect what you need.
 

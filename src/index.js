@@ -181,7 +181,7 @@ async function route(request, env) {
 
   if (!auth) {
     if (isApi) return json({ ok: false, error: "signed out" }, 401);
-    // Free preview lessons (e.g. Module 1) can be read without an account.
+    // Free preview lessons (e.g. Lesson 1) can be read without an account.
     const [, , cSlug, lSlug, extra] = path.split("/");
     const pc = cSlug && !extra ? findCourse(cSlug) : null;
     const pl = pc && lSlug ? findLesson(pc, lSlug) : null;

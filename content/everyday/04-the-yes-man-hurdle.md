@@ -1,5 +1,5 @@
 ---
-label: Module 4
+label: Lesson 5
 title: The yes-man hurdle: when AI just agrees with you
 minutes: 45
 summary: Learn why AI tends to tell you what you want to hear — and five simple ways to get an honest answer instead.

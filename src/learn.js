@@ -160,7 +160,7 @@ export async function dashboard(request, env, auth) {
 
   const welcome = url.searchParams.get("welcome")
     ? track === "individual"
-      ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Your free guide, <a href="/learn/safety-guide/staying-safe-with-ai">Staying safe with AI</a>, is below, and Module 1 of <b>AI for Everyday Life</b> is free to try. ${isPreview(env) ? "" : "Enrolled already? Open the course and enter the access code from your enrolment email."}</div>`
+      ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Your free guide, <a href="/learn/safety-guide/staying-safe-with-ai">Staying safe with AI</a>, is below, and Lesson 1 of <b>AI for Everyday Life</b> is free to try. ${isPreview(env) ? "" : "Enrolled already? Open the course and enter the access code from your enrolment email."}</div>`
       : `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Start with the free <a href="/learn/start-here">Start here</a> course — it takes about an hour.</div>`
     : "";
   const preview = isPreview(env)

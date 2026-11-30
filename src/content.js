@@ -197,11 +197,11 @@ const CATALOGUE = [
     access: "paid",
     tagline: "Use AI with confidence — safely, honestly and on your own terms. Get useful answers, spot when AI just tells you what you want to hear, build a personal second brain and publish your own website.",
     result: "Safe AI habits, your own second brain and a live personal website",
-    time: "About 8–10 hours, self-paced. Laptop needed for Module 8.",
+    time: "About 8–10 hours, self-paced. Laptop needed for the optional website project.",
     modules: [
-      { title: "Foundations — do these in order", lessons: [["meet-ai", everyday_01], ["stay-safe", everyday_02], ["ask-well", everyday_03], ["the-yes-man-hurdle", everyday_04], ["check-before-you-trust", everyday_05]] },
-      { title: "Put it to work — any order (Module 7 before Module 8)", lessons: [["ai-in-everyday-life", everyday_06], ["your-second-brain", everyday_07], ["plan-and-build-your-website", everyday_08], ["publish-your-website", everyday_09]] },
-      { title: "Make it a habit", lessons: [["your-30-day-plan", everyday_10]] },
+      { title: "Lessons 1–5 — do these in order", lessons: [["meet-ai", everyday_01], ["ask-well", everyday_03], ["ai-in-everyday-life", everyday_06], ["stay-safe", everyday_02], ["check-before-you-trust", everyday_05], ["the-yes-man-hurdle", everyday_04]] },
+      { title: "Build on it", lessons: [["your-second-brain", everyday_07], ["your-30-day-plan", everyday_10]] },
+      { title: "Optional weekend project — your own website (laptop needed)", lessons: [["plan-and-build-your-website", everyday_08], ["publish-your-website", everyday_09]] },
     ],
   },
   {
@@ -290,7 +290,7 @@ export function coursesFor(track) {
   return courses().filter((c) => c.track === track);
 }
 
-// Second-brain notes (AI for Everyday Life, Module 7), tracked on the dashboard.
+// Second-brain notes (AI for Everyday Life, Lesson 6), tracked on the dashboard.
 export const SECOND_BRAIN_PAGES = [
   ["00", "Start here", "everyday"],
   ["01", "About me", "everyday"],
