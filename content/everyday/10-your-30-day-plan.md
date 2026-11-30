@@ -1,5 +1,5 @@
 ---
-label: Module 9
+label: Lesson 7
 title: Your 30-day plan
 minutes: 25
 summary: Turn what you learnt into a habit that lasts — and keeps your own thinking strong.
@@ -35,10 +35,10 @@ MY AI RULES
 
 | Week | Focus | Do this | Time |
 |---|---|---|---|
-| **1** | **One real task** | Use AI for your top time-waster from Module 6, three times this week. Use the five-part method. | 3 × 15 min |
+| **1** | **One real task** | Use AI for your top time-waster from Lesson 3, three times this week. Use the five-part method. | 3 × 15 min |
 | **2** | **Second brain** | Finish your six starter pages. Run the capture loop after every useful chat. Do your first Sunday review. | 30 min + 10 min |
 | **3** | **Honest second opinions** | Before any decision this week, use one anti-yes-man technique. Note one thing AI told you that you did not want to hear. | 2 × 15 min |
-| **4** | **Share or build** | Improve your website (one change), *or* show one family member the safety rules from Module 2. | 30 min |
+| **4** | **Share or build** | Improve your website (one change), *or* show one family member the safety rules from Lesson 4. | 30 min |
 
 **Set a reminder now:** one phone reminder every Sunday evening for four weeks: "AI plan — check this week's focus, review second brain."
 

@@ -1,11 +1,11 @@
 ---
-label: Module 8A
+label: Website project, part 1
 title: Build your own website, part A: plan and build
 minutes: 75
 summary: Plan your website, write it with AI's help, and see it working on your own computer — without learning to code.
 ---
 
-> [!warning] You need a laptop or desktop computer for Module 8
+> [!warning] You need a laptop or desktop computer for the website project
 > You can plan and write on a phone (steps 1–3), but you need a computer to build and publish the files.
 
 ## You will be able to
@@ -57,7 +57,7 @@ Typical first sites:
 
 ## Step 2 — Write the words with AI (20 minutes)
 
-Use your second brain from Module 7. Paste your **About me** page, then:
+Use your second brain from Lesson 6. Paste your **About me** page, then:
 
 ```prompt
 I am building a simple personal website. Here is my "About me" note: [paste].
@@ -66,13 +66,13 @@ Pages: [list].
 Write the text for each page. Use South African English. Keep it short and warm, in my voice. Use headings. Do not invent facts, clients, awards or numbers — where you need a detail you do not have, write [ASK ME] instead.
 ```
 
-Then apply the yes-man check (Module 4):
+Then apply the yes-man check (Lesson 5):
 
 ```prompt
 Now act as a sceptical visitor who has never heard of me. What is unclear, boring or hard to believe on these pages? What is missing that would make you contact me? Be direct.
 ```
 
-Fix the issues. Fill in every `[ASK ME]`. Then do the 60-second checklist (Module 5) — especially facts and promises.
+Fix the issues. Fill in every `[ASK ME]`. Then do the 60-second checklist (Lesson 4) — especially facts and promises.
 
 Save the final text in your second brain under a new page: **Website text**.
 

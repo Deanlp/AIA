@@ -13,12 +13,12 @@
 | `automation/` | Automation Sprint | Paid |
 | `agents/` | AI Agents Sprint | Paid |
 | `toolkit/` | Learner Toolkit (the learner pack, online) | Anyone who has unlocked a paid business course |
-| `everyday/` | AI for Everyday Life — the course for individuals | Paid (access code); Module 1 is a free preview |
+| `everyday/` | AI for Everyday Life — the course for individuals | Paid (access code); Lesson 1 is a free preview |
 | `everyday-resources/` | Cheat sheet, templates, glossary, FAQ, sources for individuals | Anyone who has unlocked AI for Everyday Life |
 
 Each course belongs to one programme (`track` in `src/content.js`): business or individual. Every learner can see both; the toggle switches between them.
 
-Optional front matter: `label: Module 8A` replaces "Lesson 8" in the lesson header and outline. `free: yes` makes a lesson a free preview: anyone can read it without logging in (nothing is saved), and learners in that programme can use it without an access code.
+Optional front matter: `label: Lesson 4A` replaces "Lesson 8" in the lesson header and outline. `free: yes` makes a lesson a free preview: anyone can read it without logging in (nothing is saved), and learners in that programme can use it without an access code.
 
 The order of lessons, the module headings and the course descriptions live in `src/content.js`. To add a lesson: create the file, then add one import line and one entry in `src/content.js`.
 

@@ -15,7 +15,7 @@ summary:
 
 **Hallucination** — When AI invents something that sounds real but is not: a fact, a quote, a source or a link.
 
-**Sycophancy ("the yes-man hurdle")** — When AI agrees with you or flatters you instead of giving an honest answer. See Module 4.
+**Sycophancy ("the yes-man hurdle")** — When AI agrees with you or flatters you instead of giving an honest answer. See Lesson 5.
 
 **Context** — The information the AI has about your situation in this chat. More relevant context usually means better answers.
 
@@ -25,7 +25,7 @@ summary:
 
 **Project (in an AI app)** — A workspace inside the app where you keep files and instructions for one bigger task.
 
-**Second brain** — A small set of notes that you own, which you give to AI tools so that they understand you. It grows over time. See Module 7.
+**Second brain** — A small set of notes that you own, which you give to AI tools so that they understand you. It grows over time. See Lesson 6.
 
 **Capture loop** — Asking the AI, at the end of a useful chat, to summarise what you should add to your second brain.
 
@@ -79,6 +79,6 @@ summary:
 
 **Registrar** — A company that sells and renews domain names.
 
-**Nameservers** — Settings that tell the internet which company manages your domain. In Module 8B you point them to Cloudflare.
+**Nameservers** — Settings that tell the internet which company manages your domain. In website project part 2 you point them to Cloudflare.
 
 **HTTPS / SSL certificate** — The security that encrypts the connection to your site. It shows as a padlock in the browser.

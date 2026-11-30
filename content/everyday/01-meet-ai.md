@@ -1,5 +1,5 @@
 ---
-label: Module 1
+label: Lesson 1
 free: yes
 title: Meet AI: what it is and what it is not
 minutes: 30
@@ -37,9 +37,9 @@ Some tools can now search the web, read files you upload, or remember things bet
 | Summarising long documents you give it | Recent events, unless it searches the web |
 | Ideas and options: meal plans, gift ideas, trip plans | Exact sums and careful counting |
 | Rewording: kinder, shorter, more formal, another language | Judgement calls about your life and relationships |
-| Practice: quiz you, role-play a job interview | Telling you that you are wrong (see Module 4) |
+| Practice: quiz you, role-play a job interview | Telling you that you are wrong (see Lesson 5) |
 
-When AI invents something that sounds real, people call it a **hallucination**. Nomsa's invented family history is a classic example. Module 5 shows you how to catch them.
+When AI invents something that sounds real, people call it a **hallucination**. Nomsa's invented family history is a classic example. Lesson 4 shows you how to catch them.
 
 ## 3. Choosing a tool
 
@@ -62,7 +62,7 @@ For this course, any of them works. Pick one and stick with it for the first few
 Good first conversations are about something real and low-risk. Do not start with a fact you cannot check. Start with a task where you are the expert and AI is the helper.
 
 > [!warning] Before you type
-> Do not type ID numbers, bank details, passwords or medical records into any AI tool. Module 2 explains why.
+> Do not type ID numbers, bank details, passwords or medical records into any AI tool. Lesson 4 explains why.
 
 ## Try it now (10 minutes)
 

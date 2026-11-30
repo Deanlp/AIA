@@ -1,5 +1,5 @@
 ---
-label: Module 5
+label: Lesson 4B
 title: Check before you trust
 minutes: 35
 summary: Learn a 60-second check that catches most AI mistakes, and a habit that keeps your own thinking sharp.

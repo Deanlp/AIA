@@ -1,5 +1,5 @@
 ---
-label: Module 8B
+label: Website project, part 2
 title: Build your own website, part B: publish with GitHub and Cloudflare
 minutes: 75
 summary: Put your website on the internet, with automatic updates and free security — and, if you want, your own web address.
@@ -35,7 +35,7 @@ summary: Put your website on the internet, with automatic updates and free secur
 
 ## Before you start
 
-- [ ] Your `my-website` folder from Module 8A, with `wrangler.jsonc` at the top and your site in `public`.
+- [ ] Your `my-website` folder from website project part 1, with `wrangler.jsonc` at the top and your site in `public`.
 - [ ] Your site works when you open `public/index.html` on your computer.
 - [ ] An email address that you check.
 - [ ] An authenticator app on your phone (for example Google Authenticator or Microsoft Authenticator).
@@ -169,7 +169,7 @@ A domain is your address, for example `thabophoto.co.za`.
 
 | Problem | Likely cause | What to do |
 |---|---|---|
-| The deployment failed | `wrangler.jsonc` is missing, misspelt, or not at the top level | Check that the file is at the top of the repository and matches Module 8A exactly. Open the deployment log in Cloudflare, copy the error and ask your AI tool. |
+| The deployment failed | `wrangler.jsonc` is missing, misspelt, or not at the top level | Check that the file is at the top of the repository and matches website project part 1 exactly. Open the deployment log in Cloudflare, copy the error and ask your AI tool. |
 | "404 Not Found" on the home page | The home page is not called `index.html`, or it is not inside `public` | Rename it to `index.html` (all lowercase) and put it in `public`. |
 | Photos do not show | The file name in the HTML does not match the real file name exactly | `Photo.JPG` and `photo.jpg` are different on the internet. Make the names match. |
 | My change does not show | The change was not committed, the deployment is still running, or your browser is showing an old copy | Check GitHub for your commit. Check Cloudflare for a new deployment. Refresh with **Ctrl + F5** (Windows) or **Cmd + Shift + R** (Mac). |
