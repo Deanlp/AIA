@@ -161,6 +161,7 @@ main { view-transition-name: page; }
 @media (hover: hover) { .audience a:not([aria-current]):hover { background: var(--on-dark); color: var(--navy-deep); } }
 .audience a:not([aria-current]):focus-visible { background: var(--on-dark); color: var(--navy-deep); }
 .audience a[aria-current="true"] { background: var(--amber); color: var(--navy-deep); font-weight: 800; cursor: default; }
+@media (hover: hover) { .audience a[aria-current="true"]:hover { background: var(--amber-light); } }
 @media (max-width: 520px) {
   .audience-bar .wrap { justify-content: center; }
   .audience-label { display: none; }
