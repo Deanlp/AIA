@@ -1,6 +1,7 @@
-# Course content
+# Original course content (reference only)
 
-Every lesson in the learning area is one Markdown file in this folder. Edit a file, commit and push: the site updates on the next deploy. You can edit these files in Obsidian.
+> [!warning] The site no longer reads this folder
+> The lessons were refactored into two tracks in `site-content/` (see `site-content/README.md`). **Edit lessons there.** This folder is kept only as the source the new lessons were built from, and can be deleted once you're happy with the new tracks — it stays in git history either way.
 
 ## Folders
 

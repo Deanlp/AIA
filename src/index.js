@@ -25,7 +25,7 @@ import {
   dashboard, saveBrainForm, coursePage, unlockCourse, lessonPage, completeLesson,
   progressApi, brainApi, recordPage,
 } from "./learn.js";
-import { findCourse, findLesson } from "./content.js";
+import { findCourse, findLesson, COURSE_ALIASES, LESSON_ALIASES } from "./content.js";
 import { isAdmin, adminPage, learnersCsv, formsCsv } from "./admin.js";
 import { json, redirect } from "./views.js";
 
@@ -179,9 +179,20 @@ async function route(request, env) {
 
   if (path === "/account/logout" && method === "POST") return handleLogout(request, env, auth);
 
+  // Old /learn links from before the two-track refactor: send them to the new
+  // home, signed in or not.
+  if (method === "GET" && path.startsWith("/learn/")) {
+    const [, , oldCourse, oldLesson] = path.split("/");
+    const moved = !findCourse(oldCourse) && COURSE_ALIASES[oldCourse];
+    if (moved) {
+      const target = (oldLesson && LESSON_ALIASES[`${oldCourse}/${oldLesson}`]) || moved;
+      return Response.redirect(new URL(`/learn/${target}`, request.url).toString(), 301);
+    }
+  }
+
   if (!auth) {
     if (isApi) return json({ ok: false, error: "signed out" }, 401);
-    // Free preview lessons (e.g. Module 1) can be read without an account.
+    // Free preview lessons can be read without an account.
     const [, , cSlug, lSlug, extra] = path.split("/");
     const pc = cSlug && !extra ? findCourse(cSlug) : null;
     const pl = pc && lSlug ? findLesson(pc, lSlug) : null;

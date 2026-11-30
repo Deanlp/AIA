@@ -99,8 +99,8 @@ ${body}
       <li><a href="/learn">My learning</a></li>
       ${
         personal
-          ? `<li><a href="/learn/everyday-resources">Resources</a></li><li><a href="/everyday.html">About the course</a></li>`
-          : `<li><a href="/learn/toolkit">Learner Toolkit</a></li><li><a href="/coaching.html">Coaching</a></li>`
+          ? `<li><a href="/learn/personal-toolbox">Toolbox</a></li><li><a href="/everyday.html">About the course</a></li>`
+          : `<li><a href="/learn/business-toolbox">Business Toolbox</a></li><li><a href="/coaching.html">Coaching</a></li>`
       }
     </ul>
     <ul>

@@ -29,7 +29,9 @@ Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 | `public/css/styles.css` | All styles |
 | `src/index.js` | Worker router: form handler → KV (90-day retention); `/learn`, `/account`, `/api/progress`; everything else → static pages |
 | `src/account.js`, `src/learn.js`, `src/store.js`, `src/views.js`, `src/markdown.js`, `src/content.js` | Learning area: accounts, courses, progress, storage, page layout, lesson renderer, course catalogue |
-| `content/` | All course lessons (Markdown) |
+| `site-content/` | All course lessons (Markdown) — the single source of truth |
+| `content/` | Original lessons (reference only; no longer used by the site) |
+| `tools/build-content.py` | Checks lesson front matter, updates reading times, builds the `plain-text/` export |
 | `research/` | Course research, plans and materials (source for the lessons) |
 | `public/css/learn.css`, `public/js/learn.js` | Learning-area styles and small scripts (copy buttons, saved ticks, quizzes) |
 | `wrangler.jsonc` | Worker settings: name, static pages folder, KV binding, workers.dev address |
@@ -51,28 +53,29 @@ There are **two programmes**. One account covers both: at sign-up the learner pi
 
 Learners create a free account, then work through the courses online. Progress (lessons done, checklist ticks, quiz scores, Business Brain pages) saves to their account.
 
-| Course | Folder | Lessons | Access |
+| Course (URL) | Folder | Lessons | Access |
 |---|---|---|---|
-| Start here: Teach AI your business | `content/start-here/` | 4 | Free with an account |
-| AI Kickstart | `content/kickstart/` | 12 | Paid — access code |
-| Brain & Assistants Sprint | `content/brain-assistants/` | 11 | Paid — access code |
-| Automation Sprint | `content/automation/` | 11 | Paid — access code |
-| AI Agents Sprint | `content/agents/` | 10 | Paid — access code |
-| Learner Toolkit (the learner pack) | `content/toolkit/` | 8 | Anyone who unlocked a paid business course |
-| Free guide: Staying safe with AI (individuals) | `content/safety-guide/` | 1 | Free with an individuals account (the sign-up "price") |
-| **AI for Everyday Life** (individuals) | `content/everyday/` | 10 (Modules 1–9, with 8A/8B) | Paid — access code. **Module 1 is a free preview, readable without an account** |
-| Everyday AI Resources | `content/everyday-resources/` | 5 | Anyone who unlocked AI for Everyday Life |
+| **Personal Track** — AI for Everyday Life (`/learn/personal`) | `site-content/personal/` | 7 + optional weekend website project | Paid — access code. **Lessons 1 and 4 are free previews**, readable without an account |
+| Personal Toolbox (`/learn/personal-toolbox`) | `site-content/personal/toolbox/` | 3 | Anyone who unlocked the Personal Track |
+| **Stage 1: The Business Foundation** (`/learn/business-foundation`) | `site-content/business/foundation/` | 6 | Paid — access code. **Lessons 1 and 2 are free previews** |
+| Stage 2: Practical AI Assistants (`/learn/business-assistants`) | `site-content/business/assistants/` | 6 | Paid — access code |
+| Level 2: Workflows & Automation — optional (`/learn/business-automation`) | `site-content/business/automation/` | 5 | Paid — access code |
+| Business Toolbox (`/learn/business-toolbox`) | `site-content/business/toolbox/` | 4 | Anyone who unlocked a paid business course |
+| Advanced workshop: AI Agents (`/learn/advanced-agents`) | `site-content/advanced-workshop/agents/` | 10 | Paid — access code. **Hidden from the dashboard until unlocked** |
 
-- **Edit lessons** in `content/` (plain Markdown — works in Obsidian). Format and writing rules: `content/README.md`. Course order and descriptions: `src/content.js`.
+- **Edit lessons** in `site-content/` (plain Markdown — works in Obsidian). Format, front matter and writing rules: `site-content/README.md`. Course order and descriptions: `src/content.js`.
+- **Before you push:** run `python3 tools/build-content.py` — it checks front matter, updates reading times and regenerates the git-ignored `plain-text/` export.
+- **Old links still work:** the earlier course URLs (`/learn/kickstart/...`, `/learn/everyday/...`, `/learn/safety-guide/...` and so on) redirect to the new lessons.
+- `content/` holds the **original** lessons the new tracks were built from. The site no longer reads it; it is kept for reference only (see `content/README.md`).
 - **Pages:** `/learn` dashboard · `/learn/<course>` outline · `/learn/<course>/<lesson>` · `/learn/<course>/record` completion record · `/account` (log out, change password, download data, delete account).
-- **Source research and plans:** `research/` (copied from the vault, `Personal/SMME AI Academy/`). The individuals course source, including its build brief and internal fact-check list, is in `research/everyday/`; the lessons in `content/everyday/` were converted from it with the "Builder notes" removed.
+- **Source research and plans:** `research/` (copied from the vault, `Personal/SMME AI Academy/`).
 
 ### Access codes (switch on before launch)
 
 While no codes are set, **every course is open** ("pre-launch preview" shows on the dashboard). To lock paid courses:
 
 1. Cloudflare → **Workers & Pages** → `aia` → **Settings** → **Variables and Secrets** → **Add** → type **Secret**, name `ACCESS_CODES`.
-2. Value, e.g. `KICK-JAN27=kickstart; SPRINT2-FEB27=brain-assistants; LIFE-JAN27=everyday; ALL-PILOT=all`. Course names: `kickstart`, `brain-assistants`, `automation`, `agents`, `everyday`, or `all`. `all` unlocks every paid course in both programmes, so use it only for pilots or yourself.
+2. Value, e.g. `FOUND-JAN27=business-foundation; SPRINT2-FEB27=business-assistants; LIFE-JAN27=personal; ALL-PILOT=all`. Course names: `personal`, `business-foundation`, `business-assistants`, `business-automation`, `advanced-agents`, or `all`. `all` unlocks every paid course in both tracks, so use it only for pilots or yourself. The old names (`kickstart`, `brain-assistants`, `automation`, `agents`, `everyday`) still work and map to the new courses.
 3. Send the code in the booking confirmation. Learners enter it once on the course page. Change codes per cohort; old unlocks stay unlocked.
 
 Secrets survive deploys (unlike dashboard bindings).
@@ -153,8 +156,8 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 - [ ] Masterclass date (currently "to be announced")
 - [ ] Sprint and coaching prices (currently "to be announced" / "on request")
 - [ ] Kickstart payment or booking link, when dates are set
-- [ ] Set the `ACCESS_CODES` secret so paid courses lock (add an `everyday` code before selling AI for Everyday Life)
-- [ ] AI for Everyday Life: payment link (enrolment currently goes through the interest form), the facts in `research/everyday/16 Sources and Fact-Check List.md`, and fresh Cloudflare screenshots for Module 8B
+- [ ] Set the `ACCESS_CODES` secret so paid courses lock (add a `personal` code before selling the Personal Track)
+- [ ] AI for Everyday Life: payment link (enrolment currently goes through the interest form), the facts in `research/everyday/16 Sources and Fact-Check List.md`, and fresh Cloudflare screenshots for the weekend website project
 - [ ] Decide retention for inactive learner accounts (privacy notice placeholder)
 - [ ] Legal content in the lessons (POPIA s19/21/22/69/71/72, CPA, ECTA) reviewed by a POPIA practitioner
 - [ ] Tool names, plans and Rand prices in lessons re-checked (marked "last checked November 2026")

@@ -1,11 +1,15 @@
-// Course catalogue. Each lesson is a Markdown file in /content.
+// Course catalogue. Each lesson is a Markdown file in /site-content.
 //
 // To add a lesson: create the .md file, add an import line below, and add it
-// to the right module's `lessons` list as ["url-slug", importName].
-// Lesson titles, times and summaries come from each file's front matter.
+// to the right module's `lessons` list as ["url-slug", importName] or
+// ["url-slug", importName, { free: true, label: "..." }].
+// Lesson titles, reading times and summaries come from each file's front matter
+// (title, track, stage, order, reading_time, summary — see site-content/README.md).
 //
-// track: "business" (SMME programme) or "individual" (AI for Everyday Life).
-// Each learner account belongs to one track and only sees that track's courses.
+// track: "business" (Business Track) or "individual" (Personal Track).
+// A module with `optional: true` (e.g. the weekend project) doesn't count
+// towards course completion. A course with `hidden: true` only shows on the
+// dashboard once it has been unlocked.
 //
 // access:
 //   "free"    — any signed-in learner
@@ -14,211 +18,225 @@
 
 import { parseFrontMatter, renderMarkdown } from "./markdown.js";
 
-import start_here_01 from "../content/start-here/01-why-generic-answers.md";
-import start_here_02 from "../content/start-here/02-three-quick-wins.md";
-import start_here_03 from "../content/start-here/03-brain-starter.md";
-import start_here_04 from "../content/start-here/04-three-safety-rules.md";
-import kickstart_01 from "../content/kickstart/01-welcome-and-setup.md";
-import kickstart_02 from "../content/kickstart/02-what-ai-is.md";
-import kickstart_03 from "../content/kickstart/03-five-tasks.md";
-import kickstart_04 from "../content/kickstart/04-safe-use.md";
-import kickstart_05 from "../content/kickstart/05-how-to-ask.md";
-import kickstart_06 from "../content/kickstart/06-first-win.md";
-import kickstart_07 from "../content/kickstart/07-pick-your-workflow.md";
-import kickstart_08 from "../content/kickstart/08-ai-across-the-business.md";
-import kickstart_09 from "../content/kickstart/09-build-your-brain.md";
-import kickstart_10 from "../content/kickstart/10-test-your-brain.md";
-import kickstart_11 from "../content/kickstart/11-rules-for-staff-and-customers.md";
-import kickstart_12 from "../content/kickstart/12-your-30-day-plan.md";
-import brain_assistants_01 from "../content/brain-assistants/01-the-business-brief.md";
-import brain_assistants_02 from "../content/brain-assistants/02-tone-of-voice.md";
-import brain_assistants_03 from "../content/brain-assistants/03-grow-the-brain.md";
-import brain_assistants_04 from "../content/brain-assistants/04-connect-and-test.md";
-import brain_assistants_05 from "../content/brain-assistants/05-one-assistant-one-job.md";
-import brain_assistants_06 from "../content/brain-assistants/06-build-a-quote-writer.md";
-import brain_assistants_07 from "../content/brain-assistants/07-assistants-two-and-three.md";
-import brain_assistants_08 from "../content/brain-assistants/08-documents-numbers-photos.md";
-import brain_assistants_09 from "../content/brain-assistants/09-content-that-sounds-human.md";
-import brain_assistants_10 from "../content/brain-assistants/10-direct-marketing-rules.md";
-import brain_assistants_11 from "../content/brain-assistants/11-weekly-ai-rhythm.md";
-import automation_01 from "../content/automation/01-think-in-processes.md";
-import automation_02 from "../content/automation/02-your-stack.md";
-import automation_03 from "../content/automation/03-security-baseline.md";
-import automation_04 from "../content/automation/04-pick-your-automation.md";
-import automation_05 from "../content/automation/05-building-blocks.md";
-import automation_06 from "../content/automation/06-the-ai-step.md";
-import automation_07 from "../content/automation/07-when-personal-information-flows.md";
-import automation_08 from "../content/automation/08-build-siphos-automation.md";
-import automation_09 from "../content/automation/09-troubleshooting.md";
-import automation_10 from "../content/automation/10-run-it-safely.md";
-import automation_11 from "../content/automation/11-thirty-day-review.md";
-import agents_01 from "../content/agents/01-chatbot-automation-or-agent.md";
-import agents_02 from "../content/agents/02-what-an-agent-is.md";
-import agents_03 from "../content/agents/03-the-agent-job-card.md";
-import agents_04 from "../content/agents/04-autonomy-and-access.md";
-import agents_05 from "../content/agents/05-build-v1.md";
-import agents_06 from "../content/agents/06-guardrails-and-injection.md";
-import agents_07 from "../content/agents/07-agents-and-the-law.md";
-import agents_08 from "../content/agents/08-red-team-and-test-set.md";
-import agents_09 from "../content/agents/09-shadow-mode.md";
-import agents_10 from "../content/agents/10-go-live-and-operating-manual.md";
-import toolkit_01 from "../content/toolkit/01-quick-reference-card.md";
-import toolkit_02 from "../content/toolkit/02-prompt-library.md";
-import toolkit_03 from "../content/toolkit/03-business-brain-template.md";
-import toolkit_04 from "../content/toolkit/04-ai-use-policy-template.md";
-import toolkit_05 from "../content/toolkit/05-popia-and-ai-checklist.md";
-import toolkit_06 from "../content/toolkit/06-tool-selection-guide.md";
-import toolkit_07 from "../content/toolkit/07-glossary.md";
-import toolkit_08 from "../content/toolkit/08-task-diary-and-time-tracker.md";
-import safety_01 from "../content/safety-guide/01-staying-safe-with-ai.md";
-import everyday_01 from "../content/everyday/01-meet-ai.md";
-import everyday_02 from "../content/everyday/02-stay-safe.md";
-import everyday_03 from "../content/everyday/03-ask-well.md";
-import everyday_04 from "../content/everyday/04-the-yes-man-hurdle.md";
-import everyday_05 from "../content/everyday/05-check-before-you-trust.md";
-import everyday_06 from "../content/everyday/06-ai-in-everyday-life.md";
-import everyday_07 from "../content/everyday/07-your-second-brain.md";
-import everyday_08 from "../content/everyday/08-plan-and-build-your-website.md";
-import everyday_09 from "../content/everyday/09-publish-your-website.md";
-import everyday_10 from "../content/everyday/10-your-30-day-plan.md";
-import everyday_res_01 from "../content/everyday-resources/01-prompt-cheat-sheet.md";
-import everyday_res_02 from "../content/everyday-resources/02-templates.md";
-import everyday_res_03 from "../content/everyday-resources/03-glossary.md";
-import everyday_res_04 from "../content/everyday-resources/04-faq.md";
-import everyday_res_05 from "../content/everyday-resources/05-sources.md";
+import personal_01 from "../site-content/personal/01-how-ai-works.md";
+import personal_02 from "../site-content/personal/02-how-to-ask-well.md";
+import personal_03 from "../site-content/personal/03-ai-in-everyday-life.md";
+import personal_04 from "../site-content/personal/04-stay-safe-and-spot-fakes.md";
+import personal_05 from "../site-content/personal/05-overcoming-the-yes-man.md";
+import personal_06 from "../site-content/personal/06-your-personal-second-brain.md";
+import personal_07 from "../site-content/personal/07-your-30-day-habit-plan.md";
+import personal_08 from "../site-content/personal/bonus-project-build-a-website.md";
+import personal_toolbox_01 from "../site-content/personal/toolbox/prompt-cheat-sheet.md";
+import personal_toolbox_02 from "../site-content/personal/toolbox/second-brain-templates.md";
+import personal_toolbox_03 from "../site-content/personal/toolbox/glossary-and-faq.md";
+import foundation_01 from "../site-content/business/foundation/01-setup-safety-and-popia.md";
+import foundation_02 from "../site-content/business/foundation/02-how-to-ask-and-first-win.md";
+import foundation_03 from "../site-content/business/foundation/03-spot-your-top-5-tasks.md";
+import foundation_04 from "../site-content/business/foundation/04-build-your-business-brain.md";
+import foundation_05 from "../site-content/business/foundation/05-stress-test-your-brain.md";
+import foundation_06 from "../site-content/business/foundation/06-your-30-day-rollout-plan.md";
+import assistants_01 from "../site-content/business/assistants/01-brand-voice-and-human-writing.md";
+import assistants_02 from "../site-content/business/assistants/02-connect-and-grow-your-brain.md";
+import assistants_03 from "../site-content/business/assistants/03-build-a-quote-writer.md";
+import assistants_04 from "../site-content/business/assistants/04-build-customer-and-admin-assistants.md";
+import assistants_05 from "../site-content/business/assistants/05-working-with-documents-and-photos.md";
+import assistants_06 from "../site-content/business/assistants/06-marketing-compliance-and-weekly-rhythm.md";
+import automation_01 from "../site-content/business/automation/01-processes-and-tool-stack.md";
+import automation_02 from "../site-content/business/automation/02-security-and-popia-in-flows.md";
+import automation_03 from "../site-content/business/automation/03-building-blocks-and-ai-steps.md";
+import automation_04 from "../site-content/business/automation/04-case-study-siphos-automation.md";
+import automation_05 from "../site-content/business/automation/05-troubleshooting-and-30-day-review.md";
+import business_toolbox_01 from "../site-content/business/toolbox/business-brain-template.md";
+import business_toolbox_02 from "../site-content/business/toolbox/business-prompt-library.md";
+import business_toolbox_03 from "../site-content/business/toolbox/popia-and-ai-policy-pack.md";
+import business_toolbox_04 from "../site-content/business/toolbox/quick-reference-and-tools.md";
+import agents_01 from "../site-content/advanced-workshop/agents/01-chatbot-automation-or-agent.md";
+import agents_02 from "../site-content/advanced-workshop/agents/02-what-an-agent-is.md";
+import agents_03 from "../site-content/advanced-workshop/agents/03-the-agent-job-card.md";
+import agents_04 from "../site-content/advanced-workshop/agents/04-autonomy-and-access.md";
+import agents_05 from "../site-content/advanced-workshop/agents/05-build-v1.md";
+import agents_06 from "../site-content/advanced-workshop/agents/06-guardrails-and-injection.md";
+import agents_07 from "../site-content/advanced-workshop/agents/07-agents-and-the-law.md";
+import agents_08 from "../site-content/advanced-workshop/agents/08-red-team-and-test-set.md";
+import agents_09 from "../site-content/advanced-workshop/agents/09-shadow-mode.md";
+import agents_10 from "../site-content/advanced-workshop/agents/10-go-live-and-operating-manual.md";
+
+// Free previews: readable without an account, and by any learner in the track
+// without an access code. They replace the old free "Start here" mini-course
+// and the free "Staying safe with AI" guide.
+const FREE = { free: true };
 
 const CATALOGUE = [
+  // ---------- Personal Track (individuals) ----------
   {
-    slug: "start-here",
-    track: "business",
-    title: "Start here: Teach AI your business",
-    short: "Start here",
-    access: "free",
-    tagline: "The free masterclass as a self-paced mini-course. See why AI gives generic answers, try three quick wins, and write a one-page Brain Starter.",
-    result: "A one-page Brain Starter tested in two AI tools",
-    time: "About 1 hour",
-    modules: [
-      { title: "", lessons: [["why-generic-answers", start_here_01], ["three-quick-wins", start_here_02], ["brain-starter", start_here_03], ["three-safety-rules", start_here_04]] },
-    ],
-  },
-  {
-    slug: "kickstart",
-    track: "business",
-    title: "AI Kickstart",
-    short: "Kickstart",
-    access: "paid",
-    tagline: "Use AI safely on the jobs you do every week, then build the first five pages of your Business Brain and a 30-day plan.",
-    result: "Business Brain seed (pages 00–04) + AI task diary + 30-day plan",
-    time: "About 6 hours, including homework",
-    modules: [
-      { title: "Session 1 — Understand it, use it safely, see it done", lessons: [["welcome-and-setup", kickstart_01], ["what-ai-is", kickstart_02], ["five-tasks", kickstart_03], ["safe-use", kickstart_04], ["how-to-ask", kickstart_05], ["first-win", kickstart_06]] },
-      { title: "Session 2 — Pick your workflow and build your Business Brain", lessons: [["pick-your-workflow", kickstart_07], ["ai-across-the-business", kickstart_08], ["build-your-brain", kickstart_09], ["test-your-brain", kickstart_10], ["rules-for-staff-and-customers", kickstart_11], ["your-30-day-plan", kickstart_12]] },
-    ],
-  },
-  {
-    slug: "brain-assistants",
-    track: "business",
-    title: "Brain & Assistants Sprint",
-    short: "Brain & Assistants",
-    access: "paid",
-    prereq: "kickstart",
-    tagline: "Stop re-explaining your business. Grow your Brain to version 1 and build three assistants that read from it — and keep working when you change AI tools.",
-    result: "Business Brain v1 + three assistants that read it + a weekly AI rhythm",
-    time: "About 10–12 hours over three weeks",
-    modules: [
-      { title: "Week 1 — Ask like a pro, and grow your Business Brain", lessons: [["the-business-brief", brain_assistants_01], ["tone-of-voice", brain_assistants_02], ["grow-the-brain", brain_assistants_03], ["connect-and-test", brain_assistants_04]] },
-      { title: "Week 2 — Assistants that read your Brain", lessons: [["one-assistant-one-job", brain_assistants_05], ["build-a-quote-writer", brain_assistants_06], ["assistants-two-and-three", brain_assistants_07], ["documents-numbers-photos", brain_assistants_08]] },
-      { title: "Week 3 — Content, rhythm and showcase", lessons: [["content-that-sounds-human", brain_assistants_09], ["direct-marketing-rules", brain_assistants_10], ["weekly-ai-rhythm", brain_assistants_11]] },
-    ],
-  },
-  {
-    slug: "automation",
-    track: "business",
-    title: "Automation Sprint",
-    short: "Automation",
-    access: "paid",
-    prereq: "brain-assistants",
-    tagline: "Make one boring job run by itself. Connect AI to your email, forms, calendar or accounting, with an approval step where a mistake would cost you.",
-    result: "One automation live, with an AI step that reads the Brain + Brain pages 08–10",
-    time: "About 12 hours over three weeks",
-    modules: [
-      { title: "Week 1 — Map it, check your stack, lock it down", lessons: [["think-in-processes", automation_01], ["your-stack", automation_02], ["security-baseline", automation_03], ["pick-your-automation", automation_04]] },
-      { title: "Week 2 — Build it, with an AI step and an approval step", lessons: [["building-blocks", automation_05], ["the-ai-step", automation_06], ["when-personal-information-flows", automation_07], ["build-siphos-automation", automation_08]] },
-      { title: "Week 3 — Run it safely", lessons: [["troubleshooting", automation_09], ["run-it-safely", automation_10], ["thirty-day-review", automation_11]] },
-    ],
-  },
-  {
-    slug: "agents",
-    track: "business",
-    title: "AI Agents Sprint",
-    short: "AI Agents",
-    access: "paid",
-    prereq: "automation",
-    tagline: "Hire your first digital team member, safely. Design, build and test one supervised AI agent that drafts for your approval.",
-    result: "One agent at Level 2 (drafts for approval) + a passed test set + an Agent Operating Manual",
-    time: "About 10–12 hours over 4–5 weeks",
-    modules: [
-      { title: "Before Session A — Choose your candidate", lessons: [["chatbot-automation-or-agent", agents_01]] },
-      { title: "Session A — Design it like a hire", lessons: [["what-an-agent-is", agents_02], ["the-agent-job-card", agents_03], ["autonomy-and-access", agents_04]] },
-      { title: "Session B — Build, guard and test", lessons: [["build-v1", agents_05], ["guardrails-and-injection", agents_06], ["agents-and-the-law", agents_07], ["red-team-and-test-set", agents_08]] },
-      { title: "Go-live — Shadow mode and the operating manual", lessons: [["shadow-mode", agents_09], ["go-live-and-operating-manual", agents_10]] },
-    ],
-  },
-  {
-    slug: "toolkit",
-    track: "business",
-    title: "Learner Toolkit",
-    short: "Toolkit",
-    access: "member",
-    reference: true,
-    tagline: "The learner pack, online: quick reference card, prompt library, templates, checklists and glossary. Come back to it any time.",
-    result: "Everything you need to keep going on your own",
-    time: "Reference — dip in when you need it",
-    modules: [
-      { title: "", lessons: [["quick-reference-card", toolkit_01], ["prompt-library", toolkit_02], ["business-brain-template", toolkit_03], ["ai-use-policy-template", toolkit_04], ["popia-and-ai-checklist", toolkit_05], ["tool-selection-guide", toolkit_06], ["glossary", toolkit_07], ["task-diary-and-time-tracker", toolkit_08]] },
-    ],
-  },
-  {
-    slug: "safety-guide",
+    slug: "personal",
     track: "individual",
-    title: "Free guide: Staying safe with AI",
-    short: "Safety guide",
-    access: "free",
-    tagline: "Five habits that protect you and your family: what never to type into AI, a family safe word, spotting scams and deepfakes, and checking AI answers.",
-    result: "Five safety habits for you and your family",
-    time: "About 10 minutes",
-    modules: [{ title: "", lessons: [["staying-safe-with-ai", safety_01]] }],
-  },
-  {
-    slug: "everyday",
-    track: "individual",
-    title: "AI for Everyday Life",
-    short: "Everyday Life",
+    title: "Personal Track: AI for Everyday Life",
+    short: "Personal Track",
     access: "paid",
-    tagline: "Use AI with confidence — safely, honestly and on your own terms. Get useful answers, spot when AI just tells you what you want to hear, build a personal second brain and publish your own website.",
-    result: "Safe AI habits, your own second brain and a live personal website",
-    time: "About 8–10 hours, self-paced. Laptop needed for Module 8.",
+    tagline: "Use AI with confidence — safely, honestly and on your own terms. Quick wins first, then the habits that keep you safe, honest answers, and a personal second brain.",
+    result: "Practical prompts for your week, safe AI habits and a second brain that grows over time",
+    time: "About 6–8 hours, self-paced, on any phone. Optional weekend project: 2–3 hours on a computer.",
     modules: [
-      { title: "Foundations — do these in order", lessons: [["meet-ai", everyday_01], ["stay-safe", everyday_02], ["ask-well", everyday_03], ["the-yes-man-hurdle", everyday_04], ["check-before-you-trust", everyday_05]] },
-      { title: "Put it to work — any order (Module 7 before Module 8)", lessons: [["ai-in-everyday-life", everyday_06], ["your-second-brain", everyday_07], ["plan-and-build-your-website", everyday_08], ["publish-your-website", everyday_09]] },
-      { title: "Make it a habit", lessons: [["your-30-day-plan", everyday_10]] },
+      { title: "Core lessons — do these in order", lessons: [["how-ai-works", personal_01, FREE], ["how-to-ask-well", personal_02], ["ai-in-everyday-life", personal_03], ["stay-safe-and-spot-fakes", personal_04, FREE], ["overcoming-the-yes-man", personal_05], ["your-personal-second-brain", personal_06], ["your-30-day-habit-plan", personal_07]] },
+      { title: "Optional weekend project — unlocked when you're ready", optional: true, lessons: [["build-a-website", personal_08, { label: "Weekend project" }]] },
     ],
   },
   {
-    slug: "everyday-resources",
+    slug: "personal-toolbox",
     track: "individual",
-    title: "Everyday AI Resources",
-    short: "Resources",
+    title: "Personal Toolbox",
+    short: "Toolbox",
     access: "member",
     reference: true,
     tagline: "The prompt cheat sheet, your second-brain templates, the glossary, the FAQ and our sources.",
     result: "Everything you need to keep going on your own",
     time: "Reference — dip in when you need it",
+    modules: [{ title: "", lessons: [["prompt-cheat-sheet", personal_toolbox_01], ["second-brain-templates", personal_toolbox_02], ["glossary-and-faq", personal_toolbox_03]] }],
+  },
+
+  // ---------- Business Track (SMMEs) ----------
+  {
+    slug: "business-foundation",
+    track: "business",
+    title: "Stage 1: The Business Foundation",
+    short: "Foundation",
+    access: "paid",
+    tagline: "Use AI safely on the jobs you do every week, save real time on one of them, and build the first five pages of your Business Brain — POPIA-safe from day one.",
+    result: "Safe tools + staff rules + one measured first win + Business Brain pages 00–04 + a 30-day rollout plan",
+    time: "About 5 hours, plus 1–2 hours of practice",
     modules: [
-      { title: "", lessons: [["prompt-cheat-sheet", everyday_res_01], ["templates", everyday_res_02], ["glossary", everyday_res_03], ["faq", everyday_res_04], ["sources", everyday_res_05]] },
+      { title: "Get set up and get a first win", lessons: [["setup-safety-and-popia", foundation_01, FREE], ["how-to-ask-and-first-win", foundation_02, FREE], ["spot-your-top-5-tasks", foundation_03]] },
+      { title: "Build your Business Brain and roll it out", lessons: [["build-your-business-brain", foundation_04], ["stress-test-your-brain", foundation_05], ["your-30-day-rollout-plan", foundation_06]] },
+    ],
+  },
+  {
+    slug: "business-assistants",
+    track: "business",
+    title: "Stage 2: Practical AI Assistants",
+    short: "Assistants",
+    access: "paid",
+    prereq: "business-foundation",
+    tagline: "Stop re-explaining your business. Grow your Brain to version 1 and build three assistants that read from it — in your own voice, and POPIA-safe for marketing.",
+    result: "Business Brain v1 + three assistants that read it + a 30-minute weekly AI rhythm",
+    time: "About 8–10 hours over two to three weeks",
+    modules: [
+      { title: "Your voice and your Brain", lessons: [["brand-voice-and-human-writing", assistants_01], ["connect-and-grow-your-brain", assistants_02]] },
+      { title: "Assistants that read your Brain", lessons: [["build-a-quote-writer", assistants_03], ["build-customer-and-admin-assistants", assistants_04], ["working-with-documents-and-photos", assistants_05]] },
+      { title: "Stay compliant and make it a habit", lessons: [["marketing-compliance-and-weekly-rhythm", assistants_06]] },
+    ],
+  },
+  {
+    slug: "business-automation",
+    track: "business",
+    title: "Level 2: Workflows & Automation (optional)",
+    short: "Automation",
+    access: "paid",
+    optional: true,
+    prereq: "business-assistants",
+    tagline: "Optional and more technical: make one boring job run by itself. Connect AI to your email, forms, calendar or accounting, with an approval step where a mistake would cost you.",
+    result: "One automation live, with an AI step that reads the Brain + Brain pages 08–10",
+    time: "About 8–10 hours over two to three weeks",
+    modules: [
+      { title: "Plan it and lock it down", lessons: [["processes-and-tool-stack", automation_01], ["security-and-popia-in-flows", automation_02]] },
+      { title: "Build it", lessons: [["building-blocks-and-ai-steps", automation_03], ["case-study-siphos-automation", automation_04]] },
+      { title: "Run it safely", lessons: [["troubleshooting-and-30-day-review", automation_05]] },
+    ],
+  },
+  {
+    slug: "business-toolbox",
+    track: "business",
+    title: "Business Toolbox",
+    short: "Toolbox",
+    access: "member",
+    reference: true,
+    tagline: "The Business Brain template, the prompt library, the POPIA and AI policy pack, and a quick reference with tools, glossary and time tracker.",
+    result: "Everything you need to keep going on your own",
+    time: "Reference — dip in when you need it",
+    modules: [{ title: "", lessons: [["business-brain-template", business_toolbox_01], ["business-prompt-library", business_toolbox_02], ["popia-and-ai-policy-pack", business_toolbox_03], ["quick-reference-and-tools", business_toolbox_04]] }],
+  },
+
+  // ---------- Advanced workshop (archive) ----------
+  // Hidden from beginner navigation: it only appears on the dashboard once a
+  // learner has unlocked it with an access code. Reachable at /learn/advanced-agents.
+  {
+    slug: "advanced-agents",
+    track: "business",
+    title: "Advanced workshop: AI Agents",
+    short: "AI Agents",
+    access: "paid",
+    hidden: true,
+    prereq: "business-automation",
+    tagline: "Hire your first digital team member, safely. Design, build and test one supervised AI agent that drafts for your approval.",
+    result: "One agent at Level 2 (drafts for approval) + a passed test set + an Agent Operating Manual",
+    time: "About 10–12 hours over 4–5 weeks",
+    modules: [
+      { title: "Choose your candidate", lessons: [["chatbot-automation-or-agent", agents_01]] },
+      { title: "Design it like a hire", lessons: [["what-an-agent-is", agents_02], ["the-agent-job-card", agents_03], ["autonomy-and-access", agents_04]] },
+      { title: "Build, guard and test", lessons: [["build-v1", agents_05], ["guardrails-and-injection", agents_06], ["agents-and-the-law", agents_07], ["red-team-and-test-set", agents_08]] },
+      { title: "Shadow mode and the operating manual", lessons: [["shadow-mode", agents_09], ["go-live-and-operating-manual", agents_10]] },
     ],
   },
 ];
+
+// Old course slugs (before the two-track refactor) → new ones. Used to redirect
+// old links and bookmarks, and so existing ACCESS_CODES keep working.
+export const COURSE_ALIASES = {
+  "start-here": "business-foundation",
+  kickstart: "business-foundation",
+  "brain-assistants": "business-assistants",
+  automation: "business-automation",
+  agents: "advanced-agents",
+  toolkit: "business-toolbox",
+  everyday: "personal",
+  "everyday-resources": "personal-toolbox",
+  "safety-guide": "personal",
+};
+
+// Old lesson URLs → new lesson URLs (course/lesson). Anything not listed goes
+// to the new course's outline.
+export const LESSON_ALIASES = {
+  "start-here/why-generic-answers": "business-foundation/how-to-ask-and-first-win",
+  "start-here/three-quick-wins": "business-foundation/how-to-ask-and-first-win",
+  "start-here/brain-starter": "business-foundation/build-your-business-brain",
+  "start-here/three-safety-rules": "business-foundation/setup-safety-and-popia",
+  "safety-guide/staying-safe-with-ai": "personal/stay-safe-and-spot-fakes",
+  "everyday/meet-ai": "personal/how-ai-works",
+  "everyday/stay-safe": "personal/stay-safe-and-spot-fakes",
+  "everyday/ask-well": "personal/how-to-ask-well",
+  "everyday/the-yes-man-hurdle": "personal/overcoming-the-yes-man",
+  "everyday/check-before-you-trust": "personal/stay-safe-and-spot-fakes",
+  "everyday/ai-in-everyday-life": "personal/ai-in-everyday-life",
+  "everyday/your-second-brain": "personal/your-personal-second-brain",
+  "everyday/plan-and-build-your-website": "personal/build-a-website",
+  "everyday/publish-your-website": "personal/build-a-website",
+  "everyday/your-30-day-plan": "personal/your-30-day-habit-plan",
+  "everyday-resources/prompt-cheat-sheet": "personal-toolbox/prompt-cheat-sheet",
+  "everyday-resources/templates": "personal-toolbox/second-brain-templates",
+  "everyday-resources/glossary": "personal-toolbox/glossary-and-faq",
+  "everyday-resources/faq": "personal-toolbox/glossary-and-faq",
+  "everyday-resources/sources": "personal-toolbox/glossary-and-faq",
+  "kickstart/welcome-and-setup": "business-foundation/setup-safety-and-popia",
+  "kickstart/safe-use": "business-foundation/setup-safety-and-popia",
+  "kickstart/rules-for-staff-and-customers": "business-foundation/setup-safety-and-popia",
+  "kickstart/what-ai-is": "business-foundation/how-to-ask-and-first-win",
+  "kickstart/how-to-ask": "business-foundation/how-to-ask-and-first-win",
+  "kickstart/first-win": "business-foundation/how-to-ask-and-first-win",
+  "kickstart/five-tasks": "business-foundation/spot-your-top-5-tasks",
+  "kickstart/pick-your-workflow": "business-foundation/spot-your-top-5-tasks",
+  "kickstart/ai-across-the-business": "business-foundation/spot-your-top-5-tasks",
+  "kickstart/build-your-brain": "business-foundation/build-your-business-brain",
+  "kickstart/test-your-brain": "business-foundation/stress-test-your-brain",
+  "kickstart/your-30-day-plan": "business-foundation/your-30-day-rollout-plan",
+  "toolkit/quick-reference-card": "business-toolbox/quick-reference-and-tools",
+  "toolkit/prompt-library": "business-toolbox/business-prompt-library",
+  "toolkit/business-brain-template": "business-toolbox/business-brain-template",
+  "toolkit/ai-use-policy-template": "business-toolbox/popia-and-ai-policy-pack",
+  "toolkit/popia-and-ai-checklist": "business-toolbox/popia-and-ai-policy-pack",
+  "toolkit/tool-selection-guide": "business-toolbox/quick-reference-and-tools",
+  "toolkit/glossary": "business-toolbox/quick-reference-and-tools",
+  "toolkit/task-diary-and-time-tracker": "business-toolbox/quick-reference-and-tools",
+};
 
 // ---------- Build the catalogue once per Worker instance ----------
 
@@ -226,7 +244,7 @@ function build() {
   return CATALOGUE.map((c) => {
     const lessons = [];
     const modules = c.modules.map((m, mi) => {
-      const ls = m.lessons.map(([slug, src]) => {
+      const ls = m.lessons.map(([slug, src, opts = {}]) => {
         const { meta, body } = parseFrontMatter(src);
         const probe = renderMarkdown(body);
         const lesson = {
@@ -234,9 +252,10 @@ function build() {
           course: c.slug,
           module: mi,
           title: meta.title || slug,
-          label: meta.label || "",
-          free: /^(yes|true)$/i.test(meta.free || ""),
-          minutes: parseInt(meta.minutes || "0", 10) || null,
+          label: opts.label || meta.label || "",
+          free: Boolean(opts.free) || /^(yes|true)$/i.test(meta.free || ""),
+          optional: Boolean(m.optional),
+          minutes: parseInt(meta.reading_time || meta.minutes || "0", 10) || null,
           summary: meta.summary || "",
           body,
           tasks: probe.tasks,
@@ -246,10 +265,12 @@ function build() {
         lessons.push(lesson);
         return lesson;
       });
-      return { title: m.title, lessons: ls };
+      return { title: m.title, optional: Boolean(m.optional), lessons: ls };
     });
-    const minutes = lessons.reduce((n, l) => n + (l.minutes || 0), 0);
-    return { ...c, modules, lessons, minutes };
+    // `core` = the lessons that count towards completion (not optional extras).
+    const core = lessons.filter((l) => !l.optional);
+    const minutes = core.reduce((n, l) => n + (l.minutes || 0), 0);
+    return { ...c, modules, lessons, core, minutes };
   });
 }
 
@@ -270,13 +291,13 @@ export function findLesson(course, slug) {
 export const TRACKS = {
   business: {
     name: "AI for your business",
-    long: "the SMME programme for business owners",
+    long: "the Business Track for small business owners",
     landing: "/index.html",
     disclaimer: "Education, not legal, tax or financial advice. Prices in South African rand.",
   },
   individual: {
     name: "AI for Everyday Life",
-    long: "the course for individuals",
+    long: "the Personal Track for individuals",
     landing: "/personal.html",
     disclaimer: "This course is general education. It is not legal, financial, medical or tax advice.",
   },
@@ -290,29 +311,29 @@ export function coursesFor(track) {
   return courses().filter((c) => c.track === track);
 }
 
-// Second-brain notes (AI for Everyday Life, Module 7), tracked on the dashboard.
+// Second-brain notes (Personal Track, Lesson 6), tracked on the dashboard.
 export const SECOND_BRAIN_PAGES = [
-  ["00", "Start here", "everyday"],
-  ["01", "About me", "everyday"],
-  ["02", "How I want AI to work with me", "everyday"],
-  ["03", "Goals and projects", "everyday"],
-  ["04", "My prompts", "everyday"],
-  ["05", "Decisions and lessons", "everyday"],
-  ["06", "My website (live)", "everyday"],
+  ["00", "Start here", "personal"],
+  ["01", "About me", "personal"],
+  ["02", "How I want AI to work with me", "personal"],
+  ["03", "Goals and projects", "personal"],
+  ["04", "My prompts", "personal"],
+  ["05", "Decisions and lessons", "personal"],
+  ["06", "My website (weekend project)", "personal"],
 ];
 
 // Business Brain pages, tracked on the dashboard.
 export const BRAIN_PAGES = [
-  ["00", "Start here", "kickstart"],
-  ["01", "About us", "kickstart"],
-  ["02", "Prices", "kickstart"],
-  ["03", "AI rules", "kickstart"],
-  ["04", "Top FAQs", "kickstart"],
-  ["05", "Tone of voice", "brain-assistants"],
-  ["06", "Policies and guarantees", "brain-assistants"],
-  ["07", "How we do things", "brain-assistants"],
-  ["08", "Tools and access register", "automation"],
-  ["09", "Automation and agent register", "automation"],
-  ["10", "POPIA basics", "automation"],
-  ["11", "Decisions log", "brain-assistants"],
+  ["00", "Start here", "business-foundation"],
+  ["01", "About us", "business-foundation"],
+  ["02", "Prices", "business-foundation"],
+  ["03", "AI rules", "business-foundation"],
+  ["04", "Top FAQs", "business-foundation"],
+  ["05", "Tone of voice", "business-assistants"],
+  ["06", "Policies and guarantees", "business-assistants"],
+  ["07", "How we do things", "business-assistants"],
+  ["08", "Tools and access register", "business-automation"],
+  ["09", "Automation and agent register", "business-automation"],
+  ["10", "POPIA basics", "business-automation"],
+  ["11", "Decisions log", "business-assistants"],
 ];
