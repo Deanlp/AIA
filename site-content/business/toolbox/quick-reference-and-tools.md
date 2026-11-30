@@ -74,14 +74,14 @@ You (the head of the business) are the Information Officer. You're responsible f
 ## Tool selection guide
 
 > [!warning] Last checked: November 2026
-> Features, plan names and prices change often. Check the vendor's website before you pay. US-dollar prices are converted at roughly R18–R19 to the dollar; your bank adds fees.
+> Features, plan names and prices change often. Check the vendor's website before you pay. US-dollar prices are converted at roughly R16.50 to the dollar (late November 2026); your bank adds fees.
 
 ### Main AI assistants
 
 | Tool | Best for | Works well with | Paid plan (approx.) |
 |---|---|---|---|
-| **Claude** | Writing, long documents, careful instructions | Google Drive, Gmail and other connectors on paid plans | ~US$20/month ≈ R350–R400 |
-| **ChatGPT** | All-rounder; images; wide feature set | Google Drive, OneDrive and other connectors on paid plans | ~US$20/month ≈ R350–R400 |
+| **Claude** | Writing, long documents, careful instructions | Google Drive, Gmail and other connectors on paid plans | ~US$20/month ≈ R330 |
+| **ChatGPT** | All-rounder; images; wide feature set | Google Drive, OneDrive and other connectors on paid plans | ~US$20/month ≈ R330 |
 | **Gemini** | Google Workspace users | Gmail, Docs, Drive, Calendar | Included in some Workspace plans, or ~US$20/month |
 | **Microsoft Copilot** | Microsoft 365 users | Word, Outlook, Excel, Teams | Add-on or bundle with Microsoft 365 business plans |
 | **Meta AI** | Quick help inside WhatsApp, Facebook, Instagram | Meta apps | Free — but think twice before pasting business information |

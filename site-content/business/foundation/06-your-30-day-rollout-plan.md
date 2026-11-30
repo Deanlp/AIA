@@ -60,7 +60,7 @@ Free plans are fine to start. Consider paying when:
 - you want features like **projects** (saved instructions and documents), connectors to your Drive or email, or longer documents,
 - you're using it daily for work.
 
-**Rough cost (last checked November 2026; check the current price):** most main AI tools charge about **US$20 a month** for a personal paid plan — roughly **R350–R400 a month** at recent exchange rates, billed in dollars by card. Team plans cost more per person.
+**Rough cost (last checked November 2026; check the current price):** most main AI tools charge about **US$20 a month** for a personal paid plan — roughly **R330 a month** at late-November 2026 exchange rates, billed in dollars by card. Team plans cost more per person.
 
 **The test:** if your diary shows AI saves you **2 hours a month** and your time is worth R200 an hour, that's R400 a month. That's break-even. Most owners who use it daily save far more.
 

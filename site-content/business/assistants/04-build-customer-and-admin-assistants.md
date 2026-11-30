@@ -45,7 +45,7 @@ Decide now whether a paid plan is worth it for **your** assistants.
 | You hit usage limits most days | You use AI a few times a week |
 | Assistants need long documents or many files | Your Brain is short (it should be!) |
 
-**Rough cost (last checked November 2026):** about US$20 a month for a personal paid plan — roughly **R350–R400 a month**, billed in dollars. Your diary tells you whether the hours saved are worth more than that.
+**Rough cost (last checked November 2026):** about US$20 a month for a personal paid plan — roughly **R330 a month** at late-November 2026 exchange rates, billed in dollars. Your diary tells you whether the hours saved are worth more than that.
 
 > [!tip] Don't pay for two tools
 > Keep one paid main tool and one free backup. Your Brain lets you switch the paid one any time.

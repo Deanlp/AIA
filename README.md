@@ -16,7 +16,7 @@ Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 | `public/index.html` | Home — business side |
 | `public/personal.html` | Home — individuals side ("AI for yourself") |
 | `public/everyday.html` | AI for Everyday Life course page + enrolment form |
-| `public/safe-ai.html` | Free "Staying safe with AI" guide (individuals) |
+| `public/safe-ai.html` | Landing page for the free "Stay safe and spot fakes" lesson (Personal Track Lesson 4) |
 | `tools/site-chrome.py` | Rewrites the shared header (with the toggle) and footer on every page |
 | `public/masterclass.html` | Free masterclass + registration form |
 | `public/kickstart.html` | AI Kickstart (R790) + "notify me" form |

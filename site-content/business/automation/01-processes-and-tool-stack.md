@@ -107,7 +107,7 @@ Tools connect through **connectors** (also called integrations or apps) that you
 | Item | Typical cost (check current prices) |
 |---|---|
 | Automation built into tools you already pay for | **R0 extra** |
-| Zapier or Make paid plan (needed for multi-step automations — Zapier's free plan allows two-step automations only) | about **$10–30 a month ≈ R180–R550** |
+| Zapier or Make paid plan (needed for multi-step automations — Zapier's free plan allows two-step automations only) | about **US$10–30 a month ≈ R165–R500** |
 | The AI step: the platform's built-in AI credits **or** your own OpenAI/Anthropic API key (separate account, billed in USD by card) | Usage-based; usually small for a small business. Try the platform's credits first. |
 
 > [!tip] The kill rule

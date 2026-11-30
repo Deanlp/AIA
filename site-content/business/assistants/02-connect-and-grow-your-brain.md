@@ -53,7 +53,7 @@ Every time you change how the business works, write it down.
 
 | Date | Decision | Reason |
 |---|---|---|
-| Mar 2027 | Stopped weekend call-outs after 12:00 except emergencies | Too many no-shows; family time |
+| Oct 2026 | Stopped weekend call-outs after 12:00 except emergencies | Too many no-shows; family time |
 | Nov 2026 | Call-out price up to R450 | Fuel and toll costs |
 
 AI (and new staff) can then explain *why* — and in a year you won't remember.

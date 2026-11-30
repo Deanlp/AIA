@@ -104,7 +104,7 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
   const programme = `<fieldset class="programme">
     <legend>Where would you like to start?</legend>
     <label class="prog"><input type="radio" name="track" value="business" required${pre === "business" ? " checked" : ""}>
-      <span><b>AI for your business</b><br><span class="hint">For owners of small businesses: the free Start here course, the AI Kickstart and the sprints.</span></span></label>
+      <span><b>AI for your business</b><br><span class="hint">For owners of small businesses: Stage 1 (the AI Kickstart), Stage 2 and the optional automation course.</span></span></label>
     <label class="prog"><input type="radio" name="track" value="individual" required${pre === "individual" ? " checked" : ""}>
       <span><b>AI for Everyday Life</b><br><span class="hint">For individuals: use AI safely in your personal life, build a second brain and your own website.</span></span></label>
     <p class="hint">One account covers both. After you log in, switch between the business courses and the personal course with the toggle at the top.</p>
@@ -147,7 +147,7 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
         pre === "individual"
           ? "Free with your account: Lessons 1 and 4 of the <b>Personal Track</b>, including <b>Stay safe and spot fakes</b>, with your progress saved. Enrolled already? You'll enter your access code once, on the course page."
           : pre === "business"
-          ? "Your account saves your progress through every business course. The free <em>Start here</em> course is open straight away."
+          ? "Your account saves your progress through every business course. Lessons 1 and 2 of Stage 1 are free to read straight away."
           : "One free account covers both programmes and saves your progress in every course.",
         form
       ),
