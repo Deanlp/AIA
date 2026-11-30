@@ -28,7 +28,6 @@ SECTIONS = {
             ("kickstart.html", "AI Kickstart"),
             ("sprints.html", "Sprints"),
             ("coaching.html", "Coaching"),
-            ("about.html", "About"),
         ],
         "blurb": "Practical, safe AI for South African solopreneurs and small businesses.",
         "fine": "Education, not legal, tax or financial advice. Prices in South African rand.",
@@ -40,7 +39,6 @@ SECTIONS = {
             ("everyday.html", "The course"),
             ("safe-ai.html", "Free safety guide"),
             ("everyday.html#faq", "FAQ"),
-            ("about.html", "About"),
         ],
         "blurb": "Plain-language AI for South Africans in everyday life: safe, honest and on your own terms.",
         "fine": "General education, not legal, financial, medical or tax advice. Prices in South African rand.",
@@ -66,11 +64,12 @@ def toggle(section):
     for key in ("business", "individual"):
         s = SECTIONS[key]
         cur = ' aria-current="true"' if key == section else ""
-        links.append(f'<a href="{s["home"]}"{cur}>{s["toggle"]}</a>')
+        mark = "✓ " if key == section else ""
+        links.append(f'<a href="{s["home"]}"{cur}>{mark}{s["toggle"]}</a>')
     return (
         '<div class="audience-bar"><div class="wrap">'
         '<nav class="audience" aria-label="Choose: AI for your business or for yourself">'
-        '<span class="audience-label">AI training</span>'
+        '<span class="audience-label">I want AI training…</span>'
         + "".join(links)
         + "</nav></div></div>"
     )
@@ -82,6 +81,8 @@ def nav_items(section, page):
     for href, label in items:
         cur = ' aria-current="page"' if href == page else ""
         out.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
+    if section:
+        out.append(f'<li><a href="about.html"{" aria-current=\"page\"" if page == "about.html" else ""}>About</a></li>')
     out.append('<li><a class="nav-learn" href="/learn">My learning</a></li>')
     return "\n".join("        " + o for o in out)
 
@@ -116,7 +117,7 @@ def header(section, page):
 def footer(section):
     s = SECTIONS[section or "business"]
     biz, ind = SECTIONS["business"], SECTIONS["individual"]
-    col1 = "\n".join(f'      <li><a href="{h}">{l}</a></li>' for h, l in s["nav"][:4])
+    col1 = "\n".join(f'      <li><a href="{h}">{l}</a></li>' for h, l in s["nav"])
     if not section:
         col1 = '      <li><a href="index.html">AI for your business</a></li>\n      <li><a href="personal.html">AI for yourself</a></li>'
     other = ind if s is biz else biz
