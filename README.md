@@ -67,7 +67,7 @@ Learners create a free account, then work through the courses online. Progress (
 - **Before you push:** run `python3 tools/build-content.py` — it checks front matter, updates reading times and regenerates the git-ignored `plain-text/` export.
 - **Old links still work:** the earlier course URLs (`/learn/kickstart/...`, `/learn/everyday/...`, `/learn/safety-guide/...` and so on) redirect to the new lessons.
 - `content/` holds the **original** lessons the new tracks were built from. The site no longer reads it; it is kept for reference only (see `content/README.md`).
-- **Pages:** `/learn` dashboard · `/learn/<course>` outline · `/learn/<course>/<lesson>` · `/learn/<course>/record` completion record · `/account` (log out, change password, download data, delete account).
+- **Pages:** `/learn` dashboard · `/learn/<course>` outline (public: signed-out visitors see the outline, price and an enrol link; hidden courses stay private) · `/learn/<course>/<lesson>` · `/learn/<course>/record` completion record · `/account` (log out, change password, download data, delete account).
 - **Source research and plans:** `research/` (copied from the vault, `Personal/SMME AI Academy/`).
 
 ### Access codes (switch on before launch)

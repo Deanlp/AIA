@@ -70,6 +70,7 @@ const CATALOGUE = [
   // ---------- Personal Track (individuals) ----------
   {
     slug: "personal",
+    price: "R990 once-off", enrol: "/everyday.html#enrol",
     track: "individual",
     title: "Personal Track: AI for Everyday Life",
     short: "Personal Track",
@@ -84,6 +85,7 @@ const CATALOGUE = [
   },
   {
     slug: "personal-toolbox",
+    price: "Included with the Personal Track", enrol: "/everyday.html#enrol",
     track: "individual",
     title: "Personal Toolbox",
     short: "Toolbox",
@@ -98,6 +100,7 @@ const CATALOGUE = [
   // ---------- Business Track (SMMEs) ----------
   {
     slug: "business-foundation",
+    price: "R1,590 once-off", enrol: "/kickstart.html#enrol",
     track: "business",
     title: "Stage 1: The Business Foundation",
     short: "Foundation",
@@ -112,6 +115,7 @@ const CATALOGUE = [
   },
   {
     slug: "business-assistants",
+    price: "R1,990 once-off", enrol: "/sprints.html#notify",
     track: "business",
     title: "Stage 2: Practical AI Assistants",
     short: "Assistants",
@@ -128,6 +132,7 @@ const CATALOGUE = [
   },
   {
     slug: "business-automation",
+    price: "Price to be announced", enrol: "/sprints.html#notify",
     track: "business",
     title: "Level 2: Workflows & Automation (optional)",
     short: "Automation",
@@ -145,6 +150,7 @@ const CATALOGUE = [
   },
   {
     slug: "business-toolbox",
+    price: "Included with any paid business course", enrol: "/index.html#pricing",
     track: "business",
     title: "Business Toolbox",
     short: "Toolbox",
@@ -161,6 +167,7 @@ const CATALOGUE = [
   // learner has unlocked it with an access code. Reachable at /learn/advanced-agents.
   {
     slug: "advanced-agents",
+    price: "Price to be announced", enrol: "/sprints.html#notify",
     track: "business",
     title: "Advanced workshop: AI Agents",
     short: "AI Agents",

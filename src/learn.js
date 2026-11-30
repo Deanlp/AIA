@@ -218,10 +218,10 @@ export async function saveBrainForm(request, env, auth) {
 
 
 export async function coursePage(request, env, auth, course, { error = "", notice = "" } = {}) {
-  const u = auth.user;
-  const progress = await getProgress(env, u.id);
-  const track = trackOf(auth.user);
-  const open = canAccess(course, progress, env);
+  // auth is null for signed-out visitors: they see the public outline.
+  const u = auth ? auth.user : null;
+  const progress = u ? await getProgress(env, u.id) : { courses: {} };
+  const open = u ? canAccess(course, progress, env) : false;
   const s = stats(course, progress);
   const ls = progress.courses[course.slug]?.lessons || {};
   const prereq = course.prereq ? findCourse(course.prereq) : null;
@@ -233,7 +233,7 @@ export async function coursePage(request, env, auth, course, { error = "", notic
   <ol class="lesson-list" start="${m.lessons[0].index + 1}">${m.lessons
         .map((l) => {
           const st = ls[l.slug] || {};
-          const mark = st.done ? `<span class="tick" aria-label="Done">✔</span>` : `<span class="tick todo" aria-hidden="true"></span>`;
+          const mark = !u ? "" : st.done ? `<span class="tick" aria-label="Done">✔</span>` : `<span class="tick todo" aria-hidden="true"></span>`;
           const meta = [l.minutes ? minutes(l.minutes) : "", l.quizQuestions ? "quiz" : "", l.tasks ? `${l.tasks} checks` : ""]
             .filter(Boolean)
             .join(" · ");
@@ -246,8 +246,19 @@ export async function coursePage(request, env, auth, course, { error = "", notic
     )
     .join("");
 
+  const signup = `/account/signup?track=${course.track}&next=${encodeURIComponent(`/learn/${course.slug}`)}`;
+  const freeLessons = course.lessons.filter((l) => l.free);
+  const enrolBox = `<div class="card unlock">
+  <h2 class="h3">${course.reference ? "What's in it" : "Course outline"}</h2>
+  <p><b>${esc(course.price || "")}</b>${course.reference ? "" : ". Self-paced online — work through it at your own pace, on any device."}${freeLessons.length ? ` ${freeLessons.length === 1 ? "The lesson" : "The lessons"} marked <i>Free preview</i> ${freeLessons.length === 1 ? "is" : "are"} free to read now, no sign-up needed.` : ""}</p>
+  <div class="btn-row">${course.enrol ? `<a class="btn btn-primary" href="${course.enrol}">${course.reference ? "See the courses" : "How to enrol"}</a>` : ""}<a class="btn btn-ghost" href="${signup}">Create a free account</a></div>
+  <p class="small muted">Already have an account? <a href="/account/login?next=${encodeURIComponent(`/learn/${course.slug}`)}">Log in</a>.</p>
+</div>`;
+
   const unlock = open
     ? ""
+    : !u
+    ? enrolBox
     : `<div class="card unlock">
   <h2 class="h3">Unlock this course</h2>
   <p>This is a paid course. When you enrol, you get an access code by email. Enter it here once and the course stays open in your account.</p>
@@ -267,7 +278,7 @@ export async function coursePage(request, env, auth, course, { error = "", notic
     : "";
 
   const body = `<section class="section course-head"><div class="wrap">
-<p class="crumbs"><a href="/learn?view=${course.track}">My learning</a> › ${esc(course.title)}</p>
+<p class="crumbs">${u ? `<a href="/learn?view=${course.track}">My learning</a>` : `<a href="${TRACKS[course.track].landing}">${esc(TRACKS[course.track].name)}</a>`} › ${esc(course.title)}</p>
 ${notice ? `<div class="notice" role="status">${esc(notice)}</div>` : ""}
 <h1>${esc(course.title)}</h1>
 <p class="lead">${esc(course.tagline)}</p>

@@ -200,6 +200,11 @@ async function route(request, env) {
       const res = await lessonPage(request, env, null, pc, pl);
       if (res) return res;
     }
+    // Course outlines are public (except hidden courses), so visitors can see
+    // what's inside before they sign up.
+    if (pc && !lSlug && !pc.hidden && method === "GET") {
+      return coursePage(request, env, null, pc);
+    }
     const next = url.pathname + (url.search || "");
     return redirect(`/account/login?next=${encodeURIComponent(next)}`);
   }
