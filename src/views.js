@@ -66,7 +66,7 @@ export function layout({ title, body, user = null, active = "learn", description
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} | ${BRAND}</title>
+<title>${esc(title.length > 46 ? title : `${title} | ${BRAND}`)}</title>
 <meta name="description" content="${esc(description || (personal ? "AI for Everyday Life: plain-language, self-paced AI lessons for South Africans. Read, practise and track your progress." : "Life AI Academy learning area: self-paced AI lessons for South African small businesses. Read, practise and track your progress."))}">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">

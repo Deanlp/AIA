@@ -60,11 +60,10 @@ export async function currentUser(request, env) {
 // ---------- Pages ----------
 
 function authShell(title, intro, form) {
-  return `<section class="section auth"><div class="wrap narrow">
-<span class="eyebrow">My learning</span>
-<h1>${title}</h1>
-<p class="lead">${intro}</p>
-${form}
+  return `<section class="section auth folder"><div class="wrap auth-grid">
+<div><h1>${title}</h1>
+<p class="lead">${intro}</p></div>
+<div class="auth-card">${form.replace('<form class="form"', '<form class="form tabbed" data-tab="My learning"')}</div>
 </div></section>`;
 }
 

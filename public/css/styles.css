@@ -86,14 +86,14 @@ b, strong { font-weight: 700; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 
 /* ---------- Page transitions (cross-document, no script) ---------- */
-@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 .site-header { view-transition-name: site-header; }
 .audience-bar { view-transition-name: audience-bar; }
 main { view-transition-name: page; }
-::view-transition-old(page) { animation: page-out .18s ease-in both; }
-::view-transition-new(page) { animation: page-in .32s var(--ease) both; }
-@keyframes page-out { to { opacity: 0; } }
-@keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
+::view-transition-old(page) { animation: page-out .22s ease-in both; }
+::view-transition-new(page) { animation: page-in .45s var(--ease) both; }
+@keyframes page-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(24px); } }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
@@ -394,6 +394,33 @@ ul + h2, ol + h2, p + h2, .table-wrap + h2 { margin-top: 1.4em; }
 .section.fill { min-height: calc(100vh - 64px); display: flex; align-items: center; }
 .section.fill > .wrap { width: 100%; }
 
+/* Cards whose first child is a tag become filed sheets: the tag is the index tab */
+.card:has(> .tag:first-child) { position: relative; margin-top: 30px; border-top-left-radius: 0; }
+.card > .tag:first-child {
+  position: absolute; left: -1px; top: -31px; height: 32px; margin: 0; padding: 0 14px; max-width: calc(100% + 2px);
+  display: flex; align-items: center; background: inherit; border: 1px solid var(--line); border-bottom: 0;
+  border-radius: var(--tab-radius) var(--tab-radius) 0 0; font-size: .85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.folder .card { background: var(--surface); border-color: transparent; color: var(--text); box-shadow: 0 18px 40px -28px rgba(74, 59, 18, .6); }
+.folder .card > .tag:first-child { border-color: transparent; }
+.folder .card .price small, .folder .card p { color: var(--muted); }
+.folder.section-tight { padding-bottom: 72px; }
+.card-meta { font-family: var(--display); font-weight: 700; font-size: .9rem; color: var(--amber-ink); margin: 0 0 6px; }
+
+/* Any panel with a tab label (login card, forms) */
+.tabbed { position: relative; margin-top: 32px; border-top-left-radius: 0; }
+.tabbed::before {
+  content: attr(data-tab); position: absolute; left: -1px; top: -31px; height: 32px; padding: 0 16px; display: flex; align-items: center;
+  background: inherit; border: inherit; border-bottom: 0; border-radius: var(--tab-radius) var(--tab-radius) 0 0;
+  font-family: var(--display); font-weight: 800; font-size: .88rem; color: var(--amber-ink);
+}
+.auth-grid { display: grid; gap: 24px; }
+@media (min-width: 900px) { .auth-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 64px; align-items: start; } }
+.auth .form { max-width: none; }
+
+/* Small inline links still get a 24 px target */
+.form .small a, .fineprint a, .small a, .hint a { display: inline-block; padding-block: 3px; }
+
 /* ---------- Rules on a dark field ---------- */
 .rules { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--navy-line); }
 .rules li { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; padding: 28px 0; border-bottom: 1px solid var(--navy-line); }
@@ -426,6 +453,11 @@ ul + h2, ol + h2, p + h2, .table-wrap + h2 { margin-top: 1.4em; }
 .band-amber .btn-primary:focus-visible { background: var(--navy); color: #fff; }
 .band-amber .btn-ghost { border-color: var(--navy-deep); color: var(--navy-deep); }
 .band-amber a:not(.btn) { color: var(--navy-deep); }
+.band-amber .muted, .band-amber .fineprint { color: var(--navy-deep); }
+.band-grid { display: grid; gap: 32px; align-items: center; }
+.band-art { margin: 0; max-width: 420px; }
+.band-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+@media (min-width: 900px) { .band-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 64px; } .band-art { justify-self: end; } }
 
 /* ---------- Table ---------- */
 .table-wrap { overflow-x: auto; }
