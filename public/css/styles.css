@@ -171,7 +171,7 @@ main { view-transition-name: page; }
 
 /* ---------- Sections ---------- */
 .section { padding: 64px 0; }
-@media (min-width: 900px) { .section { padding: 112px 0; } }
+@media (min-width: 900px) { .section { padding: 96px 0; } }
 .section.alt { background: var(--surface); }
 .section.dark { background: var(--navy); color: var(--on-dark); }
 .section.dark h2, .section.dark h3 { color: #fff; }
@@ -419,7 +419,7 @@ ul + h2, ol + h2, p + h2, .table-wrap + h2 { margin-top: 1.4em; }
 .auth .form { max-width: none; }
 
 /* Small inline links still get a 24 px target */
-.form .small a, .fineprint a, .small a, .hint a { display: inline-block; padding-block: 3px; }
+.form .small a, .fineprint a, .small a, .hint a, .card p a, .card > a, .notice a { display: inline-block; padding-block: 3px; }
 
 /* ---------- Rules on a dark field ---------- */
 .rules { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--navy-line); }
