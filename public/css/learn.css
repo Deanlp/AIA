@@ -7,8 +7,8 @@
 .crumbs a { color: var(--muted); }
 
 /* Notices */
-.notice-error { border-left-color: var(--warn); background: #fdeee9; }
-.notice-info { border-left-color: var(--navy); background: var(--tint); }
+.notice-error { border-color: #f1c4b6; background: #fdeee9; }
+.notice-info { border-color: var(--line); background: var(--tint); }
 
 /* Buttons */
 .btn-link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 14px 6px; font-weight: 600; }
@@ -39,7 +39,7 @@ dl.details dd { margin: 0; overflow-wrap: anywhere; }
 .bar span { display: block; height: 100%; background: var(--ok); border-radius: 99px; min-width: 0; }
 .pill { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--tint); color: var(--navy); }
 .pill-done { background: #e3f4ea; color: var(--ok); }
-.pill-progress { background: #fdf0dc; color: var(--amber-dark); }
+.pill-progress { background: #fdf0dc; color: var(--amber-ink); }
 .pill-locked { background: #f1f1f1; color: #666; }
 
 /* Dashboard */
@@ -75,7 +75,7 @@ dl.details dd { margin: 0; overflow-wrap: anywhere; }
 .lesson-list li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .lesson-title { font-weight: 700; }
 .lesson-title a { text-decoration: none; }
-.lesson-list .meta { white-space: nowrap; color: var(--amber-dark); font-weight: 600; }
+.lesson-list .meta { white-space: nowrap; color: var(--amber-ink); font-weight: 600; }
 .tick { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: #fff; font-size: .85rem; font-weight: 800; }
 .tick.todo { background: #fff; border: 2px solid #c9ceda; }
 .unlock { margin-bottom: 28px; border-color: var(--amber); }
@@ -88,7 +88,7 @@ dl.details dd { margin: 0; overflow-wrap: anywhere; }
 .toc-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
 .toc-box summary { cursor: pointer; font-weight: 800; }
 .toc-box summary a { text-decoration: none; }
-.toc-mod { margin: 14px 0 4px; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--amber-dark); }
+.toc-mod { margin: 14px 0 4px; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--amber-ink); }
 .toc { margin: 0; padding-left: 22px; }
 .toc li { margin: 4px 0; }
 .toc a { text-decoration: none; color: var(--text); }
@@ -109,19 +109,19 @@ dl.details dd { margin: 0; overflow-wrap: anywhere; }
 .lesson-body blockquote { margin: 0 0 1em; padding: 10px 16px; border-left: 4px solid var(--line); color: var(--muted); }
 .lesson-body hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 .prompt { position: relative; margin: 0 0 1em; }
-.prompt-head { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--amber-dark); margin-bottom: 6px; }
+.prompt-head { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--amber-ink); margin-bottom: 6px; }
 .prompt pre { margin: 0; border-top: 4px solid var(--amber); }
 .copy-btn { float: right; margin: 0 0 6px 8px; background: var(--amber); color: var(--navy); border: 0; border-radius: 8px; padding: 6px 12px; font-weight: 700; font-family: inherit; cursor: pointer; }
 .copy-btn:hover { background: #f5b65c; }
 
 /* Callouts */
-.callout { border-radius: 12px; padding: 14px 18px; margin: 0 0 1em; border-left: 5px solid var(--navy); background: var(--tint); }
+.callout { border-radius: 12px; padding: 14px 18px; margin: 0 0 1em; border: 1px solid var(--line); background: var(--tint); }
 .callout > :last-child { margin-bottom: 0; }
 .callout-title { font-weight: 800; color: var(--navy); margin-bottom: 6px; }
-.callout-tip, .callout-success { border-left-color: var(--ok); background: #e9f6ef; }
-.callout-warning, .callout-caution { border-left-color: var(--amber-dark); background: #fff4e3; }
-.callout-danger { border-left-color: var(--warn); background: #fdeee9; }
-.callout-example { border-left-color: #7a5cc2; background: #f3effb; }
+.callout-tip, .callout-success { border-color: #bfe3cd; background: #e9f6ef; }
+.callout-warning, .callout-caution { border-color: #f0d9ae; background: #fff4e3; }
+.callout-danger { border-color: #f1c4b6; background: #fdeee9; }
+.callout-example { border-color: #d9cdf0; background: #f3effb; }
 
 /* Checklists */
 ul.tasks { list-style: none; padding-left: 0 !important; }

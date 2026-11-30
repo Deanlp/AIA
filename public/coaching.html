@@ -23,7 +23,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="audience-bar"><div class="wrap"><nav class="audience" aria-label="Choose: AI for your business or for yourself"><span class="audience-label">I want AI training…</span><a href="index.html" aria-current="true">✓ For my business</a><a href="personal.html">For myself</a></nav></div></div>
+<div class="audience-bar"><div class="wrap"><nav class="audience" aria-label="Choose: AI for your business or for yourself"><span class="audience-label">I want AI training…</span><a href="index.html" aria-current="true">For my business</a><a href="personal.html">For myself</a></nav></div></div>
 
 <header class="site-header">
   <div class="wrap">
@@ -59,7 +59,6 @@
   <section class="hero hero-white">
     <div class="wrap hero-grid">
       <div class="hero-text">
-      <span class="eyebrow">Personal help, when you want it</span>
       <h1>Coaching and services</h1>
       <p class="lead">Our courses teach and show. When you want someone to look at <em>your</em> Brain, <em>your</em> workflow or <em>your</em> setup, choose the help that fits.</p>
       </div>
@@ -69,7 +68,8 @@
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" aria-labelledby="cards-h">
+    <h2 class="sr-only" id="cards-h">Ways we can help</h2>
     <div class="wrap grid three">
       <div class="card">
         <span class="tag">Group · monthly</span>
@@ -102,7 +102,7 @@
         <p>Automations break when logins expire or apps change. We keep yours running and your Brain up to date.</p>
       </div>
     </div>
-    <div class="wrap"><p class="muted" style="margin-top:16px">Prices on request. Coaching covers your use of AI tools, your Business Brain and your workflows — not legal, tax or financial advice.</p></div>
+    <div class="wrap"><p class="muted fineprint">Prices on request. Coaching covers your use of AI tools, your Business Brain and your workflows — not legal, tax or financial advice.</p></div>
   </section>
 
   <section class="section">
@@ -117,7 +117,7 @@
         </ul>
       </div>
       <form class="form" action="/api/register" method="post" id="enquire">
-        <h2 class="mt0" style="font-size:1.4rem">Ask about coaching</h2>
+        <h2 class="mt0 h-form">Ask about coaching</h2>
         <input type="hidden" name="interest" value="coaching">
 
         <label for="c_first_name">First name</label>

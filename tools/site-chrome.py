@@ -64,7 +64,7 @@ def toggle(section):
     for key in ("business", "individual"):
         s = SECTIONS[key]
         cur = ' aria-current="true"' if key == section else ""
-        mark = "✓ " if key == section else ""
+        mark = ""
         links.append(f'<a href="{s["home"]}"{cur}>{mark}{s["toggle"]}</a>')
     return (
         '<div class="audience-bar"><div class="wrap">'
