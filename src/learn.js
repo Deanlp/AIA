@@ -344,16 +344,17 @@ export async function lessonPage(request, env, auth, course, lesson) {
 
   const quizNote = st.quiz ? `<p class="small muted">Best quiz score so far: ${st.quiz.score} out of ${st.quiz.total}.</p>` : "";
 
-  const signup = `/account/signup?track=${course.track}&next=${encodeURIComponent("/learn/safety-guide/staying-safe-with-ai")}`;
+  const biz = course.track === "business";
+  const signup = `/account/signup?track=${course.track}&next=${encodeURIComponent(biz ? "/learn/start-here" : "/learn/safety-guide/staying-safe-with-ai")}`;
   const login = `/account/login?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
   const previewTop = preview
-    ? `<div class="notice" role="status"><b>Free preview.</b> You're reading ${esc(lesson.label || "this lesson")} without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> to save your progress and get the free guide <em>Staying safe with AI</em>.</div>`
+    ? `<div class="notice" role="status"><b>Free preview.</b> You're reading ${esc(lesson.label || "this lesson")} without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> to save your progress${biz ? "" : " and get the free guide <em>Staying safe with AI</em>"}. You don't need one to keep reading.</div>`
     : "";
   const doneBox = preview
     ? `<div class="complete-box"><h2 class="h3 mt0">Enjoyed ${esc(lesson.label || "this lesson")}?</h2>
-  <p>Create a free account to save your progress and get our free guide, <b>Staying safe with AI</b> — five habits that protect you and your family. It takes a minute.</p>
+  <p>${biz ? "Create a free account to save your progress and carry on with the rest of the free <b>Start here</b> course. It takes a minute." : "Create a free account to save your progress and get our free guide, <b>Staying safe with AI</b> — five habits that protect you and your family. It takes a minute."}</p>
   <div class="btn-row"><a class="btn btn-primary" href="${signup}">Create my free account</a><a class="btn btn-ghost" href="${login}">I already have an account</a></div>
-  <p class="small muted">The rest of the course is R990. <a href="/everyday.html">See what's in it</a>.</p></div>`
+  <p class="small muted">${biz ? `Ready for more? <a href="/index.html#pricing">See courses and pricing</a>.` : `The rest of the course is R990. <a href="/everyday.html">See what's in it</a>.`}</p></div>`
     : course.reference
     ? `<div class="complete-box"><p class="muted small">This is a reference page. Come back whenever you need it.</p>${
         next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next: ${esc(next.title)}</a>` : `<a class="btn btn-ghost" href="/learn?view=${course.track}">Back to My learning</a>`

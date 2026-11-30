@@ -1,4 +1,6 @@
 ---
+label: Lesson 1
+free: yes
 title: Why AI gives you generic answers
 minutes: 10
 summary: AI doesn't know your business, so it guesses. See the problem — and the simple fix this whole academy is built on.
