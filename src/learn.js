@@ -2,14 +2,16 @@
 // completion record.
 
 import { esc, renderMarkdown } from "./markdown.js";
-import { courses, findCourse, findLesson, BRAIN_PAGES, SECOND_BRAIN_PAGES, TRACKS, trackOf, coursesFor } from "./content.js";
+import { courses, findCourse, findLesson, BRAIN_PAGES, SECOND_BRAIN_PAGES, TRACKS, trackOf, coursesFor, COURSE_ALIASES } from "./content.js";
 import { layout, html, json, redirect, progressBar, messagePage, readForm, BRAND } from "./views.js";
 import { getProgress, putProgress, tooMany, hit } from "./store.js";
 
 // ---------- Access ----------
 
 // ACCESS_CODES (a Worker secret) looks like:
-//   KICK-NOV26=kickstart; SPRINT-JAN27=brain-assistants,automation; ALL-PILOT=all
+//   FOUND-JAN27=business-foundation; SPRINT-FEB27=business-assistants,business-automation; ALL-PILOT=all
+// Old course names (kickstart, brain-assistants, automation, agents, everyday)
+// still work: they are mapped to the new courses via COURSE_ALIASES.
 // When it is not set, every course is open (pre-launch preview).
 export function parseCodes(env) {
   const raw = (env.ACCESS_CODES || "").trim();
@@ -18,7 +20,10 @@ export function parseCodes(env) {
   for (const part of raw.split(/[;\n]+/)) {
     const [code, list] = part.split("=");
     if (!code || !list) continue;
-    map.set(code.trim().toUpperCase(), list.split(",").map((s) => s.trim()).filter(Boolean));
+    map.set(
+      code.trim().toUpperCase(),
+      list.split(",").map((s) => s.trim()).filter(Boolean).map((s) => COURSE_ALIASES[s] || s)
+    );
   }
   return map;
 }
@@ -59,9 +64,9 @@ export function viewOf(request, user) {
 function stats(course, progress) {
   const st = progress.courses[course.slug] || {};
   const ls = st.lessons || {};
-  const done = course.lessons.filter((l) => ls[l.slug]?.done).length;
-  const total = course.lessons.length;
-  const next = course.lessons.find((l) => !ls[l.slug]?.done) || null;
+  const done = course.core.filter((l) => ls[l.slug]?.done).length;
+  const total = course.core.length;
+  const next = course.core.find((l) => !ls[l.slug]?.done) || null;
   return { done, total, pct: total ? (done / total) * 100 : 0, next, complete: total > 0 && done === total };
 }
 
@@ -92,7 +97,8 @@ export async function dashboard(request, env, auth) {
   const track = viewOf(request, u);
   const progress = await getProgress(env, u.id);
   const url = new URL(request.url);
-  const all = coursesFor(track);
+  // Hidden courses (the advanced agents workshop) only show once unlocked.
+  const all = coursesFor(track).filter((c) => !c.hidden || progress.courses[c.slug]?.unlocked);
   const tr = trackerFor(track);
   const marks = progress[tr.key] || {};
 
@@ -108,7 +114,7 @@ export async function dashboard(request, env, auth) {
   }
 
   const totalDone = all.filter((c) => !c.reference).reduce((n, c) => n + stats(c, progress).done, 0);
-  const totalLessons = all.filter((c) => !c.reference).reduce((n, c) => n + c.lessons.length, 0);
+  const totalLessons = all.filter((c) => !c.reference).reduce((n, c) => n + c.core.length, 0);
   const brainDone = tr.pages.filter(([n]) => marks[n]).length;
 
   const cards = all
@@ -136,7 +142,7 @@ export async function dashboard(request, env, auth) {
         btn = `<a class="btn btn-primary" href="/learn/${c.slug}/${c.lessons[0].slug}">Start</a>`;
       }
       return `<div class="card course-card${open ? "" : " locked"}">
-  <div class="course-card-top">${status}<span class="muted small">${c.lessons.length} ${c.track === "individual" && !c.reference ? "modules" : c.reference ? "pages" : "lessons"}</span></div>
+  <div class="course-card-top">${status}<span class="muted small">${c.reference ? `${c.lessons.length} pages` : `${c.core.length} lessons${c.optional ? " · optional" : ""}`}</span></div>
   <h3><a href="/learn/${c.slug}">${esc(c.title)}</a></h3>
   <p>${esc(c.tagline)}</p>
   ${c.reference ? "" : `${progressBar(s.pct, `${c.title} progress`)}<p class="small muted">${s.done} of ${s.total} lessons done</p>`}
@@ -160,8 +166,8 @@ export async function dashboard(request, env, auth) {
 
   const welcome = url.searchParams.get("welcome")
     ? track === "individual"
-      ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Your free guide, <a href="/learn/safety-guide/staying-safe-with-ai">Staying safe with AI</a>, is below, and Lesson 1 of <b>AI for Everyday Life</b> is free to try. ${isPreview(env) ? "" : "Enrolled already? Open the course and enter the access code from your enrolment email."}</div>`
-      : `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Start with the free <a href="/learn/start-here">Start here</a> course — it takes about an hour.</div>`
+      ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Two lessons of the <b>Personal Track</b> are free: <a href="/learn/personal/how-ai-works">How AI works</a> and <a href="/learn/personal/stay-safe-and-spot-fakes">Stay safe and spot fakes</a>. ${isPreview(env) ? "" : "Enrolled already? Open the course and enter the access code from your enrolment email."}</div>`
+      : `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. The first two lessons of <a href="/learn/business-foundation">Stage 1: The Business Foundation</a> are free — start with <a href="/learn/business-foundation/setup-safety-and-popia">Set up safely</a>.</div>`
     : "";
   const preview = isPreview(env)
     ? `<div class="notice notice-info"><b>Pre-launch preview:</b> every course is open while the academy is being tested.</div>`
@@ -251,7 +257,7 @@ export async function coursePage(request, env, auth, course, { error = "", notic
     <input id="code" name="code" type="text" autocomplete="off" required maxlength="40" placeholder="e.g. KICK-NOV26">
     <button class="btn btn-primary" type="submit">Unlock</button>
   </form>
-  <p class="small muted">No code yet? See the <a href="${course.track === "individual" ? "/everyday.html" : course.slug === "kickstart" ? "/kickstart.html" : "/sprints.html"}">course page</a> for dates and prices.</p>
+  <p class="small muted">No code yet? See the <a href="${course.track === "individual" ? "/everyday.html" : course.slug === "business-foundation" ? "/kickstart.html" : "/sprints.html"}">course page</a> for dates and prices.</p>
 </div>`;
 
   const cta = open
@@ -268,7 +274,7 @@ ${notice ? `<div class="notice" role="status">${esc(notice)}</div>` : ""}
 <div class="facts">
   <div><b>You leave with</b><span>${esc(course.result)}</span></div>
   <div><b>Time</b><span>${esc(course.time)}</span></div>
-  <div><b>Lessons</b><span>${course.lessons.length}${course.minutes ? ` · about ${minutes(course.minutes)} of reading and doing` : ""}</span></div>
+  <div><b>Lessons</b><span>${course.core.length}${course.lessons.length > course.core.length ? ` + ${course.lessons.length - course.core.length} optional` : ""}${course.minutes ? ` · about ${minutes(course.minutes)} of reading, plus the exercises` : ""}</span></div>
 </div>
 ${prereq ? `<p class="small muted">Best after: <a href="/learn/${prereq.slug}">${esc(prereq.title)}</a>.</p>` : ""}
 ${open && !course.reference ? `${progressBar(s.pct, "Course progress")}<p class="small muted">${s.done} of ${s.total} lessons done</p>` : ""}
@@ -345,14 +351,14 @@ export async function lessonPage(request, env, auth, course, lesson) {
   const quizNote = st.quiz ? `<p class="small muted">Best quiz score so far: ${st.quiz.score} out of ${st.quiz.total}.</p>` : "";
 
   const biz = course.track === "business";
-  const signup = `/account/signup?track=${course.track}&next=${encodeURIComponent(biz ? "/learn/start-here" : "/learn/safety-guide/staying-safe-with-ai")}`;
+  const signup = `/account/signup?track=${course.track}&next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
   const login = `/account/login?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
   const previewTop = preview
-    ? `<div class="notice" role="status"><b>Free preview.</b> You're reading ${esc(lesson.label || "this lesson")} without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> to save your progress${biz ? "" : " and get the free guide <em>Staying safe with AI</em>"}. You don't need one to keep reading.</div>`
+    ? `<div class="notice" role="status"><b>Free preview.</b> You're reading ${esc(lesson.label || "this lesson")} without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> to save your progress. You don't need one to keep reading.</div>`
     : "";
   const doneBox = preview
     ? `<div class="complete-box"><h2 class="h3 mt0">Enjoyed ${esc(lesson.label || "this lesson")}?</h2>
-  <p>${biz ? "Create a free account to save your progress and carry on with the rest of the free <b>Start here</b> course. It takes a minute." : "Create a free account to save your progress and get our free guide, <b>Staying safe with AI</b> — five habits that protect you and your family. It takes a minute."}</p>
+  <p>${biz ? "Create a free account to save your progress. Lessons 1 and 2 of Stage 1 are free. It takes a minute." : "Create a free account to save your progress. Lessons 1 and 4 are free, including <b>Stay safe and spot fakes</b> — habits that protect you and your family. It takes a minute."}</p>
   <div class="btn-row"><a class="btn btn-primary" href="${signup}">Create my free account</a><a class="btn btn-ghost" href="${login}">I already have an account</a></div>
   <p class="small muted">${biz ? `Ready for more? <a href="/index.html#pricing">See courses and pricing</a>.` : `The rest of the course is R990. <a href="/everyday.html">See what's in it</a>.`}</p></div>`
     : course.reference
@@ -378,7 +384,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
   ${previewTop}
   <p class="crumbs">${preview ? `<a href="${TRACKS[course.track].landing}">${esc(TRACKS[course.track].name)}</a>` : `<a href="/learn?view=${course.track}">My learning</a>`} › <a href="/learn/${course.slug}">${esc(course.short)}</a>${mod.title ? ` › ${esc(mod.title.split(" — ")[0])}` : ""}</p>
   <h1>${esc(lesson.title)}</h1>
-  <p class="lesson-meta">${lesson.label ? `${esc(lesson.label)} · ${lesson.index + 1} of ${course.lessons.length}` : `Lesson ${lesson.index + 1} of ${course.lessons.length}`}${lesson.minutes ? ` · about ${minutes(lesson.minutes)}` : ""}${
+  <p class="lesson-meta">${lesson.optional ? esc(lesson.label || "Optional") : `${lesson.label ? esc(lesson.label) : "Lesson"} ${lesson.index + 1} of ${course.core.length}`}${lesson.minutes ? ` · about ${minutes(lesson.minutes)} reading` : ""}${
     rendered.tasks ? ` · <span data-task-count>${(st.checks || []).length} of ${rendered.tasks} checks ticked</span>` : ""
   }</p>
   ${lesson.summary ? `<p class="lead">${esc(lesson.summary)}</p>` : ""}
@@ -476,8 +482,8 @@ export async function recordPage(request, env, auth, course) {
     });
   }
   const ls = progress.courses[course.slug].lessons;
-  const dates = course.lessons.map((l) => ls[l.slug].done).sort();
-  const quizzes = course.lessons.map((l) => ls[l.slug].quiz).filter(Boolean);
+  const dates = course.core.map((l) => ls[l.slug].done).sort();
+  const quizzes = course.core.map((l) => ls[l.slug].quiz).filter(Boolean);
   const qScore = quizzes.reduce((n, q) => n + q.score, 0);
   const qTotal = quizzes.reduce((n, q) => n + q.total, 0);
   const isNew = new URL(request.url).searchParams.get("new");
@@ -498,7 +504,7 @@ ${isNew ? `<div class="notice" role="status"><b>Well done!</b> You've finished e
   <button class="btn btn-primary" type="button" data-print>Print or save as PDF</button>
   <a class="btn btn-ghost" href="/learn?view=${course.track}">Back to My learning</a>
 </div>
-${course.track === "business" && course.slug !== "agents" ? `<p class="no-print muted">Ready for more? See <a href="/learn">what's next</a>, or book <a href="/coaching.html">coaching</a> for help with your own setup.</p>` : ""}
+${course.track === "business" && course.slug !== "advanced-agents" ? `<p class="no-print muted">Ready for more? See <a href="/learn">what's next</a>, or book <a href="/coaching.html">coaching</a> for help with your own setup.</p>` : ""}
 </div></section>`;
   return html(layout({ title: `Completion record · ${course.short}`, user: u, body, view: course.track }));
 }

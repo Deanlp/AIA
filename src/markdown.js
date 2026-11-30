@@ -25,7 +25,14 @@ export function parseFrontMatter(src) {
   if (m) {
     for (const line of m[1].split(/\r?\n/)) {
       const kv = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
-      if (kv) meta[kv[1]] = kv[2].replace(/^["']|["']$/g, "").trim();
+      if (!kv) continue;
+      let v = kv[2].trim();
+      if (/^".*"$/.test(v)) {
+        try { v = JSON.parse(v); } catch { v = v.slice(1, -1); }
+      } else {
+        v = v.replace(/^'|'$/g, "");
+      }
+      meta[kv[1]] = String(v).trim();
     }
     body = body.slice(m[0].length);
   }
