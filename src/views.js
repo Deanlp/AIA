@@ -6,25 +6,26 @@ import { TRACKS, trackOf } from "./content.js";
 
 export const BRAND = "Life AI Academy";
 export const CONTACT = "hello@example.com";
+const SITE_URL = "https://aia.dean-lepere.workers.dev"; // keep in step with tools/site-chrome.py
 
 const NAV = [
-  ["/masterclass.html", "Free masterclass", "masterclass"],
-  ["/kickstart.html", "AI Kickstart", "kickstart"],
-  ["/sprints.html", "Sprints", "sprints"],
-  ["/coaching.html", "Coaching", "coaching"],
-  ["/about.html", "About", "about"],
+  ["/masterclass", "Free masterclass", "masterclass"],
+  ["/kickstart", "AI Kickstart", "kickstart"],
+  ["/sprints", "Sprints", "sprints"],
+  ["/coaching", "Coaching", "coaching"],
+  ["/about", "About", "about"],
 ];
 
 const NAV_INDIVIDUAL = [
-  ["/everyday.html", "The course", "everyday"],
-  ["/safe-ai.html", "Free safety guide", "safe-ai"],
-  ["/about.html", "About", "about"],
+  ["/everyday", "The course", "everyday"],
+  ["/safe-ai", "Free safety guide", "safe-ai"],
+  ["/about", "About", "about"],
 ];
 
 const NAV_SIGNED_OUT = [
-  ["/index.html", "For business", "business"],
-  ["/personal.html", "For individuals", "personal"],
-  ["/about.html", "About", "about"],
+  ["/", "For business", "business"],
+  ["/personal", "For individuals", "personal"],
+  ["/about", "About", "about"],
 ];
 
 // The business / individual toggle above the header. Signed out, it switches
@@ -34,7 +35,7 @@ function audienceBar(user, side) {
   const cur = (k) => (side === k ? ' aria-current="true"' : "");
   const [b, i] = user
     ? [["/learn?view=business", "Business courses"], ["/learn?view=individual", "Personal course"]]
-    : [["/index.html", "For my business"], ["/personal.html", "For myself"]];
+    : [["/", "For my business"], ["/personal", "For myself"]];
   return `<div class="audience-bar"><div class="wrap"><nav class="audience" aria-label="Choose: AI for your business or for yourself"><span class="audience-label">${user ? "My learning" : "AI training"}</span><a href="${b[0]}"${cur("business")}>${b[1]}</a><a href="${i[0]}"${cur("individual")}>${i[1]}</a></nav></div></div>`;
 }
 
@@ -65,9 +66,16 @@ export function layout({ title, body, user = null, active = "learn", description
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} — ${BRAND}</title>
-${description ? `<meta name="description" content="${esc(description)}">` : ""}
+<title>${esc(title)} | ${BRAND}</title>
+<meta name="description" content="${esc(description || (personal ? "AI for Everyday Life: plain-language, self-paced AI lessons for South Africans. Read, practise and track your progress." : "Life AI Academy learning area: self-paced AI lessons for South African small businesses. Read, practise and track your progress."))}">
 <meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${BRAND}">
+<meta property="og:title" content="${esc(title)} | ${BRAND}">
+<meta property="og:description" content="${esc(description || "Practical, safe AI training for South Africans: small businesses and individuals.")}">
+<meta property="og:image" content="${SITE_URL}/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/display-400_900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/learn.css">
@@ -78,7 +86,7 @@ ${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
 ${audienceBar(user, side)}
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${personal ? "/personal.html" : "/index.html"}"><span class="brand-mark">LAIA</span>${BRAND}</a>
+    <a class="brand" href="${personal ? "/personal" : "/"}"><span class="brand-mark">LAIA</span>${BRAND}</a>
     <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user, side)}</ul></nav>
     <details class="menu">
       <summary>Menu</summary>
@@ -92,20 +100,20 @@ ${body}
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <strong style="color:#fff">${BRAND}</strong>
+      <strong>${BRAND}</strong>
       <p>Practical, safe AI for South African solopreneurs and small businesses.</p>
     </div>
     <ul>
       <li><a href="/learn">My learning</a></li>
       ${
         personal
-          ? `<li><a href="/learn/personal-toolbox">Toolbox</a></li><li><a href="/everyday.html">About the course</a></li>`
-          : `<li><a href="/learn/business-toolbox">Business Toolbox</a></li><li><a href="/coaching.html">Coaching</a></li>`
+          ? `<li><a href="/learn/personal-toolbox">Toolbox</a></li><li><a href="/everyday">About the course</a></li>`
+          : `<li><a href="/learn/business-toolbox">Business Toolbox</a></li><li><a href="/coaching">Coaching</a></li>`
       }
     </ul>
     <ul>
-      <li><a href="/about.html">About</a></li>
-      <li><a href="/privacy.html">Privacy notice</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/privacy">Privacy notice</a></li>
       <li><a href="mailto:${CONTACT}">Contact</a></li>
     </ul>
     <p class="fine">${TRACKS[side || "business"].disclaimer} © 2026 ${BRAND}.</p>

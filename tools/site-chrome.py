@@ -21,24 +21,24 @@ CONTACT = "hello@example.com"
 
 SECTIONS = {
     "business": {
-        "home": "index.html",
+        "home": "/",
         "toggle": "For my business",
         "nav": [
-            ("masterclass.html", "Free masterclass"),
-            ("kickstart.html", "AI Kickstart"),
-            ("sprints.html", "Sprints"),
-            ("coaching.html", "Coaching"),
+            ("/masterclass", "Free masterclass"),
+            ("/kickstart", "AI Kickstart"),
+            ("/sprints", "Sprints"),
+            ("/coaching", "Coaching"),
         ],
         "blurb": "Practical, safe AI for South African solopreneurs and small businesses.",
         "fine": "Education, not legal, tax or financial advice. Prices in South African rand.",
     },
     "individual": {
-        "home": "personal.html",
+        "home": "/personal",
         "toggle": "For myself",
         "nav": [
-            ("everyday.html", "The course"),
-            ("safe-ai.html", "Free safety guide"),
-            ("everyday.html#faq", "FAQ"),
+            ("/everyday", "The course"),
+            ("/safe-ai", "Free safety guide"),
+            ("/everyday#faq", "FAQ"),
         ],
         "blurb": "Plain-language AI for South Africans in everyday life: safe, honest and on your own terms.",
         "fine": "General education, not legal, financial, medical or tax advice. Prices in South African rand.",
@@ -75,20 +75,48 @@ def toggle(section):
     )
 
 
+def clean(page):
+    """Address of a page without .html (Cloudflare redirects the .html form)."""
+    return "/" if page == "index.html" else "/" + page.replace(".html", "")
+
+
+# Structured data (JSON-LD) for search engines, per page.
+ORG = {"@type": "Organization", "name": BRAND, "url": SITE_URL + "/", "logo": SITE_URL + "/img/favicon.svg"}
+COURSES = {
+    "kickstart.html": ("AI Kickstart (Stage 1: The Business Foundation)", "Six self-paced online lessons for South African small-business owners: safe AI use, POPIA rules, a first time-saving win and a Business Brain.", "1590"),
+    "sprints.html": ("Brain & Assistants Sprint (Stage 2: Practical AI Assistants)", "Six self-paced online lessons: a quote writer, customer reply helper and admin helper built on your Business Brain.", "1990"),
+    "everyday.html": ("AI for Everyday Life", "A plain-language, self-paced AI course for South Africans: safe use, honest answers, a personal second brain and an optional website project.", "990"),
+}
+
+
+def json_ld(page):
+    import json
+    if page in ("index.html", "personal.html"):
+        data = {"@context": "https://schema.org", "@graph": [ORG, {"@type": "WebSite", "name": BRAND, "url": SITE_URL + "/"}]}
+    elif page in COURSES:
+        name, desc, price = COURSES[page]
+        data = {"@context": "https://schema.org", "@type": "Course", "name": name, "description": desc, "inLanguage": "en-ZA",
+                "provider": ORG, "offers": {"@type": "Offer", "price": price, "priceCurrency": "ZAR", "category": "Paid"},
+                "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "Self-paced"}}
+    else:
+        return ""
+    return '\n  <script type="application/ld+json">' + json.dumps(data, ensure_ascii=False) + "</script>"
+
+
 def nav_items(section, page):
-    items = SECTIONS[section or "business"]["nav"] if section else [("index.html", "For business"), ("personal.html", "For individuals"), ("about.html", "About")]
+    items = SECTIONS[section or "business"]["nav"] if section else [("/", "For business"), ("/personal", "For individuals"), ("/about", "About")]
     out = []
     for href, label in items:
-        cur = ' aria-current="page"' if href == page else ""
+        cur = ' aria-current="page"' if href == clean(page) else ""
         out.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
     if section:
-        out.append(f'<li><a href="about.html"{" aria-current=\"page\"" if page == "about.html" else ""}>About</a></li>')
+        out.append(f'<li><a href="/about"{" aria-current=\"page\"" if page == "about.html" else ""}>About</a></li>')
     out.append('<li><a class="nav-learn" href="/learn">My learning</a></li>')
     return "\n".join("        " + o for o in out)
 
 
 def header(section, page):
-    home = SECTIONS[section]["home"] if section else "index.html"
+    home = SECTIONS[section]["home"] if section else "/"
     items = nav_items(section, page)
     return f'''<a class="skip" href="#main">Skip to content</a>
 
@@ -119,7 +147,7 @@ def footer(section):
     biz, ind = SECTIONS["business"], SECTIONS["individual"]
     col1 = "\n".join(f'      <li><a href="{h}">{l}</a></li>' for h, l in s["nav"])
     if not section:
-        col1 = '      <li><a href="index.html">AI for your business</a></li>\n      <li><a href="personal.html">AI for yourself</a></li>'
+        col1 = '      <li><a href="/">AI for your business</a></li>\n      <li><a href="/personal">AI for yourself</a></li>'
     other = ind if s is biz else biz
     other_label = "AI for yourself" if s is biz else "AI for your business"
     fine = s["fine"] if section else "Education, not legal, financial, medical or tax advice. Prices in South African rand."
@@ -127,7 +155,7 @@ def footer(section):
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div>
-      <strong style="color:#fff">{BRAND}</strong>
+      <strong>{BRAND}</strong>
       <p>{blurb}</p>
     </div>
     <ul>
@@ -136,8 +164,8 @@ def footer(section):
     <ul>
       <li><a href="{other["home"]}">{other_label}</a></li>
       <li><a href="/learn">My learning</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="privacy.html">Privacy notice</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/privacy">Privacy notice</a></li>
       <li><a href="mailto:{CONTACT}">Contact</a></li>
     </ul>
     <p class="fine">{fine} © 2026 {BRAND}.</p>
@@ -151,9 +179,11 @@ def share_tags(html, page):
     desc = re.search(r'<meta name="description" content="([^"]*)"', html)
     title = title.group(1).strip() if title else BRAND
     desc = desc.group(1) if desc else ""
-    url = SITE_URL + "/" + ("" if page == "index.html" else page.replace(".html", ""))
+    url = SITE_URL + clean(page)
     img = SITE_URL + SHARE_IMAGE
     return f"""<!-- share -->
+  <link rel="canonical" href="{url}">
+  <link rel="preload" href="/fonts/display-400_900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{BRAND}">
   <meta property="og:title" content="{title}">
@@ -163,7 +193,7 @@ def share_tags(html, page):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Life AI Academy: AI training for small businesses and for individuals.">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary_large_image">{json_ld(page)}
   <!-- /share -->"""
 
 

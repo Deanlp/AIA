@@ -176,3 +176,10 @@ fieldset.programme legend { font-weight: 700; color: var(--navy); margin-bottom:
 .form .prog:has(input:checked) { border-color: var(--amber-dark); background: #fff8ec; }
 .form .prog input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
 .form input[type=password] { width: 100%; padding: 12px; border: 1px solid #c9ceda; border-radius: 10px; font: inherit; background: #fff; }
+
+/* Reading mode: calmer display sizes than the marketing pages */
+.app h1 { font-size: clamp(2rem, 4.6vw, 3.3rem); letter-spacing: -.035em; line-height: 1.04; }
+.app h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -.025em; }
+.lesson-body h2 { margin-top: 1.6em; }
+.app .section { padding: 48px 0; }
+@media (min-width: 900px) { .app .section { padding: 64px 0; } }

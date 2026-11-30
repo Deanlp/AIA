@@ -182,7 +182,7 @@ ${welcome}${preview}
     ${
       cont
         ? `<span class="eyebrow">Continue</span><h2 class="h3">${esc(cont.s.next.title)}</h2><p class="muted">${esc(cont.c.title)} · ${cont.s.next.label ? esc(cont.s.next.label) : `lesson ${cont.s.next.index + 1} of ${cont.s.total}`}${cont.s.next.minutes ? ` · ${minutes(cont.s.next.minutes)}` : ""}</p><a class="btn btn-primary" href="/learn/${cont.c.slug}/${cont.s.next.slug}">Continue learning</a>`
-        : `<span class="eyebrow">Nice work</span><h2 class="h3">You're up to date</h2><p class="muted">${track === "individual" ? "You've finished every module you have access to." : `You've finished every lesson you have access to. Want personal help? See <a href="/coaching.html">coaching</a>.`}</p>`
+        : `<span class="eyebrow">Nice work</span><h2 class="h3">You're up to date</h2><p class="muted">${track === "individual" ? "You've finished every module you have access to." : `You've finished every lesson you have access to. Want personal help? See <a href="/coaching">coaching</a>.`}</p>`
     }
   </div>
   <div class="card stat-card">
@@ -268,7 +268,7 @@ export async function coursePage(request, env, auth, course, { error = "", notic
     <input id="code" name="code" type="text" autocomplete="off" required maxlength="40" placeholder="e.g. KICK-NOV26">
     <button class="btn btn-primary" type="submit">Unlock</button>
   </form>
-  <p class="small muted">No code yet? See the <a href="${course.track === "individual" ? "/everyday.html" : course.slug === "business-foundation" ? "/kickstart.html" : "/sprints.html"}">course page</a> for prices and how to enrol.</p>
+  <p class="small muted">No code yet? See the <a href="${course.track === "individual" ? "/everyday" : course.slug === "business-foundation" ? "/kickstart" : "/sprints"}">course page</a> for prices and how to enrol.</p>
 </div>`;
 
   const cta = open
@@ -371,7 +371,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
     ? `<div class="complete-box"><h2 class="h3 mt0">Enjoyed ${esc(lesson.label || "this lesson")}?</h2>
   <p>${biz ? "Create a free account to save your progress. Lessons 1 and 2 of Stage 1 are free. It takes a minute." : "Create a free account to save your progress. Lessons 1 and 4 are free, including <b>Stay safe and spot fakes</b> — habits that protect you and your family. It takes a minute."}</p>
   <div class="btn-row"><a class="btn btn-primary" href="${signup}">Create my free account</a><a class="btn btn-ghost" href="${login}">I already have an account</a></div>
-  <p class="small muted">${biz ? `Ready for more? <a href="/index.html#pricing">See courses and pricing</a>.` : `The rest of the course is R990. <a href="/everyday.html">See what's in it</a>.`}</p></div>`
+  <p class="small muted">${biz ? `Ready for more? <a href="/#pricing">See courses and pricing</a>.` : `The rest of the course is R990. <a href="/everyday">See what's in it</a>.`}</p></div>`
     : course.reference
     ? `<div class="complete-box"><p class="muted small">This is a reference page. Come back whenever you need it.</p>${
         next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next: ${esc(next.title)}</a>` : `<a class="btn btn-ghost" href="/learn?view=${course.track}">Back to My learning</a>`
@@ -515,7 +515,7 @@ ${isNew ? `<div class="notice" role="status"><b>Well done!</b> You've finished e
   <button class="btn btn-primary" type="button" data-print>Print or save as PDF</button>
   <a class="btn btn-ghost" href="/learn?view=${course.track}">Back to My learning</a>
 </div>
-${course.track === "business" && course.slug !== "advanced-agents" ? `<p class="no-print muted">Ready for more? See <a href="/learn">what's next</a>, or book <a href="/coaching.html">coaching</a> for help with your own setup.</p>` : ""}
+${course.track === "business" && course.slug !== "advanced-agents" ? `<p class="no-print muted">Ready for more? See <a href="/learn">what's next</a>, or book <a href="/coaching">coaching</a> for help with your own setup.</p>` : ""}
 </div></section>`;
   return html(layout({ title: `Completion record · ${course.short}`, user: u, body, view: course.track }));
 }
