@@ -1,0 +1,14 @@
+# Cloudflare static-asset headers.
+# The service worker and the app shell must never be cached stale, or learners keep an old version.
+/sw.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+
+# Hashed build files and fonts never change: cache for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

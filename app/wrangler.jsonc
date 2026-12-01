@@ -1,0 +1,17 @@
+// Cloudflare Worker for the SMME AI Academy learning app.
+// This is a SEPARATE Worker from the live site ("aia", configured in ../wrangler.jsonc).
+// Static assets only: no Worker script, no KV, no secrets.
+{
+  "name": "smme-ai-academy",
+  "compatibility_date": "2026-11-01",
+
+  // Free address: https://smme-ai-academy.<your-subdomain>.workers.dev
+  "workers_dev": true,
+
+  "assets": {
+    // Built by `npm run build` (Vite + PWA).
+    "directory": "./dist",
+    // Every route (/learn, /course/stay-safe, /session ...) serves index.html; the app routes itself.
+    "not_found_handling": "single-page-application"
+  }
+}
