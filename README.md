@@ -9,6 +9,10 @@ Marketing site **and logged-in learning area** for Life AI Academy (LAIA): pract
 
 Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 
+## SMME AI Academy app (separate)
+
+`app/` holds the new mobile learning app (PWA, Vite + React). It is independent of this site: it has its own build and isn't deployed by the `aia` Worker. See `app/README.md`.
+
 ## What's in it
 
 | Path | What it is |

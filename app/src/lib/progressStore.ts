@@ -1,0 +1,168 @@
+import { AcademyDB } from './db.ts';
+import type { Badge, Progress, ReviewItem, Session, Settings } from './types.ts';
+
+export interface ExportedData {
+  exportedAt: string;
+  learnerId: string;
+  settings: Settings | null;
+  progress: Progress[];
+  reviews: ReviewItem[];
+  sessions: Session[];
+  badges: Badge[];
+}
+
+/**
+ * All persistence goes through this interface. v1 uses IndexedDB on the device;
+ * a server-sync implementation can be added later without touching screens.
+ */
+export interface ProgressStore {
+  readonly learnerId: string;
+  getSettings(): Promise<Settings | undefined>;
+  saveSettings(patch: Partial<Omit<Settings, 'learnerId'>>): Promise<Settings>;
+
+  getProgress(lessonId: string): Promise<Progress | undefined>;
+  allProgress(): Promise<Progress[]>;
+  saveProgress(p: Omit<Progress, 'learnerId'>): Promise<void>;
+
+  getReview(questionId: string): Promise<ReviewItem | undefined>;
+  allReviews(): Promise<ReviewItem[]>;
+  saveReview(item: ReviewItem): Promise<void>;
+
+  saveSession(s: Session): Promise<void>;
+  updateSession(id: string, patch: Partial<Session>): Promise<void>;
+  allSessions(): Promise<Session[]>;
+
+  allBadges(): Promise<Badge[]>;
+  /** Returns true when the badge is new. */
+  addBadge(badgeId: string, at: number): Promise<boolean>;
+
+  exportAll(): Promise<ExportedData>;
+  deleteAll(): Promise<void>;
+}
+
+export const DEFAULT_SETTINGS: Omit<Settings, 'learnerId'> = {
+  goal: '',
+  comfort: '',
+  theme: 'system',
+  notificationsAsked: false,
+};
+
+export class DexieProgressStore implements ProgressStore {
+  readonly learnerId: string;
+  private db: AcademyDB;
+
+  constructor(learnerId: string, db = new AcademyDB()) {
+    this.learnerId = learnerId;
+    this.db = db;
+  }
+
+  async getSettings() {
+    return this.db.settings.get(this.learnerId);
+  }
+
+  async saveSettings(patch: Partial<Omit<Settings, 'learnerId'>>) {
+    return this.db.transaction('rw', this.db.settings, async () => {
+      const current = (await this.db.settings.get(this.learnerId)) ?? { ...DEFAULT_SETTINGS, learnerId: this.learnerId };
+      const next: Settings = { ...current, ...patch, learnerId: this.learnerId };
+      await this.db.settings.put(next);
+      return next;
+    });
+  }
+
+  async getProgress(lessonId: string) {
+    return this.db.progress.get([this.learnerId, lessonId]);
+  }
+
+  async allProgress() {
+    return this.db.progress.where('learnerId').equals(this.learnerId).toArray();
+  }
+
+  async saveProgress(p: Omit<Progress, 'learnerId'>) {
+    await this.db.progress.put({ ...p, learnerId: this.learnerId });
+  }
+
+  async getReview(questionId: string) {
+    return this.db.reviews.get([this.learnerId, questionId]);
+  }
+
+  async allReviews() {
+    return this.db.reviews.where('learnerId').equals(this.learnerId).toArray();
+  }
+
+  async saveReview(item: ReviewItem) {
+    await this.db.reviews.put({ ...item, learnerId: this.learnerId });
+  }
+
+  async saveSession(s: Session) {
+    await this.db.sessions.put({ ...s, learnerId: this.learnerId });
+  }
+
+  async updateSession(id: string, patch: Partial<Session>) {
+    await this.db.sessions.update(id, patch);
+  }
+
+  async allSessions() {
+    const rows = await this.db.sessions.where('learnerId').equals(this.learnerId).toArray();
+    return rows.sort((a, b) => a.startedAt - b.startedAt);
+  }
+
+  async allBadges() {
+    return this.db.badges.where('learnerId').equals(this.learnerId).toArray();
+  }
+
+  async addBadge(badgeId: string, at: number) {
+    return this.db.transaction('rw', this.db.badges, async () => {
+      const existing = await this.db.badges.get([this.learnerId, badgeId]);
+      if (existing) return false;
+      await this.db.badges.put({ learnerId: this.learnerId, badgeId, earnedAt: at });
+      return true;
+    });
+  }
+
+  async exportAll(): Promise<ExportedData> {
+    return {
+      exportedAt: new Date().toISOString(),
+      learnerId: this.learnerId,
+      settings: (await this.getSettings()) ?? null,
+      progress: await this.allProgress(),
+      reviews: await this.allReviews(),
+      sessions: await this.allSessions(),
+      badges: await this.allBadges(),
+    };
+  }
+
+  /** Deletes the whole local database. The store must not be used afterwards (reload the app). */
+  async deleteAll() {
+    await this.db.delete();
+  }
+}
+
+const LEARNER_KEY = 'aia.learnerId';
+
+function newId(): string {
+  return globalThis.crypto?.randomUUID?.() ?? `g-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+}
+
+export function guestLearnerId(): string {
+  try {
+    let id = localStorage.getItem(LEARNER_KEY);
+    if (!id) {
+      id = `guest-${newId()}`;
+      localStorage.setItem(LEARNER_KEY, id);
+    }
+    return id;
+  } catch {
+    return 'guest-local';
+  }
+}
+
+export { newId };
+
+let store: ProgressStore | null = null;
+export function getStore(): ProgressStore {
+  store ??= new DexieProgressStore(guestLearnerId());
+  return store;
+}
+export function resetStoreSingleton(): void {
+  store = null;
+}

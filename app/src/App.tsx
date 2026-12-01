@@ -1,0 +1,74 @@
+import { useEffect, useRef } from 'react';
+import { useApp } from './AppState.tsx';
+import { navigate, useLocation } from './router.tsx';
+import { Welcome } from './screens/Welcome.tsx';
+import { Onboarding } from './screens/Onboarding.tsx';
+import { Journey } from './screens/Journey.tsx';
+import { Learn } from './screens/Learn.tsx';
+import { SessionScreen } from './screens/Session.tsx';
+import { Rewards } from './screens/Rewards.tsx';
+import { Me } from './screens/Me.tsx';
+import { Privacy } from './screens/Privacy.tsx';
+import { DevComponents } from './screens/DevComponents.tsx';
+import { DevMetrics } from './screens/DevMetrics.tsx';
+import { isResumable, openSession, currentLesson } from './lib/sessionPlan.ts';
+import { now } from './lib/time.ts';
+import { checkReminder } from './lib/notifications.ts';
+import { autoDownload, connectionType } from './lib/offline.ts';
+import { lessonMeta } from './lib/course.ts';
+
+export function App() {
+  const { path } = useLocation();
+  const { ready, settings, store } = useApp();
+  const booted = useRef(false);
+
+  // On open: resume an interrupted session (within 24h), reminders, Wi-Fi downloads.
+  useEffect(() => {
+    if (!ready || booted.current) return;
+    booted.current = true;
+    void (async () => {
+      const onboarded = Boolean(settings?.onboarded);
+      const progress = await store.allProgress();
+      if (onboarded || progress.length > 0) {
+        const sessions = await store.allSessions();
+        const open = openSession(sessions);
+        const cur = currentLesson(progress);
+        const entry = location.pathname === '/' || location.pathname === '/learn';
+        if (entry && open && isResumable(open, now()) && cur) navigate('/session', { replace: true });
+        else if (location.pathname === '/' && onboarded) navigate('/learn', { replace: true });
+      }
+      void checkReminder(store);
+      if (connectionType() === 'wifi') {
+        const cur = currentLesson(progress);
+        void autoDownload(cur ? (lessonMeta(cur.lessonId)?.week ?? 1) : 1);
+      }
+    })();
+  }, [ready, settings, store]);
+
+  if (!ready) return null;
+
+  switch (path) {
+    case '/':
+      return <Welcome />;
+    case '/onboarding':
+      return <Onboarding />;
+    case '/journey':
+      return <Journey />;
+    case '/learn':
+      return <Learn />;
+    case '/session':
+      return <SessionScreen key={location.search} />;
+    case '/rewards':
+      return <Rewards />;
+    case '/me':
+      return <Me />;
+    case '/privacy':
+      return <Privacy />;
+    case '/dev/components':
+      return <DevComponents />;
+    case '/dev/metrics':
+      return <DevMetrics />;
+    default:
+      return <Learn />;
+  }
+}

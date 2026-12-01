@@ -1,0 +1,67 @@
+/** Data model (section 5). Extra optional fields are marked v1-extension and documented in the README. */
+
+export type ProgressStatus = 'not_started' | 'in_progress' | 'done';
+export type LengthChoice = 'quick' | 'standard' | 'long';
+export type SessionEnd = 'finished' | 'stopped_at_boundary' | 'interrupted';
+export type ThemeChoice = 'system' | 'light' | 'dark';
+export type AnswerResult = 'correct' | 'wrong';
+
+export interface Progress {
+  learnerId: string;
+  lessonId: string;
+  lastScreen: number;
+  status: ProgressStatus;
+  updatedAt: number;
+}
+
+export interface ReviewItem {
+  learnerId: string;
+  questionId: string;
+  nextDue: number;
+  intervalDays: number;
+  lastResult: AnswerResult | null;
+  /** v1-extension: when it was last answered, for 7-day accuracy. */
+  lastReviewedAt?: number;
+}
+
+export interface Session {
+  id: string;
+  learnerId: string;
+  startedAt: number;
+  lengthChoice: LengthChoice;
+  blocksDone: number;
+  ended?: SessionEnd;
+  /** v1-extension: for minutes-per-week and resume metrics. */
+  lastActiveAt?: number;
+  endedAt?: number;
+  /** v1-extension: set when the learner came back to this session within 24 hours. */
+  resumedAt?: number;
+  /** v1-extension: number of blocks planned (1 for the guest first lesson). */
+  blocksPlanned?: number;
+}
+
+export interface Badge {
+  learnerId: string;
+  badgeId: string;
+  earnedAt: number;
+}
+
+export interface Settings {
+  learnerId: string;
+  firstName?: string;
+  goal: string;
+  comfort: string;
+  reminderTime?: string;
+  theme: ThemeChoice;
+  notificationsAsked: boolean;
+  /** v1-extensions */
+  onboarded?: boolean;
+  lengthChoice?: LengthChoice;
+  notificationsDenied?: boolean;
+  lastReminderDay?: string;
+  ratingAskedAt?: number;
+  rewardsSeenAt?: number;
+  downloadAsked?: boolean;
+  muteTipDismissedAt?: number;
+  signupStubDone?: boolean;
+}

@@ -1,0 +1,608 @@
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { ArrowRight, BellOff, CircleCheck, Gift, Lightbulb, X, Check, Sparkles, Save } from 'lucide-react';
+import { Screen } from '../components/Screen.tsx';
+import { Button } from '../components/Button.tsx';
+import { ProgressBar } from '../components/ProgressBar.tsx';
+import { LessonCard } from '../components/LessonCard.tsx';
+import { QuizOptionGroup } from '../components/QuizOption.tsx';
+import { Markdown } from '../components/Markdown.tsx';
+import { SignupStubSheet } from '../components/SignupStubSheet.tsx';
+import { useApp } from '../AppState.tsx';
+import { useToast } from '../components/CelebrationToast.tsx';
+import { navigate, useLocation } from '../router.tsx';
+import { loadLesson, lessonMeta, questionById, readyLessons, weekOfQuestion, WEEKS, type Lesson, type LessonQuestion } from '../lib/course.ts';
+import { BLOCKS, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
+import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
+import { badgeDef, badgesForLesson, type BadgeDef } from '../lib/badges.ts';
+import { newId } from '../lib/progressStore.ts';
+import { now } from '../lib/time.ts';
+import { shareGift } from '../lib/share.ts';
+import { config } from '../config.ts';
+import type { LengthChoice, ReviewItem, Session as SessionRow } from '../lib/types.ts';
+import s from './Session.module.css';
+
+type Phase =
+  | { k: 'loading' }
+  | { k: 'empty' }
+  | { k: 'error'; msg: string }
+  | { k: 'warmup'; i: number }
+  | { k: 'recap'; screen: number }
+  | { k: 'lesson'; screen: number }
+  | { k: 'boundary' }
+  | { k: 'wrapup' };
+
+const readyIds = readyLessons.map((l) => l.id);
+
+/** Questions answered: state of the current check (lesson or warm-up). */
+interface Answer {
+  selected: string | null;
+  checked: boolean;
+}
+
+export function SessionScreen() {
+  const { store, settings, saveSettings } = useApp();
+  const toast = useToast();
+  const { search } = useLocation();
+  const qid = useId();
+
+  const [phase, setPhase] = useState<Phase>({ k: 'loading' });
+  const [session, setSession] = useState<SessionRow | null>(null);
+  const [plan, setPlan] = useState<string[]>([]);
+  const [blockIdx, setBlockIdx] = useState(0);
+  const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [warmup, setWarmup] = useState<ReviewItem[]>([]);
+  const [answer, setAnswer] = useState<Answer>({ selected: null, checked: false });
+  const [doneIds, setDoneIds] = useState<string[]>([]);
+  const [earned, setEarned] = useState<BadgeDef[]>([]);
+  const [showTip, setShowTip] = useState(true);
+  const [signup, setSignup] = useState(false);
+  const [isFirstSession, setFirstSession] = useState(false);
+  const started = useRef(false);
+
+  // ---------- start or resume ----------
+  useEffect(() => {
+    if (started.current) return;
+    started.current = true;
+    void (async () => {
+      try {
+        const at = now();
+        const [sessions, progress, reviews] = await Promise.all([store.allSessions(), store.allProgress(), store.allReviews()]);
+        const explicit = search.get('length') as LengthChoice | null;
+        const first = search.get('first') === '1';
+        const open = openSession(sessions);
+        let row: SessionRow;
+        let resuming = false;
+
+        if (open && isResumable(open, at) && !explicit && !first) {
+          row = { ...open, resumedAt: open.resumedAt ?? at, lastActiveAt: at };
+          resuming = true;
+        } else {
+          if (open) {
+            await store.updateSession(open.id, { ended: 'interrupted', endedAt: open.lastActiveAt ?? open.startedAt });
+          }
+          const length: LengthChoice = explicit ?? settings?.lengthChoice ?? 'standard';
+          row = {
+            id: newId(),
+            learnerId: store.learnerId,
+            startedAt: at,
+            lastActiveAt: at,
+            lengthChoice: length,
+            blocksDone: 0,
+            blocksPlanned: first ? 1 : BLOCKS[length],
+          };
+        }
+        await store.saveSession(row);
+        setSession(row);
+        setFirstSession(sessions.filter((x) => x.id !== row.id).length === 0);
+
+        const remaining = (row.blocksPlanned ?? BLOCKS[row.lengthChoice]) - row.blocksDone;
+        const lessons = planBlocks(readyIds, progress, Math.max(remaining, 0));
+        setPlan(lessons);
+        if (lessons.length === 0) {
+          if (row.blocksDone > 0) {
+            await store.updateSession(row.id, { ended: 'finished', endedAt: at });
+            setPhase({ k: 'wrapup' });
+          } else {
+            await store.updateSession(row.id, { ended: 'finished', endedAt: at });
+            setPhase({ k: 'empty' });
+          }
+          return;
+        }
+
+        const firstLesson = lessons[0]!;
+        const rp = resumePoint(progress.find((p) => p.lessonId === firstLesson), at);
+        const midLesson = rp.showRecap && rp.screen > 0;
+
+        // Warm-up: never in the very first session, never when nothing is due, and not when
+        // we're reopening the exact screen of an interrupted lesson.
+        const priorSessions = sessions.filter((x) => x.id !== row.id).length;
+        const items = !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews, at, weekOfQuestion) : [];
+        const l = await loadLesson(firstLesson);
+        setLesson(l);
+        if (items.length > 0) {
+          setWarmup(items);
+          setPhase({ k: 'warmup', i: 0 });
+        } else if (midLesson) {
+          setPhase({ k: 'recap', screen: Math.min(rp.screen, l.screenCount - 1) });
+        } else {
+          await store.saveProgress({ lessonId: l.id, lastScreen: rp.screen, status: 'in_progress', updatedAt: at });
+          setPhase({ k: 'lesson', screen: rp.screen });
+        }
+      } catch (e) {
+        setPhase({ k: 'error', msg: (e as Error).message });
+      }
+    })();
+  }, [store, settings, search]);
+
+  // ---------- save after every screen ----------
+  const sessionRef = useRef<SessionRow | null>(null);
+  sessionRef.current = session;
+  const saveScreen = useCallback(
+    async (lessonId: string, screen: number) => {
+      const at = now();
+      await store.saveProgress({ lessonId, lastScreen: screen, status: 'in_progress', updatedAt: at });
+      const sid = sessionRef.current?.id;
+      if (sid) await store.updateSession(sid, { lastActiveAt: at });
+    },
+    [store],
+  );
+
+  const resetAnswer = () => setAnswer({ selected: null, checked: false });
+
+  const goScreen = (screen: number, lessonId = lesson?.id) => {
+    resetAnswer();
+    setShowTip(false);
+    if (lessonId) void saveScreen(lessonId, screen);
+    setPhase({ k: 'lesson', screen });
+  };
+
+  const recordAnswer = async (q: LessonQuestion, correct: boolean) => {
+    const existing = await store.getReview(q.id);
+    await store.saveReview(scheduleAnswer(existing, store.learnerId, q.id, correct ? 'correct' : 'wrong', now()));
+  };
+
+  const endSession = useCallback(
+    async (how: 'finished' | 'stopped_at_boundary', fresh: BadgeDef[]) => {
+      if (!session) return;
+      const at = now();
+      await store.updateSession(session.id, { ended: how, endedAt: at, lastActiveAt: at });
+      setPhase({ k: 'wrapup' });
+      // At most one reward on the wrap-up; the rest go to the global queue, one at a time.
+      for (const b of fresh.slice(1)) toast.celebrate({ title: `You also earned “${b.name}”`, body: b.line });
+    },
+    [session, store, toast],
+  );
+
+  const finishBlock = async (triedIt: boolean) => {
+    if (!lesson || !session) return;
+    const at = now();
+    await store.saveProgress({ lessonId: lesson.id, lastScreen: lesson.screenCount, status: 'done', updatedAt: at });
+    const ids = [...badgesForLesson(lesson.id), ...(triedIt ? ['quest-first-prompt'] : [])];
+    const fresh: BadgeDef[] = [];
+    for (const id of ids) {
+      const def = badgeDef(id);
+      if (def && (await store.addBadge(id, at))) fresh.push(def);
+    }
+    const allEarned = [...earned, ...fresh];
+    setEarned(allEarned);
+    const blocksDone = session.blocksDone + 1;
+    const nextSession = { ...session, blocksDone, lastActiveAt: at };
+    setSession(nextSession);
+    await store.updateSession(session.id, { blocksDone, lastActiveAt: at });
+    setDoneIds((d) => [...d, lesson.id]);
+    resetAnswer();
+    const nextIdx = blockIdx + 1;
+    if (nextIdx < plan.length) {
+      setPhase({ k: 'boundary' });
+    } else {
+      await endSession('finished', allEarned);
+    }
+  };
+
+  const keepGoing = async () => {
+    const nextIdx = blockIdx + 1;
+    const id = plan[nextIdx];
+    if (!id) return;
+    setBlockIdx(nextIdx);
+    setLesson(await loadLesson(id));
+    goScreen(0, id);
+  };
+
+  // ---------- render ----------
+  const totalBlocks = plan.length;
+  const leave = async () => {
+    if (session) await store.updateSession(session.id, { ended: 'interrupted', endedAt: now() });
+    navigate('/learn');
+  };
+
+  const header = (caption: string, value: number) => (
+    <div className={s.top}>
+      <ProgressBar value={value} caption={caption} label="Session progress" />
+      <button type="button" className={s.close} onClick={() => void leave()} aria-label="Leave the session (your place is saved)">
+        <X size={24} strokeWidth={2} aria-hidden="true" />
+      </button>
+    </div>
+  );
+
+  const tip = showTip && (phase.k === 'warmup' || phase.k === 'lesson' || phase.k === 'recap') && (
+    <div className={s.tip} role="note">
+      <BellOff size={24} strokeWidth={2} aria-hidden="true" />
+      <p className="body">Mute message notifications for 15 minutes? Most interruptions come from message alerts.</p>
+      <button type="button" className={s.tipClose} onClick={() => setShowTip(false)} aria-label="Dismiss tip">
+        <X size={24} strokeWidth={2} aria-hidden="true" />
+      </button>
+    </div>
+  );
+
+  if (phase.k === 'loading') {
+    return (
+      <Screen>
+        <p className="body" role="status">
+          Opening your session…
+        </p>
+      </Screen>
+    );
+  }
+
+  if (phase.k === 'error') {
+    return (
+      <Screen actions={<Button full onClick={() => navigate('/learn')}>Back to Learn</Button>}>
+        <h1 className="title">This lesson isn't on your phone yet</h1>
+        <p className="body-lg">{phase.msg} Connect to the internet once and it will download.</p>
+      </Screen>
+    );
+  }
+
+  if (phase.k === 'empty') {
+    return (
+      <Screen actions={<Button full onClick={() => navigate('/rewards')}>See my rewards</Button>}>
+        <h1 className="display-lg">You're up to date</h1>
+        <p className="body-lg">You've finished every lesson that's ready. New lessons are coming soon.</p>
+      </Screen>
+    );
+  }
+
+  // Session progress: one unit per warm-up question plus one per lesson screen.
+  const unitsPerLesson = plan.map((id) => lessonMeta(id)?.screenCount ?? 1);
+  const totalUnits = warmup.length + unitsPerLesson.reduce((a, b) => a + b, 0);
+  const doneUnitsBefore = warmup.length + unitsPerLesson.slice(0, blockIdx).reduce((a, b) => a + b, 0);
+
+  if (phase.k === 'warmup') {
+    const item = warmup[phase.i];
+    const q = item ? questionById(item.questionId) : undefined;
+    const next = async () => {
+      resetAnswer();
+      setShowTip(false);
+      if (phase.i + 1 < warmup.length) setPhase({ k: 'warmup', i: phase.i + 1 });
+      else {
+        const p = await store.getProgress(plan[0]!);
+        const rp = resumePoint(p, now());
+        if (rp.showRecap && rp.screen > 0) setPhase({ k: 'recap', screen: rp.screen });
+        else goScreen(rp.screen, plan[0]);
+      }
+    };
+    if (!q) {
+      void next();
+      return null;
+    }
+    const correct = answer.selected === q.correct;
+    return (
+      <Screen>
+        <div className={s.wrap}>
+          {header(`Warm-up · ${phase.i + 1} of ${warmup.length}`, (phase.i + (answer.checked ? 1 : 0)) / totalUnits)}
+          {tip}
+          <div className={s.cardArea}>
+            <LessonCard
+              caption={`Warm-up · from week ${q.week}`}
+              heading="Quick review"
+              question={
+                <>
+                  <p className="body-lg" id={qid}>
+                    {q.question}
+                  </p>
+                  <QuizOptionGroup
+                    labelledBy={qid}
+                    value={answer.selected}
+                    onChange={(k) => setAnswer({ selected: k, checked: false })}
+                    answered={answer.checked}
+                    correctKey={q.correct}
+                    options={q.options.map((o) => ({ key: o.key, label: o.text, why: q.why[o.key] }))}
+                  />
+                  {answer.checked && (
+                    <p className={`body ${s.feedback} ${correct ? s.good : s.soft}`} role="status">
+                      {correct ? <CircleCheck size={24} aria-hidden="true" /> : <Lightbulb size={24} aria-hidden="true" />}
+                      {correct ? "You remembered. We'll ask again in a few days." : "No stress. We'll bring this one back tomorrow."}
+                    </p>
+                  )}
+                </>
+              }
+              action={
+                answer.checked ? (
+                  <Button full iconAfter={ArrowRight} onClick={() => void next()}>
+                    Next
+                  </Button>
+                ) : (
+                  <Button
+                    full
+                    icon={Check}
+                    disabled={!answer.selected}
+                    onClick={async () => {
+                      const right = answer.selected === q.correct;
+                      setAnswer((a) => ({ ...a, checked: true }));
+                      await recordAnswer(q, right);
+                    }}
+                  >
+                    Check answer
+                  </Button>
+                )
+              }
+            />
+          </div>
+        </div>
+      </Screen>
+    );
+  }
+
+  if (!lesson) return null;
+  const caption = `${lesson.minutes} min · Lesson ${lesson.n} of 8`;
+
+  if (phase.k === 'recap') {
+    return (
+      <Screen>
+        <div className={s.wrap}>
+          {header(`Lesson ${blockIdx + 1} of ${totalBlocks}`, (doneUnitsBefore + phase.screen) / totalUnits)}
+          {tip}
+          <div className={s.cardArea}>
+            <LessonCard
+              caption={caption}
+              heading="Welcome back"
+              action={
+                <Button full iconAfter={ArrowRight} onClick={() => goScreen(phase.screen)}>
+                  Carry on
+                </Button>
+              }
+            >
+              <p className="body-lg" data-testid="resume-recap">
+                Last time: {lesson.recap}
+              </p>
+              <p className="caption">We'll pick up on the screen where you stopped in “{lesson.title}”.</p>
+            </LessonCard>
+          </div>
+        </div>
+      </Screen>
+    );
+  }
+
+  if (phase.k === 'lesson') {
+    const textCount = lesson.screens.length;
+    const screen = phase.screen;
+    const sessionValue = (doneUnitsBefore + screen) / totalUnits;
+    const sessionCaption = `Lesson ${blockIdx + 1} of ${totalBlocks} · screen ${screen + 1} of ${lesson.screenCount}`;
+    let card;
+    if (screen < textCount) {
+      const sc = lesson.screens[screen]!;
+      card = (
+        <LessonCard
+          caption={caption}
+          heading={lesson.title}
+          headingId="lesson-heading"
+          action={
+            <Button full iconAfter={ArrowRight} onClick={() => goScreen(screen + 1)}>
+              {sc.kind === 'hook' ? "Let's go" : 'Next'}
+            </Button>
+          }
+        >
+          <div data-testid="screen" data-screen={screen}>
+            <Markdown text={sc.body} />
+          </div>
+        </LessonCard>
+      );
+    } else if (screen === textCount && lesson.question) {
+      const q = lesson.question;
+      const correct = answer.selected === q.correct;
+      card = (
+        <LessonCard
+          caption={caption}
+          heading={lesson.title}
+          headingId="lesson-heading"
+          question={
+            <>
+              <p className="overline">Check</p>
+              <p className="body-lg" id={qid} data-testid="screen" data-screen={screen}>
+                {q.question}
+              </p>
+              <QuizOptionGroup
+                labelledBy={qid}
+                value={answer.selected}
+                onChange={(k) => setAnswer({ selected: k, checked: false })}
+                answered={answer.checked}
+                correctKey={q.correct}
+                options={q.options.map((o) => ({ key: o.key, label: o.text, why: q.why[o.key] }))}
+              />
+              {answer.checked && (
+                <p className={`body ${s.feedback} ${correct ? s.good : s.soft}`} role="status">
+                  {correct ? <CircleCheck size={24} aria-hidden="true" /> : <Lightbulb size={24} aria-hidden="true" />}
+                  {correct ? `Nice. ${lesson.recap}` : `The answer is ${q.correct}. ${lesson.recap}`}
+                </p>
+              )}
+            </>
+          }
+          action={
+            answer.checked ? (
+              <Button
+                full
+                iconAfter={ArrowRight}
+                onClick={() => (lesson.tryIt ? goScreen(screen + 1) : void finishBlock(false))}
+              >
+                {lesson.tryIt ? 'Next' : 'Finish lesson'}
+              </Button>
+            ) : (
+              <Button
+                full
+                icon={Check}
+                disabled={!answer.selected}
+                onClick={async () => {
+                  setAnswer((a) => ({ ...a, checked: true }));
+                  await recordAnswer(q, answer.selected === q.correct);
+                }}
+              >
+                Check answer
+              </Button>
+            )
+          }
+        />
+      );
+    } else {
+      card = (
+        <LessonCard
+          caption="Optional · about 1 minute"
+          heading="Try it now"
+          headingId="lesson-heading"
+          action={
+            <>
+              <Button full icon={Sparkles} onClick={() => void finishBlock(true)}>
+                I tried it
+              </Button>
+              <Button variant="quiet" full onClick={() => void finishBlock(false)}>
+                Skip for now
+              </Button>
+            </>
+          }
+        >
+          <div data-testid="screen" data-screen={screen}>
+            <Markdown text={lesson.tryIt ?? ''} />
+          </div>
+        </LessonCard>
+      );
+    }
+    return (
+      <Screen>
+        <div className={s.wrap}>
+          {header(sessionCaption, sessionValue)}
+          {tip}
+          <div className={`${s.cardArea} enter`} key={`${lesson.id}-${screen}`}>
+            {card}
+          </div>
+        </div>
+      </Screen>
+    );
+  }
+
+  if (phase.k === 'boundary') {
+    const nextId = plan[blockIdx + 1];
+    const nextMeta = nextId ? lessonMeta(nextId) : undefined;
+    return (
+      <Screen
+        actions={
+          <>
+            <Button full iconAfter={ArrowRight} onClick={() => void keepGoing()}>
+              Keep going
+            </Button>
+            <Button variant="quiet" full onClick={() => void endSession('stopped_at_boundary', earned)}>
+              Stop here
+            </Button>
+          </>
+        }
+      >
+        {header(`${blockIdx + 1} of ${totalBlocks} lessons done`, (doneUnitsBefore + lesson.screenCount) / totalUnits)}
+        <div className={s.center}>
+          <p className="overline">Lesson done</p>
+          <h1 className="display-lg">{lesson.title}</h1>
+          <p className={`body-lg ${s.feedback} ${s.good}`}>
+            <CircleCheck size={24} aria-hidden="true" />
+            {lesson.recap}
+          </p>
+          {nextMeta && (
+            <div className={s.next}>
+              <p className="caption">Up next · {nextMeta.minutes} min</p>
+              <p className="heading">{nextMeta.title}</p>
+            </div>
+          )}
+          <p className="caption">Stopping now still counts as a finished session.</p>
+        </div>
+      </Screen>
+    );
+  }
+
+  // ---------- wrap-up ----------
+  const recaps = doneIds.slice(-2).map((id) => lessonMeta(id)?.recap).filter(Boolean) as string[];
+  const nextUp = readyLessons.find((l) => !doneIds.includes(l.id) && !plan.slice(0, blockIdx + 1).includes(l.id));
+  const reward = earned[0];
+  const weekDone = earned.find((b) => b.kind === 'week');
+  const week = lesson.week;
+  const weekReady = readyLessons.filter((l) => l.week === week);
+  const showSignup = config.features.signupStub && isFirstSession && !settings?.signupStubDone;
+  return (
+    <>
+      <Screen
+        actions={
+          showSignup ? (
+            <>
+              <Button full icon={Save} onClick={() => setSignup(true)}>
+                Save my progress
+              </Button>
+              <Button variant="quiet" full onClick={() => navigate('/learn')}>
+                Not now
+              </Button>
+            </>
+          ) : (
+            <Button full onClick={() => navigate('/learn')}>
+              Done for now
+            </Button>
+          )
+        }
+      >
+        <div className={s.center}>
+          <p className="overline">Session done</p>
+          <h1 className="display-lg">{settings?.firstName ? `Well done, ${settings.firstName}` : 'Well done'}</h1>
+          {recaps.length > 0 && (
+            <div className={s.recapBox}>
+              {recaps.map((r, i) => (
+                <p key={i} className="body-lg">
+                  {r}
+                </p>
+              ))}
+            </div>
+          )}
+          <WeekProgress week={week} total={weekReady.length} />
+          {reward && (
+            <div className={s.reward} role="status">
+              <p className="overline">Earned</p>
+              <p className="title">{reward.name}</p>
+              <p className="body">“{reward.line}”</p>
+            </div>
+          )}
+          {weekDone && (
+            <Button variant="secondary" full icon={Gift} onClick={() => void shareGift()}>
+              Give a friend week 1
+            </Button>
+          )}
+          {nextUp && (
+            <div className={s.next}>
+              <p className="caption">Next time · {nextUp.minutes} min</p>
+              <p className="heading">{nextUp.title}</p>
+            </div>
+          )}
+        </div>
+      </Screen>
+      {signup && (
+        <SignupStubSheet
+          onClose={() => setSignup(false)}
+          onDone={async () => {
+            await saveSettings({ signupStubDone: true });
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+function WeekProgress({ week, total }: { week: number; total: number }) {
+  const { store } = useApp();
+  const [done, setDone] = useState(0);
+  useEffect(() => {
+    void store.allProgress().then((ps) => setDone(ps.filter((p) => p.status === 'done' && p.lessonId.startsWith(`w${week}-`)).length));
+  }, [store, week]);
+  const theme = WEEKS.find((w) => w.week === week)?.theme ?? '';
+  return <ProgressBar value={done / 8} caption={`Week ${week}, ${theme}: ${done} of 8 lessons${total < 8 ? ` (${total} ready so far)` : ''}`} label="Week progress" />;
+}

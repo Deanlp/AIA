@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fbf6ee" />
+    <meta name="description" content="Learn AI in 10-minute sessions, wherever you wait." />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>SMME AI Academy</title>
+    <script>
+      // Apply the theme before first paint (no flash). Mirrors the choice saved in Me.
+      (function () {
+        var c = 'system';
+        try { c = localStorage.getItem('aia.theme') || 'system'; } catch (e) {}
+        var dark = c === 'dark' || (c === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Please turn on JavaScript to use SMME AI Academy.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

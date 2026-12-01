@@ -1,0 +1,92 @@
+import { expect, test } from '@playwright/test';
+import { currentScreen, expectOnePrimary, finishCurrentLesson, onboard, readTable } from './helpers.ts';
+
+test('a guest finishes lesson 1 with no account, cookies or consent wall; one primary per screen', async ({ page, context }) => {
+  await onboard(page, { checkPrimaries: true });
+  await expect(page.getByText(/cookie|consent/i)).toHaveCount(0);
+  await page.getByRole('button', { name: 'Start lesson 1' }).click();
+  await finishCurrentLesson(page, { checkPrimaries: true });
+  await expect(page.getByText('Session done')).toBeVisible();
+  await expectOnePrimary(page, 'wrap-up');
+  await expect(page.getByRole('button', { name: 'Save my progress' })).toBeVisible();
+  expect(await context.cookies()).toEqual([]);
+  const progress = await readTable<{ lessonId: string; status: string }>(page, 'progress');
+  expect(progress.find((p) => p.lessonId === 'w1-l1')?.status).toBe('done');
+
+  for (const path of ['/learn', '/rewards', '/me', '/privacy']) {
+    await page.goto(path);
+    await expectOnePrimary(page, path);
+  }
+  // A flipped badge's Share button becomes the one primary on Rewards.
+  await page.goto('/rewards');
+  await page.getByRole('button', { name: /First lesson\. Earned/ }).click();
+  await expectOnePrimary(page, 'rewards with a flipped card');
+});
+
+test('killing the app mid-screen and reopening within 24 hours returns to the same screen with the recap', async ({ page, context }) => {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Start lesson 1' }).click();
+  await page.getByRole('button', { name: "Let's go" }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  expect(await currentScreen(page)).toBe(2);
+  await page.close(); // kill
+
+  const again = await context.newPage();
+  await again.goto('/');
+  await expect(again.getByTestId('resume-recap')).toContainText('Last time: AI is a well-read helper');
+  await expectOnePrimary(again, 'resume recap');
+  await again.getByRole('button', { name: 'Carry on' }).click();
+  expect(await currentScreen(again)).toBe(2);
+  const sessions = await readTable<{ resumedAt?: number }>(again, 'sessions');
+  expect(sessions.some((s) => s.resumedAt)).toBe(true);
+});
+
+test('after more than 24 hours the current block restarts at screen 1 and finished blocks stay finished', async ({ page, context }) => {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Start lesson 1' }).click();
+  await finishCurrentLesson(page);
+  await page.getByRole('button', { name: 'Not now' }).click();
+  await page.getByRole('button', { name: /^Standard/ }).click();
+  await page.getByRole('button', { name: "Let's go" }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  expect(await currentScreen(page)).toBe(2);
+  await page.evaluate(() => localStorage.setItem('aia.dev.timeOffsetMs', String(25 * 3600 * 1000)));
+  await page.close();
+
+  const again = await context.newPage();
+  await again.goto('/');
+  await expect(again.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
+  await again.getByRole('button', { name: 'Continue' }).click();
+  // Lesson 1's review is now due, so a warm-up comes first.
+  await expect(again.getByText('Quick review')).toBeVisible();
+  await again.getByRole('radio').nth(1).click();
+  await again.getByRole('button', { name: 'Check answer' }).click();
+  await expect(again.getByText('Correct', { exact: true })).toBeVisible();
+  await again.getByRole('button', { name: 'Next' }).click();
+  await expect(again.getByTestId('resume-recap')).toHaveCount(0);
+  expect(await currentScreen(again)).toBe(0);
+  await expect(again.getByRole('heading', { name: 'The free tools' })).toBeVisible();
+
+  const progress = await readTable<{ lessonId: string; status: string }>(again, 'progress');
+  expect(progress.find((p) => p.lessonId === 'w1-l1')?.status).toBe('done');
+  const sessions = await readTable<{ ended?: string }>(again, 'sessions');
+  expect(sessions.filter((s) => s.ended === 'interrupted')).toHaveLength(1);
+  const reviews = await readTable<{ intervalDays: number }>(again, 'reviews');
+  expect(reviews[0]?.intervalDays).toBe(3);
+});
+
+test('"Stop here" at a block boundary records a finished session', async ({ page }) => {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Look around first' }).click();
+  await page.getByRole('button', { name: /^Quick/ }).click();
+  await finishCurrentLesson(page);
+  await expect(page.getByRole('button', { name: 'Keep going' })).toBeVisible();
+  await expectOnePrimary(page, 'block boundary');
+  await page.getByRole('button', { name: 'Stop here' }).click();
+  await expect(page.getByText('Session done')).toBeVisible();
+  const sessions = await readTable<{ ended?: string; blocksDone: number }>(page, 'sessions');
+  expect(sessions).toHaveLength(1);
+  expect(sessions[0]).toMatchObject({ ended: 'stopped_at_boundary', blocksDone: 1 });
+  await page.goto('/dev/metrics');
+  await expect(page.getByRole('row', { name: /completion rate/ })).toContainText('100%');
+});

@@ -1,0 +1,21 @@
+.card {
+  background: var(--surface-200);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 100%;
+}
+.body { display: grid; gap: var(--space-4); }
+.body :where(p) { font: 400 18px/28px var(--font-body); margin: 0; }
+.question {
+  border-top: 2px dashed var(--line);
+  padding-top: var(--space-4);
+  display: grid;
+  gap: var(--space-4);
+}
+.action { margin-top: auto; padding-top: var(--space-4); }

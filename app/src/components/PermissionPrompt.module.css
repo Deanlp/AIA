@@ -1,0 +1,12 @@
+.disc {
+  width: 64px; height: 64px; border-radius: var(--radius-pill);
+  background: var(--brand-tint); color: var(--ink);
+  display: grid; place-items: center;
+}
+.preview {
+  background: var(--surface-300);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: center;
+}
+.previewTitle { font-weight: 800; }

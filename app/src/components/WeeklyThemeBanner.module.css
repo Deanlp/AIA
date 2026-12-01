@@ -1,0 +1,8 @@
+.banner {
+  background: var(--brand-tint);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-2);
+}

@@ -1,0 +1,12 @@
+.grid {
+  display: flex; gap: var(--space-4); overflow-x: auto;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  margin-inline: calc(var(--space-4) * -1);
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-4);
+}
+.grid > * { scroll-snap-align: start; }
+.gift {
+  background: var(--surface-300); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-6);
+  display: grid; gap: var(--space-2);
+}

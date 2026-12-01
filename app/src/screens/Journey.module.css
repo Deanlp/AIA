@@ -1,0 +1,22 @@
+.weeks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.week {
+  display: grid; grid-template-columns: 48px 1fr; gap: var(--space-3); align-items: center;
+  background: var(--surface-200); border: 2px solid var(--line); border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+.num {
+  width: 48px; height: 48px; border-radius: var(--radius-pill); background: var(--surface-300);
+  display: grid; place-items: center; font: 600 20px/26px var(--font-display);
+}
+.current { border-color: var(--ink); }
+.current .num { background: var(--brand-tint); }
+.soon { font-weight: 800; }
+.badges {
+  display: flex; gap: var(--space-4); overflow-x: auto; padding: var(--space-2) var(--space-4) var(--space-4);
+  margin-inline: calc(var(--space-4) * -1); scroll-snap-type: x mandatory; scroll-padding-inline: var(--space-4);
+}
+.badges > * { scroll-snap-align: start; }
+.tonight {
+  background: var(--surface-200); border: 2px solid var(--ink); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card); padding: var(--space-6); display: grid; gap: var(--space-2);
+}
