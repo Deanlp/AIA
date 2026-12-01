@@ -8,40 +8,41 @@
 .face {
   position: absolute; inset: 0;
   border-radius: var(--radius-lg);
-  border: 2px solid var(--ink);
+  border: 0;
   padding: var(--space-4);
   display: flex; flex-direction: column; gap: var(--space-3);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   text-align: left;
   font: inherit;
-  color: var(--ink);
+  color: var(--paper-ink);
+  box-shadow: var(--shadow-book);
 }
 .front {
   background: var(--highlight);
   color: var(--on-highlight);
-  box-shadow: var(--shadow-press);
   cursor: pointer;
+  --ink-muted: var(--on-highlight);
 }
-.front:active { transform: translateY(4px); box-shadow: var(--shadow-none); }
-.locked { background: var(--highlight-tint); color: var(--ink); box-shadow: var(--shadow-card); cursor: default; }
-.locked:active { transform: none; box-shadow: var(--shadow-card); }
-.back { background: var(--surface-200); transform: rotateY(180deg); box-shadow: var(--shadow-card); }
+.front:active { transform: translateY(4px); }
+.face.locked { background: var(--highlight-tint); color: var(--paper-ink); cursor: default; --ink-muted: var(--paper-muted); }
+.locked:active { transform: none; }
+.face.back { transform: rotateY(180deg); }
 .disc {
-  width: 72px; height: 72px; border-radius: var(--radius-pill);
-  background: var(--surface-200); border: 2px solid var(--ink);
-  display: grid; place-items: center; color: var(--ink);
+  width: 72px; height: 72px; border-radius: var(--radius-md);
+  background: var(--paper); border: 0;
+  display: grid; place-items: center; color: var(--paper-ink);
   margin-block: var(--space-2);
 }
-.locked .disc { background: var(--surface-100); }
+.locked .disc { background: var(--paper); color: var(--paper-muted); }
 .name { margin-top: auto; }
 .new {
   position: absolute; top: -6px; right: -6px; z-index: 2;
   width: 18px; height: 18px; border-radius: var(--radius-pill);
-  background: var(--brand); border: 2px solid var(--surface-100);
+  background: var(--ink); border: 2px solid var(--surface-100);
 }
 .backBody { display: grid; gap: var(--space-2); }
-.line { font: 600 18px/26px var(--font-display); margin: 0; }
+.line { font: italic 400 19px/26px var(--font-serif); margin: 0; }
 .backAction { margin-top: auto; }
 @media (prefers-reduced-motion: reduce) {
   .card, .flipped .card { transform: none; }
@@ -53,8 +54,8 @@
 }
 .turn {
   position: absolute; top: var(--space-1); right: var(--space-1);
-  width: 48px; height: 48px; border: 0; background: transparent; color: var(--ink);
+  width: 48px; height: 48px; border: 0; background: transparent; color: var(--paper-ink);
   border-radius: var(--radius-pill); display: grid; place-items: center; cursor: pointer;
 }
 .backBody { padding-right: 36px; }
-.line { font-size: 17px; line-height: 24px; }
+

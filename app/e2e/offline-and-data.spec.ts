@@ -9,13 +9,13 @@ test('a downloaded week plays fully in airplane mode', async ({ page, context })
   await page.reload();
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await page.goto('/me');
-  // Week 1 is precached; week 2 is downloaded by hand.
-  await page.getByRole('button', { name: 'Download week 2' }).click();
-  await expect(page.locator('li', { hasText: 'Week 2' }).getByText('Saved')).toBeVisible();
-  await expect(page.locator('li', { hasText: 'Week 1' }).getByText('Saved')).toBeVisible();
+  // Week 1 of every course is precached; the rest of a course is downloaded by hand.
+  await expect(page.locator('li', { hasText: 'Stay Safe from AI Scams' }).getByText('1 of 2 weeks saved')).toBeVisible();
+  await page.getByRole('button', { name: 'Download AI for Beginners' }).click();
+  await expect(page.locator('li', { hasText: 'AI for Beginners' }).getByText('All 6 weeks saved')).toBeVisible();
 
   await context.setOffline(true);
-  await page.goto('/learn');
+  await page.goto('/course/beginner-ai');
   await page.getByRole('button', { name: /^Long/ }).click();
   for (let i = 0; i < 4; i++) {
     await finishCurrentLesson(page);
@@ -23,7 +23,7 @@ test('a downloaded week plays fully in airplane mode', async ({ page, context })
     if (i < 3) await keep.click();
   }
   await expect(page.getByText('Session done')).toBeVisible();
-  const week2 = await page.evaluate(async () => (await fetch('/lessons/week-2.json')).ok);
+  const week2 = await page.evaluate(async () => (await fetch('/lessons/beginner-ai/week-6.json')).ok);
   expect(week2).toBe(true);
   const done = await readTable<{ status: string }>(page, 'progress');
   expect(done.filter((p) => p.status === 'done')).toHaveLength(4);
@@ -44,7 +44,7 @@ test('"Delete everything" removes all local data', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'What do you want AI to help you with?' })).toBeVisible();
   const left = await page.evaluate(async () => ({
     ls: Object.keys(localStorage).filter((k) => k !== 'aia.theme' && k !== 'aia.learnerId'),
-    caches: (await caches.keys()).filter((k) => k === 'lessons-v1'),
+    caches: (await caches.keys()).filter((k) => k === 'lessons-v2'),
   }));
   expect(left.ls).toEqual([]);
   expect(left.caches).toEqual([]);

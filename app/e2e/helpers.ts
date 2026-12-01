@@ -42,7 +42,7 @@ export async function onboard(page: Page, opts: { checkPrimaries?: boolean } = {
   const check = async (w: string) => opts.checkPrimaries && (await expectOnePrimary(page, w));
   await page.goto('/');
   await check('welcome');
-  await page.getByRole('radio', { name: 'Running my home' }).click();
+  await page.getByRole('radio', { name: 'Everyday life and home' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('radio', { name: 'Never used it' }).click();
   await check('comfort');

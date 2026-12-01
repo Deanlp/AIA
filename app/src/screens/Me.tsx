@@ -3,13 +3,12 @@ import { Bell, CircleCheck, Download, FileDown, MessageCircle, Save, Trash2, Tri
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
-import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { PermissionPrompt } from '../components/PermissionPrompt.tsx';
 import { Sheet } from '../components/Sheet.tsx';
 import { SignupStubSheet } from '../components/SignupStubSheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
-import { readyLessons, readyCount, WEEKS } from '../lib/course.ts';
+import { courses, lessons, shortTitle } from '../lib/course.ts';
 import { computeMetrics } from '../lib/metrics.ts';
 import { now } from '../lib/time.ts';
 import { downloadWeek, isWeekDownloaded } from '../lib/offline.ts';
@@ -17,16 +16,14 @@ import { notificationsSupported, permissionState, requestOsPermission } from '..
 import { deleteEverything, downloadMyData } from '../lib/dataControls.ts';
 import { REMINDER_TIMES } from './onboardingData.ts';
 import { config } from '../config.ts';
-import type { ThemeChoice } from '../lib/types.ts';
 import s from './Me.module.css';
 
 export function Me() {
   const { store, settings, saveSettings, award } = useApp();
-  const themeId = useId();
   const reminderId = useId();
   const [stats, setStats] = useState({ done: 0, minutes: 0, badges: 0 });
-  const [downloaded, setDownloaded] = useState<Record<number, boolean>>({});
-  const [busyWeek, setBusyWeek] = useState<number | null>(null);
+  const [downloaded, setDownloaded] = useState<Record<string, boolean>>({});
+  const [busy, setBusy] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [signup, setSignup] = useState(false);
@@ -37,8 +34,8 @@ export function Me() {
       const [p, ss, r, b] = await Promise.all([store.allProgress(), store.allSessions(), store.allReviews(), store.allBadges()]);
       const m = computeMetrics(ss, r, now());
       setStats({ done: p.filter((x) => x.status === 'done').length, minutes: m.minutesThisWeek, badges: b.length });
-      const d: Record<number, boolean> = {};
-      for (const w of WEEKS) if (readyCount(w.week) > 0) d[w.week] = await isWeekDownloaded(w.week);
+      const d: Record<string, boolean> = {};
+      for (const c of courses) for (const w of c.weeks) d[`${c.id}/${w.week}`] = await isWeekDownloaded(c.id, w.week);
       setDownloaded(d);
     })();
   }, [store]);
@@ -67,6 +64,7 @@ export function Me() {
   return (
     <>
       <Screen
+        room="home"
         nav
         actions={
           showSignup ? (
@@ -85,7 +83,7 @@ export function Me() {
           <p className="caption">Learning as a guest. Everything is saved on this phone only.</p>
         </div>
 
-        <section className={s.section} aria-labelledby="prog-h">
+        <section className={`paper ${s.section}`} aria-labelledby="prog-h">
           <h2 className="heading" id="prog-h">
             My progress
           </h2>
@@ -103,10 +101,10 @@ export function Me() {
               <span className="caption">badges</span>
             </p>
           </div>
-          <ProgressBar value={stats.done / 48} caption={`${stats.done} of 48 lessons in the course (${readyLessons.length} ready so far)`} started={stats.done > 0} label="Course progress" />
+          <ProgressBar value={stats.done / lessons.length} caption={`${stats.done} of ${lessons.length} lessons across ${courses.length} courses`} started={stats.done > 0} label="All courses" />
         </section>
 
-        <section className={s.section} aria-labelledby="rem-h">
+        <section className={`paper ${s.section}`} aria-labelledby="rem-h">
           <h2 className="heading" id="rem-h">
             Daily reminder
           </h2>
@@ -150,38 +148,23 @@ export function Me() {
           {reminder && perm === 'unsupported' && <p className="caption">This browser can't show reminders. Adding the app to your home screen usually fixes this.</p>}
         </section>
 
-        <section className={s.section} aria-labelledby="theme-h">
-          <h2 className="heading" id={themeId}>
-            Theme
-          </h2>
-          <QuizOptionGroup
-            labelledBy={themeId}
-            value={settings?.theme ?? 'system'}
-            onChange={(k) => void saveSettings({ theme: k as ThemeChoice })}
-            options={[
-              { key: 'system', label: 'Same as my phone', showKey: false },
-              { key: 'light', label: 'Light', showKey: false },
-              { key: 'dark', label: 'Dark', showKey: false },
-            ]}
-          />
-        </section>
-
-        <section className={s.section} aria-labelledby="off-h">
+        <section className={`paper ${s.section}`} aria-labelledby="off-h">
           <h2 className="heading" id="off-h">
             Offline lessons
           </h2>
-          <p className="body">Weeks you save here work with no data, even in airplane mode.</p>
+          <p className="body">Courses you save here work with no data, even in airplane mode. Week 1 of every course is already saved.</p>
           <ul className={s.weeks}>
-            {WEEKS.map((w) =>
-              readyCount(w.week) === 0 ? (
-                <li key={w.week} className={s.weekRow}>
-                  <span className="body">Week {w.week}</span>
-                  <span className="caption">Coming soon</span>
-                </li>
-              ) : (
-                <li key={w.week} className={s.weekRow}>
-                  <span className="body">Week {w.week}</span>
-                  {downloaded[w.week] ? (
+            {courses.map((c) => {
+              const saved = c.weeks.filter((w) => downloaded[`${c.id}/${w.week}`]).length;
+              const all = saved === c.weekCount;
+              return (
+                <li key={c.id} className={s.weekRow}>
+                  <span className="body">
+                    {shortTitle(c.id)}
+                    <br />
+                    <span className="caption">{all ? `All ${c.weekCount} weeks saved` : `${saved} of ${c.weekCount} weeks saved`}</span>
+                  </span>
+                  {all ? (
                     <span className={`body ${s.saved}`}>
                       <CircleCheck size={24} aria-hidden="true" /> Saved
                     </span>
@@ -189,27 +172,30 @@ export function Me() {
                     <Button
                       variant="secondary"
                       icon={Download}
-                      disabled={busyWeek === w.week}
+                      disabled={busy === c.id}
+                      aria-label={`Download ${shortTitle(c.id)}`}
                       onClick={async () => {
-                        setBusyWeek(w.week);
+                        setBusy(c.id);
                         try {
-                          await downloadWeek(w.week);
-                          setDownloaded((d) => ({ ...d, [w.week]: true }));
+                          for (const w of c.weeks) {
+                            await downloadWeek(c.id, w.week);
+                            setDownloaded((d) => ({ ...d, [`${c.id}/${w.week}`]: true }));
+                          }
                         } finally {
-                          setBusyWeek(null);
+                          setBusy(null);
                         }
                       }}
                     >
-                      {`Download week ${w.week}`}
+                      Download
                     </Button>
                   )}
                 </li>
-              ),
-            )}
+              );
+            })}
           </ul>
         </section>
 
-        <section className={s.section} aria-labelledby="priv-h">
+        <section className={`paper ${s.section}`} aria-labelledby="priv-h">
           <h2 className="heading" id="priv-h">
             Privacy and data
           </h2>

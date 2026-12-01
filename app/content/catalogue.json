@@ -1,0 +1,66 @@
+{
+ "academy": "SMME AI Academy",
+ "version": "2026-12-01",
+ "courses": [
+  {
+   "id": "beginner-ai",
+   "title": "AI for Beginners: Learn AI in the Queue",
+   "level": "Beginner",
+   "audience": "Private individuals new to AI",
+   "description": "Six weeks of short lessons: what AI is, asking well, everyday writing, life admin and money, staying safe, and building your own AI toolkit.",
+   "prerequisites": [],
+   "weeks": 6,
+   "lessons": 48,
+   "file": "courses/beginner-ai.json"
+  },
+  {
+   "id": "ai-words",
+   "title": "AI Words in Plain English",
+   "level": "Beginner",
+   "audience": "Anyone who hears AI words on the news or at work and wants to know what they mean",
+   "description": "24 AI terms, one per lesson, each explained in plain words with a South African example. Good as a free taster or a companion to the beginner course.",
+   "prerequisites": [],
+   "weeks": 3,
+   "lessons": 24,
+   "file": "courses/ai-words.json"
+  },
+  {
+   "id": "ai-small-business",
+   "title": "AI for Your Small Business",
+   "level": "Beginner to intermediate",
+   "audience": "South African small-business owners, side-hustlers and their staff",
+   "description": "Use AI to answer customers faster, write quotes, get paid, keep admin under control and market your business, without losing your voice. AI isn't a lawyer, accountant or tax adviser: check money, tax and legal matters with a qualified person.",
+   "prerequisites": [
+    "beginner-ai"
+   ],
+   "weeks": 3,
+   "lessons": 24,
+   "file": "courses/ai-small-business.json"
+  },
+  {
+   "id": "stay-safe",
+   "title": "Stay Safe from AI Scams",
+   "level": "Beginner",
+   "audience": "Everyone, especially families, older relatives, community groups and stokvels",
+   "description": "How scammers use AI, and simple habits that protect you, your money and your family. Short enough to share with a community group.",
+   "prerequisites": [],
+   "weeks": 2,
+   "lessons": 16,
+   "file": "courses/stay-safe.json"
+  },
+  {
+   "id": "ai-periodic-table",
+   "title": "The Unofficial AI Periodic Table",
+   "level": "Intermediate",
+   "audience": "People who've done the beginner course and want to understand how AI products are built",
+   "description": "Learn the building blocks of AI systems as “elements” and how they combine. Based on the AI periodic table framework explained by Martin Keen of IBM Technology; this is an unofficial, simplified version.",
+   "prerequisites": [
+    "beginner-ai",
+    "ai-words"
+   ],
+   "weeks": 3,
+   "lessons": 24,
+   "file": "courses/ai-periodic-table.json"
+  }
+ ]
+}

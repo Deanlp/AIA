@@ -11,7 +11,7 @@ test('two rewards earned together show one after the other', async ({ page }) =>
   await page.waitForTimeout(1000);
   await expect(toasts).toHaveCount(1);
   await toasts.click();
-  await expect(toasts).toContainText('First prompt');
+  await expect(toasts).toContainText('First try');
   await expect(toasts).toHaveCount(1);
   // Auto-dismisses after 4 seconds.
   await expect(toasts).toHaveCount(0, { timeout: 6000 });
@@ -49,6 +49,8 @@ test('no streak shows below 2 days, and no rating prompt before a week badge', a
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
   await page.getByRole('button', { name: 'Not now' }).click();
+  await page.goto('/learn');
+  await expect(page.getByRole('heading', { name: 'Your shelf' })).toBeVisible();
   await expect(page.getByText(/day streak/)).toHaveCount(0);
   await expect(page.getByText('Enjoying the course?')).toHaveCount(0);
 });
@@ -60,7 +62,7 @@ test('rating prompt appears after a week badge, outside lessons, at most once pe
   await finishCurrentLesson(page);
   await page.getByRole('button', { name: 'Not now' }).click();
   for (let n = 0; n < 2; n++) {
-    await page.getByRole('button', { name: /^Long/ }).click();
+    await page.goto('/session?course=beginner-ai&length=long');
     for (;;) {
       await finishCurrentLesson(page);
       const keep = page.getByRole('button', { name: 'Keep going' });
@@ -72,8 +74,9 @@ test('rating prompt appears after a week badge, outside lessons, at most once pe
       await keep.click();
     }
     await page.getByRole('button', { name: 'Done for now' }).click();
-    await expect(page.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'AI for Beginners', exact: true })).toBeVisible();
   }
+  await page.goto('/learn');
   await expect(page.getByText('Enjoying the course?')).toBeVisible();
   await page.goto('/rewards');
   await page.goto('/learn');

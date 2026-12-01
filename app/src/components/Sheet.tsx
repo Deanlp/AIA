@@ -29,7 +29,7 @@ export function Sheet({ title, children, actions, onClose, top }: Props) {
   }, [onClose]);
   return createPortal(
     <div className={s.backdrop} onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={s.sheet} role="dialog" aria-modal="true" aria-labelledby={id} ref={ref} tabIndex={-1}>
+      <div className={`paper ${s.sheet}`} role="dialog" aria-modal="true" aria-labelledby={id} ref={ref} tabIndex={-1}>
         {top}
         <h2 className="title" id={id}>
           {title}

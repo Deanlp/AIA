@@ -6,7 +6,8 @@ import { AchievementCard } from '../components/AchievementCard.tsx';
 import { Sheet } from '../components/Sheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
-import { BADGES, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
+import { QUESTS, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
+import { courses, shortTitle } from '../lib/course.ts';
 import { formatDate, now, DAY_MS } from '../lib/time.ts';
 import { shareAchievement, shareGift, type ShareFormat } from '../lib/share.ts';
 import type { Badge, Progress, Session } from '../lib/types.ts';
@@ -46,7 +47,7 @@ export function Rewards() {
     const week = def?.week ?? Math.min(6, Math.floor((b.earnedAt - firstSession) / (7 * DAY_MS)) + 1);
     return {
       dateText: formatDate(b.earnedAt),
-      weekText: `Week ${week}`,
+      weekText: def?.courseId ? `${shortTitle(def.courseId)}, week ${week}` : `Week ${week}`,
       stat: `${lessonsDone(progress)} ${lessonsDone(progress) === 1 ? "lesson" : "lessons"} done so far`,
     };
   };
@@ -99,7 +100,7 @@ export function Rewards() {
           </p>
         </div>
         {shared && (
-          <section className={s.gift} aria-labelledby="gift-h">
+          <section className={`paper ${s.gift}`} aria-labelledby="gift-h">
             <h2 className="heading" id="gift-h">
               Give a friend week 1, free
             </h2>
@@ -109,8 +110,10 @@ export function Rewards() {
             </Button>
           </section>
         )}
-        {section('First steps', BADGES.filter((b) => b.kind === 'quest'))}
-        {section('Weekly badges', BADGES.filter((b) => b.kind === 'week'))}
+        {section('First steps', QUESTS)}
+        {courses.map((c) => (
+          <div key={c.id}>{section(shortTitle(c.id), courseBadges(c.id))}</div>
+        ))}
       </Screen>
       {sharing && (
         <Sheet

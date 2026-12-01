@@ -1,13 +1,18 @@
 .wrap { display: grid; gap: var(--space-2); }
 .track {
-  height: 14px;
+  height: 10px;
   border-radius: var(--radius-pill);
-  background: var(--surface-300);
+  background: var(--track);
   overflow: hidden;
 }
 .fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: var(--accent);
-  transition: width 250ms var(--spring);
+  background: var(--progress);
+  transition: width 400ms var(--spring);
 }
+/* Tick marks: one per screen; the current one stands taller. */
+.ticks { display: flex; gap: 4px; align-items: flex-end; height: 18px; }
+.tick { flex: 1; height: 8px; border-radius: 2px; background: var(--track); transition: height 300ms var(--spring), background-color 300ms ease; }
+.tickDone { background: var(--progress); }
+.tickNow { height: 18px; background: var(--progress); }

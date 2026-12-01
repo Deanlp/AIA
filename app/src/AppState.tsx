@@ -1,7 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { getStore, type ProgressStore } from './lib/progressStore.ts';
 import type { Settings } from './lib/types.ts';
-import { applyTheme, watchSystemTheme } from './lib/theme.ts';
 import { badgeDef, type BadgeDef } from './lib/badges.ts';
 import { now } from './lib/time.ts';
 import { useToast } from './components/CelebrationToast.tsx';
@@ -31,7 +30,6 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     const badges = await store.allBadges();
     setSettings(st);
     setUnseen(badges.filter((b) => b.earnedAt > (st?.rewardsSeenAt ?? 0)).length);
-    applyTheme(st?.theme ?? 'system');
     setReady(true);
   }, [store]);
 
@@ -39,13 +37,10 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     void refresh();
   }, [refresh]);
 
-  useEffect(() => watchSystemTheme(() => settings?.theme ?? 'system'), [settings?.theme]);
-
   const saveSettings = useCallback(
     async (patch: Partial<Omit<Settings, 'learnerId'>>) => {
       const next = await store.saveSettings(patch);
       setSettings(next);
-      if (patch.theme) applyTheme(patch.theme);
       if (patch.rewardsSeenAt) setUnseen(0);
       return next;
     },

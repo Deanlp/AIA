@@ -1,16 +1,13 @@
 .backdrop {
   position: fixed; inset: 0; z-index: 40;
-  background: rgb(14 13 11 / .45);
+  background: rgb(14 13 11 / .55);
   display: flex; align-items: flex-end; justify-content: center;
   animation: fade-in 200ms ease both;
 }
 .sheet {
   width: 100%; max-width: 640px;
   max-height: 92dvh; overflow-y: auto;
-  background: var(--surface-200);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  border-bottom: 0;
+  border: 0;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   padding: var(--space-6) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
   display: grid; gap: var(--space-4);

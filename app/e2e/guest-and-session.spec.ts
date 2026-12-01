@@ -13,7 +13,7 @@ test('a guest finishes lesson 1 with no account, cookies or consent wall; one pr
   const progress = await readTable<{ lessonId: string; status: string }>(page, 'progress');
   expect(progress.find((p) => p.lessonId === 'w1-l1')?.status).toBe('done');
 
-  for (const path of ['/learn', '/rewards', '/me', '/privacy']) {
+  for (const path of ['/learn', '/rewards', '/me', '/privacy', '/course/beginner-ai', '/course/stay-safe', '/course/ai-periodic-table']) {
     await page.goto(path);
     await expectOnePrimary(page, path);
   }
@@ -33,7 +33,7 @@ test('killing the app mid-screen and reopening within 24 hours returns to the sa
 
   const again = await context.newPage();
   await again.goto('/');
-  await expect(again.getByTestId('resume-recap')).toContainText('Last time: AI is a well-read helper');
+  await expect(again.getByTestId('resume-recap')).toContainText('Last time: AI chat tools are fast, well-read assistants');
   await expectOnePrimary(again, 'resume recap');
   await again.getByRole('button', { name: 'Carry on' }).click();
   expect(await currentScreen(again)).toBe(2);
@@ -46,7 +46,8 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
   await page.getByRole('button', { name: 'Not now' }).click();
-  await page.getByRole('button', { name: /^Standard/ }).click();
+  await expect(page.getByRole('heading', { name: 'AI for Beginners', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Start · 15 min' }).click();
   await page.getByRole('button', { name: "Let's go" }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   expect(await currentScreen(page)).toBe(2);
@@ -55,7 +56,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
 
   const again = await context.newPage();
   await again.goto('/');
-  await expect(again.getByRole('heading', { name: 'Learn', exact: true })).toBeVisible();
+  await expect(again.getByRole('heading', { name: 'Your shelf' })).toBeVisible();
   await again.getByRole('button', { name: 'Continue' }).click();
   // Lesson 1's review is now due, so a warm-up comes first.
   await expect(again.getByText('Quick review')).toBeVisible();
@@ -65,7 +66,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
   await again.getByRole('button', { name: 'Next' }).click();
   await expect(again.getByTestId('resume-recap')).toHaveCount(0);
   expect(await currentScreen(again)).toBe(0);
-  await expect(again.getByRole('heading', { name: 'The free tools' })).toBeVisible();
+  await expect(again.getByRole('heading', { name: /The free tools/ })).toBeVisible();
 
   const progress = await readTable<{ lessonId: string; status: string }>(again, 'progress');
   expect(progress.find((p) => p.lessonId === 'w1-l1')?.status).toBe('done');
@@ -77,7 +78,8 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
 
 test('"Stop here" at a block boundary records a finished session', async ({ page }) => {
   await onboard(page);
-  await page.getByRole('button', { name: 'Look around first' }).click();
+  await page.getByRole('button', { name: 'See all courses' }).click();
+  await page.getByRole('link', { name: /^AI Words in Plain English/ }).click();
   await page.getByRole('button', { name: /^Quick/ }).click();
   await finishCurrentLesson(page);
   await expect(page.getByRole('button', { name: 'Keep going' })).toBeVisible();
@@ -86,7 +88,7 @@ test('"Stop here" at a block boundary records a finished session', async ({ page
   await expect(page.getByText('Session done')).toBeVisible();
   const sessions = await readTable<{ ended?: string; blocksDone: number }>(page, 'sessions');
   expect(sessions).toHaveLength(1);
-  expect(sessions[0]).toMatchObject({ ended: 'stopped_at_boundary', blocksDone: 1 });
+  expect(sessions[0]).toMatchObject({ ended: 'stopped_at_boundary', blocksDone: 1, courseId: 'ai-words' });
   await page.goto('/dev/metrics');
   await expect(page.getByRole('row', { name: /completion rate/ })).toContainText('100%');
 });

@@ -1,21 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CircleCheck, Circle, Flame, Play, Download, Star, MessageCircle } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
-import { WeeklyThemeBanner } from '../components/WeeklyThemeBanner.tsx';
-import { ProgressBar } from '../components/ProgressBar.tsx';
+import { Cover } from '../components/Cover.tsx';
 import { useApp } from '../AppState.tsx';
-import { navigate } from '../router.tsx';
-import { lessonMeta, readyLessons, WEEKS } from '../lib/course.ts';
-import { currentLesson, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } from '../lib/sessionPlan.ts';
+import { Link, navigate } from '../router.tsx';
+import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE } from '../lib/course.ts';
+import { currentLesson } from '../lib/sessionPlan.ts';
 import { visibleStreak } from '../lib/streak.ts';
 import { QUESTS } from '../lib/badges.ts';
 import { DAY_MS, now } from '../lib/time.ts';
 import { connectionType, autoDownload } from '../lib/offline.ts';
 import { config } from '../config.ts';
-import type { Badge, LengthChoice, Progress, Session } from '../lib/types.ts';
+import type { Badge, Progress, Session } from '../lib/types.ts';
 import s from './Learn.module.css';
 
+const SPINE: Record<string, [string, string]> = {
+  'beginner-ai': ['var(--beginner-ink)', 'var(--beginner-bg)'],
+  'ai-words': ['#1c1c1c', 'var(--words-ink)'],
+  'ai-small-business': ['var(--business-ink)', 'var(--business-bg)'],
+  'stay-safe': ['#4d1726', 'var(--safe-ink)'],
+  'ai-periodic-table': ['var(--table-ink)', 'var(--table-bg)'],
+};
+
+/** Home: the dark gallery. Each course is a book on the shelf. */
 export function Learn() {
   const { store, settings, saveSettings } = useApp();
   const [progress, setProgress] = useState<Progress[] | null>(null);
@@ -23,6 +31,8 @@ export function Learn() {
   const [badges, setBadges] = useState<Badge[]>([]);
   const [downloadMsg, setDownloadMsg] = useState<string | null>(null);
   const [rateShown, setRateShown] = useState(false);
+  const [inView, setInView] = useState(0);
+  const books = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
     void (async () => {
@@ -33,8 +43,20 @@ export function Learn() {
     })();
   }, [store]);
 
+  useEffect(() => {
+    if (!progress || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setInView(Number((e.target as HTMLElement).dataset.i));
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    books.current.forEach((b) => b && io.observe(b));
+    return () => io.disconnect();
+  }, [progress]);
+
   // Rating: only after a week's badge, never mid-lesson, at most once per 30 days.
-  const weekBadge = badges.some((b) => b.badgeId.startsWith('week-'));
+  const weekBadge = badges.some((b) => !b.badgeId.startsWith('quest-'));
   const canAskRating = weekBadge && (!settings?.ratingAskedAt || now() - settings.ratingAskedAt > 30 * DAY_MS);
   useEffect(() => {
     if (canAskRating && !rateShown) {
@@ -48,20 +70,31 @@ export function Learn() {
   const done = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
   const cur = currentLesson(progress);
   const curMeta = cur ? lessonMeta(cur.lessonId) : undefined;
-  const nextMeta = curMeta ?? readyLessons.find((l) => !done.has(l.id));
-  const week = nextMeta?.week ?? 1;
-  const theme = WEEKS.find((w) => w.week === week);
-  const weekDone = readyLessons.filter((l) => l.week === week && done.has(l.id)).length;
+  const myCourse = course(settings?.courseId) ?? course(DEFAULT_COURSE)!;
   const streak = visibleStreak(sessions, now());
-  const preferred: LengthChoice = settings?.lengthChoice ?? 'standard';
   const earnedIds = new Set(badges.map((b) => b.badgeId));
   const askDownload = connectionType() === 'unknown' && !settings?.downloadAsked;
+  const nextWeek = courseLessons(myCourse.id).find((l) => !done.has(l.id))?.week ?? 1;
 
   return (
-    <Screen nav>
+    <Screen
+      nav
+      actions={
+        curMeta ? (
+          <Button full icon={Play} onClick={() => navigate(`/session?course=${curMeta.courseId}`)}>
+            Continue
+          </Button>
+        ) : (
+          <Button full icon={Play} onClick={() => navigate(`/course/${myCourse.id}`)}>
+            {`Open ${shortTitle(myCourse.id)}`}
+          </Button>
+        )
+      }
+    >
       <div className="stack">
-        <p className="caption">{settings?.firstName ? `Hi ${settings.firstName}` : 'Welcome back'}</p>
-        <h1 className="display-lg">Learn</h1>
+        <p className="caption">{settings?.firstName ? `Hi ${settings.firstName}` : 'SMME AI Academy'}</p>
+        <h1 className="display-xl">Your shelf</h1>
+        <p className="subtitle muted">Practical AI skills, one small win at a time.</p>
         {streak && (
           <p className={`body-strong ${s.streak}`}>
             <Flame size={24} aria-hidden="true" /> {streak}-day streak
@@ -69,60 +102,60 @@ export function Learn() {
         )}
       </div>
 
-      {theme && (
-        <WeeklyThemeBanner title={theme.theme}>
-          <ProgressBar value={weekDone / 8} caption={`Week ${week}: ${weekDone} of 8 lessons`} started={weekDone > 0} />
-        </WeeklyThemeBanner>
-      )}
-
       {curMeta && (
-        <section className={s.continue} aria-labelledby="continue-h">
-          <p className="overline">Continue where you left off</p>
+        <section className={`paper ${s.continue}`} aria-labelledby="continue-h" data-room={curMeta.courseId} style={{ background: 'var(--paper)' }}>
+          <p className="overline">Continue where you left off · {shortTitle(curMeta.courseId)}</p>
           <h2 className="title" id="continue-h">
             {curMeta.title}
           </h2>
           <p className="body">{curMeta.recap}</p>
-          <Button full icon={Play} onClick={() => navigate('/session')}>
-            Continue
-          </Button>
         </section>
       )}
 
-      {nextMeta ? (
-        <section className="stack" aria-labelledby="start-h">
-          <h2 className="heading" id="start-h">
-            {curMeta ? 'Or start a new session' : 'Start a session'}
-          </h2>
-          {!curMeta && (
-            <p className="caption">
-              Next: {nextMeta.title} · {nextMeta.minutes} min
-            </p>
-          )}
-          <div className={s.lengths}>
-            {(['quick', 'standard', 'long'] as const).map((k) => (
-              <Button
-                key={k}
-                full
-                variant={!curMeta && k === preferred ? 'primary' : 'secondary'}
-                onClick={() => {
-                  void saveSettings({ lengthChoice: k });
-                  navigate(`/session?length=${k}`);
+      <div className={s.layout}>
+        <div className={s.rail} aria-hidden="true">
+          {courses.map((c, i) => (
+            <span key={c.id} className={`${s.railTick} ${i === inView ? s.railNow : ''}`} />
+          ))}
+        </div>
+        <ul className={s.shelf} aria-label="Courses">
+          {courses.map((c, i) => {
+            const total = c.lessonCount;
+            const n = courseLessons(c.id).filter((l) => done.has(l.id)).length;
+            const [spineBg, spineInk] = SPINE[c.id] ?? ['#000', '#fff'];
+            const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => done.has(l.id)));
+            return (
+              <li
+                key={c.id}
+                data-i={i}
+                ref={(el) => {
+                  books.current[i] = el;
                 }}
               >
-                {`${LENGTH_LABEL[k]} · ${LENGTH_MINUTES[k]} min · ${BLOCKS[k]} lessons`}
-              </Button>
-            ))}
-          </div>
-        </section>
-      ) : (
-        <section className={s.card}>
-          <h2 className="heading">You're up to date</h2>
-          <p className="body">You've finished every lesson that's ready. New lessons are coming soon.</p>
-          <Button full onClick={() => navigate('/rewards')}>
-            See my rewards
-          </Button>
-        </section>
-      )}
+                <Link href={`/course/${c.id}`} className={s.book} aria-label={`${c.title}. ${c.level}, ${c.weekCount} weeks. ${n} of ${total} lessons done.`}>
+                  <span className={s.object}>
+                    <span className={s.spine} style={{ background: spineBg, color: spineInk }}>
+                      {shortTitle(c.id)}
+                    </span>
+                    <Cover courseId={c.id} width={104} className={s.cover} />
+                  </span>
+                  <span className={s.text}>
+                    <span className="heading">{shortTitle(c.id)}</span>
+                    <span className="subtitle" style={{ fontSize: 17, lineHeight: '24px', color: 'var(--home-muted)' }}>
+                      {c.title.split(':')[1]?.trim() ?? c.level}
+                    </span>
+                    <hr className="rule" />
+                    <span className={s.meta}>
+                      {c.level} · {c.weekCount} weeks · {n > 0 ? `${n} of ${total} done` : `${total} lessons`}
+                    </span>
+                    {needs.length > 0 && <span className={s.meta}>Best after: {needs.map(shortTitle).join(', ')}</span>}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
       <section className={s.card} aria-labelledby="quests-h">
         <h2 className="heading" id="quests-h">
@@ -132,7 +165,7 @@ export function Learn() {
           {QUESTS.map((q) => {
             const ok = earnedIds.has(q.id);
             return (
-              <li key={q.id} className={`${s.quest} ${ok ? s.questDone : ''}`}>
+              <li key={q.id} className={s.quest}>
                 {ok ? <CircleCheck size={24} aria-hidden="true" /> : <Circle size={24} aria-hidden="true" />}
                 <span className="body">
                   {q.howToEarn}
@@ -149,7 +182,7 @@ export function Learn() {
           <h2 className="heading" id="dl-h">
             Learn without data?
           </h2>
-          <p className="body">Save this week and next on your phone once, then lessons work in airplane mode. Each week is smaller than one photo.</p>
+          <p className="body">Save this week and next of {shortTitle(myCourse.id)} on your phone once, then lessons work in airplane mode. Each week is smaller than one photo.</p>
           {downloadMsg ? (
             <p className="body" role="status">
               {downloadMsg}
@@ -162,7 +195,7 @@ export function Learn() {
                 icon={Download}
                 onClick={async () => {
                   await saveSettings({ downloadAsked: true });
-                  const got = await autoDownload(week);
+                  const got = await autoDownload(myCourse.id, nextWeek);
                   setDownloadMsg(got.length ? `Saved week ${got.join(' and ')} for offline.` : 'Already saved for offline.');
                 }}
               >

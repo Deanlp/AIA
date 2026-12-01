@@ -1,0 +1,41 @@
+---
+id: safe-w2-l5
+course: stay-safe
+week: 2
+theme: Protect yourself and others
+title: If you've been scammed
+minutes: 4
+outcome: Know what to do immediately after a scam
+reviewQuestionIds: [safe-w2-l5-q1]
+task: false
+status: ready
+---
+
+## Hook
+If it happens, speed matters. Shame doesn't help; acting fast does.
+
+## Teach
+Call your bank's fraud line immediately: the number on the back of your card or in the official app. Ask them to stop or reverse the payment and block your card.
+
+## Teach
+Change passwords and PINs, and report the crime at your local police station to get a case number. Keep screenshots of everything.
+
+## Teach
+Tell people you trust. Scammers often target the same person again, offering to “recover” your money for a fee. That's another scam.
+
+## Check
+question: Someone offers to recover your scammed money for a fee. What is it?
+options:
+  - A) A helpful service
+  - B) Probably another scam
+  - C) A bank service
+correct: B
+why:
+  A: Recovery-fee offers are a common second scam.
+  C: Banks don't charge you to investigate fraud.
+
+## Try it
+Save your bank's fraud number in your phone today.
+
+## Recap
+Call the bank fast, change passwords, report to the police, keep evidence, ignore recovery offers.

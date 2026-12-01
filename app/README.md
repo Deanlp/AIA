@@ -1,6 +1,6 @@
 # SMME AI Academy: learning app (v1)
 
-A mobile-first Progressive Web App (PWA) for the 6-week beginner AI course. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
+A mobile-first Progressive Web App (PWA) for the SMME AI Academy courses: 5 courses, 136 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
 
 This folder is **separate from the live Life AI Academy website** (`../public`, `../src`, `../wrangler.jsonc`). Nothing here changes or deploys the live site.
 
@@ -36,22 +36,41 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 | Path | What it is |
 |---|---|
-| `content/lessons/` | One Markdown file per lesson (48: 9 `ready`, 39 `draft`) |
-| `content-pipeline/` | Parser, validator and the Vite plugin that turns lessons into `virtual:course-index` + `/lessons/week-N.json` |
+| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (5 courses, 136 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
+| `content-pipeline/` | Loader, validator and the Vite plugin that turns the pack into `virtual:course-index` + `/lessons/<course>/week-N.json` |
 | `src/components/` | Button, ProgressBar, WeeklyThemeBanner, LessonCard, QuizOption, AchievementCard, CelebrationToast, PermissionPrompt (+ Sheet, Screen, BottomNav) |
 | `src/screens/` | Welcome, Onboarding, Journey, Learn, Session, Rewards, Me, Privacy, dev pages |
 | `src/lib/` | `progressStore.ts` (the `ProgressStore` interface + Dexie implementation), `scheduler.ts`, `sessionPlan.ts`, `badges.ts`, `metrics.ts`, `offline.ts`, `notifications.ts`, `share.ts` |
 | `src/config.ts` | WhatsApp community URL, rating URL, referral path, feature flags |
 | `e2e/` | Playwright: guest flow, resume (<24h and >24h), Stop here, toast queue, permission order, rating timing, axe (both themes), 48px targets, reduced motion, Fast 3G load, offline week, Delete everything |
 
-## Add a lesson
+## Design
 
-1. Create `content/lessons/w{week}-l{n}.md` (or fill in an existing draft). Use the template in the brief: front matter, then `## Hook`, 2–4 `## Teach`, `## Check`, optional `## Try it`, `## Recap`.
-2. Set `status: ready`.
-3. Run `npm run validate:content`. The build **fails** if a ready lesson has a screen over 60 words (40 for the Hook), fewer than 2 or more than 4 Teach screens, no Check, a wrong option without a "why", or no Recap. Week-4 lessons must also include the adviser/lawyer line word for word.
-4. Draft lessons are skipped by the player, and a week with no ready lessons shows "Coming soon" on the Journey screen.
+The design follows the **SMME AI Academy design system**: a shelf of books in a dark gallery.
 
-The check question becomes the review question (`<id>-q1`) automatically.
+- **Home is "Your shelf".** It has an aubergine-black background, and each course is a book with its own original geometric cover and a spine. The books turn slightly as you scroll (a scroll-driven CSS animation that stays still under reduced motion), and a tick rail on the left shows which book is in view.
+- **Course rooms.** Each course opens into a full-height room in its cover colours: apricot and navy, charcoal and off-white, olive gold and dark olive, burgundy and pink, terracotta and navy.
+- **Paper cards.** Lessons, quiz options, sheets and forms sit on warm paper, so the right and wrong answer colours always read against the same background.
+- **Type:** Newsreader for anything you read, Instrument Sans for anything you operate. Both are self-hosted woff2 files.
+- **Controls:** buttons are pill-shaped, the progress inside a lesson shows as tick marks, motion is slow and eased with no bounce, and rewards are chocolate with white text.
+- **Tokens.** `src/styles/tokens.css` holds the design system's tokens unchanged (layer 1). On top of that, a semantic layer maps them onto each room and onto `.paper`, so the components stay the same.
+
+There is no dark mode: each room has fixed colours, and the theme setting was removed from Me.
+
+## Add or edit lessons
+
+1. Edit `content/courses/<course>.json`. For a new course, also add it to `content/catalogue.json`.
+2. Run `npm run validate:content`. The build **fails** if any lesson breaks these rules:
+   - the Hook is over 40 words
+   - a Teach screen is over 60 words
+   - there are fewer than 2 or more than 4 Teach screens
+   - there is no Check, or the `correct` index doesn't point at an option
+   - a wrong option has no "why"
+   - there is no Recap
+   - a lesson ID is used twice
+3. Each lesson's Check becomes its review question (`<lesson id>-q1`).
+4. Lesson 8 of a week (`task: true`) labels its teach screens "Real task · Step n of 3".
+5. Finishing all 8 lessons of a week earns that week's badge from the pack.
 
 ## What's stubbed in v1
 
@@ -64,10 +83,11 @@ The check question becomes the review question (`<id>-q1`) automatically.
 
 ## Decisions the brief left open
 
+0. **Courses and prerequisites.** "Needs first" (`prerequisites`) is shown as a soft "Best after …" note and doesn't lock the course, because learners are self-paced and there are no accounts to check. The first onboarding answer picks the starting course: everyday life → AI for Beginners; small business → AI for Beginners, then AI for Your Small Business; scams → Stay Safe; AI words → AI Words.
 1. **Where the app lives.** The repo already holds the live marketing site and learning area (static HTML + Cloudflare Worker, deployed from `main`). The new app is a different product and stack, so it sits in `app/` and doesn't touch the live site. To host it, give it its own Worker or Pages project (build `npm run build`, output `app/dist`, SPA fallback to `index.html`).
 2. **Lesson delivery.** Light metadata (titles, recaps, check questions) is bundled, so menus, resume and reviews work instantly. Full lesson text ships per week as `/lessons/week-N.json`, which lets weeks be precached (week 1), auto-downloaded on Wi-Fi, or downloaded by hand in Me.
 3. **Data-model extensions.** These optional fields were added so the required metrics and rules can be computed locally: `Session.lastActiveAt/endedAt/resumedAt/blocksPlanned`, `ReviewItem.lastReviewedAt`, and Settings flags (`onboarded`, `lengthChoice`, `notificationsDenied`, `lastReminderDay`, `ratingAskedAt`, `rewardsSeenAt`, `downloadAsked`, `signupStubDone`). The guest ID lives in `localStorage`.
-4. **Quests are badges.** "Set a reminder", "Finish lesson 1" and "Try your first prompt" are stored in the Badge table (`quest-*`), so session 1 can earn a reward. "Try your first prompt" is earned by tapping **I tried it** on a Try-it screen.
+4. **Week badges** come from the course pack and are earned by finishing all 8 lessons of a week. **Quests are badges.** "Set a reminder", "Finish lesson 1" and "Try your first prompt" are stored in the Badge table (`quest-*`), so session 1 can earn a reward. "Try your first prompt" is earned by tapping **I tried it** on a Try-it screen.
 5. **The first session is lesson 1 only.** "Start lesson 1" on the Journey screen runs a one-block session, and its wrap-up offers **Save my progress** as the primary action.
 6. **Resume.** Reopening the app with an open session from the last 24 hours jumps straight to `/session`, shows "Last time: …" (the lesson recap), and then the exact screen. After 24 hours the open session is counted as *interrupted*, and the next session restarts that lesson at screen 1. Leaving with the X also counts as interrupted, and Learn then shows **Continue where you left off**.
 7. **Wrong answers.** These show the kind "why", reveal the correct option and let the learner continue (no forced retry). The first-try result feeds the review scheduler.
@@ -78,6 +98,7 @@ The check question becomes the review question (`<id>-q1`) automatically.
 
 ## Measured (production build, Playwright, Pixel 7 profile)
 
-- First load on throttled Fast 3G: about 2.0 s (budget 3 s). JS is 132 KB gzipped, CSS 4.5 KB.
-- Week 1 (8 lessons) is about 12.5 KB, so a lesson is about 1.6 KB (budget 1 MB). There are no images in lessons. Illustrations are inline SVG.
-- axe (WCAG 2.2 AA, including contrast and target size) passes on every screen in light and dark themes.
+- First load on throttled Fast 3G: about 2.1 s (budget 3 s).
+- A course week is about 11–14 KB, so a lesson is about 1.7 KB (budget 1 MB). There are no images in lessons. Covers are inline SVG.
+- axe (WCAG 2.2 AA, including contrast and target size) passes on every screen, in all five course rooms and on the home gallery.
+- Not built from the design system's Patterns: the paywall and pricing (no payments in v1), the AI coach (needs a backend), and "hours saved" stats.

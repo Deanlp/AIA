@@ -1,29 +1,62 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseLesson, validateLesson } from './parse.ts';
-import type { Lesson, LessonMeta, WeekFile } from './types.ts';
+import { toLesson, validateLesson, validateWeek, weekInfo, type RawCourse } from './parse.ts';
+import type { CourseMeta, Lesson, LessonMeta, WeekFile } from './types.ts';
+
+interface Catalogue {
+  courses: { id: string; title: string; level: string; audience: string; description: string; prerequisites: string[]; file: string }[];
+}
 
 export interface CourseBuild {
+  courses: CourseMeta[];
   lessons: Lesson[];
   errors: string[];
 }
 
-export function loadCourse(dir: string): CourseBuild {
-  const files = readdirSync(dir)
-    .filter((f) => f.endsWith('.md'))
-    .sort();
-  const lessons: Lesson[] = [];
+/** Loads content/catalogue.json and every course file. `dir` is the content folder. */
+export function loadCourses(dir: string): CourseBuild {
   const errors: string[] = [];
+  const courses: CourseMeta[] = [];
+  const lessons: Lesson[] = [];
   const seen = new Set<string>();
-  for (const f of files) {
-    const { lesson, issues } = parseLesson(f, readFileSync(join(dir, f), 'utf8'));
-    for (const p of validateLesson(lesson, issues, f)) errors.push(`${f}: ${p}`);
-    if (seen.has(lesson.id)) errors.push(`${f}: duplicate id ${lesson.id}`);
-    seen.add(lesson.id);
-    lessons.push(lesson);
+  const cat = JSON.parse(readFileSync(join(dir, 'catalogue.json'), 'utf8')) as Catalogue;
+  const ids = new Set(cat.courses.map((c) => c.id));
+  for (const entry of cat.courses) {
+    let raw: RawCourse;
+    try {
+      raw = JSON.parse(readFileSync(join(dir, entry.file), 'utf8')) as RawCourse;
+    } catch (e) {
+      errors.push(`${entry.file}: could not read (${(e as Error).message})`);
+      continue;
+    }
+    if (raw.id !== entry.id) errors.push(`${entry.file}: id "${raw.id}" doesn't match the catalogue ("${entry.id}")`);
+    for (const pre of raw.prerequisites ?? []) if (!ids.has(pre)) errors.push(`${entry.id}: unknown prerequisite "${pre}"`);
+    let count = 0;
+    for (const w of raw.weeks ?? []) {
+      for (const p of validateWeek(w)) errors.push(`${entry.id} week ${w.week}: ${p}`);
+      (w.lessons ?? []).forEach((rl, i) => {
+        for (const p of validateLesson(rl)) errors.push(`${entry.id} ${rl.id ?? `week ${w.week} lesson ${i + 1}`}: ${p}`);
+        if (seen.has(rl.id)) errors.push(`${entry.id}: duplicate lesson id ${rl.id}`);
+        seen.add(rl.id);
+        lessons.push(toLesson(raw.id, w, rl, i + 1));
+        count++;
+      });
+    }
+    courses.push({
+      id: raw.id,
+      title: raw.title,
+      level: raw.level,
+      audience: raw.audience,
+      description: raw.description,
+      prerequisites: raw.prerequisites ?? [],
+      weekCount: (raw.weeks ?? []).length,
+      lessonCount: count,
+      weeks: (raw.weeks ?? []).map(weekInfo),
+      ...(raw.credit ? { credit: raw.credit } : {}),
+      ...(raw.elements ? { elements: raw.elements } : {}),
+    });
   }
-  lessons.sort((a, b) => a.week - b.week || a.n - b.n);
-  return { lessons, errors };
+  return { courses, lessons, errors };
 }
 
 export function toMeta(l: Lesson): LessonMeta {
@@ -34,10 +67,16 @@ export function toMeta(l: Lesson): LessonMeta {
 }
 
 export function weekFiles(lessons: Lesson[]): WeekFile[] {
-  const weeks = new Map<number, Lesson[]>();
+  const map = new Map<string, WeekFile>();
   for (const l of lessons) {
-    if (l.status !== 'ready') continue;
-    weeks.set(l.week, [...(weeks.get(l.week) ?? []), l]);
+    const k = `${l.courseId}/${l.week}`;
+    const wf = map.get(k) ?? { courseId: l.courseId, week: l.week, lessons: [] };
+    wf.lessons.push(l);
+    map.set(k, wf);
   }
-  return [...weeks.entries()].map(([week, ls]) => ({ week, lessons: ls }));
+  return [...map.values()];
+}
+
+export function weekFileName(courseId: string, week: number): string {
+  return `lessons/${courseId}/week-${week}.json`;
 }

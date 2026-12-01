@@ -1,20 +1,21 @@
-import { lessons as allLessons } from 'virtual:course-index';
-import type { Lesson, LessonMeta, LessonQuestion, WeekFile } from '../../content-pipeline/types.ts';
+import { courses as allCourses, lessons as allLessons } from 'virtual:course-index';
+import type { CourseMeta, Lesson, LessonMeta, LessonQuestion, WeekFile, WeekInfo } from '../../content-pipeline/types.ts';
 
-export type { Lesson, LessonMeta, LessonQuestion };
+export type { CourseMeta, Lesson, LessonMeta, LessonQuestion, WeekInfo };
 
-export const WEEKS = [
-  { week: 1, theme: 'Meet your AI assistant', badge: 'First conversation' },
-  { week: 2, theme: 'Asking well', badge: 'Prompt builder' },
-  { week: 3, theme: 'Everyday writing', badge: 'Done and sent' },
-  { week: 4, theme: 'Life admin and money', badge: 'Admin sorted' },
-  { week: 5, theme: 'Check before you trust', badge: 'Sharp checker' },
-  { week: 6, theme: 'Your AI toolkit', badge: 'Toolkit ready' },
-] as const;
-
+export const courses: CourseMeta[] = allCourses;
 export const lessons: LessonMeta[] = allLessons;
-/** Draft lessons are skipped by the player. */
-export const readyLessons: LessonMeta[] = allLessons.filter((l) => l.status === 'ready');
+export const DEFAULT_COURSE = 'beginner-ai';
+
+const courseById = new Map(allCourses.map((c) => [c.id, c]));
+export function course(id: string | undefined): CourseMeta | undefined {
+  return id ? courseById.get(id) : undefined;
+}
+
+/** Lessons of a course in order (week, then n). */
+export function courseLessons(courseId: string): LessonMeta[] {
+  return allLessons.filter((l) => l.courseId === courseId);
+}
 
 const byId = new Map(allLessons.map((l) => [l.id, l]));
 export function lessonMeta(id: string): LessonMeta | undefined {
@@ -27,28 +28,35 @@ export function questionById(id: string): LessonQuestion | undefined {
   return questions.get(id);
 }
 
-export function weekOfQuestion(id: string): number {
-  return questions.get(id)?.week ?? 0;
+/** Warm-up mixing key: course + week. */
+export function weekKeyOfQuestion(id: string): string {
+  const q = questions.get(id);
+  return q ? `${q.courseId}:${q.week}` : '';
 }
 
-export function readyCount(week: number): number {
-  return readyLessons.filter((l) => l.week === week).length;
+export function weekInfo(courseId: string, week: number): WeekInfo | undefined {
+  return course(courseId)?.weeks.find((w) => w.week === week);
 }
 
-export function weekUrl(week: number): string {
-  return `/lessons/week-${week}.json`;
+export function weekLessons(courseId: string, week: number): LessonMeta[] {
+  return allLessons.filter((l) => l.courseId === courseId && l.week === week);
 }
 
-const weekCache = new Map<number, Promise<WeekFile>>();
-export function loadWeek(week: number): Promise<WeekFile> {
-  let p = weekCache.get(week);
+export function weekUrl(courseId: string, week: number): string {
+  return `/lessons/${courseId}/week-${week}.json`;
+}
+
+const weekCache = new Map<string, Promise<WeekFile>>();
+export function loadWeek(courseId: string, week: number): Promise<WeekFile> {
+  const k = `${courseId}/${week}`;
+  let p = weekCache.get(k);
   if (!p) {
-    p = fetch(weekUrl(week)).then((r) => {
-      if (!r.ok) throw new Error(`Week ${week} is not available offline yet.`);
+    p = fetch(weekUrl(courseId, week)).then((r) => {
+      if (!r.ok) throw new Error(`Week ${week} is not saved on this phone yet.`);
       return r.json() as Promise<WeekFile>;
     });
-    p.catch(() => weekCache.delete(week));
-    weekCache.set(week, p);
+    p.catch(() => weekCache.delete(k));
+    weekCache.set(k, p);
   }
   return p;
 }
@@ -56,8 +64,17 @@ export function loadWeek(week: number): Promise<WeekFile> {
 export async function loadLesson(id: string): Promise<Lesson> {
   const meta = byId.get(id);
   if (!meta) throw new Error(`Unknown lesson ${id}`);
-  const wf = await loadWeek(meta.week);
+  const wf = await loadWeek(meta.courseId, meta.week);
   const l = wf.lessons.find((x) => x.id === id);
-  if (!l) throw new Error(`Lesson ${id} is not ready yet.`);
+  if (!l) throw new Error(`Lesson ${id} is not available.`);
   return l;
+}
+
+export function courseTitle(id: string): string {
+  return course(id)?.title ?? id;
+}
+
+/** Course titles have a short name before the colon ("AI for Beginners: Learn AI in the Queue"). */
+export function shortTitle(id: string): string {
+  return courseTitle(id).split(':')[0] ?? id;
 }

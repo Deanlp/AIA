@@ -1,22 +1,22 @@
 import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import { loadCourse, toMeta, weekFiles } from './load.ts';
+import { loadCourses, toMeta, weekFileName, weekFiles } from './load.ts';
 
 const VIRTUAL_ID = 'virtual:course-index';
 const RESOLVED_ID = '\0' + VIRTUAL_ID;
 
 /**
- * Parses content/lessons/*.md at build time.
- * - Fails the build if a `status: ready` lesson breaks the template rules.
- * - Exposes light metadata as `virtual:course-index`.
- * - Emits full lessons per week as /lessons/week-N.json (downloadable, cacheable).
+ * Reads content/catalogue.json + content/courses/*.json at build time.
+ * - Fails the build if any lesson breaks the template rules.
+ * - Exposes courses + light lesson metadata as `virtual:course-index`.
+ * - Emits full lessons per course-week as /lessons/<course>/week-N.json (downloadable, cacheable).
  */
-export function coursePlugin(contentDir = 'content/lessons'): Plugin {
+export function coursePlugin(contentDir = 'content'): Plugin {
   let dir = contentDir;
   let isBuild = false;
 
   const build = () => {
-    const course = loadCourse(dir);
+    const course = loadCourses(dir);
     if (course.errors.length) {
       const msg = `Lesson validation failed:\n  - ${course.errors.join('\n  - ')}`;
       if (isBuild) throw new Error(msg);
@@ -40,13 +40,12 @@ export function coursePlugin(contentDir = 'content/lessons'): Plugin {
     },
     load(id) {
       if (id !== RESOLVED_ID) return undefined;
-      const { lessons } = build();
-      return `export const lessons = ${JSON.stringify(lessons.map(toMeta))};`;
+      const { courses, lessons } = build();
+      return `export const courses = ${JSON.stringify(courses)};\nexport const lessons = ${JSON.stringify(lessons.map(toMeta))};`;
     },
     generateBundle() {
-      const { lessons } = build();
-      for (const wf of weekFiles(lessons)) {
-        this.emitFile({ type: 'asset', fileName: `lessons/week-${wf.week}.json`, source: JSON.stringify(wf) });
+      for (const wf of weekFiles(build().lessons)) {
+        this.emitFile({ type: 'asset', fileName: weekFileName(wf.courseId, wf.week), source: JSON.stringify(wf) });
       }
     },
     configureServer(server) {
@@ -58,9 +57,9 @@ export function coursePlugin(contentDir = 'content/lessons'): Plugin {
         server.ws.send({ type: 'full-reload' });
       });
       server.middlewares.use((req, res, next) => {
-        const m = /^\/lessons\/week-(\d+)\.json/.exec(req.url ?? '');
+        const m = /^\/lessons\/([\w-]+)\/week-(\d+)\.json/.exec(req.url ?? '');
         if (!m) return next();
-        const wf = weekFiles(build().lessons).find((w) => w.week === Number(m[1]));
+        const wf = weekFiles(build().lessons).find((w) => w.courseId === m[1] && w.week === Number(m[2]));
         if (!wf) {
           res.statusCode = 404;
           res.end('Not found');

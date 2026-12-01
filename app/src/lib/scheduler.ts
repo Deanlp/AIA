@@ -48,14 +48,14 @@ export function isDue(item: ReviewItem, at: number): boolean {
 export function pickWarmup(
   items: ReviewItem[],
   at: number,
-  weekOf: (questionId: string) => number,
+  weekOf: (questionId: string) => number | string,
   max = 5,
 ): ReviewItem[] {
   const due = items
     .filter((i) => isDue(i, at))
     .sort((a, b) => a.nextDue - b.nextDue || a.questionId.localeCompare(b.questionId))
     .slice(0, max);
-  const byWeek = new Map<number, ReviewItem[]>();
+  const byWeek = new Map<number | string, ReviewItem[]>();
   for (const i of due) {
     const w = weekOf(i.questionId);
     byWeek.set(w, [...(byWeek.get(w) ?? []), i]);

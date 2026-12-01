@@ -5,6 +5,7 @@ import { Welcome } from './screens/Welcome.tsx';
 import { Onboarding } from './screens/Onboarding.tsx';
 import { Journey } from './screens/Journey.tsx';
 import { Learn } from './screens/Learn.tsx';
+import { CourseRoom } from './screens/CourseRoom.tsx';
 import { SessionScreen } from './screens/Session.tsx';
 import { Rewards } from './screens/Rewards.tsx';
 import { Me } from './screens/Me.tsx';
@@ -40,13 +41,15 @@ export function App() {
       void checkReminder(store);
       if (connectionType() === 'wifi') {
         const cur = currentLesson(progress);
-        void autoDownload(cur ? (lessonMeta(cur.lessonId)?.week ?? 1) : 1);
+        const meta = cur ? lessonMeta(cur.lessonId) : undefined;
+        void autoDownload(meta?.courseId ?? settings?.courseId ?? 'beginner-ai', meta?.week ?? 1);
       }
     })();
   }, [ready, settings, store]);
 
   if (!ready) return null;
 
+  if (path.startsWith('/course/')) return <CourseRoom key={path} id={decodeURIComponent(path.slice('/course/'.length))} />;
   switch (path) {
     case '/':
       return <Welcome />;

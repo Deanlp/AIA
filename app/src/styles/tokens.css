@@ -1,26 +1,82 @@
+/* SMME AI Academy design tokens.
+ * Layer 1 is the design system's tokens.css, copied unchanged.
+ * Layer 2 maps them onto the semantic names the components use (--surface-*, --ink, --brand ...),
+ * per "room": home (the dark gallery) and one room per course. Lessons, options, sheets and toasts
+ * sit on warm paper (.paper), so feedback colours always read against the same ground. */
+
+/* ---------- Layer 1: design system (generated from tokens.json) ---------- */
 :root, [data-theme="light"] {
-  --surface-100:#fbf6ee; --surface-200:#ffffff; --surface-300:#f1e9dc; --line:#ded3c2;
-  --ink:#22201c; --ink-muted:#5e574d;
-  --brand:#c2410c; --on-brand:#ffffff; --brand-tint:#fde4d3;
-  --accent:#2f7d4f; --on-accent:#ffffff; --accent-tint:#dcefe2;
-  --highlight:#f6c343; --on-highlight:#22201c; --highlight-tint:#fdf0c9;
-  --danger:#b42318; --danger-tint:#fde3e0;
-  --focus:#22201c; --press:#d9cbb5;
-  --shadow-press:0 4px 0 #d9cbb5; --shadow-card:0 2px 0 #e6dccb; --shadow-none:none;
-}
-[data-theme="dark"] {
-  --surface-100:#1c1a17; --surface-200:#26231f; --surface-300:#322e29; --line:#3d3832;
-  --ink:#f4eee5; --ink-muted:#b9b0a3;
-  --brand:#fb8a4c; --on-brand:#1c1a17; --brand-tint:#4a2a17;
-  --accent:#5cc48a; --on-accent:#10241a; --accent-tint:#1f3a2a;
-  --highlight:#e9b730; --on-highlight:#1c1a17; --highlight-tint:#3d3214;
-  --danger:#f97066; --danger-tint:#40201d;
-  --focus:#f4eee5; --press:#0e0d0b;
-  --shadow-press:0 4px 0 #0e0d0b; --shadow-card:0 2px 0 #0e0d0b;
+  --home: #211a1d; --home-ink: #f3ede6; --home-muted: #b9aca3;
+  --paper: #fbf8f3; --paper-ink: #1d1b1a; --paper-muted: #5b5652; --paper-line: #ddd6cc;
+  --control: #8a837b;
+  --ok: #2e6b47; --ok-tint: #e2efe4; --bad: #a3311f; --bad-tint: #f8e3df;
+  --beginner-bg: #fbb162; --beginner-ink: #16204d;
+  --words-bg: #2e2e2e; --words-ink: #eeece7;
+  --business-bg: #b8ad6b; --business-ink: #24210f;
+  --safe-bg: #6f2338; --safe-ink: #f8e4e8;
+  --table-bg: #c9966f; --table-ink: #15193b;
+  --cover-red: #f2493e; --cover-blue: #1f3fd1; --cover-rose: #e2546b;
+  --shadow-book: 0 18px 26px -14px rgba(0,0,0,0.7);
+  --shadow-card: 0 20px 40px -24px rgba(0,0,0,0.45);
 }
 :root {
-  --font-display: Fredoka, Nunito, system-ui, sans-serif;
-  --font-body: Nunito, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px;
-  --radius-sm:10px; --radius-md:16px; --radius-lg:24px; --radius-pill:999px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-pill: 999px;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Layer 2: semantic roles ---------- */
+:root {
+  --font-display: var(--font-serif);
+  --font-body: var(--font-sans);
+  /* Rewards only: chocolate with white text. */
+  --highlight: #6b4226; --on-highlight: #ffffff; --highlight-tint: #f3ebe4;
+  --accent: var(--ok); --accent-tint: var(--ok-tint); --on-accent: #ffffff;
+  --danger: var(--bad); --danger-tint: var(--bad-tint);
+  --shadow-none: none;
+  --surface-200: var(--paper);
+  --surface-300: #efe7dc;
+}
+
+/* A room sets its background and its ink. Everything on the room uses the ink. */
+[data-room] {
+  --surface-100: var(--room-bg);
+  --ink: var(--room-ink);
+  --ink-muted: var(--room-muted, var(--room-ink));
+  --line: color-mix(in srgb, var(--room-ink) 28%, var(--room-bg));
+  --track: color-mix(in srgb, var(--room-ink) 18%, var(--room-bg));
+  --progress: var(--room-ink);
+  --brand: var(--room-ink);
+  --on-brand: var(--room-bg);
+  --brand-tint: color-mix(in srgb, var(--room-ink) 10%, var(--room-bg));
+  --focus: var(--room-ink);
+  --press: color-mix(in srgb, var(--room-ink) 45%, var(--room-bg));
+  --shadow-press: 0 4px 0 var(--press);
+  background: var(--room-bg);
+  color: var(--room-ink);
+}
+[data-room="home"]              { --room-bg: var(--home); --room-ink: var(--home-ink); --room-muted: var(--home-muted); --paper-brand: #211a1d; --on-paper-brand: var(--home-ink); }
+[data-room="beginner-ai"]       { --room-bg: var(--beginner-bg); --room-ink: var(--beginner-ink); --paper-brand: var(--beginner-ink); --on-paper-brand: #fbe3c3; }
+[data-room="ai-words"]          { --room-bg: var(--words-bg); --room-ink: var(--words-ink); --paper-brand: var(--words-bg); --on-paper-brand: var(--words-ink); }
+[data-room="ai-small-business"] { --room-bg: var(--business-bg); --room-ink: var(--business-ink); --paper-brand: var(--business-ink); --on-paper-brand: #f1ecd0; }
+[data-room="stay-safe"]         { --room-bg: var(--safe-bg); --room-ink: var(--safe-ink); --paper-brand: var(--safe-bg); --on-paper-brand: var(--safe-ink); }
+[data-room="ai-periodic-table"] { --room-bg: var(--table-bg); --room-ink: var(--table-ink); --paper-brand: var(--table-ink); --on-paper-brand: #f3e4d6; }
+
+/* Warm paper on any room: lesson cards, quiz options, sheets, toasts, forms. */
+.paper {
+  --surface-100: var(--paper);
+  --ink: var(--paper-ink);
+  --ink-muted: var(--paper-muted);
+  --line: var(--paper-line);
+  --track: #e6dfd4;
+  --progress: var(--paper-brand);
+  --brand: var(--paper-brand);
+  --on-brand: var(--on-paper-brand);
+  --brand-tint: color-mix(in srgb, var(--paper-brand) 9%, var(--paper));
+  --focus: var(--paper-ink);
+  --press: color-mix(in srgb, var(--paper-brand) 35%, var(--paper));
+  --shadow-press: 0 4px 0 var(--press);
+  background: var(--paper);
+  color: var(--paper-ink);
 }

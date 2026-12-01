@@ -7,16 +7,18 @@ interface Props {
   label?: string;
   /** Once the learner has answered anything, the bar never shows 0%. */
   started?: boolean;
+  /** Tick mode (inside a lesson): one tick per screen, the current one taller. */
+  ticks?: { total: number; current: number };
 }
 
-export function ProgressBar({ value, caption, label = 'Progress', started = true }: Props) {
+export function ProgressBar({ value, caption, label = 'Progress', started = true, ticks }: Props) {
   let pct = Math.max(0, Math.min(1, value)) * 100;
   if (started && pct < 4) pct = 4;
   const now = Math.round(pct);
   return (
     <div className={s.wrap}>
       <div
-        className={s.track}
+        className={ticks ? s.ticks : s.track}
         role="progressbar"
         aria-label={label}
         aria-valuemin={0}
@@ -24,7 +26,13 @@ export function ProgressBar({ value, caption, label = 'Progress', started = true
         aria-valuenow={now}
         aria-valuetext={caption}
       >
-        <div className={s.fill} style={{ width: `${pct}%` }} />
+        {ticks ? (
+          Array.from({ length: ticks.total }, (_, i) => (
+            <span key={i} className={`${s.tick} ${i < ticks.current ? s.tickDone : ''} ${i === ticks.current ? s.tickNow : ''}`} />
+          ))
+        ) : (
+          <div className={s.fill} style={{ width: `${pct}%` }} />
+        )}
       </div>
       <p className="caption">{caption}</p>
     </div>

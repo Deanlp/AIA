@@ -17,7 +17,7 @@ export function BottomNav() {
     <nav className={s.nav} aria-label="Main">
       <ul className={s.list}>
         {TABS.map(({ href, label, Icon }) => {
-          const active = path.startsWith(href);
+          const active = path.startsWith(href) || (href === '/learn' && path.startsWith('/course'));
           const badge = href === '/rewards' && unseenRewards > 0 && !active;
           return (
             <li key={href}>

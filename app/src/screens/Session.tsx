@@ -10,8 +10,8 @@ import { SignupStubSheet } from '../components/SignupStubSheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { navigate, useLocation } from '../router.tsx';
-import { loadLesson, lessonMeta, questionById, readyLessons, weekOfQuestion, WEEKS, type Lesson, type LessonQuestion } from '../lib/course.ts';
-import { BLOCKS, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
+import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
+import { BLOCKS, currentLesson, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
 import { badgeDef, badgesForLesson, type BadgeDef } from '../lib/badges.ts';
 import { newId } from '../lib/progressStore.ts';
@@ -31,7 +31,6 @@ type Phase =
   | { k: 'boundary' }
   | { k: 'wrapup' };
 
-const readyIds = readyLessons.map((l) => l.id);
 
 /** Questions answered: state of the current check (lesson or warm-up). */
 interface Answer {
@@ -57,6 +56,7 @@ export function SessionScreen() {
   const [showTip, setShowTip] = useState(true);
   const [signup, setSignup] = useState(false);
   const [isFirstSession, setFirstSession] = useState(false);
+  const [courseId, setCourseId] = useState<string>(DEFAULT_COURSE);
   const started = useRef(false);
 
   // ---------- start or resume ----------
@@ -70,10 +70,21 @@ export function SessionScreen() {
         const explicit = search.get('length') as LengthChoice | null;
         const first = search.get('first') === '1';
         const open = openSession(sessions);
+        const asked = search.get('course');
+        const inProgress = currentLesson(progress);
+        const cid =
+          (asked && course(asked)?.id) ??
+          (open && isResumable(open, at) ? open.courseId : undefined) ??
+          (inProgress ? lessonMeta(inProgress.lessonId)?.courseId : undefined) ??
+          course(settings?.courseId)?.id ??
+          DEFAULT_COURSE;
+        setCourseId(cid);
+        const readyIds = courseLessons(cid).map((l) => l.id);
+        const courseProgress = progress.filter((p) => readyIds.includes(p.lessonId));
         let row: SessionRow;
         let resuming = false;
 
-        if (open && isResumable(open, at) && !explicit && !first) {
+        if (open && isResumable(open, at) && !explicit && !first && (open.courseId ?? DEFAULT_COURSE) === cid) {
           row = { ...open, resumedAt: open.resumedAt ?? at, lastActiveAt: at };
           resuming = true;
         } else {
@@ -87,6 +98,7 @@ export function SessionScreen() {
             startedAt: at,
             lastActiveAt: at,
             lengthChoice: length,
+            courseId: cid,
             blocksDone: 0,
             blocksPlanned: first ? 1 : BLOCKS[length],
           };
@@ -96,7 +108,7 @@ export function SessionScreen() {
         setFirstSession(sessions.filter((x) => x.id !== row.id).length === 0);
 
         const remaining = (row.blocksPlanned ?? BLOCKS[row.lengthChoice]) - row.blocksDone;
-        const lessons = planBlocks(readyIds, progress, Math.max(remaining, 0));
+        const lessons = planBlocks(readyIds, courseProgress, Math.max(remaining, 0));
         setPlan(lessons);
         if (lessons.length === 0) {
           if (row.blocksDone > 0) {
@@ -116,7 +128,7 @@ export function SessionScreen() {
         // Warm-up: never in the very first session, never when nothing is due, and not when
         // we're reopening the exact screen of an interrupted lesson.
         const priorSessions = sessions.filter((x) => x.id !== row.id).length;
-        const items = !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews, at, weekOfQuestion) : [];
+        const items = !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews, at, weekKeyOfQuestion) : [];
         const l = await loadLesson(firstLesson);
         setLesson(l);
         if (items.length > 0) {
@@ -176,8 +188,12 @@ export function SessionScreen() {
   const finishBlock = async (triedIt: boolean) => {
     if (!lesson || !session) return;
     const at = now();
+    const before = await store.allProgress();
+    const doneIds = new Set(before.filter((p) => p.status === 'done').map((p) => p.lessonId));
+    const firstEver = doneIds.size === 0;
     await store.saveProgress({ lessonId: lesson.id, lastScreen: lesson.screenCount, status: 'done', updatedAt: at });
-    const ids = [...badgesForLesson(lesson.id), ...(triedIt ? ['quest-first-prompt'] : [])];
+    const weekIds = weekLessons(lesson.courseId, lesson.week).map((l) => l.id);
+    const ids = [...badgesForLesson(lesson.id, doneIds, weekIds, lesson.courseId, lesson.week, firstEver), ...(triedIt ? ['quest-first-prompt'] : [])];
     const fresh: BadgeDef[] = [];
     for (const id of ids) {
       const def = badgeDef(id);
@@ -212,12 +228,12 @@ export function SessionScreen() {
   const totalBlocks = plan.length;
   const leave = async () => {
     if (session) await store.updateSession(session.id, { ended: 'interrupted', endedAt: now() });
-    navigate('/learn');
+    navigate(`/course/${courseId}`);
   };
 
-  const header = (caption: string, value: number) => (
+  const header = (caption: string, value: number, ticks?: { total: number; current: number }) => (
     <div className={s.top}>
-      <ProgressBar value={value} caption={caption} label="Session progress" />
+      <ProgressBar value={value} caption={caption} label="Session progress" ticks={ticks} />
       <button type="button" className={s.close} onClick={() => void leave()} aria-label="Leave the session (your place is saved)">
         <X size={24} strokeWidth={2} aria-hidden="true" />
       </button>
@@ -225,7 +241,7 @@ export function SessionScreen() {
   );
 
   const tip = showTip && (phase.k === 'warmup' || phase.k === 'lesson' || phase.k === 'recap') && (
-    <div className={s.tip} role="note">
+    <div className={`paper ${s.tip}`} role="note">
       <BellOff size={24} strokeWidth={2} aria-hidden="true" />
       <p className="body">Mute message notifications for 15 minutes? Most interruptions come from message alerts.</p>
       <button type="button" className={s.tipClose} onClick={() => setShowTip(false)} aria-label="Dismiss tip">
@@ -236,7 +252,7 @@ export function SessionScreen() {
 
   if (phase.k === 'loading') {
     return (
-      <Screen>
+      <Screen room={courseId}>
         <p className="body" role="status">
           Opening your session…
         </p>
@@ -246,7 +262,7 @@ export function SessionScreen() {
 
   if (phase.k === 'error') {
     return (
-      <Screen actions={<Button full onClick={() => navigate('/learn')}>Back to Learn</Button>}>
+      <Screen room={courseId} actions={<Button full onClick={() => navigate('/learn')}>Back to my shelf</Button>}>
         <h1 className="title">This lesson isn't on your phone yet</h1>
         <p className="body-lg">{phase.msg} Connect to the internet once and it will download.</p>
       </Screen>
@@ -255,7 +271,7 @@ export function SessionScreen() {
 
   if (phase.k === 'empty') {
     return (
-      <Screen actions={<Button full onClick={() => navigate('/rewards')}>See my rewards</Button>}>
+      <Screen room={courseId} actions={<Button full onClick={() => navigate('/rewards')}>See my rewards</Button>}>
         <h1 className="display-lg">You're up to date</h1>
         <p className="body-lg">You've finished every lesson that's ready. New lessons are coming soon.</p>
       </Screen>
@@ -287,7 +303,7 @@ export function SessionScreen() {
     }
     const correct = answer.selected === q.correct;
     return (
-      <Screen>
+      <Screen room={courseId}>
         <div className={s.wrap}>
           {header(`Warm-up · ${phase.i + 1} of ${warmup.length}`, (phase.i + (answer.checked ? 1 : 0)) / totalUnits)}
           {tip}
@@ -344,11 +360,11 @@ export function SessionScreen() {
   }
 
   if (!lesson) return null;
-  const caption = `${lesson.minutes} min · Lesson ${lesson.n} of 8`;
+  const caption = `${lesson.minutes} min · Lesson ${lesson.n} of 8 · ${shortTitle(lesson.courseId)}`;
 
   if (phase.k === 'recap') {
     return (
-      <Screen>
+      <Screen room={courseId}>
         <div className={s.wrap}>
           {header(`Lesson ${blockIdx + 1} of ${totalBlocks}`, (doneUnitsBefore + phase.screen) / totalUnits)}
           {tip}
@@ -383,7 +399,7 @@ export function SessionScreen() {
       const sc = lesson.screens[screen]!;
       card = (
         <LessonCard
-          caption={caption}
+          caption={lesson.task && sc.kind === 'teach' ? `Real task · Step ${screen} of ${textCount - 1}` : caption}
           heading={lesson.title}
           headingId="lesson-heading"
           action={
@@ -476,9 +492,9 @@ export function SessionScreen() {
       );
     }
     return (
-      <Screen>
+      <Screen room={courseId}>
         <div className={s.wrap}>
-          {header(sessionCaption, sessionValue)}
+          {header(sessionCaption, sessionValue, { total: lesson.screenCount, current: screen })}
           {tip}
           <div className={`${s.cardArea} enter`} key={`${lesson.id}-${screen}`}>
             {card}
@@ -493,6 +509,7 @@ export function SessionScreen() {
     const nextMeta = nextId ? lessonMeta(nextId) : undefined;
     return (
       <Screen
+        room={courseId}
         actions={
           <>
             <Button full iconAfter={ArrowRight} onClick={() => void keepGoing()}>
@@ -526,27 +543,27 @@ export function SessionScreen() {
 
   // ---------- wrap-up ----------
   const recaps = doneIds.slice(-2).map((id) => lessonMeta(id)?.recap).filter(Boolean) as string[];
-  const nextUp = readyLessons.find((l) => !doneIds.includes(l.id) && !plan.slice(0, blockIdx + 1).includes(l.id));
+  const nextUp = courseLessons(courseId).find((l) => !doneIds.includes(l.id) && !plan.slice(0, blockIdx + 1).includes(l.id));
   const reward = earned[0];
   const weekDone = earned.find((b) => b.kind === 'week');
   const week = lesson.week;
-  const weekReady = readyLessons.filter((l) => l.week === week);
   const showSignup = config.features.signupStub && isFirstSession && !settings?.signupStubDone;
   return (
     <>
       <Screen
+        room={courseId}
         actions={
           showSignup ? (
             <>
               <Button full icon={Save} onClick={() => setSignup(true)}>
                 Save my progress
               </Button>
-              <Button variant="quiet" full onClick={() => navigate('/learn')}>
+              <Button variant="quiet" full onClick={() => navigate(`/course/${courseId}`)}>
                 Not now
               </Button>
             </>
           ) : (
-            <Button full onClick={() => navigate('/learn')}>
+            <Button full onClick={() => navigate(`/course/${courseId}`)}>
               Done for now
             </Button>
           )
@@ -556,7 +573,7 @@ export function SessionScreen() {
           <p className="overline">Session done</p>
           <h1 className="display-lg">{settings?.firstName ? `Well done, ${settings.firstName}` : 'Well done'}</h1>
           {recaps.length > 0 && (
-            <div className={s.recapBox}>
+            <div className={`paper ${s.recapBox}`}>
               {recaps.map((r, i) => (
                 <p key={i} className="body-lg">
                   {r}
@@ -564,7 +581,7 @@ export function SessionScreen() {
               ))}
             </div>
           )}
-          <WeekProgress week={week} total={weekReady.length} />
+          <WeekProgress courseId={lesson.courseId} week={week} />
           {reward && (
             <div className={s.reward} role="status">
               <p className="overline">Earned</p>
@@ -597,12 +614,14 @@ export function SessionScreen() {
   );
 }
 
-function WeekProgress({ week, total }: { week: number; total: number }) {
+function WeekProgress({ courseId, week }: { courseId: string; week: number }) {
   const { store } = useApp();
   const [done, setDone] = useState(0);
+  const ids = weekLessons(courseId, week).map((l) => l.id);
   useEffect(() => {
-    void store.allProgress().then((ps) => setDone(ps.filter((p) => p.status === 'done' && p.lessonId.startsWith(`w${week}-`)).length));
-  }, [store, week]);
-  const theme = WEEKS.find((w) => w.week === week)?.theme ?? '';
-  return <ProgressBar value={done / 8} caption={`Week ${week}, ${theme}: ${done} of 8 lessons${total < 8 ? ` (${total} ready so far)` : ''}`} label="Week progress" />;
+    void store.allProgress().then((ps) => setDone(ps.filter((p) => p.status === 'done' && ids.includes(p.lessonId)).length));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [store, courseId, week]);
+  const theme = weekInfo(courseId, week)?.theme ?? '';
+  return <ProgressBar value={done / Math.max(ids.length, 1)} caption={`Week ${week}, ${theme}: ${done} of ${ids.length} lessons`} label="Week progress" />;
 }

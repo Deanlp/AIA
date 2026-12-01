@@ -204,7 +204,7 @@ export function Onboarding() {
         <h1 className="display-lg" id={id}>
           What should we call you?
         </h1>
-        <div className={s.paper}>
+        <div className={`paper ${s.note}`}>
           <Hand size={32} strokeWidth={2} aria-hidden="true" />
           <label className="body-strong" htmlFor={`${id}-name`}>
             First name (optional)

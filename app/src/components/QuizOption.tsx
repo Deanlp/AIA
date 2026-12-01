@@ -47,7 +47,7 @@ export function QuizOptionGroup({ labelledBy, options, value, onChange, correctK
   };
 
   return (
-    <div className={s.group} role="radiogroup" aria-labelledby={labelledBy}>
+    <div className={`paper ${s.group}`} role="radiogroup" aria-labelledby={labelledBy}>
       {options.map((o, i) => {
         const selected = value === o.key;
         const isCorrect = answered && correctKey != null && o.key === correctKey;
@@ -80,7 +80,7 @@ export function QuizOptionGroup({ labelledBy, options, value, onChange, correctK
               )}
               {isWrong && (
                 <span className={s.status}>
-                  <X size={24} strokeWidth={2} aria-hidden="true" /> Close
+                  <X size={24} strokeWidth={2} aria-hidden="true" /> Not quite
                 </span>
               )}
             </span>

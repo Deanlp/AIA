@@ -1,58 +1,88 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { finishCurrentLesson, onboard } from './helpers.ts';
 
-const routes = ['/learn', '/rewards', '/me', '/privacy', '/journey', '/onboarding?step=2', '/onboarding?step=3', '/onboarding?step=4', '/onboarding?step=5'];
+const routes = [
+  '/learn',
+  '/rewards',
+  '/me',
+  '/privacy',
+  '/journey',
+  '/onboarding?step=2',
+  '/onboarding?step=3',
+  '/onboarding?step=4',
+  '/onboarding?step=5',
+  '/course/beginner-ai',
+  '/course/ai-words',
+  '/course/ai-small-business',
+  '/course/stay-safe',
+  '/course/ai-periodic-table',
+];
+const COURSES = ['beginner-ai', 'ai-words', 'ai-small-business', 'stay-safe', 'ai-periodic-table'];
 
-for (const scheme of ['light', 'dark'] as const) {
-  test(`axe passes (WCAG 2.2 AA incl. contrast and target size) in ${scheme} theme`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: scheme });
-    const scan = async (where: string) => {
-      // Scan the settled screen, not a frame mid-animation.
-      await page.waitForTimeout(100);
-      await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'));
-      const r = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0])
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-        .exclude('[data-dev]')
-        .analyze();
-      expect(r.violations.map((v) => `${where}: ${v.id} – ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
-    };
-    await page.goto('/');
-    await scan('/');
-    await page.getByRole('radio', { name: 'Running my home' }).click();
-    await scan('/ answered');
-    await onboard(page);
-    await page.getByRole('button', { name: 'Start lesson 1' }).click();
-    await scan('lesson hook');
-    await page.getByRole('button', { name: "Let's go" }).click();
-    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Next' }).click();
+async function scan(page: Page, where: string) {
+  // Scan the settled screen, not a frame mid-animation.
+  await page.waitForTimeout(100);
+  // Scroll-driven animations (the turning books) never "finish", so only wait for time-based ones.
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || !(a.timeline instanceof DocumentTimeline)));
+  const r = await new AxeBuilder({ page } as unknown as ConstructorParameters<typeof AxeBuilder>[0])
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .exclude('[data-dev]')
+    .analyze();
+  expect(r.violations.map((v) => `${where}: ${v.id} – ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+}
+
+test('axe passes (WCAG 2.2 AA incl. contrast and target size) on every screen', async ({ page }) => {
+  await page.goto('/');
+  await scan(page, '/');
+  await page.getByRole('radio', { name: 'Everyday life and home' }).click();
+  await scan(page, '/ answered');
+  await onboard(page);
+  await page.getByRole('button', { name: 'Start lesson 1' }).click();
+  await scan(page, 'lesson hook');
+  await finishCurrentLesson(page);
+  await expect(page.getByText('Session done')).toBeVisible();
+  await page.waitForTimeout(1300); // the reward animation runs once for 1.2s
+  await scan(page, 'wrap-up');
+  for (const r of routes) {
+    await page.goto(r);
+    await page.waitForLoadState('networkidle');
+    await scan(page, r);
+  }
+  await page.goto('/rewards');
+  await page.getByRole('button', { name: /First lesson\. Earned/ }).click();
+  await page.waitForTimeout(600);
+  await scan(page, 'rewards flipped');
+});
+
+test('axe passes inside a lesson in every course room (hook, answered check, boundary)', async ({ page }) => {
+  await onboard(page);
+  for (const c of COURSES) {
+    await page.goto(`/session?course=${c}&length=quick`);
+    await expect(page.getByTestId('screen')).toBeVisible();
+    await scan(page, `${c} hook`);
+    for (;;) {
+      const go = page.getByRole('button', { name: /^(Let's go|Next)$/ });
+      const check = page.getByRole('button', { name: 'Check answer' });
+      await expect(go.or(check)).toBeVisible();
+      if (await check.isVisible()) break;
+      await go.click();
+    }
     await page.getByRole('radio').first().click();
     await page.getByRole('button', { name: 'Check answer' }).click();
-    await scan('wrong answer');
-    await page.getByRole('button', { name: 'Finish lesson' }).click();
-    await expect(page.getByText('Session done')).toBeVisible();
-    await page.waitForTimeout(1300); // the reward "pop" runs once for 1.2s
-    await scan('wrap-up');
-    for (const r of routes) {
-      await page.goto(r);
-      await page.waitForLoadState('networkidle');
-      await scan(r);
-    }
-    await page.goto('/rewards');
-    await page.getByRole('button', { name: /First lesson\. Earned/ }).click();
-    await page.waitForTimeout(600);
-    await scan('rewards flipped');
-  });
-}
+    await scan(page, `${c} answered`);
+  }
+});
 
 test('all tap targets are at least 48x48px', async ({ page }) => {
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
-  for (const r of ['/', '/learn', '/rewards', '/me', '/onboarding?step=2', '/onboarding?step=4', '/journey']) {
+  for (const r of ['/', '/learn', '/rewards', '/me', '/onboarding?step=2', '/onboarding?step=4', '/journey', '/course/beginner-ai', '/course/ai-periodic-table']) {
     await page.goto(r);
+    await page.waitForLoadState('networkidle');
     const small = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>('button, a, [role=radio], select, input')]
+      [...document.querySelectorAll<HTMLElement>('button, a, [role=radio], select, input, summary')]
         .filter((el) => !el.closest('p')) // inline text links are exempt (WCAG 2.5.8)
         .filter((el) => !el.closest('[inert]'))
         .map((el) => ({ el, r: el.getBoundingClientRect() }))
@@ -74,7 +104,7 @@ test('prefers-reduced-motion turns every animation into a fade', async ({ page }
   );
   for (const t of transitions) expect(t).not.toMatch(/transform|width|all/);
   await page.getByRole('button', { name: /Prompt builder\. Earned/ }).click();
-  const cardTransform = await page.locator('[data-testid="badge-week-2"] > div').last().evaluate((el) => getComputedStyle(el).transform);
+  const cardTransform = await page.locator('[data-testid="badge-prompt-builder"] > div').last().evaluate((el) => getComputedStyle(el).transform);
   expect(cardTransform).toBe('none');
 });
 
@@ -95,7 +125,7 @@ test('first load is under 3 seconds on throttled Fast 3G; a lesson uses less tha
   console.log(`First load on Fast 3G: ${elapsed} ms`);
   expect(elapsed).toBeLessThan(3000);
 
-  const res = await page.request.get('/lessons/week-1.json');
+  const res = await page.request.get('/lessons/beginner-ai/week-1.json');
   const bytes = (await res.body()).length;
   console.log(`Week 1 (8 lessons): ${bytes} bytes`);
   expect(bytes / 8).toBeLessThan(1024 * 1024);

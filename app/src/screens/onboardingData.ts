@@ -1,10 +1,11 @@
 export const ONBOARDING_STEPS = 5;
 
+/** The first answer picks the course the learner starts with (each answer changes what they see). */
 export const GOALS = [
-  { key: 'home', label: 'Running my home', feedback: "We'll use examples about running a home." },
-  { key: 'business', label: 'My small business', feedback: "We'll use examples from running a small business." },
-  { key: 'work', label: 'Finding work', feedback: "We'll use examples about CVs and job hunting." },
-  { key: 'curious', label: "I'm just curious", feedback: "We'll use everyday examples, from taxi queues to school groups." },
+  { key: 'home', label: 'Everyday life and home', course: 'beginner-ai', feedback: "We'll start with AI for Beginners: short lessons for the queue, the taxi or the waiting room." },
+  { key: 'business', label: 'My small business', course: 'beginner-ai', feedback: "We'll start with the basics, then AI for Your Small Business: quotes, customers and admin." },
+  { key: 'safe', label: 'Staying safe from scams', course: 'stay-safe', feedback: "We'll start with Stay Safe from AI Scams: habits that protect your money and family." },
+  { key: 'words', label: 'Understanding the AI words I hear', course: 'ai-words', feedback: "We'll start with AI Words in Plain English: one word a lesson, with local examples." },
 ] as const;
 
 export const COMFORT = [
@@ -15,6 +16,9 @@ export const COMFORT = [
 
 export const REMINDER_TIMES = ['07:00', '12:30', '17:30', '20:00', '21:00'] as const;
 
-export function goalExample(goal: string | undefined): string {
+export function goalCourse(goal: string | undefined): string {
+  return GOALS.find((g) => g.key === goal)?.course ?? 'beginner-ai';
+}
+export function goalFeedback(goal: string | undefined): string {
   return GOALS.find((g) => g.key === goal)?.feedback ?? '';
 }

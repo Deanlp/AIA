@@ -36,6 +36,8 @@ export interface Session {
   endedAt?: number;
   /** v1-extension: set when the learner came back to this session within 24 hours. */
   resumedAt?: number;
+  /** v1-extension: the course this session is in. */
+  courseId?: string;
   /** v1-extension: number of blocks planned (1 for the guest first lesson). */
   blocksPlanned?: number;
 }
@@ -64,4 +66,6 @@ export interface Settings {
   downloadAsked?: boolean;
   muteTipDismissedAt?: number;
   signupStubDone?: boolean;
+  /** The course the learner is on now. */
+  courseId?: string;
 }

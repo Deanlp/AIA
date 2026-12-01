@@ -13,7 +13,7 @@ cleanupOutdatedCaches();
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')));
 
 // Other weeks: cached when downloaded (Me, Wi-Fi auto-download) or first opened.
-registerRoute(({ url }) => url.pathname.startsWith('/lessons/'), new CacheFirst({ cacheName: 'lessons-v1' }));
+registerRoute(({ url }) => url.pathname.startsWith('/lessons/'), new CacheFirst({ cacheName: 'lessons-v2' }));
 
 self.addEventListener('install', () => void self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

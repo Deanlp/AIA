@@ -15,6 +15,8 @@ const ICONS: Record<string, LucideIcon> = {
   'week-6': Wrench,
 };
 
+const WEEK_ICONS: LucideIcon[] = [MessageSquareText, PencilLine, Send, FileCheck, ShieldCheck, Wrench];
+
 export interface EarnedInfo {
   dateText: string;
   weekText: string;
@@ -32,12 +34,12 @@ interface Props {
 
 /** 220x300 flip card. Front: earned or locked. Back: first-person line, date, stat, share. */
 export function AchievementCard({ badge, earned, flipped = false, isNew, onFlip, onShare }: Props) {
-  const Icon = ICONS[badge.id] ?? Award;
+  const Icon = ICONS[badge.id] ?? (badge.week ? WEEK_ICONS[(badge.week - 1) % WEEK_ICONS.length]! : Award);
   if (!earned) {
     return (
       <div className={s.scene} data-testid={`badge-${badge.id}`} data-locked="true">
         <div className={s.card}>
-          <div className={`${s.face} ${s.front} ${s.locked}`} aria-label={`${badge.name}, locked. ${badge.howToEarn}.`} role="group">
+          <div className={`paper ${s.face} ${s.front} ${s.locked}`} aria-label={`${badge.name}, locked. ${badge.howToEarn}.`} role="group">
             <p className="overline">Locked</p>
             <div className={s.disc}>
               <Lock size={24} strokeWidth={2} aria-hidden="true" />
@@ -67,7 +69,7 @@ export function AchievementCard({ badge, earned, flipped = false, isNew, onFlip,
           </span>
           <span className={`title ${s.name}`}>{badge.name}</span>
         </button>
-        <div className={`${s.face} ${s.back}`} inert={!flipped || undefined} aria-hidden={!flipped}>
+        <div className={`paper ${s.face} ${s.back}`} inert={!flipped || undefined} aria-hidden={!flipped}>
           <button type="button" className={s.turn} onClick={onFlip} aria-label={`Turn ${badge.name} back over`}>
             <RotateCcw size={24} strokeWidth={2} aria-hidden="true" />
           </button>

@@ -4,10 +4,10 @@ import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
-import { QueueIllustration } from '../components/Illustration.tsx';
+import { Cover } from '../components/Cover.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
-import { GOALS, ONBOARDING_STEPS } from './onboardingData.ts';
+import { GOALS, ONBOARDING_STEPS, goalCourse } from './onboardingData.ts';
 import s from './Onboarding.module.css';
 
 /** First screen: one question. No sign-up, no cookie wall (v1 uses no cookies at all). */
@@ -19,7 +19,7 @@ export function Welcome() {
 
   const choose = async (k: string) => {
     setGoal(k);
-    await saveSettings({ goal: k });
+    await saveSettings({ goal: k, courseId: goalCourse(k) });
   };
 
   return (
@@ -31,11 +31,16 @@ export function Welcome() {
       }
     >
       <div className={s.hero}>
-        <QueueIllustration />
+        <div className={s.covers} aria-hidden="true">
+          {['beginner-ai', 'ai-words', 'ai-small-business', 'stay-safe', 'ai-periodic-table'].map((c) => (
+            <Cover key={c} courseId={c} width={60} />
+          ))}
+        </div>
         <p className="overline muted">SMME AI Academy</p>
-        <h1 className="display-lg" id={id}>
+        <h1 className="display-xl" id={id}>
           What do you want AI to help you with?
         </h1>
+        <p className="subtitle muted">Practical AI skills, one small win at a time.</p>
       </div>
       <QuizOptionGroup
         labelledBy={id}

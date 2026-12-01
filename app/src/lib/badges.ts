@@ -1,3 +1,4 @@
+import { courses } from './course.ts';
 import type { Progress } from './types.ts';
 
 export type BadgeKind = 'quest' | 'week';
@@ -9,37 +10,53 @@ export interface BadgeDef {
   /** First-person line, written about the learner. */
   line: string;
   howToEarn: string;
+  courseId?: string;
   week?: number;
 }
 
-export const BADGES: BadgeDef[] = [
+export const QUESTS: BadgeDef[] = [
   { id: 'quest-reminder', kind: 'quest', name: 'Time set', line: 'I set a time to learn every day', howToEarn: 'Pick a reminder time' },
-  { id: 'quest-lesson-1', kind: 'quest', name: 'First lesson', line: 'I finished my first AI lesson', howToEarn: 'Finish lesson 1' },
-  { id: 'quest-first-prompt', kind: 'quest', name: 'First prompt', line: 'I typed my first prompt into an AI app', howToEarn: 'Do a "Try it now" task' },
-  { id: 'week-1', kind: 'week', week: 1, name: 'First conversation', line: 'I had my first real conversation with AI', howToEarn: 'Finish the week 1 real task' },
-  { id: 'week-2', kind: 'week', week: 2, name: 'Prompt builder', line: 'I wrote my first strong prompt', howToEarn: 'Finish the week 2 real task' },
-  { id: 'week-3', kind: 'week', week: 3, name: 'Done and sent', line: "I sent the message I'd been putting off", howToEarn: 'Finish the week 3 real task' },
-  { id: 'week-4', kind: 'week', week: 4, name: 'Admin sorted', line: 'I turned a confusing letter into 5 clear points', howToEarn: 'Finish the week 4 real task' },
-  { id: 'week-5', kind: 'week', week: 5, name: 'Sharp checker', line: 'I checked an AI answer against real sources', howToEarn: 'Finish the week 5 real task' },
-  { id: 'week-6', kind: 'week', week: 6, name: 'Toolkit ready', line: 'I built my own AI toolkit', howToEarn: 'Finish the week 6 real task' },
+  { id: 'quest-lesson-1', kind: 'quest', name: 'First lesson', line: 'I finished my first AI lesson', howToEarn: 'Finish your first lesson' },
+  { id: 'quest-first-prompt', kind: 'quest', name: 'First try', line: 'I tried AI for real, not just read about it', howToEarn: 'Do a "Try it now" task' },
 ];
 
-export const QUESTS = BADGES.filter((b) => b.kind === 'quest');
+/** One badge per course week, from the course pack. Earned by finishing all lessons of that week. */
+export const WEEK_BADGES: BadgeDef[] = courses.flatMap((c) =>
+  c.weeks.map((w) => ({
+    id: w.badge.id,
+    kind: 'week' as const,
+    name: w.badge.name,
+    line: w.badge.line,
+    howToEarn: `Finish week ${w.week} of ${c.title.split(':')[0]}`,
+    courseId: c.id,
+    week: w.week,
+  })),
+);
+
+export const BADGES: BadgeDef[] = [...QUESTS, ...WEEK_BADGES];
 
 export function badgeDef(id: string): BadgeDef | undefined {
   return BADGES.find((b) => b.id === id);
 }
 
-/** Badges a finished lesson earns. */
-export function badgesForLesson(lessonId: string): string[] {
+export function courseBadges(courseId: string): BadgeDef[] {
+  return WEEK_BADGES.filter((b) => b.courseId === courseId);
+}
+
+/**
+ * Badges earned by finishing `lessonId`, given the ids of all done lessons (including this one)
+ * and the ids of the lessons in that week.
+ */
+export function badgesForLesson(lessonId: string, doneIds: Set<string>, weekLessonIds: string[], courseId: string, week: number, firstEver: boolean): string[] {
   const out: string[] = [];
-  if (lessonId === 'w1-l1') out.push('quest-lesson-1');
-  const m = /^w(\d+)-l8$/.exec(lessonId);
-  if (m) out.push(`week-${m[1]}`);
+  if (firstEver) out.push('quest-lesson-1');
+  if (weekLessonIds.length > 0 && weekLessonIds.every((id) => id === lessonId || doneIds.has(id))) {
+    const b = WEEK_BADGES.find((x) => x.courseId === courseId && x.week === week);
+    if (b) out.push(b.id);
+  }
   return out;
 }
 
-/** Number of finished lessons, for stats on the back of cards. */
 export function lessonsDone(progress: Progress[]): number {
   return progress.filter((p) => p.status === 'done').length;
 }

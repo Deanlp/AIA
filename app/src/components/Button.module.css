@@ -1,10 +1,10 @@
 .btn {
   min-height: 48px;
   min-width: 48px;
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
   border: 2px solid transparent;
-  font: 700 16px/24px var(--font-body);
+  font: 600 16px/20px var(--font-sans);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -23,14 +23,14 @@
 }
 .danger {
   background: var(--danger);
-  color: var(--on-brand);
+  color: #ffffff;
   box-shadow: var(--shadow-press);
 }
 .secondary {
-  background: var(--surface-200);
+  background: transparent;
   color: var(--ink);
   border-color: var(--ink);
-  box-shadow: var(--shadow-press);
+  box-shadow: none;
 }
 .quiet {
   background: transparent;

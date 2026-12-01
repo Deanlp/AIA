@@ -6,7 +6,7 @@ import { coursePlugin } from './content-pipeline/vitePlugin.ts';
 
 export default defineConfig({
   plugins: [
-    coursePlugin('content/lessons'),
+    coursePlugin('content'),
     react(),
     VitePWA({
       strategies: 'injectManifest',
@@ -21,8 +21,8 @@ export default defineConfig({
         lang: 'en-ZA',
         start_url: '/',
         display: 'standalone',
-        background_color: '#fbf6ee',
-        theme_color: '#c2410c',
+        background_color: '#211a1d',
+        theme_color: '#211a1d',
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -30,8 +30,8 @@ export default defineConfig({
         ],
       },
       injectManifest: {
-        // App shell + fonts + week 1 are precached. Other weeks are cached on download.
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}', 'lessons/week-1.json'],
+        // App shell, fonts and week 1 of every course are precached. Other weeks are cached on download.
+        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}', 'lessons/*/week-1.json'],
       },
       devOptions: { enabled: false },
     }),

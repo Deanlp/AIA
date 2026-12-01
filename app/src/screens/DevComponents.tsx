@@ -9,7 +9,7 @@ import { AchievementCard } from '../components/AchievementCard.tsx';
 import { PermissionPrompt } from '../components/PermissionPrompt.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { BADGES } from '../lib/badges.ts';
-import { applyTheme } from '../lib/theme.ts';
+import { courses } from '../lib/course.ts';
 import { shareAchievement } from '../lib/share.ts';
 
 /** Dev-only demo of the 8 components in every state. (Exempt from the one-primary rule.) */
@@ -19,22 +19,24 @@ export function DevComponents() {
   const [sel, setSel] = useState<string | null>('A');
   const [flip, setFlip] = useState(false);
   const [prompt, setPrompt] = useState(false);
+  const [room, setRoom] = useState('beginner-ai');
   const badge = BADGES[4]!;
+  const locked = BADGES[5]!;
   const opts = [
     { key: 'A', label: 'Format', why: "Short and friendly is the format, so that's there." },
     { key: 'B', label: 'Context' },
     { key: 'C', label: 'What', why: "Asking for a refund is the what, so that's there." },
   ];
   return (
+    <div data-room={room} style={{ minHeight: '100dvh' }}>
     <main style={{ maxWidth: 640, margin: '0 auto', padding: 16, display: 'grid', gap: 32 }} data-dev="true">
       <h1 className="display-lg">Components</h1>
-      <div className="row">
-        <Button variant="secondary" onClick={() => applyTheme('light')}>
-          Light
-        </Button>
-        <Button variant="secondary" onClick={() => applyTheme('dark')}>
-          Dark
-        </Button>
+      <div className="row" style={{ flexWrap: 'wrap' }}>
+        {['home', ...courses.map((c) => c.id)].map((r) => (
+          <Button key={r} variant={r === room ? 'primary' : 'secondary'} onClick={() => setRoom(r)}>
+            {r}
+          </Button>
+        ))}
       </div>
 
       <section className="stack">
@@ -46,6 +48,7 @@ export function DevComponents() {
         <p className="body-lg">Body LG: all lesson copy.</p>
         <p className="body">Body: UI copy.</p>
         <p className="body-strong">Body strong</p>
+        <p className="subtitle">Subtitle, italic</p>
         <p className="caption">Caption · metadata</p>
         <p className="overline">Overline</p>
       </section>
@@ -107,7 +110,7 @@ export function DevComponents() {
             onFlip={() => setFlip(!flip)}
             onShare={() => void shareAchievement(badge, '1 December 2026', 'status')}
           />
-          <AchievementCard badge={BADGES[5]!} />
+          <AchievementCard badge={locked} />
         </div>
         <Button variant="secondary" onClick={() => void shareAchievement(badge, '1 December 2026', 'linkedin')}>
           LinkedIn PNG
@@ -120,7 +123,7 @@ export function DevComponents() {
           variant="secondary"
           onClick={() => {
             toast.celebrate({ title: 'You earned “First lesson”', body: 'I finished my first AI lesson' });
-            toast.celebrate({ title: 'You earned “First prompt”', body: 'I typed my first prompt into an AI app' });
+            toast.celebrate({ title: 'You earned “First try”', body: 'I tried AI for real, not just read about it' });
           }}
         >
           Queue two toasts
@@ -144,5 +147,6 @@ export function DevComponents() {
         )}
       </section>
     </main>
+    </div>
   );
 }
