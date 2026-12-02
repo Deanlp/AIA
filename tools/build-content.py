@@ -29,7 +29,7 @@ OUT = ROOT / "plain-text"
 
 FIELDS = ["title", "track", "stage", "order", "reading_time", "summary"]
 TRACKS = {"personal", "business"}
-STAGES = {"core", "bonus", "toolbox", "foundation", "assistants", "automation", "advanced-workshop"}
+STAGES = {"core", "bonus", "toolbox", "foundation", "assistants", "automation", "advanced-workshop", "smme"}
 WPM = 200
 
 FM_RE = re.compile(r"^---\n(.*?)\n---\n", re.S)

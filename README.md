@@ -33,7 +33,8 @@ Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 | `public/css/styles.css` | All styles |
 | `src/index.js` | Worker router: form handler → KV (90-day retention); `/learn`, `/account`, `/api/progress`; everything else → static pages |
 | `src/account.js`, `src/learn.js`, `src/store.js`, `src/views.js`, `src/markdown.js`, `src/content.js` | Learning area: accounts, courses, progress, storage, page layout, lesson renderer, course catalogue |
-| `site-content/` | All course lessons (Markdown) — the single source of truth |
+| `site-content/` | All course lessons (Markdown) — the single source of truth. `site-content/smme/` is generated from `app/content/` (the SMME AI Academy course pack) by `tools/import-smme-courses.py` |
+| `app/content/` | SMME AI Academy course pack: 5 courses, 136 lessons (JSON is the source of truth) |
 | `content/` | Original lessons (reference only; no longer used by the site) |
 | `tools/build-content.py` | Checks lesson front matter, updates reading times, builds the `plain-text/` export |
 | `research/` | Course research, plans and materials (source for the lessons) |

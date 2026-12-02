@@ -17,6 +17,7 @@
 //   "member"  — open to anyone who has unlocked at least one paid course in the same track
 
 import { parseFrontMatter, renderMarkdown } from "./markdown.js";
+import { SMME_COURSES } from "./smme-courses.js";
 
 import personal_01 from "../site-content/personal/01-how-ai-works.md";
 import personal_02 from "../site-content/personal/02-how-to-ask-well.md";
@@ -184,6 +185,11 @@ const CATALOGUE = [
       { title: "Shadow mode and the operating manual", lessons: [["shadow-mode", agents_09], ["go-live-and-operating-manual", agents_10]] },
     ],
   },
+
+  // ---------- SMME AI Academy short courses (generated from app/content) ----------
+  // Five courses of 3–5 minute lessons. Edit the course pack, then run
+  // python3 tools/import-smme-courses.py — see src/smme-courses.js.
+  ...SMME_COURSES,
 ];
 
 // Old course slugs (before the two-track refactor) → new ones. Used to redirect

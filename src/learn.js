@@ -234,7 +234,7 @@ export async function coursePage(request, env, auth, course, { error = "", notic
         .map((l) => {
           const st = ls[l.slug] || {};
           const mark = !u ? "" : st.done ? `<span class="tick" aria-label="Done">✔</span>` : `<span class="tick todo" aria-hidden="true"></span>`;
-          const meta = [l.minutes ? minutes(l.minutes) : "", l.quizQuestions ? "quiz" : "", l.tasks ? `${l.tasks} checks` : ""]
+          const meta = [l.minutes ? minutes(l.minutes) : "", l.quizQuestions ? "quiz" : "", l.tasks ? `${l.tasks} ${l.tasks === 1 ? "check" : "checks"}` : ""]
             .filter(Boolean)
             .join(" · ");
           const name = `${l.label ? `${esc(l.label)}: ` : ""}${esc(l.title)}`;
