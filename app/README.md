@@ -72,6 +72,20 @@ There is no dark mode: each room has fixed colours, and the theme setting was re
 4. Lesson 8 of a week (`task: true`) labels its teach screens "Real task · Step n of 3".
 5. Finishing all 8 lessons of a week earns that week's badge from the pack.
 
+## Deploy to Cloudflare (separate Worker)
+
+The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is separate from the live site's `aia` Worker.
+
+1. In the Cloudflare dashboard, go to Workers & Pages → Create → Import a repository → Deanlp/AIA, and fill in:
+   - **Project name:** `smme-ai-academy`
+   - **Root directory:** `app`
+   - **Build command:** `npm run build`
+   - **Deploy command:** `npx wrangler deploy`
+2. Go to the Worker's Settings → Build → Branch control and set **Production branch** to `smme-ai-academy-app`.
+3. Every push to `smme-ai-academy-app` builds and deploys the app. To rebuild without changing code, open the Deployments tab and retry the latest build. From a computer with Wrangler logged in, `cd app && npm run deploy` also works.
+
+`public/_headers` keeps `sw.js` and `index.html` uncached, so learners get updates straight away.
+
 ## What's stubbed in v1
 
 - **Accounts and sync:** there is no backend. Everything goes through the `ProgressStore` interface (`src/lib/progressStore.ts`), so a server-backed store can replace `DexieProgressStore` later. "Save my progress" is behind `config.features.signupStub`. It shows a fake success and **stores nothing that was typed** (TODO in `SignupStubSheet.tsx`).
