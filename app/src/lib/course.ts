@@ -74,7 +74,7 @@ export function courseTitle(id: string): string {
   return course(id)?.title ?? id;
 }
 
-/** Course titles have a short name before the colon ("AI for Beginners: Learn AI in the Queue"). */
+/** Some course titles have a short name before the colon ("AI for Your Small Business" has none). */
 export function shortTitle(id: string): string {
   return courseTitle(id).split(':')[0] ?? id;
 }
