@@ -146,7 +146,7 @@ export const SMME_COURSES = [
     slug: "beginner-ai",
     price: "Price to be announced",
     track: "individual",
-    title: "AI for Beginners: Learn AI in the Queue",
+    title: "AI for Beginners",
     short: "AI for Beginners",
     access: "paid",
     tagline: "Six weeks of short lessons: what AI is, asking well, everyday writing, life admin and money, staying safe, and building your own AI toolkit.",

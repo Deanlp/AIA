@@ -4,7 +4,7 @@ Five courses, 136 lessons, ready to load into the learning app. Every lesson fol
 
 | Course | id | Level | Weeks | Lessons | Needs first |
 |---|---|---|---|---|---|
-| AI for Beginners: Learn AI in the Queue | beginner-ai | Beginner | 6 | 48 | none |
+| AI for Beginners | beginner-ai | Beginner | 6 | 48 | none |
 | AI Words in Plain English | ai-words | Beginner | 3 | 24 | none |
 | AI for Your Small Business | ai-small-business | Beginner to intermediate | 3 | 24 | beginner-ai |
 | Stay Safe from AI Scams | stay-safe | Beginner | 2 | 16 | none |
