@@ -23,8 +23,23 @@ site-content/
 │   ├── assistants/   Stage 2         /learn/business-assistants
 │   ├── automation/   Optional Level 2 /learn/business-automation
 │   └── toolbox/                      /learn/business-toolbox
-└── advanced-workshop/agents/         Archive — hidden from beginner navigation (/learn/advanced-agents)
+├── advanced-workshop/agents/         Archive — hidden from beginner navigation (/learn/advanced-agents)
+└── smme/                             SMME AI Academy short courses — GENERATED, don't edit here
+    ├── beginner-ai/                  /learn/beginner-ai        (Personal Track, 48 lessons)
+    ├── ai-words/                     /learn/ai-words           (Personal Track, 24 lessons)
+    ├── stay-safe/                    /learn/stay-safe          (Personal Track, 16 lessons)
+    ├── ai-periodic-table/            /learn/ai-periodic-table  (Personal Track, 24 lessons)
+    └── ai-small-business/            /learn/ai-small-business  (Business Track, 24 lessons)
 ```
+
+**SMME AI Academy courses** come from the course pack in `app/content/` (the JSON files are the source of truth). To change one, edit the JSON and run:
+
+```
+python3 tools/import-smme-courses.py
+python3 tools/build-content.py --check
+```
+
+That rewrites `site-content/smme/` and `src/smme-courses.js`. Lesson 1 of each course is a free preview; the rest need an access code once codes are switched on (`ACCESS` and `PRICE` at the top of the script).
 
 Course order, module headings, free previews and descriptions live in `src/content.js`. To add a lesson: create the file, then add one import line and one entry there.
 
