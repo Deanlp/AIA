@@ -5,6 +5,7 @@ import { esc, renderMarkdown } from "./markdown.js";
 import { DEVICES, courses, findCourse, findLesson, SECOND_BRAIN_PAGES, TRACKS } from "./content.js";
 import { layout, html, json, redirect, progressBar, messagePage, readForm, BRAND } from "./views.js";
 import { getProgress, putProgress } from "./store.js";
+import { promoMode, safeNext } from "./account.js";
 
 // ---------- Access ----------
 
@@ -23,6 +24,34 @@ function stats(course, progress) {
   const total = course.core.length;
   const next = course.core.find((l) => !ls[l.slug]?.done) || null;
   return { done, total, pct: total ? (done / total) * 100 : 0, next, complete: total > 0 && done === total };
+}
+
+// ---------- Favourites ----------
+// progress.favourites = { courseSlug: dateStarred }. Saved per learner.
+
+function isFavourite(progress, slug) {
+  return Boolean(progress.favourites && progress.favourites[slug]);
+}
+
+function favouriteButton(course, on, next) {
+  return `<form class="fav-form" method="post" action="/learn/favourite">
+  <input type="hidden" name="course" value="${esc(course.slug)}">
+  <input type="hidden" name="next" value="${esc(next)}">
+  <button class="fav-btn${on ? " on" : ""}" type="submit" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remove from your favourites" : "Add to your favourites"}"><span aria-hidden="true">${on ? "★" : "☆"}</span> ${on ? "Favourite" : "Add to favourites"}<span class="sr-only">: ${esc(course.title)}</span></button>
+</form>`;
+}
+
+export async function toggleFavourite(request, env, auth) {
+  const form = await readForm(request);
+  const course = findCourse(String(form.get("course") || ""));
+  const next = safeNext(String(form.get("next") || ""));
+  if (!course || course.hidden) return redirect(next);
+  const progress = await getProgress(env, auth.user.id);
+  const favs = (progress.favourites ||= {});
+  if (favs[course.slug]) delete favs[course.slug];
+  else favs[course.slug] = new Date().toISOString();
+  await putProgress(env, auth.user.id, progress);
+  return redirect(next);
 }
 
 function fmtDate(iso) {
@@ -67,8 +96,7 @@ export async function dashboard(request, env, auth) {
   const totalLessons = all.filter((c) => !c.reference).reduce((n, c) => n + c.core.length, 0);
   const brainDone = tr.pages.filter(([n]) => marks[n]).length;
 
-  const cards = all
-    .map((c) => {
+  const card = (c) => {
       const s = stats(c, progress);
       let status, btn;
       if (c.reference) {
@@ -86,6 +114,7 @@ export async function dashboard(request, env, auth) {
       }
       return `<div class="card course-card">
   <div class="course-card-top">${status}<span class="muted small">${c.reference ? `${c.lessons.length} pages` : `${c.core.length} lessons${c.optional ? " · optional" : ""}`}</span></div>
+  ${favouriteButton(c, isFavourite(progress, c.slug), "/learn")}
   <p class="small muted device device-${c.device}">${esc(DEVICES[c.device] || "")}</p>
   <h3><a href="/learn/${c.slug}">${esc(c.title)}</a></h3>
   ${c.subtitle ? `<p class="subtitle">${esc(c.subtitle)}</p>` : ""}
@@ -93,8 +122,16 @@ export async function dashboard(request, env, auth) {
   ${c.reference ? "" : `${progressBar(s.pct, `${c.title} progress`)}<p class="small muted">${s.done} of ${s.total} lessons done</p>`}
   ${btn}
 </div>`;
-    })
-    .join("");
+  };
+  const favs = all
+    .filter((c) => isFavourite(progress, c.slug))
+    .sort((a, b) => progress.favourites[a.slug].localeCompare(progress.favourites[b.slug]));
+  const cards = all.map(card).join("");
+  const favSection = favs.length
+    ? `<h2>Your favourites</h2>
+<p class="muted small">The courses you starred. Tap the star again to take one off the list.</p>
+<div class="grid three course-grid">${favs.map(card).join("")}</div>`
+    : `<p class="muted small fav-tip">Tip: tap <b>☆ Add to favourites</b> on any course to keep the ones you want to do at the top of this page.</p>`;
 
   const brain = `<form class="card brain-tracker" method="post" action="/learn/brain" data-brain-form>
   <h2 class="h3">${tr.title}</h2>
@@ -130,6 +167,7 @@ ${welcome}
     <div class="stat"><b>${brainDone}/${tr.pages.length}</b><span>second-brain notes</span></div>
   </div>
 </div>
+${favSection}
 <h2>All courses</h2>
 <div class="grid three course-grid">${cards}</div>
 ${brain}
@@ -184,14 +222,26 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
     )
     .join("");
 
-  const signup = `/account/signup?next=${encodeURIComponent(`/learn/${course.slug}`)}`;
+  const here = `/learn/${course.slug}`;
+  const signup = `/account/signup?next=${encodeURIComponent(here)}`;
+  const login = `/account/login?next=${encodeURIComponent(here)}`;
+  const promo = promoMode(env);
   const saveBox = u
     ? ""
+    : promo
+    ? `<div class="card unlock">
+  <h2 class="h3">Free to read. Sign in to save your progress.</h2>
+  <p>Every lesson is open, no account needed. We're testing the academy: sign in with your email address and promo code to save your ticks, quiz scores and finished lessons, star the courses you want to do, and get a completion record at the end.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="${login}">Sign in with a promo code</a></div>
+</div>`
     : `<div class="card unlock">
   <h2 class="h3">Free to read. Sign in to save your progress.</h2>
   <p>Every lesson is open, no account needed. ${course.reference ? "" : "Self-paced online, on any device. "}Create a free account if you'd like your ticks, quiz scores and finished lessons saved, and a completion record at the end.</p>
-  <div class="btn-row"><a class="btn btn-primary" href="${signup}">Create a free account</a><a class="btn btn-ghost" href="/account/login?next=${encodeURIComponent(`/learn/${course.slug}`)}">Log in</a></div>
+  <div class="btn-row"><a class="btn btn-primary" href="${signup}">Create a free account</a><a class="btn btn-ghost" href="${login}">Log in</a></div>
 </div>`;
+  const fav = u
+    ? favouriteButton(course, isFavourite(progress, course.slug), here)
+    : `<a class="fav-btn" href="${login}"><span aria-hidden="true">☆</span> Sign in to add to favourites</a>`;
 
   const cta = u && s.complete
     ? `<a class="btn btn-primary" href="/learn/${course.slug}/record">See your completion record</a>`
@@ -211,7 +261,7 @@ ${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
 </div>
 ${prereq ? `<p class="small muted">Best after: <a href="/learn/${prereq.slug}">${esc(prereq.title)}</a>.</p>` : ""}
 ${u && !course.reference ? `${progressBar(s.pct, "Course progress")}<p class="small muted">${s.done} of ${s.total} lessons done</p>` : ""}
-<div class="btn-row">${cta}</div>
+<div class="btn-row">${cta}${fav}</div>
 </div></section>
 <section class="section alt"><div class="wrap">
 ${saveBox}
@@ -254,10 +304,17 @@ export async function lessonPage(request, env, auth, course, lesson) {
 
   const signup = `/account/signup?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
   const login = `/account/login?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
-  const previewTop = preview
+  const promo = promoMode(env);
+  const previewTop = preview && promo
+    ? `<div class="notice" role="status">You're reading without signing in, so your ticks and quiz score won't be saved. <a href="${login}">Sign in with your email and promo code</a> to save your progress. You don't need to sign in to keep reading.</div>`
+    : preview
     ? `<div class="notice" role="status">You're reading without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> or <a href="${login}">log in</a> to save your progress. You don't need one to keep reading.</div>`
     : "";
-  const doneBox = preview
+  const doneBox = preview && promo
+    ? `<div class="complete-box"><h2 class="h3 mt0">Want to keep track?</h2>
+  <p>Sign in with your email address and promo code to save the lessons you've finished, your ticks and your quiz scores.</p>
+  <div class="btn-row">${next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next lesson</a>` : ""}<a class="btn ${next ? "btn-ghost" : "btn-primary"}" href="${login}">Sign in</a></div></div>`
+    : preview
     ? `<div class="complete-box"><h2 class="h3 mt0">Want to keep track?</h2>
   <p>Create a free account to save the lessons you've finished, your ticks and your quiz scores. It takes a minute, and every course stays free.</p>
   <div class="btn-row">${next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next lesson</a>` : ""}<a class="btn ${next ? "btn-ghost" : "btn-primary"}" href="${signup}">Create my free account</a><a class="btn btn-link" href="${login}">I already have an account</a></div></div>`

@@ -183,3 +183,13 @@ fieldset.programme legend { font-weight: 700; color: var(--navy); margin-bottom:
 .lesson-body h2 { margin-top: 1.6em; }
 .app .section { padding: 48px 0; }
 @media (min-width: 900px) { .app .section { padding: 64px 0; } }
+
+/* Favourites (star on course cards and course pages) */
+.fav-form { margin: 0 0 6px; }
+.btn-row .fav-form { margin: 0; align-self: center; }
+.fav-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid var(--line); border-radius: 99px; padding: 6px 14px; font: inherit; font-size: .88rem; font-weight: 700; color: var(--muted); cursor: pointer; text-decoration: none; }
+.fav-btn span[aria-hidden] { font-size: 1.1rem; line-height: 1; }
+.fav-btn:hover, .fav-btn:focus-visible { color: var(--navy); border-color: var(--navy); }
+.fav-btn.on { color: var(--amber-ink); border-color: currentColor; background: #fbf3e6; }
+.course-card .fav-form .fav-btn { margin-top: 0; }
+.fav-tip { margin: -10px 0 18px; }

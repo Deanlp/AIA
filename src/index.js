@@ -6,7 +6,8 @@
 //   /learn/...           the learning area: every course and lesson is free to
 //                        read; a free account saves progress
 //   /account/...         sign up, log in, log out, password and password reset,
-//                        data export, delete
+//                        data export, delete. While PROMO_CODES is set (testing
+//                        phase), sign-in is email + promo code instead.
 //   retired pages        301 redirects (see MOVED)
 //   anything else        passed back to assets (which returns the 404 page)
 //
@@ -16,7 +17,8 @@
 //              unless you add DB or a separate ACADEMY namespace)
 //   DB       — optional D1 database for accounts and progress (recommended)
 // Optional settings: RESEND_API_KEY and MAIL_FROM for password-reset emails,
-// ADMIN_EMAILS for the admin downloads. See README.
+// ADMIN_EMAILS for the admin downloads, PROMO_CODES (secret) for the
+// testing-phase sign-in. See README.
 //
 // Privacy:
 // - Form records expire after 90 days (matches the privacy notice).
@@ -25,11 +27,11 @@
 import {
   currentUser, loginPage, signupPage, handleSignup, handleLogin, handleLogout,
   accountPage, handlePassword, handleExport, handleDelete,
-  forgotPage, handleForgot, resetPage, handleReset,
+  forgotPage, handleForgot, resetPage, handleReset, promoMode, safeNext,
 } from "./account.js";
 import {
   dashboard, saveBrainForm, coursePage, lessonPage, completeLesson,
-  progressApi, brainApi, recordPage,
+  progressApi, brainApi, recordPage, toggleFavourite,
 } from "./learn.js";
 import { findCourse, findLesson, COURSE_ALIASES, LESSON_ALIASES, RETIRED_COURSES } from "./content.js";
 import { isAdmin, adminPage, learnersCsv, formsCsv } from "./admin.js";
@@ -193,7 +195,13 @@ async function route(request, env) {
   if (path === "/account/login") {
     if (method === "POST") return handleLogin(request, env);
     const auth = await currentUser(request, env);
-    return auth ? redirect("/learn") : loginPage(request);
+    return auth ? redirect("/learn") : loginPage(request, { env });
+  }
+  // Testing phase (PROMO_CODES is set): new learners start on the sign-in page,
+  // and there are no passwords to forget.
+  if (promoMode(env) && (path === "/account/signup" || path === "/account/forgot")) {
+    const next = safeNext(url.searchParams.get("next"));
+    return redirect(`/account/login?next=${encodeURIComponent(next)}`);
   }
   if (path === "/account/signup") {
     if (method === "POST") return handleSignup(request, env);
@@ -255,6 +263,7 @@ async function route(request, env) {
 
   if (path === "/learn") return dashboard(request, env, auth);
   if (path === "/learn/brain" && method === "POST") return saveBrainForm(request, env, auth);
+  if (path === "/learn/favourite" && method === "POST") return toggleFavourite(request, env, auth);
 
   const parts = path.split("/").slice(2); // after /learn
   const course = findCourse(parts[0]);

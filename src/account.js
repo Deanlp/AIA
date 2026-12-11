@@ -13,6 +13,40 @@ import {
 } from "./store.js";
 
 const COOKIE = "aia_session";
+
+// ---------- Testing phase: sign in with email + promo code ----------
+//
+// While PROMO_CODES is set (a secret in Cloudflare: Settings → Variables and
+// Secrets), learners sign in with their email address and a promo code instead
+// of a password. Progress is still saved per email address. Codes are
+// separated by commas or spaces and are not case sensitive.
+// To go back to email and password: delete the PROMO_CODES secret. Nothing
+// else changes, and every account and its progress stays as it is.
+export function promoCodes(env) {
+  return String((env && env.PROMO_CODES) || "")
+    .split(/[\s,]+/)
+    .map((c) => c.trim().toUpperCase())
+    .filter(Boolean);
+}
+
+export function promoMode(env) {
+  return promoCodes(env).length > 0;
+}
+
+function sameText(a, b) {
+  if (a.length !== b.length) return false;
+  let r = 0;
+  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return r === 0;
+}
+
+function promoCodeOk(env, code) {
+  const c = String(code || "").trim().toUpperCase();
+  if (!c) return false;
+  let ok = false;
+  for (const p of promoCodes(env)) ok = sameText(c, p) || ok;
+  return ok;
+}
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MIN_PASSWORD = 10;
 
@@ -74,8 +108,9 @@ function errorBox(msg) {
   return msg ? `<div class="notice notice-error" role="alert">${esc(msg)}</div>` : "";
 }
 
-export function loginPage(request, { error = "", email = "", status = 200 } = {}) {
+export function loginPage(request, { error = "", email = "", status = 200, env = null } = {}) {
   const next = safeNext(new URL(request.url).searchParams.get("next"));
+  if (promoMode(env)) return promoLoginPage(next, { error, email, status });
   const form = `${errorBox(error)}
 <form class="form" method="post" action="/account/login">
   <input type="hidden" name="next" value="${esc(next)}">
@@ -93,6 +128,60 @@ export function loginPage(request, { error = "", email = "", status = 200 } = {}
       active: "learn",
       scripts: false,
       body: authShell("Log in to your learning", "Pick up where you left off. Your progress is saved to your account.", form),
+    }),
+    status
+  );
+}
+
+// Step 1 of the testing-phase sign-in: email and promo code.
+function promoLoginPage(next, { error = "", email = "", code = "", status = 200 } = {}) {
+  const form = `${errorBox(error)}
+<form class="form" method="post" action="/account/login">
+  <input type="hidden" name="next" value="${esc(next)}">
+  <label for="email">Email address</label>
+  <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" value="${esc(email)}">
+  <label for="promo_code">Promo code <span class="hint">— the code you were given to test the academy</span></label>
+  <input id="promo_code" name="promo_code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="60" value="${esc(code)}">
+  <button class="btn btn-primary" type="submit">Sign in</button>
+  <p class="small">First time? Use the same form. We'll ask for your first name, and your progress is saved to your email address from then on.</p>
+</form>`;
+  return html(
+    layout({
+      title: "Sign in",
+      active: "login",
+      scripts: false,
+      body: authShell("Sign in to your learning", "We're testing the academy. Sign in with your email address and your promo code. Your progress is saved to your email address.", form),
+    }),
+    status
+  );
+}
+
+// Step 2, for an email address with no account yet: name and the consent boxes.
+function promoWelcomePage(next, { error = "", values = {}, status = 200 } = {}) {
+  const v = (k) => esc(values[k] || "");
+  const form = `${errorBox(error)}
+<form class="form" method="post" action="/account/login">
+  <input type="hidden" name="step" value="create">
+  <input type="hidden" name="next" value="${esc(next)}">
+  <input type="hidden" name="email" value="${v("email")}">
+  <input type="hidden" name="promo_code" value="${v("promo_code")}">
+  <p class="small">Signing in as <b>${v("email")}</b>. <a href="/account/login?next=${encodeURIComponent(next)}">Not you?</a></p>
+  <label for="first_name">First name</label>
+  <input id="first_name" name="first_name" type="text" autocomplete="given-name" required maxlength="60" value="${v("first_name")}">
+  <label class="check"><input type="checkbox" name="adult" value="yes" required${values.adult ? " checked" : ""}>
+    <span>I am 18 or older.</span></label>
+  <label class="check"><input type="checkbox" name="consent_privacy" value="yes" required${values.consent_privacy ? " checked" : ""}>
+    <span>I have read the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>. I agree that the academy keeps my account details and course progress so I can use the learning area.</span></label>
+  <label class="check"><input type="checkbox" name="consent_marketing" value="yes"${values.consent_marketing ? " checked" : ""}>
+    <span>Optional: email me about new courses and offers. I can unsubscribe at any time.</span></label>
+  <button class="btn btn-primary" type="submit">Start learning</button>
+</form>`;
+  return html(
+    layout({
+      title: "Welcome",
+      active: "login",
+      scripts: false,
+      body: authShell("Welcome to Life AI Academy", "This is your first time here, so we need your first name. Next time, your email address and promo code are all you need.", form),
     }),
     status
   );
@@ -188,6 +277,7 @@ export async function handleSignup(request, env) {
 export async function handleLogin(request, env) {
   if (!hasStore(env)) return messagePage({ title: "Accounts aren't switched on yet", message: "Please try again later.", status: 503 });
   const form = await readForm(request);
+  if (promoMode(env)) return handlePromoLogin(request, env, form);
   const email = clean(form.get("email"), 120).toLowerCase();
   const password = typeof form.get("password") === "string" ? form.get("password") : "";
   const next = safeNext(form.get("next"));
@@ -211,13 +301,87 @@ export async function handleLogin(request, env) {
   return redirect(next, { "set-cookie": sessionCookie(token, request) });
 }
 
+async function handlePromoLogin(request, env, form) {
+  const email = clean(form.get("email"), 120).toLowerCase();
+  const code = clean(form.get("promo_code"), 60);
+  const next = safeNext(form.get("next"));
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  const fail = (error, status = 400) => promoLoginPage(next, { error, email, code: "", status });
+
+  if (!EMAIL_RE.test(email) || !code) return fail("Please enter your email address and promo code.");
+  if ((await tooMany(env, "promo", email, 8)) || (await tooMany(env, "promo-ip", ip, 30))) {
+    return fail("Too many attempts. Please wait 15 minutes and try again.", 429);
+  }
+  if (!promoCodeOk(env, code)) {
+    await hit(env, "promo", email, 900);
+    await hit(env, "promo-ip", ip, 900);
+    return fail("That promo code isn't right. Please check it and try again.");
+  }
+
+  const existing = await getUser(env, email);
+  if (existing) {
+    await clearHits(env, "promo", email);
+    const token = await createSession(env, existing);
+    return redirect(next, { "set-cookie": sessionCookie(token, request) });
+  }
+
+  // New email address: ask for a first name and the consent boxes first.
+  const values = {
+    email,
+    promo_code: code,
+    first_name: clean(form.get("first_name"), 60),
+    adult: form.get("adult") === "yes",
+    consent_privacy: form.get("consent_privacy") === "yes",
+    consent_marketing: form.get("consent_marketing") === "yes",
+  };
+  if (form.get("step") !== "create") return promoWelcomePage(next, { values });
+  const again = (error) => promoWelcomePage(next, { error, values, status: 400 });
+  if (clean(form.get("website"), 200) !== "") return redirect("/learn");
+  if (!values.first_name) return again("Please enter your first name.");
+  if (!values.adult) return again("Please confirm that you are 18 or older.");
+  if (!values.consent_privacy) return again("Please tick the box to confirm you have read the privacy notice.");
+  if (await tooMany(env, "signup", ip, 10)) return again("Too many new accounts from this connection. Please try again in an hour.");
+
+  const now = new Date().toISOString();
+  const user = {
+    id: crypto.randomUUID(),
+    email,
+    first_name: values.first_name,
+    track: "individual",
+    // No password yet. The learner can set one on the account page, which
+    // they will need once the testing phase ends.
+    password: null,
+    promo_code: code.toUpperCase(),
+    consent_privacy_at: now,
+    consent_marketing: values.consent_marketing,
+    created: now,
+  };
+  await putUser(env, user);
+  await hit(env, "signup", ip, 3600);
+  await clearHits(env, "promo", email);
+  const token = await createSession(env, user);
+  return redirect(next === "/learn" ? "/learn?welcome=1" : next, { "set-cookie": sessionCookie(token, request) });
+}
+
 export async function handleLogout(request, env, auth) {
   if (auth) await endSession(env, auth.token);
   return redirect("/", { "set-cookie": clearCookie(request) });
 }
 
+function hasPassword(user) {
+  return Boolean(user.password && user.password.hash);
+}
+
+// Confirms a risky step: the password, or for an account without one, the
+// email address typed out.
+async function confirmed(user, value) {
+  if (hasPassword(user)) return verifyPassword(value, user.password);
+  return clean(value, 120).toLowerCase() === user.email;
+}
+
 export function accountPage(request, auth, { error = "", notice = "", env = null } = {}) {
   const u = auth.user;
+  const promo = promoMode(env);
   const created = new Date(u.created).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" });
   const body = `<section class="section"><div class="wrap narrow">
 <span class="eyebrow">Account</span>
@@ -235,8 +399,9 @@ ${errorBox(error)}${notice ? `<div class="notice" role="status">${esc(notice)}</
   ${env ? ADMIN_LINK(env, u) : ""}
 </div>
 
-<div class="card">
+${hasPassword(u) ? `<div class="card">
   <h2 class="h3">Change your password</h2>
+  ${promo ? `<p class="small muted">While we're testing, you sign in with your promo code. Your password still works once testing ends.</p>` : ""}
   <form class="form flat" method="post" action="/account/password">
     <label for="current">Current password</label>
     <input id="current" name="current" type="password" autocomplete="current-password" required>
@@ -244,7 +409,15 @@ ${errorBox(error)}${notice ? `<div class="notice" role="status">${esc(notice)}</
     <input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="${MIN_PASSWORD}" required>
     <button class="btn btn-primary" type="submit">Change password</button>
   </form>
-</div>
+</div>` : `<div class="card">
+  <h2 class="h3">Set a password</h2>
+  <p class="small">${promo ? "You sign in with your promo code while we're testing. Set a password now so you can still sign in when testing ends." : "You don't have a password yet. Set one to sign in with your email address and password."}</p>
+  <form class="form flat" method="post" action="/account/password">
+    <label for="new_password">Password <span class="hint">— at least ${MIN_PASSWORD} characters. A short sentence is easy to remember.</span></label>
+    <input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="${MIN_PASSWORD}" required>
+    <button class="btn btn-primary" type="submit">Save my password</button>
+  </form>
+</div>`}
 
 <div class="card">
   <h2 class="h3">Your information (POPIA)</h2>
@@ -254,8 +427,11 @@ ${errorBox(error)}${notice ? `<div class="notice" role="status">${esc(notice)}</
     <summary>Delete my account</summary>
     <p>This deletes your account and all your course progress. It cannot be undone.</p>
     <form class="form flat" method="post" action="/account/delete">
-      <label for="confirm_password">Type your password to confirm</label>
-      <input id="confirm_password" name="password" type="password" autocomplete="current-password" required>
+      ${hasPassword(u)
+        ? `<label for="confirm_password">Type your password to confirm</label>
+      <input id="confirm_password" name="password" type="password" autocomplete="current-password" required>`
+        : `<label for="confirm_password">Type your email address to confirm</label>
+      <input id="confirm_password" name="password" type="email" autocomplete="off" required>`}
       <button class="btn btn-danger" type="submit">Delete my account for good</button>
     </form>
   </details>
@@ -268,12 +444,13 @@ export async function handlePassword(request, env, auth) {
   const form = await readForm(request);
   const current = String(form.get("current") || "");
   const next = String(form.get("new_password") || "");
-  if (!(await verifyPassword(current, auth.user.password))) return accountPage(request, auth, { error: "Your current password is not right." });
-  if (next.length < MIN_PASSWORD || next.length > 200) return accountPage(request, auth, { error: `Please choose a new password of at least ${MIN_PASSWORD} characters.` });
+  const had = hasPassword(auth.user);
+  if (had && !(await verifyPassword(current, auth.user.password))) return accountPage(request, auth, { error: "Your current password is not right.", env });
+  if (next.length < MIN_PASSWORD || next.length > 200) return accountPage(request, auth, { error: `Please choose a password of at least ${MIN_PASSWORD} characters.`, env });
   auth.user.password = await hashPassword(next);
   auth.user.password_changed = new Date().toISOString();
   await putUser(env, auth.user);
-  return accountPage(request, auth, { notice: "Your password has been changed." });
+  return accountPage(request, auth, { notice: had ? "Your password has been changed." : "Your password is saved.", env });
 }
 
 export async function handleExport(request, env, auth) {
@@ -291,8 +468,9 @@ export async function handleExport(request, env, auth) {
 
 export async function handleDelete(request, env, auth) {
   const form = await readForm(request);
-  if (!(await verifyPassword(String(form.get("password") || ""), auth.user.password))) {
-    return accountPage(request, auth, { error: "That password is not right, so nothing was deleted." });
+  if (!(await confirmed(auth.user, String(form.get("password") || "")))) {
+    const what = hasPassword(auth.user) ? "That password is not right" : "That isn't your email address";
+    return accountPage(request, auth, { error: `${what}, so nothing was deleted.`, env });
   }
   await deleteUser(env, auth.user);
   await endSession(env, auth.token);

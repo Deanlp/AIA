@@ -46,6 +46,21 @@ All free, in this order on the home page and dashboard (set in `ORDER` in `src/c
 - **Old links still work:** `/personal`, `/everyday` and the old personal-course URLs go to their new place. The business pages (`/kickstart`, `/sprints`, `/coaching`, `/masterclass`) and business course URLs go to the Skills site.
 - Ticks are saved by position. Adding a checklist item in the middle of a lesson shifts later ticks, so add new items at the end.
 
+### Testing phase: sign in with email + promo code
+
+- While the secret `PROMO_CODES` is set, learners sign in with their **email address and a promo code** instead of a password. Their progress is saved to their email address as usual.
+- **Switch on:** Cloudflare → `aia` → **Settings** → **Variables and Secrets** → add a secret `PROMO_CODES`, e.g. `TESTER2026` or several separated by commas (`TESTER2026, FRIENDS`). Codes are not case sensitive.
+- **Switch off:** delete the `PROMO_CODES` secret. The site goes back to email and password at once.
+- New email address: after the code is accepted, the learner gives a first name and ticks the 18+ and privacy boxes, then lands on My learning. The code they used is saved on their account (`promo_code`).
+- Existing learners keep their account and progress. They can sign in with email + code; their password still works when testing ends.
+- Accounts made in the testing phase have no password. The account page asks them to set one, which they'll need once `PROMO_CODES` is removed (or they can use Forgot password).
+- Sign-up and Forgot password redirect to the sign-in page while the testing phase is on.
+- Anyone with a promo code and a learner's email address can open that learner's account, so share codes only with testers.
+
+### Favourite courses
+
+- Signed-in learners can star a course (on the course page and on each card in My learning). Starred courses show under **Your favourites** at the top of My learning. Saved in the learner's progress as `favourites` (course slug → date starred).
+
 ### Accounts, progress and password reset
 
 - Sign up, log in, change password, download data and delete account are under `/account`. A password reset logs the learner out on every other device.
