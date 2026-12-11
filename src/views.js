@@ -10,6 +10,11 @@ export const BRAND = "Life AI Academy";
 // tools/site-chrome.py (CONTACT), then run the script to update the static pages.
 export const CONTACT = "hello@example.com";
 const SITE_URL = "https://aia.dean-lepere.workers.dev"; // keep in step with tools/site-chrome.py
+// Site-wide link preview (the WhatsApp post, made wide by tools/make-og-image.py).
+// Pages with their own preview (course share pages) pass `og` to layout().
+// Keep in step with SHARE_IMAGE and SHARE_ALT in tools/site-chrome.py.
+const SHARE_IMAGE = `${SITE_URL}/img/og-life-ai-academy.jpg`;
+const SHARE_ALT = "Life AI Academy. AI is not magic, it is a tool. Free, plain-language courses: AI without the fear, Spot AI scams, Get more out of AI, WhatsApp Business for a side hustle.";
 
 // Links to the small-business sites, shown in every footer.
 export function sisterLinks() {
@@ -64,7 +69,13 @@ ${og ? `<meta property="og:title" content="${esc(og.title)}">
 <meta name="twitter:description" content="${esc(og.description)}">
 <meta name="twitter:image" content="${esc(og.image)}">` : `<meta property="og:title" content="${esc(title)} | ${BRAND}">
 <meta property="og:description" content="${esc(description || "Free, practical and safe AI courses for South Africans.")}">
-<meta property="og:image" content="${SITE_URL}/img/og-image.jpg">`}
+<meta property="og:image" content="${SHARE_IMAGE}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(SHARE_ALT)}">
+<meta name="twitter:image" content="${SHARE_IMAGE}">
+<meta name="twitter:image:alt" content="${esc(SHARE_ALT)}">`}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/display-400_900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">

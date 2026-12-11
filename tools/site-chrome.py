@@ -17,7 +17,12 @@ BRAND = "Life AI Academy"
 # Full address of the live site. Change this when the custom domain is set up,
 # then re-run the script (link previews need full addresses).
 SITE_URL = "https://aia.dean-lepere.workers.dev"
-SHARE_IMAGE = "/img/og-image.jpg"
+# Link-preview picture for every static page and the worker pages that have no
+# preview of their own. Made by tools/make-og-image.py from the WhatsApp post.
+# Keep SHARE_IMAGE and SHARE_ALT in step with src/views.js.
+SHARE_IMAGE = "/img/og-life-ai-academy.jpg"
+SHARE_ALT = ("Life AI Academy. AI is not magic, it is a tool. Free, plain-language courses: "
+             "AI without the fear, Spot AI scams, Get more out of AI, WhatsApp Business for a side hustle.")
 # Placeholder until the real contact address is chosen. Change it here and in
 # src/views.js (CONTACT).
 CONTACT = "hello@example.com"
@@ -151,10 +156,14 @@ def share_tags(html, page):
   <meta property="og:description" content="{desc}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{img}">
+  <meta property="og:image:secure_url" content="{img}">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Life AI Academy: free AI courses for South Africans.">
-  <meta name="twitter:card" content="summary_large_image">{json_ld(page)}
+  <meta property="og:image:alt" content="{SHARE_ALT}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{img}">
+  <meta name="twitter:image:alt" content="{SHARE_ALT}">{json_ld(page)}
   <!-- /share -->"""
 
 
