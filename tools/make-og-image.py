@@ -12,21 +12,30 @@ question at the bottom. This shape shows the whole post everywhere, and when
 WhatsApp shows a small square thumbnail it crops the middle, which is exactly
 the post.
 
+The post's "Reply and tell me" line is painted over here, because a preview
+is seen by people the link was shared with, not only by Dean's contacts. The
+post file itself keeps the line.
+
 Run from the repo root after changing the post:
 
     python3 tools/make-og-image.py
 """
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools" / "assets" / "whatsapp-post.png"
 OUT = ROOT / "public" / "img" / "og-life-ai-academy.jpg"
 W, H = 1200, 630
+CHOC = "#5b3a29"  # bottom band colour in the post
+# Box around "Reply and tell me" (bottom right of the 1080 x 1080 post).
+REPLY_BOX = (720, 995, 1040, 1065)
 
 
 def main():
-    art = Image.open(SRC).convert("RGB").resize((H, H), Image.LANCZOS)
+    post = Image.open(SRC).convert("RGB")
+    ImageDraw.Draw(post).rectangle(REPLY_BOX, fill=CHOC)
+    art = post.resize((H, H), Image.LANCZOS)
     canvas = Image.new("RGB", (W, H))
     left = (W - H) // 2
     # Stretch the outermost column of each side across the empty space.
