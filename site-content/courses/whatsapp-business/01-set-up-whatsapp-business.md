@@ -16,9 +16,9 @@ summary: "Install the free WhatsApp Business app, choose a number, and set up a 
 2. Install the real WhatsApp Business app.
 3. Fill in a business profile customers can trust.
 
-## Meet Nomsa
+## Meet Ayesha
 
-Nomsa was selling cakes from her personal WhatsApp. Orders got lost between family messages, and customers messaged her at 11pm. WhatsApp Business gave her a separate profile, opening hours, an automatic "we're closed" reply and a catalogue of her cakes. It cost nothing.
+Ayesha was selling cakes from her personal WhatsApp. Orders got lost between family messages, and customers messaged her at 11pm. WhatsApp Business gave her a separate profile, opening hours, an automatic "we're closed" reply and a catalogue of her cakes. It cost nothing.
 
 ## Step 1: choose a number
 
@@ -57,7 +57,7 @@ Write a WhatsApp Business profile description for my [business] in [area]. Who i
 > - Don't put your home address in your profile. Agree on collection points or delivery when an order is confirmed.
 
 ```quiz
-? What should Nomsa put in her business profile?
+? What should Ayesha put in her business profile?
 + Her business name, a clear photo, what she sells, her area and opening hours
 - Her ID number so customers trust her
 - Her full home address and her children's school

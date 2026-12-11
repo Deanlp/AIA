@@ -19,7 +19,7 @@ Red teaming means deliberately testing an AI system with tricky, misleading or h
 
 Testers try to make it leak data, ignore its rules, or give dangerous advice. Each failure gets fixed with better guardrails or prompts.
 
-If a business launches an AI chatbot without red teaming, customers become the testers.
+If a company launches a chatbot without red teaming, its customers, people like you, become the testers.
 
 ```quiz
 ? Why red team an AI before launch?
@@ -31,7 +31,7 @@ If a business launches an AI chatbot without red teaming, customers become the t
 
 ## Try it now
 
-- [ ] If you ever launch a chatbot, list five tricky questions a customer might ask to trip it up.
+- [ ] Next time you use a company's chatbot, think of three tricky questions that might trip it up, like asking for a refund it isn't allowed to give.
 
 > [!tip] Remember
 > Rt, Red teaming: attacking your own AI to find and fix weaknesses.

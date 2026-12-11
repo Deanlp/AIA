@@ -155,7 +155,7 @@
           "hook": "AI learns from human data, and human data carries human bias.",
           "teach": ["AI bias is when a model gives unfair or skewed results for certain groups, because of patterns in its training data.", "Example: an AI asked to picture “a doctor” may mostly show one race or gender. Or a CV-screening tool may favour certain names.", "Watch for it, especially in hiring, lending and anything about people. Ask for diverse examples and check the results."],
           "check": { "q": "Where does AI bias usually come from?", "options": ["The AI's personal opinions", "Patterns in the data it learned from", "Your phone settings"], "correct": 1, "why": { "0": "AI has no personal opinions. It reflects its data.", "2": "Phone settings don't create bias." } },
-          "try": "Ask an AI image tool for “a successful business owner”. Who does it show? Ask again with more detail.",
+          "try": "Ask an AI image tool for “a nurse”. Who does it show? Ask again with more detail.",
           "recap": "AI bias comes from its data; watch for it in anything about people." },
         { "id": "words-w3-l7", "title": "Guardrails", "minutes": 3, "outcome": "Explain why AI sometimes refuses requests",
           "hook": "Sometimes AI says “I can't help with that.” That's usually a guardrail.",

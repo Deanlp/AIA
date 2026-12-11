@@ -47,7 +47,7 @@ AI can't tell you if people in your area will pay. People can:
 > Friends and family may say yes to be nice, just like AI. Pay most attention to people who actually pay.
 
 ```quiz
-? Which question will give Nomsa the most useful feedback from AI?
+? Which question will give Ayesha the most useful feedback from AI?
 - "My cake business is a great idea, right?"
 + "What are the biggest risks of selling cakes from home in my area, and how can I test demand cheaply?"
 - "Write me a plan to become a millionaire baker."

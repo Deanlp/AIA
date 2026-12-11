@@ -161,8 +161,8 @@
      "hook": "AI tools are helpful, but what you type may be stored and used to improve the tool. Some things should never go in.",
      "teach": [
       "Never share: ID numbers, bank or card details, passwords, PINs, OTPs, or medical records. No genuine helper needs these to draft a message or plan a budget.",
-      "Be careful with other people's details too. Use “my client”, “my neighbour” or a made-up name instead of real names, phone numbers and addresses. That's respectful, and it's in line with POPIA.",
-      "You can still get great help. Swap real details for placeholders: “[account number]”, “[client name]”. Fill them in yourself after you copy the answer out."
+      "Be careful with other people's details too. Use “my colleague”, “my neighbour” or a made-up name instead of real names, phone numbers and addresses. That's respectful, and it's in line with POPIA.",
+      "You can still get great help. Swap real details for placeholders: “[account number]”, “[name]”. Fill them in yourself after you copy the answer out."
      ],
      "check": {
       "q": "You want AI to help write a complaint to your bank. What should you include?",
@@ -336,7 +336,7 @@
      "hook": "The same message can sound rude, cold or kind. Tone decides how people react to it.",
      "teach": [
       "Tell the AI who will read it and how you want to come across: “friendly but firm”, “respectful and formal”, “warm and encouraging”.",
-      "Example: a late-payment reminder to a good customer should be polite and patient. To a customer who's ignored three messages, it can be firm and clear.",
+      "Example: a reminder to a friend who owes you money should be polite and patient. To someone who's ignored three messages, it can be firm and clear.",
       "If the tone is off, say what's wrong: “Too pushy, soften it” or “Too casual, this is for my child's principal.”"
      ],
      "check": {
@@ -1333,7 +1333,7 @@
      "hook": "You've learned the basics most people never do. Here's where you can go from here.",
      "teach": [
       "Go deeper on what helped most: writing, money, documents or images. Practise one area each week.",
-      "If you run a business or side-hustle, AI can help with quotes, invoices, customer replies and marketing. That's a whole next course.",
+      "If you have a side hustle, AI can help with prices, quotes and customer replies. The free side hustle course shows you how.",
       "Teach someone else. Showing a friend or family member how to write a 4-part prompt is the best way to lock in what you know."
      ],
      "check": {

@@ -15,14 +15,14 @@ Design an agent on paper using the table.
 
 ## Real task
 
-Step 1: Pick a task, like “answer customer WhatsApps about delivery times”.
+Step 1: Pick a task from your own life, like “track my parcels and tell me when each one will arrive”.
 
 Step 2: List the elements: which model (Lg or Sm)? Which tools (Fc)? Where does it get facts (Rg)? What guardrails (Gr)?
 
 Step 3: Write one red-team test: a tricky message that might break it, and how a guardrail would stop it.
 
 ```quiz
-? Your delivery agent must never promise refunds. Which element handles that?
+? Your parcel agent must never pay a fee without asking you. Which element handles that?
 + Guardrails
 - Embeddings
 - Multimodal

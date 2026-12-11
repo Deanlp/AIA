@@ -7,7 +7,7 @@ reading_time: "1 min"
 summary: "Predict how a RAG assistant succeeds and fails."
 source: "ai-periodic-table pt-w3-l5"
 ---
-The power of a periodic table is predicting reactions. First recipe: a company knowledge assistant.
+The power of a periodic table is predicting reactions. First recipe: an assistant that answers from documents, like your medical aid's chatbot.
 
 ## You will be able to
 

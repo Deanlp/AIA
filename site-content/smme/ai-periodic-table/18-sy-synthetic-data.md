@@ -15,7 +15,7 @@ Explain synthetic data and its risks.
 
 ## The lesson
 
-Synthetic data is artificial data created by AI to train or test other AI: fake customer questions, made-up invoices, simulated conversations.
+Synthetic data is artificial data created by AI to train or test other AI: made-up questions, invented receipts, simulated conversations.
 
 It helps when real data is scarce or private, like medical records, which POPIA protects.
 
@@ -31,7 +31,7 @@ Risk: if synthetic data is unrealistic or biased, the AI learns the wrong lesson
 
 ## Try it now
 
-- [ ] Ask your AI for 5 realistic customer questions for a hair salon. That's synthetic data.
+- [ ] Ask your AI for 5 realistic questions a parent might ask a school about fees. That's synthetic data.
 
 > [!tip] Remember
 > Sy, Synthetic data: AI-made data for training or testing; must be checked against reality.
