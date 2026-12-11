@@ -12,29 +12,29 @@
 
 :root {
   /* ink family (business side). The personal side swaps these at the end of the file. */
-  --navy: #1b2540;
-  --navy-soft: #2a3658;
-  --navy-line: #45517a;
-  --navy-deep: #121a2e;
+  --navy: #1c2847;
+  --navy-soft: #27355c;
+  --navy-line: #45527c;
+  --navy-deep: #111a30;
   --on-dark: #e9ecf4;
   --on-dark-muted: #cfd5e3;
   --on-dark-faint: #aeb6ca;
 
-  --bg: #f6f5f1;          /* ground */
+  --bg: #efefed;          /* ground */
   --surface: #ffffff;     /* paper */
-  --manila: #ead9a7;      /* the folder */
-  --manila-deep: #dcc68a;
-  --manila-ink: #4a3b12;  /* text on manila */
+  --manila: #e2e1dd;      /* the folder */
+  --manila-deep: #d4d3ce;
+  --manila-ink: #2b2c30;  /* text on manila */
   --tint: #eef0f4;
   --tint-soft: #f3f4f7;
   --track: #e6e9ef;
-  --amber: #f2a33a;
-  --amber-light: #f7bd6a;
-  --amber-dark: #c97d12;
-  --amber-ink: #8a5208;   /* amber text on light grounds (AA) */
-  --text: #1b2130;
-  --muted: #555d70;
-  --line: #dfe1e6;
+  --amber: #5b3a29;
+  --amber-light: #6f4a35;
+  --amber-dark: #4a2e20;
+  --amber-ink: #5b3a29;   /* amber text on light grounds (AA) */
+  --text: #141518;
+  --muted: #53575e;
+  --line: #d5d6d9;
   --ok: #2f8f5b;
   --warn: #b5401f;
 
@@ -61,7 +61,7 @@ body {
 }
 
 img, svg { max-width: 100%; height: auto; }
-::selection { background: #fbe0b6; color: var(--navy); }
+::selection { background: #e6d6ca; color: var(--text); }
 input, textarea, select { caret-color: var(--amber-dark); accent-color: var(--navy); }
 
 /* Inline links: underline at rest, it thickens on hover */
@@ -263,7 +263,7 @@ ul + h2, ol + h2, p + h2, .table-wrap + h2 { margin-top: 1.4em; }
 .card p:last-child, .points p:last-child { margin-bottom: 0; }
 .card .tag, .tag {
   display: inline-block; font-family: var(--display); font-size: .8rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
-  background: #fdf0dc; color: var(--amber-ink); margin-bottom: 12px;
+  background: #ece3dc; color: var(--amber-ink); margin-bottom: 12px;
 }
 .card .price { font-family: var(--display); font-size: 1.7rem; font-weight: 800; color: var(--navy); margin: 8px 0; letter-spacing: -.02em; }
 .card .price small { font-family: var(--font); font-size: .9rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
@@ -466,7 +466,7 @@ th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--li
 th { background: var(--tint); color: var(--navy); font-family: var(--display); font-size: .95rem; }
 
 /* ---------- Notice ---------- */
-.notice { border: 1px solid #f0d9ae; background: #fff8ec; padding: 18px 22px; border-radius: var(--radius); margin: 18px 0; }
+.notice { border: 1px solid #dccbbf; background: #f6f1ed; padding: 18px 22px; border-radius: var(--radius); margin: 18px 0; }
 
 /* ---------- FAQ ---------- */
 details.faq { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; transition: border-color .2s; }
@@ -520,16 +520,233 @@ details.faq p { margin: 0; padding: 0 20px 18px; }
 
 /* ---------- Personal side: graphite instead of navy ---------- */
 .theme-personal {
-  --navy: #33373e;
-  --navy-soft: #464b53;
-  --navy-line: #686f79;
-  --navy-deep: #24272c;
+  --navy: #1c2847;
+  --navy-soft: #27355c;
+  --navy-line: #45527c;
+  --navy-deep: #111a30;
   --on-dark: #eceef0;
   --on-dark-muted: #d2d5da;
   --on-dark-faint: #b5bac1;
   --tint: #f0f1f3;
   --tint-soft: #f5f6f7;
   --track: #e6e8eb;
-  --text: #222428;
-  --muted: #5b5f66;
+  --text: #141518;
+  --muted: #53575e;
 }
+
+/* =====================================================================
+   STRIKE THE HYPE (Dec 2026 redesign). See DESIGN.md.
+   Black, grey, navy and chocolate. The chocolate strike line is the
+   signature: hype gets crossed out, the plain answer settles in.
+   ===================================================================== */
+:root {
+  --ink: #141518;
+  --curtain: #0e0f12;
+  --choc: #5b3a29;
+  --choc-hi: #d4ae92;      /* chocolate on dark grounds (AA on navy and black) */
+  --choc-tint: #ece3dc;
+  --strike-ease: cubic-bezier(.65, 0, .35, 1);
+}
+
+/* Focus: chocolate on light, milk chocolate on dark */
+:focus-visible { outline: 3px solid var(--choc); outline-offset: 3px; }
+.site-header :focus-visible, .section.dark :focus-visible, .site-footer :focus-visible, .band-choc :focus-visible { outline-color: var(--choc-hi); }
+
+/* Inline links */
+a { color: var(--navy); text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+@media (hover: hover) { a:hover { color: var(--choc); text-decoration-color: var(--choc); } }
+
+/* ---------- Header: black bar, the brand mark is a struck word ---------- */
+.site-header {
+  --navy: var(--curtain); --navy-line: #3a3c43; --amber: var(--choc-hi);
+  background: var(--curtain); border-bottom: 1px solid #23252b;
+}
+.brand-mark {
+  position: relative; background: transparent; border: 0; color: #fff; height: auto; padding: 0 2px; min-width: 0;
+  font-size: .8rem; letter-spacing: .1em;
+}
+.brand-mark::after {
+  content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 3px; margin-top: -1px;
+  background: var(--choc-hi); transform-origin: left center; transition: transform .42s var(--strike-ease);
+}
+@media (hover: hover) { .brand:hover .brand-mark { background: transparent; color: #fff; transform: none; } .brand:hover .brand-mark::after { transform: scaleX(0); transform-origin: right center; } }
+.brand:focus-visible .brand-mark { background: transparent; color: #fff; }
+.brand-mark { border-right: 1px solid #3a3c43; padding-right: 10px; border-radius: 0; }
+.brand-mark::after { right: 8px; }
+
+/* ---------- Type: tighter, bigger, black ink ---------- */
+h1, h2, h3 { color: var(--ink); }
+.section.dark h2, .section.dark h3 { color: #fff; }
+h1 { font-size: clamp(2.7rem, 8.4vw, 6.4rem); letter-spacing: -.055em; line-height: .94; font-weight: 850; }
+h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.045em; line-height: 1; }
+.lead { color: var(--muted); }
+
+/* ---------- Buttons: chocolate floods in from the left ---------- */
+.btn { border-radius: 4px; }
+.btn-primary {
+  background: var(--ink) linear-gradient(var(--choc), var(--choc)) left / 0 100% no-repeat; color: #fff; box-shadow: none;
+  transition: background-size .42s var(--strike-ease), color .2s, transform .22s var(--ease);
+}
+@media (hover: hover) { .btn-primary:hover { background-color: var(--ink); background-size: 100% 100%; color: #fff; transform: none; box-shadow: none; } }
+.btn-primary:focus-visible { background-color: var(--ink); background-size: 100% 100%; color: #fff; transform: none; box-shadow: none; outline-color: var(--choc); }
+.btn-ghost {
+  border-color: var(--ink); color: var(--ink);
+  background: linear-gradient(var(--ink), var(--ink)) left / 0 100% no-repeat; transition: background-size .42s var(--strike-ease), color .3s;
+}
+@media (hover: hover) { .btn-ghost:hover { background-color: transparent; background-size: 100% 100%; color: #fff; } }
+.btn-ghost:focus-visible { background-color: transparent; background-size: 100% 100%; color: #fff; }
+.section.dark .btn-ghost { border-color: #fff; color: #fff; background-image: linear-gradient(#fff, #fff); }
+@media (hover: hover) { .section.dark .btn-ghost:hover { background-color: transparent; color: var(--navy); } }
+.section.dark .btn-ghost:focus-visible { background-color: transparent; color: var(--navy); }
+.btn .arrow { display: inline-block; transition: translate .32s var(--ease); }
+@media (hover: hover) { .btn:hover .arrow { translate: 4px 0; } }
+
+/* Tags: chocolate on a pale chocolate tint, square */
+.card .tag, .tag { background: var(--choc-tint); color: var(--choc); border-radius: 3px; }
+.card { border-radius: 4px; }
+
+/* ---------- The strike: hype crossed out by a chocolate line ---------- */
+.struck { position: relative; display: inline-block; color: var(--muted); }
+.struck::after {
+  content: ""; position: absolute; left: -.04em; right: -.04em; top: 54%; height: .09em; min-height: 3px;
+  background: var(--choc); transform-origin: left center; border-radius: 1px;
+}
+.section.dark .struck { color: var(--on-dark-faint); }
+.section.dark .struck::after { background: var(--choc-hi); }
+
+/* ---------- Home hero ---------- */
+.hype-hero { padding: 48px 0 56px; background: var(--bg); border-bottom: 1px solid var(--line); }
+@media (min-width: 900px) { .hype-hero { padding: 88px 0 96px; } }
+.hype-hero .hero-grid { align-items: end; }
+.hype-hero h1 { margin: 0 0 .38em; }
+.hype-hero h1 .line { display: block; }
+.hype-hero h1 .plain { color: var(--ink); }
+.hype-hero h1 .plain em { font-style: normal; color: var(--choc); }
+/* The rotating hype word: a stack of words in one grid cell, one shown at a time */
+.cycle { display: inline-grid; vertical-align: top; }
+.cycle > span { grid-area: 1 / 1; }
+.cycle > span:not(:first-child) { visibility: hidden; }
+.hype-hero .lead { color: var(--text); opacity: .86; max-width: 36rem; }
+.hero-facts li { border-radius: 3px; border-color: color-mix(in srgb, var(--ink) 25%, transparent); color: var(--ink); }
+.hype-hero .hero-meta { border-top: 1px solid var(--line); padding-top: 14px; max-width: 36rem; }
+.hype-hero .hero-art { background: var(--manila); }
+.hype-hero .hero-art img { mix-blend-mode: multiply; filter: grayscale(.35) contrast(1.04); }
+.hype-hero .hero-art figcaption {
+  font-size: .82rem; color: var(--muted); padding-top: 10px; font-family: var(--display); font-weight: 600; letter-spacing: -.01em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* first frame: the hype line is struck within the first second */
+  .hype-hero .struck::after { animation: strike .7s var(--strike-ease) .35s both; }
+  .hype-hero h1 .plain { animation: settle .8s var(--ease) .75s both; }
+  /* idle: every 3.2 s the next hype word appears and gets struck */
+  .cycle > span { visibility: visible !important; opacity: 0; animation: cycle 16s infinite both; }
+  .cycle > span:nth-child(1) { animation-delay: 0s; }
+  .cycle > span:nth-child(2) { animation-delay: 3.2s; }
+  .cycle > span:nth-child(3) { animation-delay: 6.4s; }
+  .cycle > span:nth-child(4) { animation-delay: 9.6s; }
+  .cycle > span:nth-child(5) { animation-delay: 12.8s; }
+  .hype-hero .cycle > span.struck::after { animation: strike-cycle 16s var(--strike-ease) infinite both; animation-delay: inherit; }
+}
+@keyframes strike { from { transform: scaleX(0); } }
+@keyframes settle { from { opacity: 0; translate: 0 .18em; } }
+@keyframes cycle {
+  0% { opacity: 0; translate: 0 .25em; }
+  3%, 18% { opacity: 1; translate: 0 0; }
+  21%, 100% { opacity: 0; translate: 0 -.2em; }
+}
+@keyframes strike-cycle {
+  0%, 4% { transform: scaleX(0); transform-origin: left center; }
+  9%, 100% { transform: scaleX(1); transform-origin: left center; }
+}
+
+/* ---------- Hype or plain: rows that get struck as you scroll ---------- */
+.hype-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 3px solid var(--ink); }
+.hype-list li { display: grid; gap: 6px 40px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.hype-list .claim { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; font-size: clamp(1.5rem, 3.6vw, 2.5rem); margin: 0; }
+.hype-list .claim .label, .hype-list .truth .label { display: block; font-family: var(--font); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; color: var(--muted); }
+.hype-list .truth { margin: 0; font-size: 1.08rem; max-width: 34rem; }
+.hype-list .truth .label { color: var(--choc); }
+.hype-list .truth b { color: var(--ink); }
+@media (min-width: 900px) {
+  .hype-list li { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; padding: 34px 0; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hype-list .struck::after { animation: strike linear both; animation-timeline: view(); animation-range: entry 70% cover 42%; }
+    .hype-list .truth { animation: settle linear both; animation-timeline: view(); animation-range: entry 80% cover 45%; }
+  }
+}
+
+/* ---------- Course index: rows, not boxes ---------- */
+.course-index { list-style: none; margin: 40px 0 0; padding: 0; border-top: 3px solid var(--ink); counter-reset: c; }
+.course-index > li { position: relative; border-bottom: 1px solid var(--line); }
+.course-index a.row {
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 22px 0; text-decoration: none; color: var(--text);
+  background: linear-gradient(var(--choc-tint), var(--choc-tint)) left / 0 100% no-repeat;
+  transition: background-size .5s var(--strike-ease), padding .4s var(--ease);
+}
+.course-index .row h3 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.85rem); letter-spacing: -.035em; grid-column: 1; }
+.course-index .row p { margin: 0; color: var(--muted); grid-column: 1; max-width: 40rem; }
+.course-index .row .meta { grid-column: 1; font-family: var(--display); font-weight: 700; font-size: .88rem; color: var(--choc); }
+.course-index .row .go {
+  grid-column: 2; grid-row: 1 / span 3; align-self: center; width: 44px; height: 44px; border: 1.5px solid var(--ink); border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--display); font-weight: 800; transition: background-color .3s, color .3s, translate .4s var(--ease);
+}
+@media (hover: hover) {
+  .course-index a.row:hover { background-size: 100% 100%; color: var(--text); }
+  .course-index a.row:hover .go { background: var(--ink); color: #fff; translate: -12px 0; }
+}
+.course-index a.row:focus-visible { background-size: 100% 100%; outline-offset: -3px; }
+.course-index a.row:focus-visible .go { background: var(--ink); color: #fff; }
+.course-index.numbered > li { counter-increment: c; }
+@media (min-width: 900px) {
+  .course-index a.row { grid-template-columns: 4.5rem minmax(0, 1fr) 13rem auto; align-items: baseline; padding: 26px 0; }
+  .course-index .row h3 { grid-column: 2; }
+  .course-index .row p { grid-column: 2; }
+  .course-index .row .meta { grid-column: 3; grid-row: 1; text-align: right; }
+  .course-index .row .go { grid-column: 4; grid-row: 1 / span 2; }
+  .course-index a.row::before { content: ""; grid-column: 1; grid-row: 1 / span 2; }
+  .course-index.numbered a.row::before {
+    content: counter(c, decimal-leading-zero); font-family: var(--display); font-weight: 800; font-size: 1.1rem; color: var(--choc); font-variant-numeric: tabular-nums;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .course-index a.row, .course-index .row .go, .btn-primary, .btn-ghost { transition: none; } }
+
+/* Two-column index for the longer list */
+@media (min-width: 1000px) {
+  .course-index.cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 0; }
+  .course-index.cols > li { border-top: 3px solid transparent; }
+  .course-index.cols > li:nth-child(-n+2) { border-top-color: var(--ink); }
+  .course-index.cols a.row { grid-template-columns: minmax(0, 1fr) auto; }
+  .course-index.cols .row h3, .course-index.cols .row p, .course-index.cols .row .meta { grid-column: 1; grid-row: auto; text-align: left; }
+  .course-index.cols .row .go { grid-column: 2; grid-row: 1 / span 3; }
+  .course-index.cols a.row::before { display: none; }
+}
+
+.section-head { display: grid; gap: 8px 48px; }
+.section-head .lead { margin: 0; }
+@media (min-width: 900px) { .section-head { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: end; } .section-head h2 { margin: 0; } }
+
+/* ---------- Dark field: navy, milk-chocolate accents ---------- */
+.section.dark { --amber: var(--choc-hi); }
+.section.dark .eyebrow { color: var(--choc-hi); }
+
+/* ---------- Free account: chocolate field ---------- */
+.band-choc { background: var(--choc); color: #fff; }
+.band-choc h2 { color: #fff; font-size: clamp(2.4rem, 7vw, 5.4rem); letter-spacing: -.055em; line-height: .95; max-width: 14ch; }
+.band-choc .lead { color: #f1e7e0; }
+.band-choc .btn-primary { background-color: #fff; color: var(--ink); background-image: linear-gradient(var(--ink), var(--ink)); }
+@media (hover: hover) { .band-choc .btn-primary:hover { background-color: #fff; color: #fff; } }
+.band-choc .btn-primary:focus-visible { background-color: #fff; color: #fff; outline-color: #fff; }
+.band-choc .btn-ghost { border-color: #fff; color: #fff; background-image: linear-gradient(#fff, #fff); }
+@media (hover: hover) { .band-choc .btn-ghost:hover { background-color: transparent; color: var(--choc); } }
+.band-choc .btn-ghost:focus-visible { background-color: transparent; color: var(--choc); outline-color: #fff; }
+
+/* ---------- Footer: black curtain ---------- */
+.site-footer { background: var(--curtain); --navy-line: #2c2e34; }
+@media (hover: hover) { .site-footer a:hover { color: var(--choc-hi); text-decoration-color: var(--choc-hi); } }
+
+/* Points rule in ink */
+.points > div { border-top-color: var(--ink); }
+.index-list, .ledger { border-top-color: var(--ink); }
