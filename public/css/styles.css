@@ -609,14 +609,24 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.045em; line-height: 
 .card .tag, .tag { background: var(--choc-tint); color: var(--choc); border-radius: 3px; }
 .card { border-radius: 4px; }
 
-/* ---------- The strike: hype crossed out by a chocolate line ---------- */
-.struck { position: relative; display: inline-block; color: var(--muted); }
-.struck::after {
-  content: ""; position: absolute; left: -.04em; right: -.04em; top: 54%; height: .09em; min-height: 3px;
-  background: var(--choc); transform-origin: left center; border-radius: 1px;
+/* ---------- The strike: hype crossed out by a chocolate line ----------
+   The line is a background on the inline text itself, so it follows the
+   words onto a second line when a phrase wraps. The background is "sliced"
+   across the lines, so the strike runs along line one, then line two.
+   Its top sits .655em below the top of the text: through the middle of the
+   lower-case letters of the Display font. */
+.struck {
+  --strike-color: var(--choc);
+  color: var(--muted);
+  padding-inline: .04em; margin-inline: -.04em;
+  background-image: linear-gradient(to bottom,
+    transparent .655em, var(--strike-color) .655em,
+    var(--strike-color) calc(.655em + max(.09em, 3px)), transparent 0);
+  background-repeat: no-repeat; background-position: left top; background-size: 100% 100%;
 }
-.section.dark .struck { color: var(--on-dark-faint); }
-.section.dark .struck::after { background: var(--choc-hi); }
+.section.dark .struck { color: var(--on-dark-faint); --strike-color: var(--choc-hi); }
+/* Windows high contrast drops backgrounds, so fall back to a plain line-through. */
+@media (forced-colors: active) { .struck { text-decoration: line-through; } }
 
 /* ---------- Home hero ---------- */
 .hype-hero { padding: 48px 0 56px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -641,7 +651,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.045em; line-height: 
 
 @media (prefers-reduced-motion: no-preference) {
   /* first frame: the hype line is struck within the first second */
-  .hype-hero .struck::after { animation: strike .7s var(--strike-ease) .35s both; }
+  .hype-hero .struck { animation: strike .7s var(--strike-ease) .35s both; }
   .hype-hero h1 .plain { animation: settle .8s var(--ease) .75s both; }
   /* idle: every 3.2 s the next hype word appears and gets struck */
   .cycle > span { visibility: visible !important; opacity: 0; animation: cycle 16s infinite both; }
@@ -650,9 +660,9 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.045em; line-height: 
   .cycle > span:nth-child(3) { animation-delay: 6.4s; }
   .cycle > span:nth-child(4) { animation-delay: 9.6s; }
   .cycle > span:nth-child(5) { animation-delay: 12.8s; }
-  .hype-hero .cycle > span.struck::after { animation: strike-cycle 16s var(--strike-ease) infinite both; animation-delay: inherit; }
+  .hype-hero .cycle .struck { animation: strike-cycle 16s var(--strike-ease) infinite both; animation-delay: inherit; }
 }
-@keyframes strike { from { transform: scaleX(0); } }
+@keyframes strike { from { background-size: 0 100%; } }
 @keyframes settle { from { opacity: 0; translate: 0 .18em; } }
 @keyframes cycle {
   0% { opacity: 0; translate: 0 .25em; }
@@ -660,8 +670,8 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.045em; line-height: 
   21%, 100% { opacity: 0; translate: 0 -.2em; }
 }
 @keyframes strike-cycle {
-  0%, 4% { transform: scaleX(0); transform-origin: left center; }
-  9%, 100% { transform: scaleX(1); transform-origin: left center; }
+  0%, 4% { background-size: 0 100%; }
+  9%, 100% { background-size: 100% 100%; }
 }
 
 /* ---------- Hype or plain: rows that get struck as you scroll ---------- */
@@ -677,7 +687,9 @@ h2 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.045em; line-height: 
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hype-list .struck::after { animation: strike linear both; animation-timeline: view(); animation-range: entry 70% cover 42%; }
+    /* The claim's paragraph is the timeline, as view() can't follow a wrapped inline. */
+    .hype-list .claim { view-timeline: --claim block; }
+    .hype-list .struck { animation: strike linear both; animation-timeline: --claim; animation-range: entry 70% cover 42%; }
     .hype-list .truth { animation: settle linear both; animation-timeline: view(); animation-range: entry 80% cover 45%; }
   }
 }

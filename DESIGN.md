@@ -22,7 +22,7 @@ The December 2026 redesign ("Strike the hype") is the last block of `styles.css`
 
 | Concept | Territory | Signature | Orig | Fit | Feas | Portability (lower is better) |
 |---|---|---|---|---|---|---|
-| **Strike the hype**: hype claims get crossed out by a chocolate line, the plain answer settles in beside them | The course's own method (no hype, plain answers) | Hero: "AI is ~~magic~~. It's a tool." The struck word keeps cycling through hype claims | 4 | 5 | 5 | 2 |
+| **Strike the hype**: hype claims get crossed out by a chocolate line, the plain answer settles in beside them | The course's own method (no hype, plain answers) | Hero: "AI is ~~magic~~. A tool." The struck word keeps cycling through hype claims | 4 | 5 | 5 | 2 |
 | The queue ticket: lessons sized for a wait at the clinic or Home Affairs, "now serving 047" | Place and routine | A ticket counter that ticks as lessons finish | 4 | 3 | 4 | 2 |
 | Green, amber, red: the safe-to-type traffic light as wayfinding | The safety rule | A light that changes per section | 3 | 4 | 4 | 3 |
 
@@ -36,12 +36,12 @@ lesson length but not the fear the site has to answer first.
 ```
 Idea:        Cross out the hype about AI and say the plain thing instead.
 Metaphor:    An editor's pen striking a claim out of a draft.
-Signature:   Hero h1 "AI is ~~magic.~~ It's a tool." The struck word cycles every 3.2 s
+Signature:   Hero h1 "AI is ~~magic.~~ A tool." The struck word cycles every 3.2 s
              (magic, a genius, your friend, always right, coming for you), each one struck as
              it lands. "Hype or plain?" rows get struck as they scroll into view.
 Emotion:     Calm relief: "someone is finally being straight with me".
 Motion verb: Strike and settle: a line draws across left to right, plain words settle up.
-Screenshot:  The hero with "always right." struck through in chocolate, "It's a tool." below.
+Screenshot:  The hero with "always right." struck through in chocolate, "A tool." below.
 ```
 
 ## Palette
@@ -88,7 +88,7 @@ and grey values.
 ## Sections (home)
 
 ```
-HERO        [ AI is ~~magic.~~ / It's a tool.  (huge, left) ][ photo on a grey sheet ]
+HERO        [ AI is ~~magic.~~ / A tool.  (huge, left) ][ photo on a grey sheet ]
             [ lead, facts, buttons ]
 HYPE/PLAIN  [ split head ]  rows: struck claim | the plain answer
 START HERE  numbered index rows 01..05 (it is an order)
