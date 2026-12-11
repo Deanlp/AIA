@@ -2,7 +2,7 @@
 // completion record.
 
 import { esc, renderMarkdown } from "./markdown.js";
-import { DEVICES, courses, findCourse, findLesson, SECOND_BRAIN_PAGES, TRACKS } from "./content.js";
+import { DEVICES, LEVELS, courses, findCourse, findLesson, SECOND_BRAIN_PAGES, TRACKS } from "./content.js";
 import { layout, html, json, redirect, progressBar, messagePage, readForm, BRAND } from "./views.js";
 import { getProgress, putProgress } from "./store.js";
 import { promoMode, safeNext } from "./account.js";
@@ -115,7 +115,7 @@ export async function dashboard(request, env, auth) {
       return `<div class="card course-card">
   <div class="course-card-top">${status}<span class="muted small">${c.reference ? `${c.lessons.length} pages` : `${c.core.length} lessons${c.optional ? " · optional" : ""}`}</span></div>
   ${favouriteButton(c, isFavourite(progress, c.slug), "/learn")}
-  <p class="small muted device device-${c.device}">${esc(DEVICES[c.device] || "")}</p>
+  <p class="small muted device device-${c.device}"><span class="level level-${c.level}">${esc(LEVELS[c.level] || "")}</span> · ${esc(DEVICES[c.device] || "")}</p>
   <h3><a href="/learn/${c.slug}">${esc(c.title)}</a></h3>
   ${c.subtitle ? `<p class="subtitle">${esc(c.subtitle)}</p>` : ""}
   <p>${esc(c.tagline)}</p>
@@ -256,6 +256,7 @@ ${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
 <div class="facts">
   <div><b>You leave with</b><span>${esc(course.result)}</span></div>
   <div><b>Time</b><span>${esc(course.time)}</span></div>
+  <div><b>Level</b><span>${esc(LEVELS[course.level] || "")}</span></div>
   <div><b>Device</b><span>${esc(DEVICES[course.device] || "")}</span></div>
   <div><b>Lessons</b><span>${course.core.length}${course.lessons.length > course.core.length ? ` + ${course.lessons.length - course.core.length} optional` : ""}${course.minutes ? ` · about ${minutes(course.minutes)} of reading, plus the exercises` : ""}</span></div>
 </div>

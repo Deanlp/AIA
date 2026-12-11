@@ -1,5 +1,6 @@
-// Short courses for people who are new to AI or wary of it, written for Life
-// AI Academy. Each lesson is a Markdown file in site-content/courses/<course>/.
+// Short courses written for Life AI Academy: most for people who are new to
+// AI or wary of it, and the "Get more out of AI" track (series: "more") for
+// people who already use it. Each lesson is a Markdown file in site-content/courses/<course>/.
 //
 // To add a lesson: create the .md file (see site-content/README.md for the
 // front matter), add an import line below and add it to the course's list.
@@ -8,6 +9,9 @@
 // device: "phone" (works on a phone), "computer" (best on a computer) or
 // "mixed" (mostly phone, some computer lessons). A lesson can override it with
 // { device: "computer" }.
+//
+// level: "beginner" or "regular" (shown as "Regular user"). See LEVELS in
+// src/content.js.
 
 import ai_without_fear_01 from "../site-content/courses/ai-without-fear/01-its-okay-to-be-wary.md";
 import ai_without_fear_02 from "../site-content/courses/ai-without-fear/02-what-ai-really-is.md";
@@ -78,11 +82,34 @@ import free_tools_04 from "../site-content/courses/free-tools/04-free-video-edit
 import free_tools_05 from "../site-content/courses/free-tools/05-get-found-online.md";
 import free_tools_06 from "../site-content/courses/free-tools/06-free-safety-tools.md";
 
+// "Get more out of AI": for people who already use AI and want more from it.
+import ai_your_way_01 from "../site-content/courses/ai-your-way/01-tell-ai-about-yourself.md";
+import ai_your_way_02 from "../site-content/courses/ai-your-way/02-memory-what-ai-keeps.md";
+import ai_your_way_03 from "../site-content/courses/ai-your-way/03-projects-for-ongoing-jobs.md";
+import ai_your_way_04 from "../site-content/courses/ai-your-way/04-your-prompt-library.md";
+import ai_your_way_05 from "../site-content/courses/ai-your-way/05-a-monthly-tidy-up.md";
+import photos_and_files_01 from "../site-content/courses/photos-and-files/01-show-it-instead-of-typing.md";
+import photos_and_files_02 from "../site-content/courses/photos-and-files/02-long-documents.md";
+import photos_and_files_03 from "../site-content/courses/photos-and-files/03-tables-and-numbers.md";
+import photos_and_files_04 from "../site-content/courses/photos-and-files/04-what-not-to-upload.md";
+import voice_mode_01 from "../site-content/courses/voice-mode/01-talk-to-ai.md";
+import voice_mode_02 from "../site-content/courses/voice-mode/02-practise-out-loud.md";
+import voice_mode_03 from "../site-content/courses/voice-mode/03-voice-safely.md";
+import research_with_sources_01 from "../site-content/courses/research-with-sources/01-memory-or-search.md";
+import research_with_sources_02 from "../site-content/courses/research-with-sources/02-sources-you-can-open.md";
+import research_with_sources_03 from "../site-content/courses/research-with-sources/03-deep-research.md";
+import research_with_sources_04 from "../site-content/courses/research-with-sources/04-check-the-report-and-decide.md";
+import ai_agents_01 from "../site-content/courses/ai-agents/01-what-an-agent-is.md";
+import ai_agents_02 from "../site-content/courses/ai-agents/02-good-first-jobs.md";
+import ai_agents_03 from "../site-content/courses/ai-agents/03-write-a-clear-handoff.md";
+import ai_agents_04 from "../site-content/courses/ai-agents/04-stay-in-control.md";
+
 export const NEW_COURSES = [
   {
     slug: "ai-without-fear",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "Start Here: AI Without the Fear",
     subtitle: "Use AI with confidence",
     short: "Start Here",
@@ -104,6 +131,7 @@ export const NEW_COURSES = [
     slug: "yes-man-trap",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "The Yes-Man Trap",
     short: "Yes-Man Trap",
     access: "free",
@@ -123,6 +151,7 @@ export const NEW_COURSES = [
     slug: "safe-and-unsafe",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "Safe and Unsafe Uses of AI",
     short: "Safe and Unsafe",
     access: "free",
@@ -142,6 +171,7 @@ export const NEW_COURSES = [
     slug: "check-ai",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "Checking AI's Answers: When to Trust It",
     short: "Checking AI",
     access: "free",
@@ -162,6 +192,7 @@ export const NEW_COURSES = [
     slug: "write-like-you",
     price: "Free",
     track: "individual",
+    level: "regular",
     title: "Write Like You: Teach AI Your Style",
     short: "Write Like You",
     access: "free",
@@ -181,6 +212,7 @@ export const NEW_COURSES = [
     slug: "job-seekers",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "AI for Job Seekers",
     short: "Job Seekers",
     access: "free",
@@ -200,6 +232,7 @@ export const NEW_COURSES = [
     slug: "studying",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "AI for Studying",
     short: "Studying",
     access: "free",
@@ -218,6 +251,7 @@ export const NEW_COURSES = [
     slug: "home-language",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "AI in Your Home Language",
     short: "Home Language",
     access: "free",
@@ -236,6 +270,7 @@ export const NEW_COURSES = [
     slug: "money-and-rights",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "Money and Your Rights",
     short: "Money and Rights",
     access: "free",
@@ -255,6 +290,7 @@ export const NEW_COURSES = [
     slug: "small-data",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "AI on Your Phone and a Small Data Budget",
     short: "Small Data",
     access: "free",
@@ -273,6 +309,7 @@ export const NEW_COURSES = [
     slug: "helping-family",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "Helping Parents and Grandparents with AI",
     short: "Helping Family",
     access: "free",
@@ -291,6 +328,7 @@ export const NEW_COURSES = [
     slug: "side-hustle",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "Starting a Side Hustle with AI",
     short: "Side Hustle",
     access: "free",
@@ -309,6 +347,7 @@ export const NEW_COURSES = [
     slug: "whatsapp-business",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "WhatsApp Business for Your Side Hustle",
     short: "WhatsApp Business",
     access: "free",
@@ -327,6 +366,7 @@ export const NEW_COURSES = [
     slug: "free-tools",
     price: "Free",
     track: "individual",
+    level: "beginner",
     title: "Free Tools List and Quick Guides",
     short: "Free Tools",
     access: "free",
@@ -342,6 +382,107 @@ export const NEW_COURSES = [
       ["free-video-editing", free_tools_04],
       ["get-found-online", free_tools_05],
       ["free-safety-tools", free_tools_06],
+    ] }],
+  },
+  // ---------- Get more out of AI: for regular users ----------
+  {
+    slug: "ai-your-way",
+    price: "Free",
+    track: "individual",
+    level: "regular",
+    series: "more",
+    title: "Set Up AI to Work Your Way",
+    short: "Work Your Way",
+    access: "free",
+    device: "phone",
+    tagline: "Stop explaining yourself every time. Save instructions about you, check and clean up what AI remembers, keep ongoing jobs in projects and build your own prompt library.",
+    result: "Saved instructions, a tidy memory, one working project and a prompt library you can use in any app",
+    time: "About 25 minutes, in 5 short lessons, on any phone",
+    modules: [{ title: "", lessons: [
+      ["tell-ai-about-yourself", ai_your_way_01],
+      ["memory-what-ai-keeps", ai_your_way_02],
+      ["projects-for-ongoing-jobs", ai_your_way_03],
+      ["your-prompt-library", ai_your_way_04],
+      ["a-monthly-tidy-up", ai_your_way_05],
+    ] }],
+  },
+  {
+    slug: "photos-and-files",
+    price: "Free",
+    track: "individual",
+    level: "regular",
+    series: "more",
+    title: "Photos, Screenshots and Files",
+    short: "Photos and Files",
+    access: "free",
+    device: "mixed",
+    tagline: "Show AI a photo instead of typing, get long documents summarised with quotes you can check, sort your spending from a statement, and know what never to upload.",
+    result: "Ways to get help from photos and documents, with checks that catch mistakes and keep private details out",
+    time: "About 20 minutes, in 4 short lessons. The spreadsheet lesson is easier on a computer.",
+    modules: [{ title: "", lessons: [
+      ["show-it-instead-of-typing", photos_and_files_01],
+      ["long-documents", photos_and_files_02],
+      ["tables-and-numbers", photos_and_files_03, { device: "computer" }],
+      ["what-not-to-upload", photos_and_files_04],
+    ] }],
+  },
+  {
+    slug: "voice-mode",
+    price: "Free",
+    track: "individual",
+    level: "regular",
+    series: "more",
+    title: "Talk It Through: Voice Mode",
+    short: "Voice Mode",
+    access: "free",
+    device: "phone",
+    tagline: "Have a spoken conversation with AI. When talking beats typing, how to practise an interview or a hard conversation out loud, and how to keep voice chats cheap and private.",
+    result: "A practice routine for interviews and hard conversations, and safe voice habits",
+    time: "About 15 minutes, in 3 short lessons, on any phone",
+    modules: [{ title: "", lessons: [
+      ["talk-to-ai", voice_mode_01],
+      ["practise-out-loud", voice_mode_02],
+      ["voice-safely", voice_mode_03],
+    ] }],
+  },
+  {
+    slug: "research-with-sources",
+    price: "Free",
+    track: "individual",
+    level: "regular",
+    series: "more",
+    title: "Research with Sources",
+    short: "Research",
+    access: "free",
+    device: "mixed",
+    tagline: "Make AI search when facts change, get sources you can open and trust, brief a deep research report well and check the parts your decision depends on.",
+    result: "Search and research prompts that give checkable sources, and a routine for checking a report",
+    time: "About 20 minutes, in 4 short lessons. Long reports are easier on a computer.",
+    modules: [{ title: "", lessons: [
+      ["memory-or-search", research_with_sources_01],
+      ["sources-you-can-open", research_with_sources_02],
+      ["deep-research", research_with_sources_03, { device: "computer" }],
+      ["check-the-report-and-decide", research_with_sources_04],
+    ] }],
+  },
+  {
+    slug: "ai-agents",
+    price: "Free",
+    track: "individual",
+    level: "regular",
+    series: "more",
+    title: "Hand Bigger Jobs to AI Agents",
+    short: "AI Agents",
+    access: "free",
+    device: "computer",
+    tagline: "AI agents take steps for you: opening websites, filling in tables, sorting files. Choose safe first jobs, write a clear handoff with limits, and stay in control.",
+    result: "A safe-job test, a handoff template with stop points and a checking routine",
+    time: "About 20 minutes, in 4 short lessons, best on a computer",
+    modules: [{ title: "", lessons: [
+      ["what-an-agent-is", ai_agents_01],
+      ["good-first-jobs", ai_agents_02],
+      ["write-a-clear-handoff", ai_agents_03],
+      ["stay-in-control", ai_agents_04],
     ] }],
   },
 ];
