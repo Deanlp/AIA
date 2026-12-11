@@ -3,7 +3,7 @@ title: "Don't stop at the first answer"
 track: "personal"
 stage: "smme"
 order: 4
-reading_time: "1 min"
+reading_time: "2 min"
 summary: "Use follow-up messages to improve an answer."
 source: "beginner-ai w1-l4"
 ---
@@ -20,6 +20,8 @@ An AI chat is a conversation. It remembers what you said earlier in the same cha
 Useful follow-ups: “Make it shorter.” “Use simpler words.” “Give me two more options.” “Change the budget to R500.” Each one nudges the answer closer to what you need.
 
 If an answer is way off, say what's wrong: “That's too formal, I'm writing to my neighbour.” Telling it why helps more than just saying “try again”.
+
+Watch for the yes-man. AI tends to agree with you and praise your ideas. If an answer only tells you what you hoped to hear, ask: "What are the weaknesses? What would someone who disagrees say?" Our short [Yes-Man Trap course](/learn/yes-man-trap) shows you how.
 
 ```quiz
 ? The AI's answer is good but too long. What should you do?

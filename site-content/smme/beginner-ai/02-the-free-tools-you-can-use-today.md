@@ -21,6 +21,8 @@ If you use WhatsApp, look for Meta AI: a blue-purple ring icon in your chats lis
 
 Pick one tool and stick with it for this course. The skills you learn here work in all of them, so the choice matters less than starting.
 
+For free tools beyond chat, like invoicing, pictures, video and a password manager, see our [free tools list](/learn/free-tools).
+
 ```quiz
 ? What's the most important thing about choosing your first AI tool?
 - Paying for the most expensive one

@@ -21,6 +21,8 @@ Change passwords and PINs, and report the crime at your local police station to 
 
 Tell people you trust. Scammers often target the same person again, offering to “recover” your money for a fee. That's another scam.
 
+If your ID number or ID document was used or stolen, apply for free protective registration with the [Southern African Fraud Prevention Service (SAFPS)](https://www.safps.org.za/), so lenders take extra care before giving credit in your name.
+
 ```quiz
 ? Someone offers to recover your scammed money for a fee. What is it?
 - A helpful service

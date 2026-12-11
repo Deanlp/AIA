@@ -67,6 +67,17 @@ import side_hustle_02 from "../site-content/courses/side-hustle/02-test-your-ide
 import side_hustle_03 from "../site-content/courses/side-hustle/03-first-steps-with-ai.md";
 import side_hustle_04 from "../site-content/courses/side-hustle/04-grow-safely.md";
 
+import whatsapp_business_01 from "../site-content/courses/whatsapp-business/01-set-up-whatsapp-business.md";
+import whatsapp_business_02 from "../site-content/courses/whatsapp-business/02-catalogue-and-quick-replies.md";
+import whatsapp_business_03 from "../site-content/courses/whatsapp-business/03-labels-broadcasts-and-respect.md";
+import whatsapp_business_04 from "../site-content/courses/whatsapp-business/04-scams-aimed-at-whatsapp-sellers.md";
+import free_tools_01 from "../site-content/courses/free-tools/01-the-free-tools-list.md";
+import free_tools_02 from "../site-content/courses/free-tools/02-invoices-with-zoho.md";
+import free_tools_03 from "../site-content/courses/free-tools/03-free-ai-pictures.md";
+import free_tools_04 from "../site-content/courses/free-tools/04-free-video-editing.md";
+import free_tools_05 from "../site-content/courses/free-tools/05-get-found-online.md";
+import free_tools_06 from "../site-content/courses/free-tools/06-free-safety-tools.md";
+
 export const NEW_COURSES = [
   {
     slug: "ai-without-fear",
@@ -291,6 +302,45 @@ export const NEW_COURSES = [
       ["test-your-idea-honestly", side_hustle_02],
       ["first-steps-with-ai", side_hustle_03],
       ["grow-safely", side_hustle_04],
+    ] }],
+  },
+  {
+    slug: "whatsapp-business",
+    price: "Free",
+    track: "individual",
+    title: "WhatsApp Business for Your Side Hustle",
+    short: "WhatsApp Business",
+    access: "free",
+    device: "phone",
+    tagline: "Set up the free WhatsApp Business app, add a catalogue and automatic replies, respect your customers and avoid the scams aimed at sellers.",
+    result: "A business profile, a catalogue, saved replies and safe payment rules",
+    time: "About 20 minutes, in 4 short lessons, on your phone",
+    modules: [{ title: "", lessons: [
+      ["set-up-whatsapp-business", whatsapp_business_01],
+      ["catalogue-and-quick-replies", whatsapp_business_02],
+      ["labels-broadcasts-and-respect", whatsapp_business_03],
+      ["scams-aimed-at-whatsapp-sellers", whatsapp_business_04],
+    ] }],
+  },
+  {
+    slug: "free-tools",
+    price: "Free",
+    track: "individual",
+    title: "Free Tools List and Quick Guides",
+    short: "Free Tools",
+    access: "free",
+    reference: true,
+    device: "mixed",
+    tagline: "Free tools that work in South Africa: invoices and books, pictures and videos, getting found on Google, and staying safe. With quick how-to guides.",
+    result: "The right free tool for each job, set up safely",
+    time: "Reference: dip in when you need it",
+    modules: [{ title: "", lessons: [
+      ["the-free-tools-list", free_tools_01],
+      ["invoices-with-zoho", free_tools_02, { device: "computer" }],
+      ["free-ai-pictures", free_tools_03],
+      ["free-video-editing", free_tools_04],
+      ["get-found-online", free_tools_05],
+      ["free-safety-tools", free_tools_06],
     ] }],
   },
 ];

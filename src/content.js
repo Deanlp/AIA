@@ -85,7 +85,7 @@ const CATALOGUE = [
 const ORDER = [
   "ai-without-fear", "yes-man-trap", "safe-and-unsafe", "check-ai", "stay-safe", "beginner-ai",
   "write-like-you", "small-data", "helping-family", "job-seekers", "money-and-rights", "studying",
-  "home-language", "side-hustle", "personal", "ai-words", "ai-periodic-table", "personal-toolbox",
+  "home-language", "side-hustle", "whatsapp-business", "free-tools", "personal", "ai-words", "ai-periodic-table", "personal-toolbox",
 ];
 
 // Where each course works best. "phone": works on a phone. "computer": best on
