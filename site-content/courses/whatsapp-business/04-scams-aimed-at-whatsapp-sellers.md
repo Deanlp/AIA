@@ -34,7 +34,7 @@ If a scammer gets your SMS code, they can take over your number, message all you
 
 ## Payment scams
 
-- **Fake proof of payment:** a screenshot or PDF that looks real. Always check your **own banking app** before you hand over goods.
+- **Fake proof of payment:** a screenshot or PDF that looks real. Always check your **own banking app**, and wait until the money shows as cleared, not pending, before you hand over goods. See [Stay Safe from AI Scams: fake proof of payment](/learn/stay-safe/w1-fake-proof-of-payment).
 - **Overpayment:** "I paid R1,000 too much, please send it back." Wait until the original payment has cleared, and usually refund the same way it came, never to a "new" account.
 - **"I'll pay on collection" no-shows** for made-to-order goods: ask for a deposit for custom orders.
 

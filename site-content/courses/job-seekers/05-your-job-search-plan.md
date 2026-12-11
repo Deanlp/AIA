@@ -32,7 +32,7 @@ If you use LinkedIn or a job site, your profile is often the first thing a recru
 Write a LinkedIn "About" section of under 100 words for me. I'm a [job] with [experience]. I'm good at [skills]. I'm looking for [type of work] in [area]. Write it in the first person, in plain English. Don't exaggerate.
 ```
 
-Then check it with the honest-critic question from *The Yes-Man Trap*:
+Then check it with the honest-critic question from [The Yes-Man Trap](/learn/yes-man-trap):
 
 ```prompt
 Act as a recruiter. What's weak or vague in this profile? Be direct.

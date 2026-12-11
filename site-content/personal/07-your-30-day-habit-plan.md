@@ -28,8 +28,8 @@ MY AI RULES
 2. I am the editor. I read and check everything before I send, sign, pay or share.
 3. Ask, don't tell. For important questions, I ask for the case against.
 4. Think first, then ask. I jot my own ideas before I ask AI.
-5. Big decisions — health, money, legal: AI helps me prepare; a person helps me decide.
-6. Family safe word. Hang up and call back. Bank details never change by message.
+5. Big decisions (health, money, legal): AI helps me prepare; a person helps me decide.
+6. Family code word. Hang up and call back. Bank details never change by message.
 7. I end useful chats with the capture loop, and review my second brain every Sunday.
 ```
 
@@ -42,7 +42,7 @@ MY AI RULES
 | **3** | **Honest second opinions** | Before any decision this week, use one anti-yes-man technique. Note one thing AI told you that you did not want to hear. | 2 × 15 min |
 | **4** | **Share or build** | Try the optional weekend website project, *or* show one family member the safety rules from Lesson 4. | 30 min |
 
-**Set a reminder now:** one phone reminder every Sunday evening for four weeks: "AI plan — check this week's focus, review second brain."
+**Set a reminder now:** one phone reminder every Sunday evening for four weeks: "AI plan: check this week's focus, review second brain."
 
 ## 3. Track it: is it actually helping?
 
@@ -64,7 +64,7 @@ After 30 days, answer honestly:
 
 - Did you hit the free limits more than once a week? 
 - Is there a specific paid feature you need (for example, longer documents, more file uploads, or Projects)?
-- Is about R330 a month (around US$20, at 29 November 2026 rates) worth the time you saved? Check the current price first — plans and prices change often.
+- Is about R330 a month (around US$20, at 29 November 2026 rates) worth the time you saved? Check the current price first. Plans and prices change often.
 
 If the answer to all three is yes, pay for **one** tool for **one** month, and check again. If not, stay free. Many people never need to pay.
 
@@ -101,7 +101,7 @@ If the answer to all three is yes, pay for **one** tool for **one** month, and c
 - One focus per week. A Sunday reminder.
 - Keep your AI rules where you can see them.
 - Track time and results, not feelings.
-- Pay only if the numbers say so — one tool, one month at a time.
+- Pay only if the numbers say so: one tool, one month at a time.
 - Keep your own brain in the loop.
 
 ## Course complete 🎉

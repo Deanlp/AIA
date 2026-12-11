@@ -4,7 +4,7 @@ track: "personal"
 stage: "core"
 order: 3
 reading_time: "6 min"
-summary: "Use AI for real South African life admin — letters, budgets, study, health prep, school chaos, side-hustles and trips — with a ready prompt for each."
+summary: "Use AI for real South African life admin (letters, budgets, study, health prep, school chaos, side-hustles and trips) with a ready prompt for each."
 ---
 
 ## You will be able to
@@ -27,7 +27,7 @@ Each area has an example, a ready prompt, a safety note and a checking level (�
 **Example (Johan):** A letter from the municipality about a rates account he does not understand.
 
 ```prompt
-Here is a letter I received from my municipality [paste — remove my account number and address]. Explain in plain English:
+Here is a letter I received from my municipality [paste: remove my account number and address]. Explain in plain English:
 1. what it says,
 2. what I must do,
 3. by when,
@@ -48,7 +48,7 @@ Help me build a simple monthly household budget in rand. Our take-home pay is ab
 
 Other uses: comparing two cellphone contracts, understanding a payslip, explaining how interest on a store card works, planning for back-to-school costs.
 
-**Safety note:** Never share bank or card numbers. AI is good at *explaining* money concepts and doing a first draft of a budget. It is not a financial adviser. Before you choose an investment, a loan or a medical aid plan, check with the provider and, for big decisions, a qualified financial adviser. Check every sum yourself — AI makes arithmetic mistakes.
+**Safety note:** Never share bank or card numbers. AI is good at *explaining* money concepts and doing a first draft of a budget. It is not a financial adviser. Before you choose an investment, a loan or a medical aid plan, check with the provider and, for big decisions, a qualified financial adviser. Check every sum yourself, AI makes arithmetic mistakes.
 
 ## 3. Learning and study 🟢 / 🟠
 
@@ -67,7 +67,7 @@ Other uses: explain a difficult concept three different ways; make a study timet
 **Example (Nomsa):** Preparing for a doctor's visit.
 
 ```prompt
-I have a doctor's appointment about [general issue — no names or file numbers]. Help me prepare. Give me:
+I have a doctor's appointment about [general issue, no names or file numbers]. Help me prepare. Give me:
 1. a short way to describe my symptoms and when they started,
 2. five questions to ask the doctor,
 3. what information I should bring.
@@ -76,19 +76,19 @@ Do not diagnose me.
 
 Other uses: understanding a term your doctor used; making a medication schedule *from your prescription*; preparing questions for a pharmacist.
 
-**Safety note:** AI is not a doctor. Use it to prepare and understand, never to diagnose or to decide on medicine doses. Check with your doctor, nurse or pharmacist. Remember the yes-man hurdle (Lesson 5): never ask "I don't need to see a doctor, do I?" In an emergency, call for help — do not ask an AI.
+**Safety note:** AI is not a doctor. Use it to prepare and understand, never to diagnose or to decide on medicine doses. Check with your doctor, nurse or pharmacist. Remember the Yes-Man Trap (Lesson 5): never ask "I don't need to see a doctor, do I?" In an emergency, call for help, do not ask an AI.
 
 ## 5. Family and school 🟢 / 🟠
 
 **Example (Johan):** Three school newsletters and a WhatsApp group full of messages.
 
 ```prompt
-Here are this week's messages from my children's school [paste — remove other parents' names and numbers]. Make me a list of: dates, things to buy, things to sign, and money to pay. Sort by date.
+Here are this week's messages from my children's school [paste: remove other parents' names and numbers]. Make me a list of: dates, things to buy, things to sign, and money to pay. Sort by date.
 ```
 
 Other uses: a weekly meal plan on a budget, a chore chart, birthday party ideas, help explaining a hard topic to a child, a bedtime story with your child's favourite animal.
 
-**Safety note:** Do not paste other parents' or children's personal details. For homework, help your child think — do not let AI do it for them.
+**Safety note:** Do not paste other parents' or children's personal details. For homework, help your child think. Do not let AI do it for them.
 
 ## 6. Hobbies, projects and side-hustles 🟢
 
@@ -98,9 +98,9 @@ Other uses: a weekly meal plan on a budget, a chore chart, birthday party ideas,
 I bake cakes on weekends in Cape Town and sell to friends. Help me write a short price list and a friendly WhatsApp message to tell people about my Christmas order deadline. Ask me for my prices and products first.
 ```
 
-Other uses: Nomsa's family history (AI interviews her and organises the stories — she checks every fact); Thabo's photo captions; garden planning for your climate; a reading list.
+Other uses: Nomsa's family history (AI interviews her and organises the stories; she checks every fact); Thabo's photo captions; garden planning for your climate; a reading list.
 
-**Safety note:** If your side-hustle grows into a business, there are tax and POPIA rules for businesses. The academy's SMME courses cover those.
+**Safety note:** If your side-hustle grows into a business, there are tax and POPIA rules for businesses. Check them with SARS and a qualified adviser before you grow. [Starting a Side Hustle with AI](/learn/side-hustle) is a good next step.
 
 ## 7. Travel and outings 🟠
 
@@ -112,7 +112,7 @@ Plan a three-day trip from [town] to [place] for [number] people, budget about R
 
 ## Choose your top three
 
-Look at your week. Which three tasks take time, cause stress, or keep getting put off? Those are your best starting points. Write them down — you will use them in Lesson 7.
+Look at your week. Which three tasks take time, cause stress, or keep getting put off? Those are your best starting points. Write them down. You will use them in Lesson 7.
 
 ## Try it now (20 minutes)
 
@@ -120,7 +120,7 @@ Look at your week. Which three tasks take time, cause stress, or keep getting pu
 - [ ] Adapt the prompt with your real (safe) details.
 - [ ] Steer the answer at least once (Lesson 2).
 - [ ] Check it at the right level (Lesson 4).
-- [ ] Use the result — send the letter, stick the budget on the fridge, use the study quiz.
+- [ ] Use the result: send the letter, stick the budget on the fridge, use the study quiz.
 
 ```quiz
 ? Which use needs the most checking?
@@ -137,7 +137,7 @@ Look at your week. Which three tasks take time, cause stress, or keep getting pu
 
 ? AI calculates your budget total. What should you do?
 - Trust it.
-+ Add it up yourself — AI makes arithmetic mistakes.
++ Add it up yourself. AI makes arithmetic mistakes.
 ```
 
 ## Key takeaways

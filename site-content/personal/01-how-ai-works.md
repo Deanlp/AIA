@@ -1,10 +1,10 @@
 ---
-title: "How AI works — and why it gives generic answers"
+title: "How AI works, and why it gives generic answers"
 track: "personal"
 stage: "core"
 order: 1
 reading_time: "8 min"
-summary: "Understand what an AI chatbot really does, why its first answers sound generic, and the one habit that fixes it — then have your first useful conversation."
+summary: "Understand what an AI chatbot really does, why its first answers sound generic, and the one habit that fixes it, then have your first useful conversation."
 ---
 
 ## You will be able to
@@ -16,7 +16,7 @@ summary: "Understand what an AI chatbot really does, why its first answers sound
 
 ## Meet Nomsa
 
-Nomsa's grandson set up ChatGPT on her phone. She asked it who won the 1995 Rugby World Cup, and it was right. Then she asked it for her late husband's family history, and it invented a story with names she had never heard. She has not used it since. She wants to know when she can trust it — and why it sometimes sounds so clever and sometimes so empty.
+Nomsa's grandson set up ChatGPT on her phone. She asked it who won the 1995 Rugby World Cup, and it was right. Then she asked it for her late husband's family history, and it invented a story with names she had never heard. She has not used it since. She wants to know when she can trust it, and why it sometimes sounds so clever and sometimes so empty.
 
 ## 1. What an AI chatbot actually does
 
@@ -37,13 +37,13 @@ Ayesha asks a brand-new chat: *"Write a message asking my landlord to fix the ge
 
 > "Dear Landlord, I hope this message finds you well. I am writing to bring to your attention an issue with the water heater in my apartment…"
 
-It is polite, but it is not *her*. She rents a cottage in Cape Town, not an "apartment". She WhatsApps her landlord, she doesn't write formal letters. The geyser has been leaking for a week and this is her second message. None of that is in the reply — because none of it was in her question.
+It is polite, but it is not *her*. She rents a cottage in Cape Town, not an "apartment". She WhatsApps her landlord, she doesn't write formal letters. The geyser has been leaking for a week and this is her second message. None of that is in the reply, because none of it was in her question.
 
 When you ask about *your* life, the most likely-sounding answer is an **average of everyone on the internet**. Three things make this worse:
 
-1. **Every new chat starts from zero.** The tool does not know who you are or what you told it last week (unless you use its memory features — and those memories belong to that one app).
+1. **Every new chat starts from zero.** The tool does not know who you are or what you told it last week (unless you use its memory features, and those memories belong to that one app).
 2. **It sounds confident when it's guessing.** There is no "I'm not sure" in its tone of voice.
-3. **You end up re-explaining yourself** — where you live, what you need, how you like things — again and again.
+3. **You end up re-explaining yourself**: where you live, what you need, how you like things, again and again.
 
 ## 3. The fix: give it your context
 
@@ -55,10 +55,10 @@ Ayesha tries again:
 I rent a garden cottage in Cape Town. My geyser has been leaking for a week and I already sent my landlord one WhatsApp about it last Monday, with no reply. Write a short, polite but firm WhatsApp follow-up. South African English, under 60 words, no formal letter language. Do not invent any dates or promises I haven't given you.
 ```
 
-The reply is short, sounds like her, and mentions the first message. Same tool, same minute — different result, because she gave it her context.
+The reply is short, sounds like her, and mentions the first message. Same tool, same minute, different result, because she gave it her context.
 
 > [!tip] The big idea of this course
-> AI is only as good as what you tell it. In Lesson 2 you'll learn a simple structure for asking. In Lesson 6 you'll write your context down once — your "second brain" — so you never have to type it all again.
+> AI is only as good as what you tell it. In Lesson 2 you'll learn a simple structure for asking. In Lesson 6 you'll write your context down once, in your "second brain", so you never have to type it all again.
 
 ## 4. What AI is good at, and what it is bad at
 
@@ -82,6 +82,8 @@ The four big general chatbots all have free plans:
 - **Gemini** (Google)
 - **Microsoft Copilot** (Microsoft)
 
+If you live in WhatsApp, **Meta AI** is already there: look for the blue-purple ring in your chats list. It's handy for quick questions.
+
 For this course, any of them works. Pick one and stick with it for the first few weeks. Install a second one later as a backup, because free plans have usage limits that can run out in the middle of a task.
 
 **Free or paid?** The standard paid plans cost about US$20 a month, which is roughly R330 a month at the exchange rate on 29 November 2026. Some tools also have cheaper plans from about US$5–8 a month. Prices change often, and most of these plans are billed in US dollars, so your bank may add a foreign-transaction fee.
@@ -93,8 +95,8 @@ For this course, any of them works. Pick one and stick with it for the first few
 
 Good first conversations are about something real and low-risk. Do not start with a fact you cannot check. Start with a task where you are the expert and AI is the helper.
 
-> [!warning] Before you type — the short version
-> Never type ID numbers, bank or card details, passwords, PINs, one-time PINs or medical records into any AI tool. Use "my neighbour" instead of a name. Lesson 4 gives you the full safety toolkit; this one rule is enough to start.
+> [!warning] Before you type: the short version
+> Never type ID or passport numbers, bank card or account numbers, passwords, PINs, one-time PINs (OTPs) or other people's private details into any AI tool. Use "my neighbour" instead of a name. Lesson 4 gives you the full safety toolkit; this one rule is enough to start.
 
 ## Try it now (10 minutes)
 
@@ -103,8 +105,8 @@ Good first conversations are about something real and low-risk. Do not start wit
 - [ ] Now copy this prompt, change the words in square brackets, and send it in a new chat:
 
 ```prompt
-I want to [a real task — for example: write a thank-you message to my neighbour who fixed my gate].
-Here is my situation: [two or three sentences of context — who it's for, what happened, how you normally talk to them].
+I want to [a real task, for example: write a thank-you message to my neighbour who fixed my gate].
+Here is my situation: [two or three sentences of context: who it's for, what happened, how you normally talk to them].
 Ask me three short questions first so you understand what I need. Then write a first draft.
 ```
 

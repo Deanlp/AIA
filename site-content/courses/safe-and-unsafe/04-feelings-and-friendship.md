@@ -49,7 +49,7 @@ If any of these sound familiar, it's worth talking to a person about it.
 - In an emergency: **112** from a cellphone
 
 > [!warning] Romance scams use AI too
-> Scammers use AI to write loving messages and fake photos, then ask for money. Never send money to someone you've only met online. See *Stay Safe from AI Scams*.
+> Scammers use AI to write loving messages and fake photos, then ask for money. Never send money to someone you've only met online. See [Stay Safe from AI Scams](/learn/stay-safe).
 
 ```quiz
 ? Which is a healthy way to use AI when you're upset?

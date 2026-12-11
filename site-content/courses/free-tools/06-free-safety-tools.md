@@ -41,7 +41,7 @@ I got this message and I'm not sure it's real. List the warning signs and what I
 ```
 
 > [!danger] Never paste these into a chatbot
-> Passwords, PINs, one-time codes, ID numbers or full card numbers. AI doesn't need them to help you.
+> ID numbers, bank card or account numbers, passwords, PINs, one-time codes, or other people's private details. AI doesn't need them to help you.
 
 ## Try it now
 

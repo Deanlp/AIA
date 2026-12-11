@@ -35,12 +35,16 @@ All free, in this order on the home page and dashboard (set in `ORDER` in `src/c
 
 | Course | URL | Source |
 |---|---|---|
-| AI for Beginners | `/learn/beginner-ai` | `app/content/` → `site-content/smme/beginner-ai/` |
+| Start Here: AI Without the Fear | `/learn/ai-without-fear` | `site-content/courses/ai-without-fear/` |
+| The Yes-Man Trap | `/learn/yes-man-trap` | `site-content/courses/yes-man-trap/` |
+| Safe and Unsafe Uses of AI, Checking AI's Answers | `/learn/safe-and-unsafe`, `/learn/check-ai` | `site-content/courses/` |
 | Stay Safe from AI Scams | `/learn/stay-safe` | `app/content/` → `site-content/smme/stay-safe/` |
+| AI for Beginners | `/learn/beginner-ai` | `app/content/` → `site-content/smme/beginner-ai/` |
+| The other short courses, then Get more out of AI | `/learn/<course>` | `site-content/courses/` |
 | AI for Everyday Life | `/learn/personal` | `site-content/personal/` |
 | AI Words in Plain English | `/learn/ai-words` | `app/content/` → `site-content/smme/ai-words/` |
-| Personal Toolbox | `/learn/personal-toolbox` | `site-content/personal/toolbox/` |
 | The Unofficial AI Periodic Table | `/learn/ai-periodic-table` | `app/content/` → `site-content/smme/ai-periodic-table/` |
+| Personal Toolbox | `/learn/personal-toolbox` | `site-content/personal/toolbox/` |
 
 Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five of them make up the **Get more out of AI** track for people who already use AI (`series: "more"`): Set Up AI to Work Your Way, Photos Screenshots and Files, Talk It Through: Voice Mode, Research with Sources, and Hand Bigger Jobs to AI Agents. They mention app features and free-plan limits "last checked December 2026"; recheck them every few months.
 
@@ -50,16 +54,16 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 - **Old links still work:** `/personal`, `/everyday` and the old personal-course URLs go to their new place. The business pages (`/kickstart`, `/sprints`, `/coaching`, `/masterclass`) and business course URLs go to the Skills site.
 - Ticks are saved by position. Adding a checklist item in the middle of a lesson shifts later ticks, so add new items at the end.
 
-### Testing phase: sign in with email + promo code
+### Testing phase: sign in with email + tester code
 
-- While the secret `PROMO_CODES` is set, learners sign in with their **email address and a promo code** instead of a password. Their progress is saved to their email address as usual.
+- While the secret `PROMO_CODES` is set, learners sign in with their **email address and a tester code** instead of a password. Their progress is saved to their email address as usual.
 - **Switch on:** Cloudflare → `aia` → **Settings** → **Variables and Secrets** → add a secret `PROMO_CODES`, e.g. `TESTER2026` or several separated by commas (`TESTER2026, FRIENDS`). Codes are not case sensitive.
 - **Switch off:** delete the `PROMO_CODES` secret. The site goes back to email and password at once.
 - New email address: after the code is accepted, the learner gives a first name and ticks the 18+ and privacy boxes, then lands on My learning. The code they used is saved on their account (`promo_code`).
 - Existing learners keep their account and progress. They can sign in with email + code; their password still works when testing ends.
 - Accounts made in the testing phase have no password. The account page asks them to set one, which they'll need once `PROMO_CODES` is removed (or they can use Forgot password).
 - Sign-up and Forgot password redirect to the sign-in page while the testing phase is on.
-- **Without email set up**, anyone with a promo code and a learner's email address can open that learner's account, so share codes only with testers.
+- **Without email set up**, anyone with a tester code and a learner's email address can open that learner's account, so share codes only with testers.
 - **With email set up** (see below), the right code doesn't sign anyone in by itself: it emails a sign-in link to the address typed. So the code decides who may join the test, and the link proves the address is theirs. A new address gets a link to a short "finish your account" form (first name, 18+, privacy).
 
 ### Favourite courses
@@ -77,7 +81,7 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 ### Accounts, progress and password reset
 
 - Sign up, log in, change password, download data and delete account are under `/account`. A password reset logs the learner out on every other device.
-- Email is sent through [Resend](https://resend.com) once two settings are added (see **Switch on email** below). Until then everything keeps working without email: log in with a password (or promo code), and the forgotten-password page asks people to email you.
+- Email is sent through [Resend](https://resend.com) once two settings are added (see **Switch on email** below). Until then everything keeps working without email: log in with a password (or tester code), and the forgotten-password page asks people to email you.
 - With email on:
   - **Forgotten password** (`/account/forgot`) emails a reset link (one hour, single use).
   - **Email me a sign-in link** (under the log-in form, `/account/email-link`) signs in with no password (20 minutes, single use). For an address with no account yet, the link opens a short form that sets up a free account with no password.

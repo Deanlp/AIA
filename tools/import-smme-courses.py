@@ -146,7 +146,7 @@ def main():
             f'    access: "{ACCESS}"',
             f"    tagline: {json.dumps(course['description'], ensure_ascii=False)}",
             f"    result: {json.dumps(f'{total} short lessons, a weekly badge task and a check question in every lesson', ensure_ascii=False)}",
-            f"    time: {json.dumps(f'{weeks} weeks of 3–5 minute lessons, self-paced, on any phone', ensure_ascii=False)}",
+            f"    time: {json.dumps(f'{weeks} weeks of short lessons, a few minutes each, self-paced, on any phone', ensure_ascii=False)}",
             '    series: "SMME AI Academy"',
         ]
         if prereq:

@@ -127,7 +127,7 @@ export const SMME_COURSES = [
     access: "free",
     tagline: "Six weeks of short lessons: what AI is, asking well, everyday writing, life admin and money, staying safe, and building your own AI toolkit.",
     result: "48 short lessons, a weekly badge task and a check question in every lesson",
-    time: "6 weeks of 3–5 minute lessons, self-paced, on any phone",
+    time: "6 weeks of short lessons, a few minutes each, self-paced, on any phone",
     series: "SMME AI Academy",
     modules: [
       { title: "Week 1: Meet your AI assistant", lessons: [["w1-what-ai-is-and-isnt", smme_beginner_ai_01, FREE], ["w1-the-free-tools-you-can-use-today", smme_beginner_ai_02], ["w1-your-first-prompt", smme_beginner_ai_03], ["w1-dont-stop-at-the-first-answer", smme_beginner_ai_04], ["w1-talking-instead-of-typing", smme_beginner_ai_05], ["w1-what-never-to-share", smme_beginner_ai_06], ["w1-when-ai-gets-it-wrong", smme_beginner_ai_07], ["w1-plan-your-week", smme_beginner_ai_08]] },
@@ -145,9 +145,9 @@ export const SMME_COURSES = [
     title: "AI Words in Plain English",
     short: "AI Words",
     access: "free",
-    tagline: "24 AI terms, one per lesson, each explained in plain words with a South African example. Good as a free taster or a companion to the beginner course.",
+    tagline: "24 AI terms, one per lesson, each explained in plain words with a South African example. Good on its own or alongside any beginner course.",
     result: "24 short lessons, a weekly badge task and a check question in every lesson",
-    time: "3 weeks of 3–5 minute lessons, self-paced, on any phone",
+    time: "3 weeks of short lessons, a few minutes each, self-paced, on any phone",
     series: "SMME AI Academy",
     modules: [
       { title: "Week 1: The basics", lessons: [["w1-ai-artificial-intelligence", smme_ai_words_01, FREE], ["w1-chatbot", smme_ai_words_02], ["w1-prompt", smme_ai_words_03], ["w1-model", smme_ai_words_04], ["w1-llm-large-language-model", smme_ai_words_05], ["w1-training-data", smme_ai_words_06], ["w1-hallucination", smme_ai_words_07], ["w1-explain-it-to-a-friend", smme_ai_words_08]] },
@@ -164,7 +164,7 @@ export const SMME_COURSES = [
     access: "free",
     tagline: "How scammers use AI, and simple habits that protect you, your money and your family. Short enough to share with a community group.",
     result: "16 short lessons, a weekly badge task and a check question in every lesson",
-    time: "2 weeks of 3–5 minute lessons, self-paced, on any phone",
+    time: "2 weeks of short lessons, a few minutes each, self-paced, on any phone",
     series: "SMME AI Academy",
     modules: [
       { title: "Week 1: How the scams work", lessons: [["w1-why-ai-makes-scams-better", smme_stay_safe_01, FREE], ["w1-voice-clones", smme_stay_safe_02], ["w1-deepfake-videos-and-adverts", smme_stay_safe_03], ["w1-fake-proof-of-payment", smme_stay_safe_04], ["w1-perfect-phishing-messages", smme_stay_safe_05], ["w1-fake-jobs-and-investments", smme_stay_safe_06], ["w1-romance-and-friendship-scams", smme_stay_safe_07], ["w1-family-code-word", smme_stay_safe_08]] },
@@ -180,7 +180,7 @@ export const SMME_COURSES = [
     access: "free",
     tagline: "Learn the building blocks of AI systems as “elements” and how they combine. Based on the AI periodic table framework explained by Martin Keen of IBM Technology; this is an unofficial, simplified version.",
     result: "24 short lessons, a weekly badge task and a check question in every lesson",
-    time: "3 weeks of 3–5 minute lessons, self-paced, on any phone",
+    time: "3 weeks of short lessons, a few minutes each, self-paced, on any phone",
     series: "SMME AI Academy",
     prereq: "beginner-ai",
     credit: "Inspired by the “AI Periodic Table” framework presented by Martin Keen (IBM Technology, 2026). Not affiliated with or endorsed by IBM. Draw your own table graphic; do not copy IBM's.",

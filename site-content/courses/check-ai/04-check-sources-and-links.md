@@ -36,7 +36,7 @@ Links in AI answers are usually fine, but:
 - **Don't download files** from links you don't recognise.
 
 > [!warning] Links in messages are different
-> AI answers in a trusted app are one thing. Links in SMSes, WhatsApps and emails, especially ones that rush you, are where scams live. See *Stay Safe from AI Scams*, Lesson 11.
+> AI answers in a trusted app are one thing. Links in SMSes, WhatsApps and emails, especially ones that rush you, are where scams live. See [Stay Safe from AI Scams: checking links safely](/learn/stay-safe/w2-checking-links-safely).
 
 ## Ask for sources the right way
 

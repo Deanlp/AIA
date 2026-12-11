@@ -62,7 +62,7 @@ In Lesson 1 you wrote down your biggest worry. Does it feel different now? You m
 - Check anything important with a real source or person.
 
 > [!success] Where next?
-> Try **The Yes-Man Trap** to go deeper, **Safe and Unsafe Uses of AI** for health, money and privacy, or **Stay Safe from AI Scams** to protect your family.
+> Try [The Yes-Man Trap](/learn/yes-man-trap) to go deeper, [Safe and Unsafe Uses of AI](/learn/safe-and-unsafe) for health, money and privacy, or [Stay Safe from AI Scams](/learn/stay-safe) to protect your family.
 
 ```quiz
 ? You find an app called "ChatGPT Pro AI" made by "Smart Apps Ltd" that asks for R99 before you can try it. What do you do?

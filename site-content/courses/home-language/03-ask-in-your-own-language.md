@@ -41,10 +41,10 @@ Many AI apps let you talk instead of type. This can be easier if writing in your
 - Check what it heard. It may mishear names and local words.
 
 > [!note] Voice uses more data
-> Voice conversations use more mobile data than typing. Use Wi-Fi when you can. See *AI on a Small Data Budget*.
+> Voice conversations use more mobile data than typing. Use Wi-Fi when you can. See [AI on Your Phone and a Small Data Budget](/learn/small-data).
 
 > [!warning] Same safety rules
-> In any language, never say or type your ID number, bank details, PINs or OTPs into an AI app.
+> In any language, never say or type ID numbers, bank details, passwords, PINs, OTPs or other people's private details into an AI app.
 
 ```quiz
 ? Can you ask AI a question in a mix of isiZulu and English?

@@ -51,7 +51,7 @@ Close the chat and talk to a person when:
 1. AI agrees because it guesses likely words and was trained to be liked.
 2. It's riskiest for money, health, relationships, scam checks and feelings.
 3. Watch for praise first, no downsides, your words repeated, instant U-turns and "too neat". Check answers that matter with "are you sure?", a fresh chat or a second AI looking for faults.
-4. Use neutral questions, the case against, the honest critic and "what would change your mind".
+4. Use the six prompts: the neutral question, the case against, the honest critic, the "it went wrong" exercise, the score with reasons and "what would change your mind".
 5. For big things, AI helps you find the questions. People help you decide.
 
 ```quiz

@@ -55,7 +55,7 @@ Some apps run real calculations in the background, which is more accurate, but y
 - **Making a spreadsheet** from scratch: "Make me a simple monthly budget table I can copy into Google Sheets."
 
 > [!warning] Money decisions stay yours
-> Use AI to understand your numbers, not to decide on loans, investments or debt deals. The "Money and Your Rights" course covers that.
+> Use AI to understand your numbers, not to decide on loans, investments or debt deals. The [Money and Your Rights](/learn/money-and-rights) course covers that.
 
 ```quiz
 ? AI says Ayesha spent R2,340 on eating out in March. What's the best next step?

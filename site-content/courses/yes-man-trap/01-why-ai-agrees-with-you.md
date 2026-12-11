@@ -21,7 +21,7 @@ The AI knew. It just didn't say, because Johan hadn't asked in a way that made h
 
 ## Reason 1: it guesses the next words
 
-A chatbot writes the most likely next words (see *Start Here: AI Without the Fear*, Lesson 2). When your question sounds hopeful, a hopeful answer is likely. "Isn't this great?" pulls towards "Yes, it's great!"
+A chatbot writes the most likely next words (see [Start Here: what AI really is](/learn/ai-without-fear/what-ai-really-is)). When your question sounds hopeful, a hopeful answer is likely. "Isn't this great?" pulls towards "Yes, it's great!"
 
 ## Reason 2: it was trained to be liked
 

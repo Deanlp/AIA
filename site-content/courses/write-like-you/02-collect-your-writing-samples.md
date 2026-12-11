@@ -45,7 +45,7 @@ Make a note on your phone called **"How I write"**. Google Keep, Samsung Notes, 
 > [!example] Example note
 > **To a friend:** "Ag no man, I'm so sorry I missed it 🙈 Can we do coffee next week instead? My shout!"
 >
-> **To work:** "Hi Sam, the stock count is done. We're short 4 boxes of A4. I'll order on Monday unless you say otherwise. Thanks, Ayesha"
+> **To work:** "Hi Dr Naidoo, the 10:00 tomorrow moved to Thursday, so you have a gap in the morning. I'll fill it from the waiting list unless you say otherwise. Thanks, Ayesha"
 >
 > **To the school group:** "Morning all. Reminder that civvies day is Friday, R10 per child. Please send it in a marked envelope 🙏"
 

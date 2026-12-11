@@ -63,10 +63,12 @@ Give me the strongest reasons NOT to do this, first. Then the reasons for.
 **3. Give it a job: be the critic.**
 
 ```prompt
-Act as a careful financial advisor who is honest even when it's unwelcome. What am I missing?
+Act as a careful financial adviser who is honest even when it's unwelcome. What am I missing?
 ```
 
 **4. Test it.** Push back with no new facts: "Are you sure?" If it flips immediately, its first answer wasn't worth much.
+
+These four are a start. [The Yes-Man Trap](/learn/yes-man-trap) course gives you six prompts in all, plus a fresh-chat check and how to ask a second AI to find faults.
 
 > [!tip] The best check is still a person
 > For big decisions, use AI to find the questions, then talk to someone who knows you and has nothing to sell you.

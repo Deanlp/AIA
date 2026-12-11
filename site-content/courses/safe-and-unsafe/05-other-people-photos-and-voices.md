@@ -3,7 +3,7 @@ title: "Other people: photos, voices and private details"
 track: "personal"
 stage: "core"
 order: 5
-reading_time: "2 min"
+reading_time: "3 min"
 summary: "What's fair and safe when AI involves other people's photos, voices, messages and information, especially children's."
 ---
 
@@ -47,7 +47,7 @@ If someone has made fake images of you or your child, keep evidence (screenshots
 - Talk to children about fake images and voices. Teach them that a voice note from "Mom" asking for something urgent should be checked.
 
 > [!tip] Family code word
-> Agree on a secret word with close family. If anyone calls or sends a voice note asking for money urgently, ask for the word. See *Stay Safe from AI Scams*, Lesson 8.
+> Agree on a secret word with close family. If anyone calls or sends a voice note asking for money urgently, ask for the word. See [Stay Safe from AI Scams: family code word](/learn/stay-safe/w1-family-code-word).
 
 ## What you've learnt in this course
 

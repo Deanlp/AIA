@@ -2,44 +2,41 @@
 
 Every lesson on the site is one Markdown file in this folder. Edit a file, commit and push: the site updates on the next deploy. Works in Obsidian.
 
-Visitors enter through one of two doors from the homepage: the **Personal Track** or the **Business Track**. There is no separate pre-course.
+Every course is free and open to individuals. The home page and the dashboard list the courses in the order set in `ORDER` in `src/content.js`, starting with **Start Here: AI Without the Fear**.
 
 ## Structure
 
 ```
 site-content/
-├── personal/                         Personal Track — AI for Everyday Life (/learn/personal)
-│   ├── 01-how-ai-works.md            ← free preview
-│   ├── 02-how-to-ask-well.md
-│   ├── 03-ai-in-everyday-life.md
-│   ├── 04-stay-safe-and-spot-fakes.md ← free preview (replaces the old free safety guide)
-│   ├── 05-overcoming-the-yes-man.md
-│   ├── 06-your-personal-second-brain.md
-│   ├── 07-your-30-day-habit-plan.md
+├── courses/                          Short courses (one folder per course, listed in src/new-courses.js)
+│   ├── ai-without-fear/              /learn/ai-without-fear   Start Here: AI Without the Fear
+│   ├── yes-man-trap/                 /learn/yes-man-trap      The Yes-Man Trap
+│   ├── safe-and-unsafe/ check-ai/ write-like-you/ small-data/ helping-family/
+│   ├── job-seekers/ money-and-rights/ studying/ home-language/
+│   ├── side-hustle/ whatsapp-business/ free-tools/
+│   └── ai-your-way/ photos-and-files/ voice-mode/ research-with-sources/ ai-agents/
+│                                     The "Get more out of AI" track (series: "more")
+├── personal/                         AI for Everyday Life (/learn/personal)
+│   ├── 01-how-ai-works.md … 07-your-30-day-habit-plan.md
 │   ├── bonus-project-build-a-website.md   Optional weekend project (doesn't count towards completion)
-│   └── toolbox/                      /learn/personal-toolbox
-├── business/                         Business Track — AI for Small Businesses
-│   ├── foundation/   Stage 1         /learn/business-foundation   (lessons 1–2 free previews)
-│   ├── assistants/   Stage 2         /learn/business-assistants
-│   ├── automation/   Optional Level 2 /learn/business-automation
-│   └── toolbox/                      /learn/business-toolbox
-├── advanced-workshop/agents/         Archive — hidden from beginner navigation (/learn/advanced-agents)
-└── smme/                             SMME AI Academy short courses — GENERATED, don't edit here
-    ├── beginner-ai/                  /learn/beginner-ai        (Personal Track, 48 lessons)
-    ├── ai-words/                     /learn/ai-words           (Personal Track, 24 lessons)
-    ├── stay-safe/                    /learn/stay-safe          (Personal Track, 16 lessons)
-    ├── ai-periodic-table/            /learn/ai-periodic-table  (Personal Track, 24 lessons)
-    └── ai-small-business/            /learn/ai-small-business  (Business Track, 24 lessons)
+│   └── toolbox/                      Personal Toolbox (/learn/personal-toolbox)
+├── smme/                             GENERATED from app/content/, don't edit here
+│   ├── beginner-ai/                  /learn/beginner-ai        AI for Beginners
+│   ├── stay-safe/                    /learn/stay-safe          Stay Safe from AI Scams
+│   ├── ai-words/                     /learn/ai-words           AI Words in Plain English
+│   └── ai-periodic-table/            /learn/ai-periodic-table  The Unofficial AI Periodic Table
+├── business/                         Old business courses. No longer served; kept for the Skills site
+└── advanced-workshop/                Archive. No longer served
 ```
 
-**SMME AI Academy courses** come from the course pack in `app/content/` (the JSON files are the source of truth). To change one, edit the JSON and run:
+**Courses in `smme/`** come from the course pack in `app/content/` (the JSON files are the source of truth). To change one, edit the JSON and run:
 
 ```
 python3 tools/import-smme-courses.py
 python3 tools/build-content.py --check
 ```
 
-That rewrites `site-content/smme/` and `src/smme-courses.js`. Lesson 1 of each course is a free preview; the rest need an access code once codes are switched on (`ACCESS` and `PRICE` at the top of the script).
+That rewrites `site-content/smme/` and `src/smme-courses.js`. Every lesson is free to read.
 
 Course order, module headings, free previews and descriptions live in `src/content.js`. To add a lesson: create the file, then add one import line and one entry there.
 
@@ -94,14 +91,14 @@ A prompt box with a Copy button.
 ```
 ````
 
-Links between lessons use `/learn/<course>/<lesson>`, e.g. `/learn/business-toolbox/business-brain-template`. The lesson slug is the file name without the number prefix.
+Links between lessons use `/learn/<course>/<lesson>`, e.g. `/learn/personal-toolbox/prompt-cheat-sheet`. The lesson slug is the file name without the number prefix.
 
 ## Writing rules
 
 - **Plain South African English.** Short sentences. Rand prices with the date checked.
 - **Why before how.** When you introduce a technical idea, say why it matters in real life or business first.
-- **Value before warnings (Personal Track).** Practical wins in Lessons 1–3; deep safety, hallucinations and sycophancy in Lessons 4–5. Lessons 1–3 still carry a one-line "never type these" reminder.
-- **Personas:** Sipho (plumber, Soweto), Thandi (bookkeeper, Durban), Marike (guesthouse, Stellenbosch), Lerato (online clothing shop, Gauteng); Nomsa, Johan, Ayesha and Thabo on the Personal Track. All fictional.
+- **Value before warnings (AI for Everyday Life).** Practical wins in Lessons 1–3; deep safety, hallucinations and sycophancy in Lessons 4–5. Lessons 1–3 still carry a one-line "never type these" reminder.
+- **Personas:** Sipho (plumber, Soweto), Thandi (bookkeeper, Durban), Marike (guesthouse, Stellenbosch), Lerato (online clothing shop, Gauteng); Nomsa, Johan, Ayesha (receptionist at a medical practice, Cape Town) and Thabo in the courses for individuals. All fictional.
 - **Every lesson ends with something to do** (a checklist) and, where it helps, a short quiz.
 - **Legal content** always carries "Education, not legal advice" and "verify the section wording".
 - **Changing checklists:** ticks are saved by position. Inserting a box in the middle of a lesson shifts learners' later ticks — add new boxes at the end.

@@ -44,7 +44,7 @@ Johan wanted to know how to apply for a learner's licence for his daughter. AI g
 - **An old date:** rules and fees change; look for the date on the page.
 - **A copycat site:** a fake site with a similar name. Check the address carefully.
 
-The "Checking AI's Answers" course covers checking in more depth.
+The [Checking AI's Answers](/learn/check-ai) course covers checking in more depth.
 
 > [!warning] Don't click strange links
 > AI links can, rarely, lead to unsafe sites. If a link asks you to log in, download something or pay, close it and go to the organisation's site yourself.

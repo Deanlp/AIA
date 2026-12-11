@@ -15,7 +15,7 @@ summary: "Protect your side hustle from payment scams and fake customers, and kn
 
 ## Scams aimed at small sellers
 
-- **Fake proof of payment:** a screenshot or PDF that looks like a bank payment, made with an editing app or AI. The money never arrives.
+- **Fake proof of payment:** a screenshot or PDF that looks like a bank payment, made with an editing app or AI. The money never arrives. See [Stay Safe from AI Scams: fake proof of payment](/learn/stay-safe/w1-fake-proof-of-payment).
 - **Overpayment:** "I paid too much by mistake, please refund the difference." The original payment was fake.
 - **Fake suppliers:** a cheap deal on stock, paid upfront, that never arrives.
 - **Hacked customer accounts:** a regular customer's WhatsApp asks for something unusual.
@@ -23,7 +23,7 @@ summary: "Protect your side hustle from payment scams and fake customers, and kn
 ## Simple payment rules
 
 > [!success] Your rules
-> 1. Check your **own** banking app for the money before you hand over goods. Never trust a screenshot.
+> 1. Check your **own** banking app before you hand over goods. Wait until the money shows as cleared, not pending. Never trust a screenshot.
 > 2. Never "refund an overpayment" until the original money has cleared in your account.
 > 3. For new suppliers, start with a small order.
 > 4. If a familiar customer asks for something odd, call them.
@@ -49,7 +49,7 @@ For more help running your side hustle, the free [WhatsApp Business for Your Sid
 
 ```quiz
 ? A customer sends a proof-of-payment screenshot and asks you to deliver now. What do you do?
-+ Check your own banking app to see that the money has arrived first
++ Check your own banking app to see that the money has cleared first
 - Deliver. The screenshot looks real.
 - Ask AI if the screenshot is real
 > **Answer:** check your own banking app. Screenshots are easy to fake, and AI can't confirm whether the money is in your account.

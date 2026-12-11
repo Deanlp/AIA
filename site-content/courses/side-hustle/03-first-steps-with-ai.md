@@ -30,7 +30,7 @@ Save a few ready replies:
 Write 4 short, friendly WhatsApp replies I can save: one for prices, one for "when can you deliver?", one asking for payment before I start, and one thanking a customer. Keep each under 40 words.
 ```
 
-Use your style guide from *Write Like You* so they sound like you.
+Use your style guide from [Write Like You](/learn/write-like-you) so they sound like you.
 
 ## A simple flyer
 
@@ -44,7 +44,7 @@ AI can write the words. Keep it short: what, how much, where, how to order. Many
 
 ```quiz
 ? AI wrote "The best cakes in Cape Town, guaranteed!" for Ayesha's flyer. What should she do?
-+ Change it to something true, like "Homemade cakes, baked to order in Umlazi"
++ Change it to something true, like "Homemade cakes, baked to order in the Northern Suburbs"
 - Keep it. It sounds good.
 - Add "award-winning" too
 > **Answer:** change it to something true. Honest, specific words build trust, and she can't prove "best" or "guaranteed".

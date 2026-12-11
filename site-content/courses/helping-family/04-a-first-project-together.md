@@ -46,7 +46,7 @@ Ask: "Does this look right to you?" Then:
 Write these on a card and stick it near where they use their phone:
 
 > [!success] Our AI rules
-> 1. I never type ID numbers, bank details, PINs or codes.
+> 1. I never type ID numbers, bank details, passwords, PINs, codes or other people's private details.
 > 2. AI can be wrong. I check anything important.
 > 3. For health and money, I ask a real person.
 > 4. Any urgent money request: code word and call back.

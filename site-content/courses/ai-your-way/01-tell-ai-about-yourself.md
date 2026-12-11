@@ -58,7 +58,7 @@ Your instructions are saved with your account. Leave out anything you'd mind a s
 
 "I have two children at primary school" is plenty. Their names and school aren't needed.
 
-> [!tip] Already did "Write Like You" or "The Yes-Man Trap"?
+> [!tip] Already did [Write Like You](/learn/write-like-you) or [The Yes-Man Trap](/learn/yes-man-trap)?
 > Add your style guide's main lines, or your "be honest with me" instruction, to this note. Then it works in every chat.
 
 ```quiz

@@ -13,7 +13,7 @@ summary: "Five habits that keep you and your family safe: what to keep out of AI
 2. Find the main privacy settings in your AI tool.
 3. Check an AI answer before you act on it, and check more when more is at stake.
 4. Recognise the signs of a voice-clone, deepfake or AI-written scam.
-5. Set up a family safe word and a "hang up and call back" rule.
+5. Set up a family code word and a "hang up and call back" rule.
 
 ## Why this lesson comes now
 
@@ -35,7 +35,7 @@ What you type goes to the company's computers, often outside South Africa, and m
 |---|---|---|
 | 🟢 **Green** | A recipe, a news article, a general question | Fine to type |
 | 🟠 **Amber** | A letter from your bank or school, a medical question, a dispute | Remove names, ID and account numbers and addresses first |
-| 🔴 **Red** | ID and card numbers, PINs, passwords, OTPs, full medical records, other people's private details | **Never** type it in |
+| 🔴 **Red** | ID and passport numbers, bank card and account numbers, passwords and PINs, OTPs, other people's private details | **Never** type it in |
 
 Then spend five minutes in your tool's settings: training on your chats, memory, chat history and connected apps.
 
@@ -44,7 +44,16 @@ Then spend five minutes in your tool's settings: training on your chats, memory,
 
 ## Habit 2: Check before you trust
 
-AI can sound sure and still be wrong, inventing facts, laws, quotes and even links. Before you send, sign, pay or share anything AI helped with, check the **facts, numbers and sources**, and open every link. Check more when more is at stake: read a birthday message once, but for health, money, tax or legal matters, use AI to prepare and then confirm with the official source or a qualified person.
+AI can sound sure and still be wrong, inventing facts, laws, quotes and even links. Before you send, sign, pay or share anything AI helped with, run the **60-second checklist**:
+
+1. **Facts:** are the names, dates and claims right?
+2. **Numbers:** redo every sum and amount yourself.
+3. **Sources:** open every link and check it says what the AI claims.
+4. **Promises:** does it promise anything you can't keep?
+5. **Tone:** would you be happy to have said this?
+6. **Fit:** does it fit South Africa, with our laws, prices and places?
+
+Check more when more is at stake: read a birthday message once, but for health, money, tax or legal matters, use AI to prepare and then confirm with the official source or a qualified person.
 
 > [!tip] Go deeper
 > [Checking AI's Answers](/learn/check-ai) teaches a three-step fact check, how to test sources and sums, and a trust checklist.
@@ -69,7 +78,7 @@ If you see even one, stop. Open the official app or website yourself and never c
 
 ## Habit 5: Your three family rules
 
-1. **The safe word.** Agree on a word with close family that is never posted online. In an "emergency" call, ask for it.
+1. **The family code word.** Agree on a word with close family that is never posted online. In an "emergency" call, ask for it.
 2. **Hang up and call back.** If anyone calls about money, call them back on a number you already have.
 3. **Bank details never change by message.** Phone the person or business on a number you know before you pay.
 
@@ -85,7 +94,7 @@ If you see even one, stop. Open the official app or website yourself and never c
    - c) "My doctor said my blood pressure is 150/95. What questions should I ask at my next visit?"
    - d) "Here is my neighbour Mr Botha's cellphone number and address. Write him a warning letter."
 - [ ] Ask your AI tool: "Give me three facts about [a topic you know well], each with a source and a link." Open every link and mark each fact ✅ checked, ❌ wrong or ❓ could not confirm.
-- [ ] Choose a family safe word. Agree on it with your close family in person or by phone, not on a group that others can read.
+- [ ] Choose a family code word. Agree on it with your close family in person or by phone, not on a group that others can read.
 
 *Answers for the sorting step:* a) green; b) red, never share ID numbers; c) amber, fine without your name or file number; d) amber or red, remove his name, number and address.
 
@@ -105,7 +114,7 @@ If you see even one, stop. Open the official app or website yourself and never c
 
 ? Your "son" calls in a panic and asks for money. What do you do first?
 - Pay quickly in case it is real.
-+ Ask for the family safe word, or hang up and call him on his usual number.
++ Ask for the family code word, or hang up and call him on his usual number.
 
 ? A scam message has perfect spelling. Does that make it safe?
 - Yes.
@@ -117,4 +126,4 @@ If you see even one, stop. Open the official app or website yourself and never c
 - Green, amber, red: think before you type, and check your privacy settings once.
 - Check facts, numbers and sources before you act. The higher the stakes, the more you check.
 - Think first, then ask.
-- Urgency, secrecy, unusual payment or a request for a code means stop. Safe word. Hang up and call back.
+- Urgency, secrecy, unusual payment or a request for a code means stop. Code word. Hang up and call back.

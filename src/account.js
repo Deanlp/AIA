@@ -198,7 +198,7 @@ function promoLoginPage(next, { error = "", email = "", code = "", status = 200,
   <input type="hidden" name="next" value="${esc(next)}">
   <label for="email">Email address</label>
   <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" value="${esc(email)}">
-  <label for="promo_code">Promo code <span class="hint">— the code you were given to test the academy</span></label>
+  <label for="promo_code">Tester code <span class="hint">(the code you were given to test the academy)</span></label>
   <input id="promo_code" name="promo_code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="60" value="${esc(code)}">
   <button class="btn btn-primary" type="submit">${mail ? "Email me a sign-in link" : "Sign in"}</button>
   <p class="small">${mail
@@ -213,8 +213,8 @@ function promoLoginPage(next, { error = "", email = "", code = "", status = 200,
       body: authShell(
         "Sign in to your learning",
         mail
-          ? "We're testing the academy. Enter your email address and your promo code, and we'll email you a link to sign in. Your progress is saved to your email address."
-          : "We're testing the academy. Sign in with your email address and your promo code. Your progress is saved to your email address.",
+          ? "We're testing the academy. Enter your email address and your tester code, and we'll email you a link to sign in. Your progress is saved to your email address."
+          : "We're testing the academy. Sign in with your email address and your tester code. Your progress is saved to your email address.",
         form
       ),
     }),
@@ -247,7 +247,7 @@ function promoWelcomePage(next, { error = "", values = {}, status = 200 } = {}) 
       title: "Welcome",
       active: "login",
       scripts: false,
-      body: authShell("Welcome to Life AI Academy", "This is your first time here, so we need your first name. Next time, your email address and promo code are all you need.", form),
+      body: authShell("Welcome to Life AI Academy", "This is your first time here, so we need your first name. Next time, your email address and tester code are all you need.", form),
     }),
     status
   );
@@ -380,14 +380,14 @@ async function handlePromoLogin(request, env, form) {
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   const fail = (error, status = 400) => promoLoginPage(next, { error, email, code: "", status });
 
-  if (!EMAIL_RE.test(email) || !code) return fail("Please enter your email address and promo code.");
+  if (!EMAIL_RE.test(email) || !code) return fail("Please enter your email address and tester code.");
   if ((await tooMany(env, "promo", email, 8)) || (await tooMany(env, "promo-ip", ip, 30))) {
     return fail("Too many attempts. Please wait 15 minutes and try again.", 429);
   }
   if (!promoCodeOk(env, code)) {
     await hit(env, "promo", email, 900);
     await hit(env, "promo-ip", ip, 900);
-    return fail("That promo code isn't right. Please check it and try again.");
+    return fail("That tester code isn't right. Please check it and try again.");
   }
 
   const existing = await getUser(env, email);
@@ -502,7 +502,7 @@ ${errorBox(error)}${notice ? `<div class="notice" role="status">${esc(notice)}</
 
 ${hasPassword(u) ? `<div class="card">
   <h2 class="h3">Change your password</h2>
-  ${promo ? `<p class="small muted">While we're testing, you sign in with your promo code. Your password still works once testing ends.</p>` : ""}
+  ${promo ? `<p class="small muted">While we're testing, you sign in with your tester code. Your password still works once testing ends.</p>` : ""}
   <form class="form flat" method="post" action="/account/password">
     <label for="current">Current password</label>
     <input id="current" name="current" type="password" autocomplete="current-password" required>
@@ -513,7 +513,7 @@ ${hasPassword(u) ? `<div class="card">
 </div>` : `<div class="card">
   <h2 class="h3">Set a password</h2>
   <p class="small">${promo
-    ? "You sign in with your promo code while we're testing. Set a password now so you can still sign in when testing ends."
+    ? "You sign in with your tester code while we're testing. Set a password now so you can still sign in when testing ends."
     : mail
     ? "You don't have a password, and you don't need one: you can sign in with a link we email you. Set one if you'd rather sign in with your email address and password."
     : "You don't have a password yet. Set one to sign in with your email address and password."}</p>

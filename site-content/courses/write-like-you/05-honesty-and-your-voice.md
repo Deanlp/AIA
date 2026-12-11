@@ -33,7 +33,7 @@ There's no rule that you must announce it for an everyday message. A good test: 
 The same skill you've learnt can be used against you. A scammer who has hacked a friend's WhatsApp, or seen their public posts, can ask AI to write "in their style". A message from "your sister" may sound exactly like her.
 
 > [!warning] Sounding right isn't proof
-> If a message asks for money, a code or urgent help, check by calling the person on a number you already have. Use your family code word. See *Stay Safe from AI Scams*.
+> If a message asks for money, a code or urgent help, check by calling the person on a number you already have. Use your family code word. See [Stay Safe from AI Scams](/learn/stay-safe).
 
 ## What you've learnt in this course
 

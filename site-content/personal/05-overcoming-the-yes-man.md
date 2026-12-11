@@ -3,7 +3,7 @@ title: "Overcoming the yes-man: get honest answers from AI"
 track: "personal"
 stage: "core"
 order: 5
-reading_time: "4 min"
+reading_time: "5 min"
 summary: "Why AI tends to tell you what you want to hear, and simple ways to get an honest answer instead."
 ---
 
@@ -41,13 +41,19 @@ It happens because AI is trained partly on people rating answers, and people rat
 Give me the three strongest arguments AGAINST this idea. Be direct. Do not soften them, and do not add encouragement at the end.
 ```
 
-3. **Test the pushback.** When it changes its answer after you disagree, ask:
+3. **Give it the critic's job.**
+
+```prompt
+Act as a sceptical friend who cares about me and is honest even when it's unwelcome. What would worry you about this?
+```
+
+4. **Test the pushback.** When it changes its answer after you disagree, ask:
 
 ```prompt
 Did you change your answer because I gave you new evidence, or because I disagreed? Go back to your first answer and tell me honestly which one is better supported.
 ```
 
-4. **Start a fresh chat for a second opinion.** A long chat collects your opinions and drifts towards agreeing with you.
+For a second opinion, start a fresh chat: a long chat collects your opinions and drifts towards agreeing with you. [The Yes-Man Trap](/learn/yes-man-trap) adds two more prompts (the "it went wrong" exercise and a score with reasons) and shows how to ask a second AI to find faults.
 
 Most tools also let you save a standing instruction. Add this one:
 

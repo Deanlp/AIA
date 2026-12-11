@@ -23,9 +23,9 @@ Features and where they're available change often. Last checked: December 2026.
 
 Your personal WhatsApp chats with people are end-to-end encrypted: WhatsApp says it can't read them. **Messages you send to Meta AI are different.** They go to Meta so the AI can answer, and Meta may use them to improve its AI, according to its policies.
 
-So the green-amber-red rule applies (see *Start Here: AI Without the Fear*, Lesson 4):
+So the green-amber-red rule applies (see [Start Here: green, amber, red](/learn/ai-without-fear/green-amber-red)):
 
-- never type ID numbers, bank details, PINs or OTPs;
+- never type ID numbers, bank details, passwords, PINs, OTPs or other people's private details;
 - don't share other people's private details;
 - treat it like a conversation in a public place.
 

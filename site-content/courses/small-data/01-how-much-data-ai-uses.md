@@ -17,13 +17,13 @@ summary: "Typing to AI uses very little data. Voice, photos and video use much m
 
 Sipho buys data in small bundles. He'd heard AI was "heavy" and avoided it. When he tried typing short questions, he found it used very little. What did eat his data was a voice conversation on taxi Wi-Fi that dropped and switched to mobile data.
 
-## Light, medium, heavy
+## From light to heaviest
 
 | Use | Data | Why |
 |---|---|---|
 | Typing a question and reading the answer | **Light** | It's just text |
 | Uploading a photo of a letter | **Medium** | Photos are bigger files |
-| Voice chat (talking and listening) | **Heavier** | Sound streams the whole time |
+| Voice chat (talking and listening) | **Heavy** | Sound streams the whole time |
 | Making images or watching video | **Heaviest** | Pictures and video are large |
 
 Exact amounts depend on the app, your phone and your settings, so check your own usage (see below).

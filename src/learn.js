@@ -236,8 +236,8 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
     : promo
     ? `<div class="card unlock">
   <h2 class="h3">Free to read. Sign in to save your progress.</h2>
-  <p>Every lesson is open, no account needed. We're testing the academy: sign in with your email address and promo code to save your ticks, quiz scores and finished lessons, star the courses you want to do, and get a completion record at the end.</p>
-  <div class="btn-row"><a class="btn btn-primary" href="${login}">Sign in with a promo code</a></div>
+  <p>Every lesson is open, no account needed. We're testing the academy: sign in with your email address and tester code to save your ticks, quiz scores and finished lessons, star the courses you want to do, and get a completion record at the end.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="${login}">Sign in with a tester code</a></div>
 </div>`
     : `<div class="card unlock">
   <h2 class="h3">Free to read. Sign in to save your progress.</h2>
@@ -312,13 +312,13 @@ export async function lessonPage(request, env, auth, course, lesson) {
   const login = `/account/login?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
   const promo = promoMode(env);
   const previewTop = preview && promo
-    ? `<div class="notice" role="status">You're reading without signing in, so your ticks and quiz score won't be saved. <a href="${login}">Sign in with your email and promo code</a> to save your progress. You don't need to sign in to keep reading.</div>`
+    ? `<div class="notice" role="status">You're reading without signing in, so your ticks and quiz score won't be saved. <a href="${login}">Sign in with your email and tester code</a> to save your progress. You don't need to sign in to keep reading.</div>`
     : preview
     ? `<div class="notice" role="status">You're reading without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> or <a href="${login}">log in</a> to save your progress. You don't need one to keep reading.</div>`
     : "";
   const doneBox = preview && promo
     ? `<div class="complete-box"><h2 class="h3 mt0">Want to keep track?</h2>
-  <p>Sign in with your email address and promo code to save the lessons you've finished, your ticks and your quiz scores.</p>
+  <p>Sign in with your email address and tester code to save the lessons you've finished, your ticks and your quiz scores.</p>
   <div class="btn-row">${next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next lesson</a>` : ""}<a class="btn ${next ? "btn-ghost" : "btn-primary"}" href="${login}">Sign in</a></div></div>`
     : preview
     ? `<div class="complete-box"><h2 class="h3 mt0">Want to keep track?</h2>

@@ -41,7 +41,7 @@ Practising helps you find calm words. The real person won't follow the script, s
 Help me practise basic [isiZulu / Afrikaans / Sesotho] for greeting customers. Speak slowly. Say a phrase, then let me repeat it. Correct me gently.
 ```
 
-AI is less reliable in some South African languages than in English. Check new words with a first-language speaker. The "AI in Your Home Language" course has more on this.
+AI is less reliable in some South African languages than in English. Check new words with a first-language speaker. The [AI in Your Home Language](/learn/home-language) course has more on this.
 
 ## Show it the camera
 

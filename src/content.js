@@ -48,12 +48,12 @@ const CATALOGUE = [
     title: "AI for Everyday Life",
     short: "Everyday Life",
     access: "free",
-    tagline: "Use AI with confidence — safely, honestly and on your own terms. Quick wins first, then the habits that keep you safe, honest answers, and a personal second brain.",
+    tagline: "Use AI with confidence: safely, honestly and on your own terms. Quick wins first, then the habits that keep you safe, honest answers, and a personal second brain.",
     result: "Practical prompts for your week, safe AI habits and a second brain that grows over time",
-    time: "About 6–8 hours, self-paced, on any phone. Optional weekend project: 2–3 hours on a computer.",
+    time: "About 3 hours, self-paced. Most lessons work on a phone; Lesson 6 is easier on a computer. Optional weekend project: 2–3 hours on a computer.",
     modules: [
-      { title: "Core lessons — do these in order", lessons: [["how-ai-works", personal_01, FREE], ["how-to-ask-well", personal_02], ["ai-in-everyday-life", personal_03], ["stay-safe-and-spot-fakes", personal_04, FREE], ["overcoming-the-yes-man", personal_05], ["your-personal-second-brain", personal_06], ["your-30-day-habit-plan", personal_07]] },
-      { title: "Optional weekend project — when you're ready", optional: true, lessons: [["build-a-website", personal_08, { label: "Weekend project" }]] },
+      { title: "Core lessons: do these in order", lessons: [["how-ai-works", personal_01, FREE], ["how-to-ask-well", personal_02], ["ai-in-everyday-life", personal_03], ["stay-safe-and-spot-fakes", personal_04, FREE], ["overcoming-the-yes-man", personal_05], ["your-personal-second-brain", personal_06], ["your-30-day-habit-plan", personal_07]] },
+      { title: "Optional weekend project, when you're ready", optional: true, lessons: [["build-a-website", personal_08, { label: "Weekend project" }]] },
     ],
   },
   {
@@ -66,7 +66,7 @@ const CATALOGUE = [
     reference: true,
     tagline: "The prompt cheat sheet, your second-brain templates, the glossary, the FAQ and our sources.",
     result: "Everything you need to keep going on your own",
-    time: "Reference — dip in when you need it",
+    time: "Reference: dip in when you need it",
     modules: [{ title: "", lessons: [["prompt-cheat-sheet", personal_toolbox_01], ["second-brain-templates", personal_toolbox_02], ["glossary-and-faq", personal_toolbox_03]] }],
   },
 
@@ -80,8 +80,8 @@ const CATALOGUE = [
   ...NEW_COURSES,
 ];
 
-// The order courses appear in, on the dashboard and the home page. AI for
-// Beginners is the place to start. Any course not listed goes at the end.
+// The order courses appear in, on the dashboard and the home page. Start Here:
+// AI Without the Fear is the place to start. Any course not listed goes at the end.
 const ORDER = [
   "ai-without-fear", "yes-man-trap", "safe-and-unsafe", "check-ai", "stay-safe", "beginner-ai",
   "write-like-you", "small-data", "helping-family", "job-seekers", "money-and-rights", "studying",

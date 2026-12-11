@@ -58,7 +58,7 @@ Done looks like: [a table / a list / a folder], with [the columns or details you
 Before giving the full job, try a tiny version: one website instead of ten, or five files instead of 300. If it goes well, give it the rest.
 
 > [!tip] Save your best handoffs
-> A handoff that worked is worth keeping. Add it to your prompt library from the "Set Up AI to Work Your Way" course.
+> A handoff that worked is worth keeping. Add it to your prompt library from the [Set Up AI to Work Your Way](/learn/ai-your-way) course.
 
 ```quiz
 ? Which line is most important to add to "Find me a cheap flight to Johannesburg"?

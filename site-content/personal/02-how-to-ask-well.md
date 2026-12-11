@@ -22,7 +22,7 @@ summary: "Get three useful results from AI in ten minutes, then learn the five-p
 > [!warning] Before you paste anything
 > Leave out ID numbers, account numbers, bank details, passwords and other people's names and phone numbers. Use "my landlord" or "my sister" instead of a name.
 
-### Win 1 — An annoying message → a calm, firm reply
+### Win 1: An annoying message → a calm, firm reply
 
 Johan's cellphone network billed him twice for the same month. His first draft was three paragraphs of anger. AI helps him write the reply he'd write on a good day.
 
@@ -42,12 +42,12 @@ State the facts, say exactly what I want and by when. Nothing more.
 
 **Check before sending:** are the dates and amounts exactly right? Does it sound like you? AI drafts. **You** send.
 
-### Win 2 — Messy notes → a clear plan
+### Win 2: Messy notes → a clear plan
 
-Ayesha has a week of half-thoughts on her phone about her sister's 40th birthday. AI turns them into a list she can follow.
+Ayesha has a week of half-thoughts on her phone about her mother's 50th birthday. AI turns them into a list she can follow.
 
 ```prompt
-Below are my messy notes about [a task — e.g. planning my sister's 40th birthday lunch].
+Below are my messy notes about [a task, e.g. planning my mother's 50th birthday lunch].
 Turn them into a clear checklist I can follow.
 
 - Group the tasks under short headings.
@@ -61,18 +61,18 @@ My notes:
 
 The **[CHECK]** trick matters: it stops AI from filling gaps with guesses, and shows you what you forgot.
 
-### Win 3 — A confusing letter → plain English
+### Win 3: A confusing letter → plain English
 
 Nomsa received a letter from her medical scheme full of codes and terms.
 
 ```prompt
-Here is a letter I received [paste — remove my membership number, ID number and address].
+Here is a letter I received [paste: remove my membership number, ID number and address].
 Explain in plain English:
 1. what it says,
 2. whether I need to do anything,
 3. by when,
 4. three questions I should ask if I phone them.
-Do not guess about anything that isn't in the letter — tell me if something is unclear.
+Do not guess about anything that isn't in the letter. Tell me if something is unclear.
 ```
 
 ### What the three wins have in common
@@ -88,6 +88,8 @@ AI fills every gap in your request with a guess. "Write me a CV" leaves almost e
 ## 2. The five-part request method
 
 You do not need all five parts every time. For anything that matters, use at least Task, Context and Format.
+
+If you've done [AI for Beginners](/learn/beginner-ai), this is the same 4-part prompt (who, what, context, format) with an example added. Role is the "who" and Task is the "what".
 
 | Part | Question it answers | Example (Ayesha) |
 |---|---|---|
@@ -106,7 +108,7 @@ Context: I have two years' experience as a receptionist at a medical practice, a
 Format: two pages maximum, South African English, plain layout, no photo, with a three-line profile at the top.
 Do not invent any experience or qualifications I do not have.
 
-[paste CV — remove your ID number and home address first]
+[paste CV: remove your ID number and home address first]
 [paste job ad]
 ```
 
@@ -201,7 +203,7 @@ Turn these messy notes into a clear list I can follow: [paste notes].
 ## Key takeaways
 
 - Give AI the facts and the limits, and it stops sounding generic.
-- Use Role, Task, Context, Format, Example — at least the middle three.
+- Use Role, Task, Context, Format, Example (at least the middle three).
 - The first answer is a draft. Steer it.
 - Paste real material (with personal details removed). Ask the AI to interview you when you are stuck.
 - Save prompts that work.

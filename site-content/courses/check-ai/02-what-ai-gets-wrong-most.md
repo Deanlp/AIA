@@ -36,7 +36,7 @@ AI is good at the general shape of things. It's weaker on exact details, because
 Scan any answer for the usual suspects. Mentally underline every number, date, name, law, link and quote. Those are the parts to check. The general explanation around them is usually lower risk.
 
 > [!example] Spot the risky parts
-> "You can claim the **R350 SRD grant** through the **SASSA** website. Applications **close on 31 March** and you'll need your **ID and a bank account**."
+> "You can claim the **R370 SRD grant** through the **SASSA** website. Applications **close on 31 March** and you'll need your **ID and a bank account**."
 >
 > The parts to check are in bold. The amount, the deadline and the requirements could all be out of date. Check them on SASSA's official website.
 

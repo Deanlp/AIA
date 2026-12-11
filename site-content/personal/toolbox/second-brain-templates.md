@@ -41,7 +41,7 @@ How to use: paste 01 and 02 at the start of a new AI chat. Add 03 when the chat 
 Last checked: [date]
 
 - I live in [town or city], South Africa.
-- Work / studies: [e.g. admin clerk at a medical practice; part-time bookkeeping diploma, second year].
+- Work / studies: [e.g. receptionist at a medical practice; part-time bookkeeping diploma, second year].
 - Household: [general terms only, e.g. "I live with my partner and our two primary-school children"].
 - Languages: [e.g. English and isiXhosa; I prefer answers in English].
 - Interests: [e.g. baking, hiking, gospel music].
@@ -77,13 +77,13 @@ Last checked: [date]
 Last checked: [date]
 
 ## Now
-- [Project] — what "done" looks like: [ ] — next step: [ ] — by: [date]
+- [Project] · what "done" looks like: [ ] · next step: [ ] · by: [date]
 
 ## Later
 - [Idea]
 
 ## Done
-- [date] — [project] — [one-line result]
+- [date] · [project] · [one-line result]
 ```
 
 ---
@@ -109,7 +109,7 @@ Notes: [what worked, what to change]
 
 | Date | Decision or lesson | Why | What I would do differently |
 |---|---|---|---|
-| [date] | [e.g. Chose the bookkeeping diploma] | [reason] | [—] |
+| [date] | [e.g. Chose the bookkeeping diploma] | [reason] | [-] |
 ```
 
 ---
@@ -123,24 +123,24 @@ Last checked: [date]
 - Live address: [https://...]
 - GitHub repository: [username/repository-name]
 - Cloudflare project name: [name]
-- Domain bought from: [registrar] — renews on: [date] — renewal price: [R...]
+- Domain bought from: [registrar] · renews on: [date] · renewal price: [R...]
 - Accounts have two-factor authentication: [yes/no]
 - (No passwords in this note.)
 ```
 
 ---
 
-## Filled-in example — Ayesha's "About me" (month 3)
+## Filled-in example: Ayesha's "About me" (month 3)
 
 ```prompt
 # 01 About me
 Last checked: 1 March 2027
 
 - I live in Cape Town (Northern Suburbs), South Africa.
-- Work: admin clerk at a medical practice, 2 years.
+- Work: receptionist at a medical practice, 2 years.
 - Studies: part-time bookkeeping diploma, year 2. Hardest lesson: cost accounting.
 - Household: I live with my mother and younger brother.
-- Side-hustle: weekend baking — celebration cakes and cupcakes, sold to friends and their contacts. Orders by WhatsApp.
+- Side-hustle: weekend baking, celebration cakes and cupcakes, sold to friends and their contacts. Orders by WhatsApp.
 - This year: pass year 2; launch my baking price list and website; save for a laptop.
 - I like short, practical answers with one example.
 ```

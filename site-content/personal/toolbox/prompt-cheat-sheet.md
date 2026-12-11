@@ -9,13 +9,13 @@ summary: "The traffic light, the five-part method, steering phrases, anti-yes-ma
 
 ## 1. Before you type: the traffic light
 
-- 🟢 **Green — share:** public info, general questions, your own drafts with no personal details.
-- 🟠 **Amber — remove details first:** names, addresses, account and file numbers.
-- 🔴 **Red — never:** ID and passport numbers, bank and card numbers, PINs, OTPs, passwords, other people's private details.
+- 🟢 **Green (share):** public info, general questions, your own drafts with no personal details.
+- 🟠 **Amber (remove details first):** names, addresses, account and file numbers.
+- 🔴 **Red (never):** ID and passport numbers, bank and card numbers, PINs, OTPs, passwords, other people's private details.
 
 ## 2. Ask well: the five parts
 
-**Role** · **Task** · **Context** · **Format** · **Example**
+**Role** (who) · **Task** (what) · **Context** · **Format** · **Example**
 
 Add: *"Do not invent anything. If you need information you do not have, ask me."*
 
@@ -38,7 +38,7 @@ Stuck? *"Interview me one question at a time, up to seven questions, then answer
 
 **Facts · Numbers · Sources (open the links) · Promises · Tone · Fit (South Africa?)**
 
-High stakes — health, money, legal, tax: AI prepares; a qualified person or official source decides.
+High stakes (health, money, legal, tax): AI prepares; a qualified person or official source decides.
 
 ## 6. Think first, then ask
 
@@ -55,7 +55,7 @@ Check it → copy it → date it. Review every Sunday for ten minutes.
 ## 8. Scam rules
 
 - **Four signs:** urgency · secrecy · unusual payment · a request for a code.
-- **Family safe word.**
+- **Family code word.**
 - **Hang up and call back** on a number you already have.
 - **Bank details never change by message.**
 

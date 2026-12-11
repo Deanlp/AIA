@@ -15,7 +15,7 @@ Know which details to keep out of AI chats.
 
 ## The lesson
 
-Never share: ID numbers, bank or card details, passwords, PINs, OTPs, or medical records. No genuine helper needs these to draft a message or plan a budget.
+Never share: ID numbers, bank or card details, passwords, PINs, OTPs, or other people's private details. No genuine helper needs these to draft a message or plan a budget.
 
 Be careful with other people's details too. Use “my colleague”, “my neighbour” or a made-up name instead of real names, phone numbers and addresses. That's respectful, and it's in line with POPIA.
 

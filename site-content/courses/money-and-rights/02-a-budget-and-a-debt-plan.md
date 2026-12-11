@@ -21,7 +21,7 @@ You don't need a spreadsheet. Type or say what comes in and goes out, roughly:
 Help me make a simple monthly budget. My income: salary R9,500, side work about R1,200. My costs: rent R3,500, transport about R1,400, groceries about R2,500, school fees R600, phone R299, funeral policy R250, stokvel R500, store card R450. Show me what's left over, and which costs I might be able to reduce. Keep it simple.
 ```
 
-Then **check the sums with your calculator.** AI can make maths mistakes (see *Checking AI's Answers*, Lesson 5).
+Then **check the sums with your calculator.** AI can make maths mistakes (see [Checking AI's Answers: check numbers and sums](/learn/check-ai/check-numbers-and-sums)).
 
 ## See your debts clearly
 

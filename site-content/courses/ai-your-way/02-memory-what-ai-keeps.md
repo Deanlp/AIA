@@ -53,7 +53,7 @@ For anything sensitive, start a **temporary** or **incognito** chat (the name de
 - anything about another person you wouldn't want saved.
 
 > [!warning] Memory doesn't make AI a safe place for secrets
-> Turning memory off doesn't mean the company never sees your chats. The "never type these" list still applies: ID numbers, bank details, passwords and medical records.
+> Turning memory off doesn't mean the company never sees your chats. The "never type these" list still applies: ID numbers, bank details, passwords and PINs, OTPs, and other people's private details.
 
 ## Tell it what to remember, and what to forget
 

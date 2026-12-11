@@ -34,4 +34,4 @@ After: “You're helping a polite tenant (who). Write a WhatsApp message asking 
 - [ ] Open your AI app and ask for one message you need to send this week, using all 4 parts.
 
 > [!tip] Remember
-> Who, what, context, format: the 4 parts of a strong prompt.
+> Who, what, context, format: the 4 parts of a strong prompt. Add an example (next lesson) for even better answers.

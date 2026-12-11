@@ -8,7 +8,7 @@ summary: "Write a one-page \"About me\" starter in 20 minutes, test it in two AI
 ---
 
 > [!note] Best on a computer
-> You can start your first note on a phone, but building and organising a second brain is much easier on a computer, with a bigger screen and a keyboard. If you don't have one, a library or community centre computer works. See *AI on Your Phone and a Small Data Budget*, Lesson 4.
+> You can start your first note on a phone, but building and organising a second brain is much easier on a computer, with a bigger screen and a keyboard. If you don't have one, a library or community centre computer works. See [AI on Your Phone and a Small Data Budget: phone or computer](/learn/small-data/phone-or-computer).
 
 ## You will be able to
 
@@ -24,7 +24,7 @@ Every time Ayesha opens a new chat, she types the same things again: "I'm in Cap
 
 ## 1. Why AI forgets you
 
-**Why this matters:** in Lesson 1 you saw that generic answers come from missing context. Typing your context every time is tiring, so most people stop doing it — and the answers go generic again. Writing it down once fixes that for good.
+**Why this matters:** in Lesson 1 you saw that generic answers come from missing context. Typing your context every time is tiring, so most people stop doing it, and the answers go generic again. Writing it down once fixes that for good.
 
 Each new chat starts almost from zero. AI tools offer three ways to give context. Each has a place:
 
@@ -41,7 +41,7 @@ Use all three. But treat **layer 3 as the master copy**. Your notes do not disap
 Before building a system, write one page. Open a Google Doc, a Word file or the Notes app on your phone. Copy the template below and fill in the brackets.
 
 ```prompt
-ME STARTER — [first name]          Last checked: [today's date]
+ME STARTER: [first name]          Last checked: [today's date]
 
 1. ABOUT ME
 Where I live: [town or suburb only]
@@ -66,7 +66,7 @@ This year I'm working towards: [e.g. "finishing my diploma; saving R20,000 for a
 ```
 
 > [!danger] Never put these on the page
-> ID numbers · bank and card numbers · passwords and PINs · your street address · other people's private details. This page describes *you* in general terms — enough to help, not enough to harm.
+> ID numbers · bank and card numbers · passwords and PINs · your street address · other people's private details. This page describes *you* in general terms: enough to help, not enough to harm.
 
 ### Test it (5 minutes)
 
@@ -85,7 +85,7 @@ Here is some background about me. Use it for every answer in this chat. If somet
 6. Paste the same page into a **second** AI tool and ask the same question. Similar result? Then you're not locked into one app.
 
 > [!tip] Why "fix the page, not the chat"?
-> If you correct the AI inside the chat, the correction disappears when the chat ends. If you fix the page, every future chat — in every tool — gets it right. That habit is the heart of a second brain.
+> If you correct the AI inside the chat, the correction disappears when the chat ends. If you fix the page, every future chat, in every tool, gets it right. That habit is the heart of a second brain.
 
 ## 3. Grow it: six short pages
 
@@ -130,12 +130,12 @@ Then **read** the bullets and delete anything wrong or too personal, **copy** th
 Here are my second brain notes [paste]. Tidy them: remove duplicates, flag anything that looks out of date or contradicts something else, and suggest a shorter version of my "About me" page. Do not invent anything new.
 ```
 
-Review the suggestions yourself before you replace anything. **Express** is simply *using* your notes: pasting them into chats, writing your CV from them, or — in the optional weekend project — writing your website from your "About me" page.
+Review the suggestions yourself before you replace anything. **Express** is simply *using* your notes: pasting them into chats, writing your CV from them, or, in the optional weekend project, writing your website from your "About me" page.
 
 > [!example] What compounding looks like
 > - **Month 1:** Ayesha's "About me" is five lines.
 > - **Month 3:** It includes her diploma modules, her baking products and prices, and the tone she likes. AI drafts her study plans and her customer messages in her own style.
-> - **Month 6:** Her "Decisions and lessons" page reminds her — and the AI — why she chose her diploma, what worked in her Christmas orders, and which prompts saved the most time. A new AI tool is useful to her within minutes, because she pastes in her notes.
+> - **Month 6:** Her "Decisions and lessons" page reminds her, and the AI, why she chose her diploma, what worked in her Christmas orders, and which prompts saved the most time. A new AI tool is useful to her within minutes, because she pastes in her notes.
 
 ## 6. Where to keep your notes
 

@@ -31,7 +31,7 @@ Some jobs are frustrating on a small screen:
 
 - **Long documents:** reading, editing or comparing contracts, assignments or reports.
 - **Your CV:** the final version, with neat formatting, is much easier on a computer.
-- **A second brain:** a set of notes about you, your goals and your preferences that you reuse with AI. Keeping several notes organised and pasting them in is a computer-first skill. See *AI for Everyday Life*, Lesson 6.
+- **A second brain:** a set of notes about you, your goals and your preferences that you reuse with AI. Keeping several notes organised and pasting them in is a computer-first skill. See [AI for Everyday Life: your personal second brain](/learn/personal/your-personal-second-brain).
 - **Spreadsheets and budgets** with many rows.
 - **Building a simple website.**
 - **AI assistants that work with your files:** some apps can now read and organise files and folders on your computer for you (for example, Claude's Cowork). They need a computer, and care about what you let them see. Names and features change; last checked December 2026.
