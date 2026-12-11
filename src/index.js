@@ -50,7 +50,7 @@ const ALLOWED_INTERESTS = [
 // business pages and courses go to the small-business Skills site (its address
 // is in sister-sites.json), or to the home page if that is empty. Keep these
 // paths in run_worker_first in wrangler.jsonc.
-const SKILLS = SISTER.sites.find((s) => s.key === "skills")?.url || "/";
+const SKILLS = (SISTER.show !== false && SISTER.sites.find((s) => s.key === "skills")?.url) || "/";
 const MOVED = {
   "/personal": "/",
   "/everyday": "/learn/personal",

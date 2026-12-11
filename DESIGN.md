@@ -80,7 +80,7 @@ and grey values.
 - **Ghost buttons:** ink floods in from the left.
 - **Course rows:** a pale chocolate wash floods the row from the left, the round arrow fills
   ink and steps left.
-- **Logo:** the struck LAIA mark: the strike lifts off to the right on hover.
+- **Logo:** a plain LAIA mark that turns chocolate on hover. The strike is kept for hype words only, because a line through our own name reads as cancelled.
 - **Inline links:** underline at rest, turns chocolate on hover.
 - **At rest:** the hero word keeps cycling (the idle state). Everything else stays still.
 - **Reduced motion:** no cycling, no scroll strikes; every claim is shown already struck.

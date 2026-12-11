@@ -557,23 +557,18 @@ details.faq p { margin: 0; padding: 0 20px 18px; }
 a { color: var(--navy); text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 @media (hover: hover) { a:hover { color: var(--choc); text-decoration-color: var(--choc); } }
 
-/* ---------- Header: black bar, the brand mark is a struck word ---------- */
+/* ---------- Header: black bar, plain brand mark ---------- */
 .site-header {
   --navy: var(--curtain); --navy-line: #3a3c43; --amber: var(--choc-hi);
   background: var(--curtain); border-bottom: 1px solid #23252b;
 }
 .brand-mark {
   position: relative; background: transparent; border: 0; color: #fff; height: auto; padding: 0 2px; min-width: 0;
-  font-size: .8rem; letter-spacing: .1em;
+  font-size: .8rem; letter-spacing: .1em; transition: color .3s;
 }
-.brand-mark::after {
-  content: ""; position: absolute; left: -2px; right: -2px; top: 50%; height: 3px; margin-top: -1px;
-  background: var(--choc-hi); transform-origin: left center; transition: transform .42s var(--strike-ease);
-}
-@media (hover: hover) { .brand:hover .brand-mark { background: transparent; color: #fff; transform: none; } .brand:hover .brand-mark::after { transform: scaleX(0); transform-origin: right center; } }
-.brand:focus-visible .brand-mark { background: transparent; color: #fff; }
+@media (hover: hover) { .brand:hover .brand-mark { background: transparent; color: var(--choc-hi); transform: none; } }
+.brand:focus-visible .brand-mark { background: transparent; color: var(--choc-hi); }
 .brand-mark { border-right: 1px solid #3a3c43; padding-right: 10px; border-radius: 0; }
-.brand-mark::after { right: 8px; }
 
 /* ---------- Type: tighter, bigger, black ink ---------- */
 h1, h2, h3 { color: var(--ink); }

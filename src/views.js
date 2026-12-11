@@ -92,11 +92,11 @@ ${body}
       <li><a href="/privacy">Privacy notice</a></li>
       <li><a href="mailto:${CONTACT}">Contact</a></li>
     </ul>
-    <div class="sister">
+${SISTER.show === false ? "" : `    <div class="sister">
       <strong>${esc(SISTER.heading)}</strong>
       <ul>${sisterLinks()}</ul>
     </div>
-    <p class="fine">${TRACKS.individual.disclaimer} © 2026 ${BRAND}.</p>
+`}    <p class="fine">${TRACKS.individual.disclaimer} © 2026 ${BRAND}.</p>
   </div>
 </footer>
 </body>

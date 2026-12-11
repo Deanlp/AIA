@@ -92,6 +92,18 @@ def sister_links():
     return "\n".join(out)
 
 
+def sister_block():
+    if SISTER.get("show") is False:
+        return ""
+    return f'''    <div class="sister">
+      <strong>{SISTER["heading"]}</strong>
+      <ul>
+{sister_links()}
+      </ul>
+    </div>
+'''
+
+
 def footer():
     return f'''<footer class="site-footer">
   <div class="wrap">
@@ -109,13 +121,7 @@ def footer():
       <li><a href="/privacy">Privacy notice</a></li>
       <li><a href="mailto:{CONTACT}">Contact</a></li>
     </ul>
-    <div class="sister">
-      <strong>{SISTER["heading"]}</strong>
-      <ul>
-{sister_links()}
-      </ul>
-    </div>
-    <p class="fine">{FINE} © 2026 {BRAND}.</p>
+{sister_block()}    <p class="fine">{FINE} © 2026 {BRAND}.</p>
   </div>
 </footer>'''
 

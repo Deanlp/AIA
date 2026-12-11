@@ -38,7 +38,7 @@ As you grow, AI can help with more: replying to customers, planning stock, socia
 
 ## Where to go next
 
-When your side hustle starts to feel like a real business, Life AI Academy's sister site for small businesses, **Future Forward Skills**, has AI courses for small business owners. You'll find the link at the bottom of every page on this site.
+For more help running your side hustle, the free [WhatsApp Business for Your Side Hustle](/learn/whatsapp-business) course shows you how to take orders without the chaos, and the [Free Tools List and Quick Guides](/learn/free-tools) cover invoices, pictures, video and getting found online.
 
 ## What you've learnt in this course
 
