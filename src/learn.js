@@ -8,6 +8,7 @@ import { getProgress, putProgress } from "./store.js";
 import { promoMode, safeNext } from "./account.js";
 import { shareBox } from "./share.js";
 import { canSendMail } from "./mail.js";
+import { beforeCourse, nextCourses, sectionName } from "./paths.js";
 
 // ---------- Access ----------
 
@@ -67,6 +68,55 @@ function minutes(m) {
   return r ? `${h} h ${r} min` : `${h} h`;
 }
 
+// ---------- Next-course suggestions (see src/paths.js) ----------
+
+// Short facts for a suggested course, worded like the home page's course list.
+const DEVICE_SHORT = { phone: "phone", computer: "best on a computer", mixed: "phone and computer" };
+function courseFacts(c) {
+  return [LEVELS[c.level] || "", c.reference ? `${c.lessons.length} quick guides` : `${c.core.length} short lessons`, DEVICE_SHORT[c.device] || ""]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+// The button for a suggested course: Start, or Continue where they left off.
+function startLink(c, progress, cls = "btn btn-primary") {
+  const s = stats(c, progress);
+  if (s.done && s.next) {
+    return `<a class="${cls}" href="/learn/${c.slug}/${s.next.slug}">Continue: lesson ${s.next.index + 1} of ${s.total}</a>`;
+  }
+  return `<a class="${cls}" href="/learn/${c.slug}/${c.lessons[0].slug}">${c.reference ? "Open the guides" : "Start this course"}</a>`;
+}
+
+// "Up next" card: one main suggestion with its reason, and up to two others.
+// Signed-out visitors (progress with no courses) get the same path, unfiltered.
+function upNext(course, progress, { title = "" } = {}) {
+  const isDone = (slug) => {
+    const c = courses().find((x) => x.slug === slug);
+    return Boolean(c && !c.reference && stats(c, progress).complete);
+  };
+  const list = nextCourses(course, isDone);
+  if (!list.length) {
+    return `<section class="card up-next" aria-labelledby="up-next-h">
+  <p class="eyebrow">Up next</p>
+  <h2 class="h3" id="up-next-h">You've finished every course</h2>
+  <p>You've worked through every course in the academy. Well done. Come back to any of them when you need a refresher.</p>
+</section>`;
+  }
+  const [main, ...more] = list;
+  const sec = sectionName(main.course);
+  return `<section class="card up-next" aria-labelledby="up-next-h">
+  <p class="eyebrow">${title ? esc(title) : `Up next${sec ? ` · ${esc(sec)}` : ""}`}</p>
+  <h2 class="h3" id="up-next-h"><a href="/learn/${main.course.slug}">${esc(main.course.title)}</a></h2>
+  <p>${esc(main.reason)}</p>
+  <p class="small muted">${esc(courseFacts(main.course))}</p>
+  <div class="btn-row">${startLink(main.course, progress)}<a class="btn btn-ghost" href="/learn/${main.course.slug}">See what's in it</a></div>
+  ${more.length ? `<h3 class="up-next-or">Or pick one of these</h3>
+  <ul class="up-next-more">${more
+    .map((m) => `<li><a href="/learn/${m.course.slug}">${esc(m.course.title)}</a><span class="small muted">${esc(m.reason)} <span class="meta">${esc(courseFacts(m.course))}</span></span></li>`)
+    .join("")}</ul>` : ""}
+</section>`;
+}
+
 // The second-brain tracker on the dashboard (AI for Everyday Life, Lesson 6).
 const TRACKER = {
   key: "notes", pages: SECOND_BRAIN_PAGES, title: "Your second brain", noun: "notes",
@@ -83,16 +133,30 @@ export async function dashboard(request, env, auth) {
   const tr = TRACKER;
   const marks = progress[tr.key] || {};
 
-  // "Continue" points at the course the learner touched most recently.
+  // The top card: carry on with a course they're part-way through (the one
+  // they touched last first). If there's none, suggest what to do next after
+  // the course they finished last (src/paths.js), or Start Here for someone new.
   let cont = null;
-  const lastSlug = progress.lastCourse;
-  const last = findCourse(lastSlug);
+  let suggestFrom = null;
+  const last = findCourse(progress.lastCourse);
   const order = last ? [last, ...all] : all;
   for (const c of order) {
     if (c.reference) continue;
     const s = stats(c, progress);
-    if (s.next) { cont = { c, s }; break; }
+    if (s.next && (s.done || c === last)) { cont = { c, s }; break; }
   }
+  if (!cont) {
+    // The finished course with the most recent "done" date.
+    let latest = "";
+    for (const c of all) {
+      if (c.reference || !stats(c, progress).complete) continue;
+      const ls = progress.courses[c.slug].lessons;
+      const when = c.core.map((l) => ls[l.slug].done).sort().pop() || "";
+      if (when >= latest) { latest = when; suggestFrom = c; }
+    }
+  }
+  const starter = findCourse("ai-without-fear");
+  const starterNew = !cont && !suggestFrom && starter && !stats(starter, progress).done ? starter : null;
 
   const totalDone = all.filter((c) => !c.reference).reduce((n, c) => n + stats(c, progress).done, 0);
   const totalLessons = all.filter((c) => !c.reference).reduce((n, c) => n + c.core.length, 0);
@@ -159,13 +223,15 @@ ${welcome}
 <span class="eyebrow">My learning</span>
 <h1>Hello, ${esc(u.first_name)}</h1>
 <div class="grid dash-top">
-  <div class="card continue">
-    ${
-      cont
-        ? `<span class="eyebrow">Continue</span><h2 class="h3">${esc(cont.s.next.title)}</h2><p class="muted">${esc(cont.c.title)} · ${cont.s.next.label ? esc(cont.s.next.label) : `lesson ${cont.s.next.index + 1} of ${cont.s.total}`}${cont.s.next.minutes ? ` · ${minutes(cont.s.next.minutes)}` : ""}</p><a class="btn btn-primary" href="/learn/${cont.c.slug}/${cont.s.next.slug}">Continue learning</a>`
-        : `<span class="eyebrow">Nice work</span><h2 class="h3">You're up to date</h2><p class="muted">You've finished every course you've started. Pick a new one below.</p>`
-    }
-  </div>
+  ${
+    cont
+      ? `<div class="card continue"><span class="eyebrow">Continue</span><h2 class="h3">${esc(cont.s.next.title)}</h2><p class="muted">${esc(cont.c.title)} · ${cont.s.next.label ? esc(cont.s.next.label) : `lesson ${cont.s.next.index + 1} of ${cont.s.total}`}${cont.s.next.minutes ? ` · ${minutes(cont.s.next.minutes)}` : ""}</p><a class="btn btn-primary" href="/learn/${cont.c.slug}/${cont.s.next.slug}">Continue learning</a></div>`
+      : suggestFrom
+      ? upNext(suggestFrom, progress, { title: `You finished ${suggestFrom.short}. Up next` })
+      : starterNew
+      ? `<div class="card continue"><span class="eyebrow">Start here</span><h2 class="h3">${esc(starterNew.title)}</h2><p class="muted">${esc(courseFacts(starterNew))}. The best first course if you're new to AI or wary of it.</p>${startLink(starterNew, progress)}</div>`
+      : `<div class="card continue"><span class="eyebrow">Nice work</span><h2 class="h3">You're up to date</h2><p class="muted">You've finished every course you've started. Pick a new one below.</p></div>`
+  }
   <div class="card stat-card">
     <div class="stat"><b>${totalDone}</b><span>lessons done</span></div>
     <div class="stat"><b>${totalLessons}</b><span>lessons in the academy</span></div>
@@ -205,7 +271,10 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
   const progress = u ? await getProgress(env, u.id) : { courses: {} };
   const s = stats(course, progress);
   const ls = progress.courses[course.slug]?.lessons || {};
-  const prereq = course.prereq ? findCourse(course.prereq) : null;
+  const before = beforeCourse(course);
+  const beforeDone = before && u && !before.reference && stats(before, progress).complete;
+  const after = nextCourses(course)[0];
+  const section = sectionName(course);
 
   const modules = course.modules
     .map(
@@ -265,11 +334,16 @@ ${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
   <div><b>Device</b><span>${esc(DEVICES[course.device] || "")}</span></div>
   <div><b>Lessons</b><span>${course.core.length}${course.lessons.length > course.core.length ? ` + ${course.lessons.length - course.core.length} optional` : ""}${course.minutes ? ` · about ${minutes(course.minutes)} of reading, plus the exercises` : ""}</span></div>
 </div>
-${prereq ? `<p class="small muted">Best after: <a href="/learn/${prereq.slug}">${esc(prereq.title)}</a>.</p>` : ""}
+${section || before || after ? `<ul class="course-path small">
+  ${section ? `<li><b>Part of</b> ${esc(section)}</li>` : ""}
+  ${before ? `<li><b>Good to do first</b> <a href="/learn/${before.slug}">${esc(before.title)}</a>${beforeDone ? ` <span class="tick" aria-label="Done">✔</span>` : before.slug === "ai-without-fear" ? ` <span class="muted">if you're new to AI</span>` : ""}</li>` : ""}
+  ${after ? `<li><b>Leads on to</b> <a href="/learn/${after.course.slug}">${esc(after.course.title)}</a></li>` : ""}
+</ul>` : ""}
 ${u && !course.reference ? `${progressBar(s.pct, "Course progress")}<p class="small muted">${s.done} of ${s.total} lessons done</p>` : ""}
 <div class="btn-row">${cta}${fav}</div>
 </div></section>
 <section class="section alt"><div class="wrap">
+${u && s.complete && !course.reference ? upNext(course, progress, { title: "You've finished this course. Up next" }) : ""}
 ${saveBox}
 ${modules}
 </div></section>`;
@@ -291,6 +365,11 @@ export async function lessonPage(request, env, auth, course, lesson) {
   const prev = course.lessons[lesson.index - 1];
   const next = course.lessons[lesson.index + 1];
   const mod = course.modules[lesson.module];
+  // On the last lesson, the pager points to the suggested next course.
+  const nextCourse = next ? null : nextCourses(course, (slug) => {
+    const c = courses().find((x) => x.slug === slug);
+    return Boolean(c && !c.reference && stats(c, progress).complete);
+  })[0];
 
   const toc = course.modules
     .map(
@@ -356,7 +435,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
   ${doneBox}
   <nav class="pager" aria-label="Lessons">
     ${prev ? `<a href="/learn/${course.slug}/${prev.slug}">← ${esc(prev.title)}</a>` : "<span></span>"}
-    ${next ? `<a href="/learn/${course.slug}/${next.slug}">${esc(next.title)} →</a>` : "<span></span>"}
+    ${next ? `<a href="/learn/${course.slug}/${next.slug}">${esc(next.title)} →</a>` : nextCourse ? `<a class="pager-course" href="/learn/${nextCourse.course.slug}"><span class="small muted">Next course</span> ${esc(nextCourse.course.title)} →</a>` : "<span></span>"}
   </nav>
 </article>
 </div>`;
@@ -462,8 +541,9 @@ ${isNew ? `<div class="notice" role="status"><b>Well done!</b> You've finished e
   <button class="btn btn-primary" type="button" data-print>Print or save as PDF</button>
   <a class="btn btn-ghost" href="/learn">Back to My learning</a>
 </div>
+<div class="no-print">${upNext(course, progress)}</div>
 ${shareBox(request, course, u, params.get("name") === "1")}
-<p class="no-print muted">Ready for more? See <a href="/learn">your other courses</a>.</p>
+<p class="no-print muted">Or see <a href="/learn">all your courses</a>.</p>
 </div></section>`;
   return html(layout({ title: `Completion record · ${course.short}`, user: u, body }));
 }

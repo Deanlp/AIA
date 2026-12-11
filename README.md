@@ -21,6 +21,7 @@ Small-business courses and the agency live on the MAI site. Every page's footer 
 | `public/css/styles.css`, `public/css/learn.css`, `public/js/learn.js` | Styles and small learning-area scripts |
 | `tools/site-chrome.py` | Rewrites the header, footer and link-preview tags on the static pages |
 | `src/sister-sites.json` | Names and addresses of the small-business sites in the footer |
+| `src/paths.js` | Recommended path between courses: what to do first and what to do next |
 | `src/index.js` | Worker router, plus 301 redirects for retired pages (`MOVED`) |
 | `src/account.js`, `src/learn.js`, `src/store.js`, `src/mail.js`, `src/views.js`, `src/markdown.js`, `src/content.js` | Accounts and password reset, courses and progress, storage (D1 or KV), email, page layout, lesson renderer, course catalogue |
 | `site-content/` | Course lessons (Markdown). `site-content/smme/` is generated from `app/content/` by `tools/import-smme-courses.py` |
@@ -69,6 +70,14 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 ### Favourite courses
 
 - Signed-in learners can star a course (on the course page and on each card in My learning). Starred courses show under **Your favourites** at the top of My learning. Saved in the learner's progress as `favourites` (course slug → date starred).
+
+### Next-course suggestions
+
+- Each course has a recommended path in `src/paths.js`: the home page section it belongs to, a course that's **good to do first** (a suggestion, never a lock) and up to three courses to do **next**, each with a one-line reason.
+- Where learners see it: the course page ("Part of", "Good to do first", "Leads on to"); an **Up next** card on the completion record, on the course page once it's finished, and at the top of My learning when nothing is in progress; and a **Next course** link at the end of a course's last lesson.
+- Courses the learner has finished are skipped. If every suggested course is finished, the first unfinished course in home page order is offered instead. Signed-out visitors see the same path without the skipping.
+- No extra storage reads or writes: it uses the progress the page already loads.
+- When you add a course, give it an entry in `PATHS`, and add it to one or two other courses' `next` lists so learners can reach it.
 
 ### Sharing a finished course
 

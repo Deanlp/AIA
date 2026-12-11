@@ -218,3 +218,20 @@ fieldset.programme legend { font-weight: 700; color: var(--navy); margin-bottom:
 /* Course level label (Beginner / Regular user) on course cards */
 .course-card .level { font-weight: 700; color: var(--navy); }
 .course-card .level-regular { color: var(--choc); }
+
+/* Next-course suggestions (src/paths.js) */
+.up-next { margin: 0 0 24px; border-left: 4px solid var(--amber-ink); }
+.up-next .eyebrow { margin-bottom: 4px; }
+.up-next h2 { margin: 0 0 6px; }
+.up-next h2 a { text-decoration: none; }
+.up-next .btn-row { margin-top: 14px; }
+.up-next-or { font-size: 1rem; margin: 22px 0 6px; }
+.up-next-more { list-style: none; margin: 0; padding: 0; }
+.up-next-more li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); }
+.up-next-more a { font-weight: 700; }
+.up-next-more .meta { display: block; margin-top: 2px; }
+.record ~ .no-print .up-next { margin-top: 28px; text-align: left; }
+.course-path { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; }
+.course-path b { display: inline-block; min-width: 9.5em; }
+.course-path .tick { display: inline-grid; place-items: center; width: 20px; height: 20px; vertical-align: -3px; }
+.pager-course { display: grid; }
