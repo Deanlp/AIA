@@ -74,10 +74,14 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 ### Next-course suggestions
 
 - Each course has a recommended path in `src/paths.js`: the home page section it belongs to, a course that's **good to do first** (a suggestion, never a lock) and up to three courses to do **next**, each with a one-line reason.
-- Where learners see it: the course page ("Part of", "Good to do first", "Leads on to"); an **Up next** card on the completion record, on the course page once it's finished, and at the top of My learning when nothing is in progress; and a **Next course** link at the end of a course's last lesson.
+- Where learners see it: the course page ("Part of", or the Start here steps, then "Good to do first" and "Leads on to"); an **Up next** card on the completion record, on the course page once it's finished, and at the top of My learning when nothing is in progress; and a **Next course** link at the end of a course's last lesson.
 - Courses the learner has finished are skipped. If every suggested course is finished, the first unfinished course in home page order is offered instead. Signed-out visitors see the same path without the skipping.
 - No extra storage reads or writes: it uses the progress the page already loads.
 - When you add a course, give it an entry in `PATHS`, and add it to one or two other courses' `next` lists so learners can reach it.
+- **Start here** is the one way in for new learners: five short courses, numbered in order (`START_HERE` in `src/paths.js`). Their course pages say "Start here: course 2 of 5" and show the five as steps, ticked once finished. AI for Beginners (the daily version) and AI for Everyday Life (the deeper version) are both suggested after Start here.
+- **My learning** groups courses under the home page section headings (`SECTIONS`), one compact row per course with its status, one button and a star for favourites. A section whose courses are all finished starts folded shut.
+- **Look things up**: AI Words, the AI Periodic Table and the Personal Toolbox sit under their own heading inside Go further on the home page, and as their own group in My learning. AI Words and the Periodic Table still count as courses (they have records and progress); only the Toolbox is a reference.
+- The home page order of courses is `ORDER` in `src/content.js`. Keep it, `SECTIONS` and the home page in step.
 
 ### Sharing a finished course
 

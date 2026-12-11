@@ -48,7 +48,7 @@ const CATALOGUE = [
     title: "AI for Everyday Life",
     short: "Everyday Life",
     access: "free",
-    tagline: "Use AI with confidence: safely, honestly and on your own terms. Quick wins first, then the habits that keep you safe, honest answers, and a personal second brain.",
+    tagline: "The deeper version, best after the Start here courses: use AI safely, honestly and on your own terms. Quick wins first, then the habits that keep you safe, honest answers, and a personal second brain.",
     result: "Practical prompts for your week, safe AI habits and a second brain that grows over time",
     time: "About 3 hours, self-paced. Most lessons work on a phone; Lesson 6 is easier on a computer. Optional weekend project: 2–3 hours on a computer.",
     modules: [
@@ -80,14 +80,17 @@ const CATALOGUE = [
   ...NEW_COURSES,
 ];
 
-// The order courses appear in, on the dashboard and the home page. Start Here:
-// AI Without the Fear is the place to start. Any course not listed goes at the end.
+// The order courses appear in, matching the home page. Start Here: AI Without
+// the Fear is the one way in for beginners; AI for Beginners (the daily
+// version) and AI for Everyday Life (the deeper version) come after it. My
+// learning groups these by home page section (src/paths.js). Any course not
+// listed goes at the end.
 const ORDER = [
-  "ai-without-fear", "yes-man-trap", "safe-and-unsafe", "check-ai", "stay-safe", "beginner-ai",
-  "write-like-you", "small-data", "helping-family", "job-seekers", "money-and-rights", "studying",
-  "home-language", "side-hustle", "whatsapp-business", "free-tools",
-  "ai-your-way", "photos-and-files", "voice-mode", "research-with-sources", "ai-agents",
-  "personal", "ai-words", "ai-periodic-table", "personal-toolbox",
+  "ai-without-fear", "yes-man-trap", "safe-and-unsafe", "check-ai", "stay-safe",
+  "small-data", "helping-family", "job-seekers", "money-and-rights", "studying",
+  "home-language", "side-hustle", "free-tools", "whatsapp-business",
+  "ai-your-way", "photos-and-files", "voice-mode", "research-with-sources", "ai-agents", "write-like-you",
+  "beginner-ai", "personal", "ai-words", "ai-periodic-table", "personal-toolbox",
 ];
 
 // Who each course is for. Every course shows one of these labels. Courses in

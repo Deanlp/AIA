@@ -125,7 +125,7 @@ export const SMME_COURSES = [
     title: "AI for Beginners",
     short: "AI for Beginners",
     access: "free",
-    tagline: "Six weeks of short lessons: what AI is, asking well, everyday writing, life admin and money, staying safe, and building your own AI toolkit.",
+    tagline: "The daily version, best after the Start here courses: six weeks of short lessons on what AI is, asking well, everyday writing, life admin and money, staying safe, and building your own AI toolkit.",
     result: "48 short lessons, a weekly badge task and a check question in every lesson",
     time: "6 weeks of short lessons, a few minutes each, self-paced, on any phone",
     series: "SMME AI Academy",

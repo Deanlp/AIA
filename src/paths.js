@@ -17,13 +17,20 @@
 
 import { courses, findCourse } from "./content.js";
 
+// The home page sections, in home page order. My learning groups courses the
+// same way.
 export const SECTIONS = {
   start: "Start here",
   life: "Use AI in your life",
   hustle: "Free tools for your side hustle",
   more: "Get more out of AI",
   further: "Go further",
+  lookup: "Look things up",
 };
+
+// Start here is the one section meant to be done in order, so its courses are
+// numbered ("Start here: course 2 of 5").
+export const START_HERE = ["ai-without-fear", "yes-man-trap", "safe-and-unsafe", "check-ai", "stay-safe"];
 
 export const PATHS = {
   // ---------- Start here ----------
@@ -209,6 +216,7 @@ export const PATHS = {
   // ---------- Go further ----------
   "beginner-ai": {
     section: "further",
+    before: "ai-without-fear",
     next: [
       ["personal", "The deeper version: everyday help and a personal second brain."],
       ["ai-your-way", "Set AI up to work your way."],
@@ -225,22 +233,23 @@ export const PATHS = {
     ],
   },
   "ai-words": {
-    section: "further",
+    section: "lookup",
     next: [
       ["ai-periodic-table", "See how those words fit together in real AI systems."],
       ["ai-your-way", "Put the words to work: set AI up to work your way."],
     ],
   },
   "ai-periodic-table": {
-    section: "further",
+    section: "lookup",
     before: "ai-words",
     next: [
       ["ai-agents", "Try an agent for yourself, safely."],
       ["research-with-sources", "Make AI search and give you sources you can open."],
     ],
   },
-  // Reference pages that go with AI for Everyday Life (not on the home page).
+  // Reference pages that go with AI for Everyday Life.
   "personal-toolbox": {
+    section: "lookup",
     next: [["personal", "The course these pages go with."]],
   },
 };
@@ -261,6 +270,15 @@ export function beforeCourse(course) {
 
 export function sectionName(course) {
   return SECTIONS[PATHS[course.slug]?.section] || "";
+}
+
+export function sectionKey(course) {
+  return PATHS[course.slug]?.section || "";
+}
+
+// Where a course sits in Start here: 1 to 5, or 0 if it isn't a Start here course.
+export function startStep(course) {
+  return START_HERE.indexOf(course.slug) + 1;
 }
 
 // Suggestions after `course`, best first. `isDone(slug)` says whether the

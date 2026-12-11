@@ -8,7 +8,7 @@ import { getProgress, putProgress } from "./store.js";
 import { promoMode, safeNext } from "./account.js";
 import { shareBox } from "./share.js";
 import { canSendMail } from "./mail.js";
-import { beforeCourse, nextCourses, sectionName } from "./paths.js";
+import { SECTIONS, START_HERE, beforeCourse, nextCourses, sectionKey, sectionName, startStep } from "./paths.js";
 
 // ---------- Access ----------
 
@@ -36,11 +36,12 @@ function isFavourite(progress, slug) {
   return Boolean(progress.favourites && progress.favourites[slug]);
 }
 
-function favouriteButton(course, on, next) {
+function favouriteButton(course, on, next, compact = false) {
+  const words = on ? "Favourite" : "Add to favourites";
   return `<form class="fav-form" method="post" action="/learn/favourite">
   <input type="hidden" name="course" value="${esc(course.slug)}">
   <input type="hidden" name="next" value="${esc(next)}">
-  <button class="fav-btn${on ? " on" : ""}" type="submit" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remove from your favourites" : "Add to your favourites"}"><span aria-hidden="true">${on ? "★" : "☆"}</span> ${on ? "Favourite" : "Add to favourites"}<span class="sr-only">: ${esc(course.title)}</span></button>
+  <button class="fav-btn${on ? " on" : ""}${compact ? " fav-compact" : ""}" type="submit" aria-pressed="${on ? "true" : "false"}" title="${on ? "Remove from your favourites" : "Add to your favourites"}"><span aria-hidden="true">${on ? "★" : "☆"}</span> ${compact ? `<span class="sr-only">${words}</span>` : words}<span class="sr-only">: ${esc(course.title)}</span></button>
 </form>`;
 }
 
@@ -78,6 +79,27 @@ function courseFacts(c) {
     .join(" · ");
 }
 
+// Start here's five courses as numbered steps, finished ones ticked and the
+// current one marked. Signed-out visitors get the steps without ticks.
+function startSteps(progress, currentSlug = "") {
+  const list = START_HERE.map((slug) => courses().find((c) => c.slug === slug)).filter((c) => c && !c.hidden);
+  const doneCount = list.filter((c) => stats(c, progress).complete).length;
+  return `<ol class="steps" aria-label="Start here: ${list.length} courses, ${doneCount} finished">${list
+    .map((c, i) => {
+      const done = stats(c, progress).complete;
+      const cur = c.slug === currentSlug;
+      return `<li class="step${done ? " done" : ""}${cur ? " current" : ""}"><a href="/learn/${c.slug}"${cur ? ' aria-current="page"' : ""}><span class="step-n" aria-hidden="true">${done ? "✔" : i + 1}</span><span class="step-name">${esc(c.short)}</span><span class="sr-only">${done ? ", finished" : ""}${cur ? ", this course" : ""}</span></a></li>`;
+    })
+    .join("")}</ol>`;
+}
+
+function startDoneCount(progress) {
+  return START_HERE.filter((slug) => {
+    const c = courses().find((x) => x.slug === slug);
+    return c && stats(c, progress).complete;
+  }).length;
+}
+
 // The button for a suggested course: Start, or Continue where they left off.
 function startLink(c, progress, cls = "btn btn-primary") {
   const s = stats(c, progress);
@@ -103,7 +125,11 @@ function upNext(course, progress, { title = "" } = {}) {
 </section>`;
   }
   const [main, ...more] = list;
-  const sec = sectionName(main.course);
+  const step = startStep(main.course);
+  const sec = step ? `Start here, course ${step} of ${START_HERE.length}` : sectionName(main.course);
+  if (startStep(course) && startDoneCount(progress) === START_HERE.length) {
+    title = `You've finished all ${START_HERE.length} Start here courses. Up next`;
+  }
   return `<section class="card up-next" aria-labelledby="up-next-h">
   <p class="eyebrow">${title ? esc(title) : `Up next${sec ? ` · ${esc(sec)}` : ""}`}</p>
   <h2 class="h3" id="up-next-h"><a href="/learn/${main.course.slug}">${esc(main.course.title)}</a></h2>
@@ -162,42 +188,55 @@ export async function dashboard(request, env, auth) {
   const totalLessons = all.filter((c) => !c.reference).reduce((n, c) => n + c.core.length, 0);
   const brainDone = tr.pages.filter(([n]) => marks[n]).length;
 
-  const card = (c) => {
-      const s = stats(c, progress);
-      let status, btn;
-      if (c.reference) {
-        status = `<span class="pill">Reference</span>`;
-        btn = `<a class="btn btn-ghost" href="/learn/${c.slug}">Open</a>`;
-      } else if (s.complete) {
-        status = `<span class="pill pill-done">Complete</span>`;
-        btn = `<a class="btn btn-ghost" href="/learn/${c.slug}">Review</a>`;
-      } else if (s.done) {
-        status = `<span class="pill pill-progress">In progress</span>`;
-        btn = `<a class="btn btn-primary" href="/learn/${c.slug}/${s.next.slug}">Continue</a>`;
-      } else {
-        status = `<span class="pill">Not started</span>`;
-        btn = `<a class="btn btn-primary" href="/learn/${c.slug}/${c.lessons[0].slug}">Start</a>`;
-      }
-      return `<div class="card course-card">
-  <div class="course-card-top">${status}<span class="muted small">${c.reference ? `${c.lessons.length} pages` : `${c.core.length} lessons${c.optional ? " · optional" : ""}`}</span></div>
-  ${favouriteButton(c, isFavourite(progress, c.slug), "/learn")}
-  <p class="small muted device device-${c.device}"><span class="level level-${c.level}">${esc(LEVELS[c.level] || "")}</span> · ${esc(DEVICES[c.device] || "")}</p>
-  <h3><a href="/learn/${c.slug}">${esc(c.title)}</a></h3>
-  ${c.subtitle ? `<p class="subtitle">${esc(c.subtitle)}</p>` : ""}
-  <p>${esc(c.tagline)}</p>
-  ${c.reference ? "" : `${progressBar(s.pct, `${c.title} progress`)}<p class="small muted">${s.done} of ${s.total} lessons done</p>`}
-  ${btn}
-</div>`;
+  // A compact row per course: title and short facts, status, one button and
+  // the star. Much shorter than a card on a phone.
+  const row = (c) => {
+    const s = stats(c, progress);
+    let status, btn;
+    if (c.reference) {
+      status = `<span class="pill">Reference</span>`;
+      btn = `<a class="btn btn-ghost btn-sm" href="/learn/${c.slug}">Open<span class="sr-only"> ${esc(c.title)}</span></a>`;
+    } else if (s.complete) {
+      status = `<span class="pill pill-done">Complete</span>`;
+      btn = `<a class="btn btn-ghost btn-sm" href="/learn/${c.slug}">Review<span class="sr-only"> ${esc(c.title)}</span></a>`;
+    } else if (s.done) {
+      status = `<span class="pill pill-progress">${s.done} of ${s.total} done</span>`;
+      btn = `<a class="btn btn-primary btn-sm" href="/learn/${c.slug}/${s.next.slug}">Continue<span class="sr-only"> ${esc(c.title)}</span></a>`;
+    } else {
+      status = `<span class="pill">Not started</span>`;
+      btn = `<a class="btn btn-primary btn-sm" href="/learn/${c.slug}/${c.lessons[0].slug}">Start<span class="sr-only"> ${esc(c.title)}</span></a>`;
+    }
+    const step = startStep(c);
+    return `<li class="dash-row">
+  <div class="dash-row-main"><a class="dash-row-title" href="/learn/${c.slug}">${step ? `<span class="dash-step">${step}.</span> ` : ""}${esc(c.title)}</a><span class="small muted">${esc(courseFacts(c))}</span></div>
+  <div class="dash-row-side">${status}${btn}${favouriteButton(c, isFavourite(progress, c.slug), "/learn", true)}</div>
+</li>`;
   };
+  const rows = (list) => `<ul class="dash-rows">${list.map(row).join("")}</ul>`;
+
+  // Group the courses under the home page's section headings. A section
+  // where every course is finished starts folded shut.
+  const groups = [...Object.keys(SECTIONS), ""].map((key) => {
+    const list = all.filter((c) => sectionKey(c) === key);
+    if (!list.length) return "";
+    const counted = list.filter((c) => !c.reference);
+    const finished = counted.filter((c) => stats(c, progress).complete).length;
+    const allDone = counted.length > 0 && finished === counted.length;
+    return `<details class="dash-group"${allDone ? "" : " open"}>
+  <summary><h3 class="dash-group-h">${esc(SECTIONS[key] || "More courses")}</h3>${counted.length ? `<span class="small muted">${finished} of ${counted.length} finished</span>` : ""}</summary>
+  ${key === "start" ? startSteps(progress) : ""}
+  ${rows(list)}
+</details>`;
+  }).join("");
+
   const favs = all
     .filter((c) => isFavourite(progress, c.slug))
     .sort((a, b) => progress.favourites[a.slug].localeCompare(progress.favourites[b.slug]));
-  const cards = all.map(card).join("");
   const favSection = favs.length
     ? `<h2>Your favourites</h2>
 <p class="muted small">The courses you starred. Tap the star again to take one off the list.</p>
-<div class="grid three course-grid">${favs.map(card).join("")}</div>`
-    : `<p class="muted small fav-tip">Tip: tap <b>☆ Add to favourites</b> on any course to keep the ones you want to do at the top of this page.</p>`;
+${rows(favs)}`
+    : `<p class="muted small fav-tip">Tip: tap the <b>☆</b> star next to any course to keep the ones you want to do at the top of this page.</p>`;
 
   const brain = `<form class="card brain-tracker" method="post" action="/learn/brain" data-brain-form>
   <h2 class="h3">${tr.title}</h2>
@@ -240,7 +279,7 @@ ${welcome}
 </div>
 ${favSection}
 <h2>All courses</h2>
-<div class="grid three course-grid">${cards}</div>
+${groups}
 ${brain}
 </div></section>`;
 
@@ -275,6 +314,7 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
   const beforeDone = before && u && !before.reference && stats(before, progress).complete;
   const after = nextCourses(course)[0];
   const section = sectionName(course);
+  const step = startStep(course);
 
   const modules = course.modules
     .map(
@@ -324,6 +364,7 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
   const body = `<section class="section course-head"><div class="wrap">
 <p class="crumbs">${u ? `<a href="/learn">My learning</a>` : `<a href="/">${esc(TRACKS.individual.name)}</a>`} › ${esc(course.title)}</p>
 ${notice ? `<div class="notice" role="status">${esc(notice)}</div>` : ""}
+${step ? `<p class="eyebrow">Start here: course ${step} of ${START_HERE.length}</p>` : ""}
 <h1>${esc(course.title)}</h1>
 ${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
 <p class="lead">${esc(course.tagline)}</p>
@@ -334,8 +375,9 @@ ${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
   <div><b>Device</b><span>${esc(DEVICES[course.device] || "")}</span></div>
   <div><b>Lessons</b><span>${course.core.length}${course.lessons.length > course.core.length ? ` + ${course.lessons.length - course.core.length} optional` : ""}${course.minutes ? ` · about ${minutes(course.minutes)} of reading, plus the exercises` : ""}</span></div>
 </div>
-${section || before || after ? `<ul class="course-path small">
-  ${section ? `<li><b>Part of</b> ${esc(section)}</li>` : ""}
+${step ? startSteps(progress, course.slug) : ""}
+${(section && !step) || before || after ? `<ul class="course-path small">
+  ${section && !step ? `<li><b>Part of</b> ${esc(section)}</li>` : ""}
   ${before ? `<li><b>Good to do first</b> <a href="/learn/${before.slug}">${esc(before.title)}</a>${beforeDone ? ` <span class="tick" aria-label="Done">✔</span>` : before.slug === "ai-without-fear" ? ` <span class="muted">if you're new to AI</span>` : ""}</li>` : ""}
   ${after ? `<li><b>Leads on to</b> <a href="/learn/${after.course.slug}">${esc(after.course.title)}</a></li>` : ""}
 </ul>` : ""}

@@ -235,3 +235,32 @@ fieldset.programme legend { font-weight: 700; color: var(--navy); margin-bottom:
 .course-path b { display: inline-block; min-width: 9.5em; }
 .course-path .tick { display: inline-grid; place-items: center; width: 20px; height: 20px; vertical-align: -3px; }
 .pager-course { display: grid; }
+
+/* ---------- My learning: grouped compact rows ---------- */
+.btn-sm { padding: 8px 14px; font-size: .9rem; min-height: 40px; }
+.dash-group { border-top: 1px solid var(--line); padding: 4px 0 10px; }
+.dash-group > summary { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 0; cursor: pointer; list-style: none; }
+.dash-group > summary::-webkit-details-marker { display: none; }
+.dash-group > summary::before { content: "▸"; color: var(--muted); margin-right: 2px; transition: transform .15s; }
+.dash-group[open] > summary::before { transform: rotate(90deg); }
+.dash-group-h { margin: 0; flex: 1; font-size: 1.1rem; }
+.dash-rows { list-style: none; margin: 0 0 8px; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.dash-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 12px 14px; border-top: 1px solid var(--line); }
+.dash-row:first-child { border-top: 0; }
+.dash-row-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 220px; }
+.dash-row-title { font-weight: 700; color: var(--text); }
+.dash-step { color: var(--muted); font-weight: 700; }
+.dash-row-side { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dash-row-side .fav-form { margin: 0; }
+.fav-compact { padding: 0; width: 40px; height: 40px; justify-content: center; }
+
+/* ---------- Start here steps strip ---------- */
+.steps { list-style: none; display: flex; gap: 6px; margin: 14px 0; padding: 0; counter-reset: none; }
+.step { flex: 1 1 0; min-width: 0; }
+.step a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; border-radius: 10px; text-decoration: none; color: var(--muted); font-size: .78rem; text-align: center; }
+.step-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #c9ceda; background: #fff; font-weight: 800; color: var(--text); }
+.step-name { overflow-wrap: anywhere; line-height: 1.2; }
+.step.done .step-n { background: var(--ok); border-color: var(--ok); color: #fff; }
+.step.current a { color: var(--text); font-weight: 700; background: var(--tint); }
+.step.current .step-n { border-color: var(--text); }
+.step a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
