@@ -212,3 +212,7 @@ fieldset.programme legend { font-weight: 700; color: var(--navy); margin-bottom:
 .fav-btn.on { color: var(--amber-ink); border-color: currentColor; background: #fbf3e6; }
 .course-card .fav-form .fav-btn { margin-top: 0; }
 .fav-tip { margin: -10px 0 18px; }
+
+/* Course level label (Beginner / Regular user) on course cards */
+.course-card .level { font-weight: 700; color: var(--navy); }
+.course-card .level-regular { color: var(--choc); }

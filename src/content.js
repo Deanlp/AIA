@@ -85,8 +85,22 @@ const CATALOGUE = [
 const ORDER = [
   "ai-without-fear", "yes-man-trap", "safe-and-unsafe", "check-ai", "stay-safe", "beginner-ai",
   "write-like-you", "small-data", "helping-family", "job-seekers", "money-and-rights", "studying",
-  "home-language", "side-hustle", "whatsapp-business", "free-tools", "personal", "ai-words", "ai-periodic-table", "personal-toolbox",
+  "home-language", "side-hustle", "whatsapp-business", "free-tools",
+  "ai-your-way", "photos-and-files", "voice-mode", "research-with-sources", "ai-agents",
+  "personal", "ai-words", "ai-periodic-table", "personal-toolbox",
 ];
+
+// Who each course is for. Every course shows one of these labels. Courses in
+// src/new-courses.js set their own `level`; the rest are set here, and any
+// course not listed counts as "beginner".
+export const LEVELS = {
+  beginner: "Beginner",
+  regular: "Regular user",
+};
+const COURSE_LEVEL = {
+  "beginner-ai": "beginner", "stay-safe": "beginner", "ai-words": "beginner", personal: "beginner",
+  "ai-periodic-table": "regular", "personal-toolbox": "regular",
+};
 
 // Where each course works best. "phone": works on a phone. "computer": best on
 // a computer. "mixed": mostly phone, with some lessons best on a computer.
@@ -178,7 +192,8 @@ function build() {
     const core = lessons.filter((l) => !l.optional);
     const minutes = core.reduce((n, l) => n + (l.minutes || 0), 0);
     const device = c.device || COURSE_DEVICE[c.slug] || "phone";
-    return { ...c, device, modules, lessons, core, minutes };
+    const level = c.level || COURSE_LEVEL[c.slug] || "beginner";
+    return { ...c, device, level, modules, lessons, core, minutes };
   });
 }
 

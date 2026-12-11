@@ -42,6 +42,9 @@ All free, in this order on the home page and dashboard (set in `ORDER` in `src/c
 | Personal Toolbox | `/learn/personal-toolbox` | `site-content/personal/toolbox/` |
 | The Unofficial AI Periodic Table | `/learn/ai-periodic-table` | `app/content/` → `site-content/smme/ai-periodic-table/` |
 
+Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five of them make up the **Get more out of AI** track for people who already use AI (`series: "more"`): Set Up AI to Work Your Way, Photos Screenshots and Files, Talk It Through: Voice Mode, Research with Sources, and Hand Bigger Jobs to AI Agents. They mention app features and free-plan limits "last checked December 2026"; recheck them every few months.
+
+- **Levels:** every course shows **Beginner** or **Regular user** (`LEVELS` in `src/content.js`). Courses in `src/new-courses.js` set `level`; others are set in `COURSE_LEVEL`. The home page labels are typed into `public/index.html`, so change both.
 - **Edit lessons** in `site-content/` (plain Markdown, works in Obsidian). Format and writing rules: `site-content/README.md`.
 - **Before you push:** run `python3 tools/build-content.py`.
 - **Old links still work:** `/personal`, `/everyday` and the old personal-course URLs go to their new place. The business pages (`/kickstart`, `/sprints`, `/coaching`, `/masterclass`) and business course URLs go to the Skills site.
