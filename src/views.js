@@ -2,77 +2,57 @@
 // Matches the static marketing site: same header, footer and stylesheet.
 
 import { esc } from "./markdown.js";
-import { TRACKS, trackOf } from "./content.js";
+import { TRACKS } from "./content.js";
+import SISTER from "./sister-sites.json";
 
 export const BRAND = "Life AI Academy";
+// Placeholder until the real contact address is chosen. Change it here and in
+// tools/site-chrome.py (CONTACT), then run the script to update the static pages.
 export const CONTACT = "hello@example.com";
 const SITE_URL = "https://aia.dean-lepere.workers.dev"; // keep in step with tools/site-chrome.py
 
-const NAV = [
-  ["/masterclass", "Free masterclass", "masterclass"],
-  ["/kickstart", "AI Kickstart", "kickstart"],
-  ["/sprints", "Sprints", "sprints"],
-  ["/coaching", "Coaching", "coaching"],
-  ["/about", "About", "about"],
-];
+// Links to the small-business sites, shown in every footer.
+export function sisterLinks() {
+  return SISTER.sites
+    .map((s) => `<li>${s.url ? `<a href="${esc(s.url)}">${esc(s.name)}</a>` : `<b>${esc(s.name)}</b>`}<br><span class="small">${esc(s.about)}</span></li>`)
+    .join("");
+}
 
-const NAV_INDIVIDUAL = [
-  ["/everyday", "The course", "everyday"],
+const NAV = [
+  ["/", "Courses", "home"],
   ["/safe-ai", "Free safety guide", "safe-ai"],
   ["/about", "About", "about"],
 ];
 
-const NAV_SIGNED_OUT = [
-  ["/", "For business", "business"],
-  ["/personal", "For individuals", "personal"],
-  ["/about", "About", "about"],
-];
-
-// The business / individual toggle above the header. Signed out, it switches
-// between the two marketing home pages; logged in, between the two sides of
-// My learning. `side` is "business", "individual" or null.
-function audienceBar(user, side) {
-  const cur = (k) => (side === k ? ' aria-current="true"' : "");
-  const [b, i] = user
-    ? [["/learn?view=business", "Business courses"], ["/learn?view=individual", "Personal course"]]
-    : [["/", "For my business"], ["/personal", "For myself"]];
-  return `<div class="audience-bar"><div class="wrap"><nav class="audience" aria-label="Choose: AI for your business or for yourself"><span class="audience-label">${user ? "My learning" : "AI training"}</span><a href="${b[0]}"${cur("business")}>${b[1]}</a><a href="${i[0]}"${cur("individual")}>${i[1]}</a></nav></div></div>`;
-}
-
-function navItems(active, user, side) {
-  let nav = NAV;
-  if (!user) nav = NAV_SIGNED_OUT;
-  else if (side === "individual") nav = NAV_INDIVIDUAL;
-  const items = nav.map(
+function navItems(active, user) {
+  const items = NAV.map(
     ([href, label, key]) =>
       `<li><a href="${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a></li>`
   );
   items.push(
-    `<li><a class="nav-learn" href="/learn${user && side ? `?view=${side}` : ""}"${active === "learn" ? ' aria-current="page"' : ""}>My learning</a></li>`
+    `<li><a class="nav-learn" href="/learn"${active === "learn" ? ' aria-current="page"' : ""}>My learning</a></li>`
   );
-  if (user) {
-    items.push(`<li><a href="/account"${active === "account" ? ' aria-current="page"' : ""}>Account</a></li>`);
-  }
+  items.push(
+    user
+      ? `<li><a href="/account"${active === "account" ? ' aria-current="page"' : ""}>Account</a></li>`
+      : `<li><a href="/account/login"${active === "login" ? ' aria-current="page"' : ""}>Log in</a></li>`
+  );
   return items.join("");
 }
 
-export function layout({ title, body, user = null, active = "learn", description = "", scripts = true, theme = "", view = "" }) {
-  // Which side of the academy this page belongs to. Individuals' pages use the
-  // grey "personal" theme; business pages stay navy.
-  const side = view || (theme === "personal" ? "individual" : user ? trackOf(user) : null);
-  const personal = side === "individual";
+export function layout({ title, body, user = null, active = "learn", description = "", scripts = true }) {
   return `<!doctype html>
 <html lang="en-ZA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title.length > 46 ? title : `${title} | ${BRAND}`)}</title>
-<meta name="description" content="${esc(description || (personal ? "AI for Everyday Life: plain-language, self-paced AI lessons for South Africans. Read, practise and track your progress." : "Life AI Academy learning area: self-paced AI lessons for South African small businesses. Read, practise and track your progress."))}">
+<meta name="description" content="${esc(description || "Free, plain-language AI lessons for South Africans. Read, practise and track your progress.")}">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${BRAND}">
 <meta property="og:title" content="${esc(title)} | ${BRAND}">
-<meta property="og:description" content="${esc(description || "Practical, safe AI training for South Africans: small businesses and individuals.")}">
+<meta property="og:description" content="${esc(description || "Free, practical and safe AI courses for South Africans.")}">
 <meta property="og:image" content="${SITE_URL}/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/display-400_900-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -81,16 +61,15 @@ export function layout({ title, body, user = null, active = "learn", description
 <link rel="stylesheet" href="/css/learn.css">
 ${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
 </head>
-<body class="app${personal ? " theme-personal" : ""}">
+<body class="app theme-personal">
 <a class="skip" href="#main">Skip to content</a>
-${audienceBar(user, side)}
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${personal ? "/personal" : "/"}"><span class="brand-mark">LAIA</span>${BRAND}</a>
-    <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user, side)}</ul></nav>
+    <a class="brand" href="/"><span class="brand-mark">LAIA</span>${BRAND}</a>
+    <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user)}</ul></nav>
     <details class="menu">
       <summary>Menu</summary>
-      <nav class="nav" aria-label="Mobile"><ul>${navItems(active, user, side)}</ul></nav>
+      <nav class="nav" aria-label="Mobile"><ul>${navItems(active, user)}</ul></nav>
     </details>
   </div>
 </header>
@@ -101,22 +80,23 @@ ${body}
   <div class="wrap">
     <div>
       <strong>${BRAND}</strong>
-      <p>Practical, safe AI for South African solopreneurs and small businesses.</p>
+      <p>Free, practical and safe AI courses for South Africans.</p>
     </div>
     <ul>
       <li><a href="/learn">My learning</a></li>
-      ${
-        personal
-          ? `<li><a href="/learn/personal-toolbox">Toolbox</a></li><li><a href="/everyday">About the course</a></li>`
-          : `<li><a href="/learn/business-toolbox">Business Toolbox</a></li><li><a href="/coaching">Coaching</a></li>`
-      }
+      <li><a href="/">All courses</a></li>
+      <li><a href="/learn/personal-toolbox">Toolbox</a></li>
     </ul>
     <ul>
       <li><a href="/about">About</a></li>
       <li><a href="/privacy">Privacy notice</a></li>
       <li><a href="mailto:${CONTACT}">Contact</a></li>
     </ul>
-    <p class="fine">${TRACKS[side || "business"].disclaimer} © 2026 ${BRAND}.</p>
+    <div class="sister">
+      <strong>${esc(SISTER.heading)}</strong>
+      <ul>${sisterLinks()}</ul>
+    </div>
+    <p class="fine">${TRACKS.individual.disclaimer} © 2026 ${BRAND}.</p>
   </div>
 </footer>
 </body>

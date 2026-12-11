@@ -1,17 +1,22 @@
 // Life AI Academy — Cloudflare Worker.
 // Static pages in /public are served by Cloudflare's asset handling before this
 // script runs. This script receives everything that doesn't match a file:
-//   /api/register        marketing forms → KV (unchanged)
-//   /learn/...           the logged-in learning area (courses, lessons, progress)
-//   /account/...         sign up, log in, log out, password, data export, delete
+//   /api/register        website forms → KV (no page posts to it any more; kept
+//                        so older links don't break)
+//   /learn/...           the learning area: every course and lesson is free to
+//                        read; a free account saves progress
+//   /account/...         sign up, log in, log out, password and password reset,
+//                        data export, delete
+//   retired pages        301 redirects (see MOVED)
 //   anything else        passed back to assets (which returns the 404 page)
 //
 // Bindings (set in wrangler.jsonc):
 //   ASSETS   — the static site
 //   SIGNUPS  — KV namespace "academy-signups" (also holds learner accounts
-//              unless you add a separate ACADEMY namespace)
-// Optional secret:
-//   ACCESS_CODES — turns on access codes for paid courses (see README)
+//              unless you add DB or a separate ACADEMY namespace)
+//   DB       — optional D1 database for accounts and progress (recommended)
+// Optional settings: RESEND_API_KEY and MAIL_FROM for password-reset emails,
+// ADMIN_EMAILS for the admin downloads. See README.
 //
 // Privacy:
 // - Form records expire after 90 days (matches the privacy notice).
@@ -20,14 +25,16 @@
 import {
   currentUser, loginPage, signupPage, handleSignup, handleLogin, handleLogout,
   accountPage, handlePassword, handleExport, handleDelete,
+  forgotPage, handleForgot, resetPage, handleReset,
 } from "./account.js";
 import {
-  dashboard, saveBrainForm, coursePage, unlockCourse, lessonPage, completeLesson,
+  dashboard, saveBrainForm, coursePage, lessonPage, completeLesson,
   progressApi, brainApi, recordPage,
 } from "./learn.js";
-import { findCourse, findLesson, COURSE_ALIASES, LESSON_ALIASES } from "./content.js";
+import { findCourse, findLesson, COURSE_ALIASES, LESSON_ALIASES, RETIRED_COURSES } from "./content.js";
 import { isAdmin, adminPage, learnersCsv, formsCsv } from "./admin.js";
 import { json, redirect } from "./views.js";
+import SISTER from "./sister-sites.json";
 
 const ALLOWED_INTERESTS = [
   "masterclass",
@@ -38,6 +45,20 @@ const ALLOWED_INTERESTS = [
   "coaching",
   "everyday",
 ];
+
+// Pages that left the site when the academy became free for individuals. The
+// business pages and courses go to the small-business Skills site (its address
+// is in sister-sites.json), or to the home page if that is empty. Keep these
+// paths in run_worker_first in wrangler.jsonc.
+const SKILLS = SISTER.sites.find((s) => s.key === "skills")?.url || "/";
+const MOVED = {
+  "/personal": "/",
+  "/everyday": "/learn/personal",
+  "/kickstart": SKILLS,
+  "/sprints": SKILLS,
+  "/coaching": SKILLS,
+  "/masterclass": SKILLS,
+};
 
 const RETENTION_SECONDS = 60 * 60 * 24 * 90; // 90 days
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -144,6 +165,11 @@ async function route(request, env) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method;
 
+  const moved = MOVED[path.replace(/\.html$/, "")];
+  if (moved && (method === "GET" || method === "HEAD")) {
+    return Response.redirect(new URL(moved, request.url).toString(), 301);
+  }
+
   if (path === "/api/register") {
     if (method !== "POST") {
       return new Response("Method not allowed", { status: 405, headers: { allow: "POST" } });
@@ -174,37 +200,39 @@ async function route(request, env) {
     const auth = await currentUser(request, env);
     return auth ? redirect("/learn") : signupPage(request);
   }
+  if (path === "/account/forgot") {
+    return method === "POST" ? handleForgot(request, env) : forgotPage(request, env);
+  }
+  if (path === "/account/reset") {
+    return method === "POST" ? handleReset(request, env) : resetPage(request, env);
+  }
 
   const auth = await currentUser(request, env);
 
   if (path === "/account/logout" && method === "POST") return handleLogout(request, env, auth);
 
-  // Old /learn links from before the two-track refactor: send them to the new
-  // home, signed in or not.
+  // Old /learn links: renamed courses go to their new home, and the business
+  // courses that left the site go to the Skills site, signed in or not.
   if (method === "GET" && path.startsWith("/learn/")) {
     const [, , oldCourse, oldLesson] = path.split("/");
-    const moved = !findCourse(oldCourse) && COURSE_ALIASES[oldCourse];
-    if (moved) {
-      const target = (oldLesson && LESSON_ALIASES[`${oldCourse}/${oldLesson}`]) || moved;
+    if (!findCourse(oldCourse) && RETIRED_COURSES.has(oldCourse)) {
+      return Response.redirect(new URL(SKILLS, request.url).toString(), 301);
+    }
+    const renamed = !findCourse(oldCourse) && COURSE_ALIASES[oldCourse];
+    if (renamed) {
+      const target = (oldLesson && LESSON_ALIASES[`${oldCourse}/${oldLesson}`]) || renamed;
       return Response.redirect(new URL(`/learn/${target}`, request.url).toString(), 301);
     }
   }
 
   if (!auth) {
     if (isApi) return json({ ok: false, error: "signed out" }, 401);
-    // Free preview lessons can be read without an account.
+    // Every course page and lesson can be read without an account.
     const [, , cSlug, lSlug, extra] = path.split("/");
     const pc = cSlug && !extra ? findCourse(cSlug) : null;
     const pl = pc && lSlug ? findLesson(pc, lSlug) : null;
-    if (pl && pl.free && method !== "POST") {
-      const res = await lessonPage(request, env, null, pc, pl);
-      if (res) return res;
-    }
-    // Course outlines are public (except hidden courses), so visitors can see
-    // what's inside before they sign up.
-    if (pc && !lSlug && !pc.hidden && method === "GET") {
-      return coursePage(request, env, null, pc);
-    }
+    if (pl && method === "GET") return lessonPage(request, env, null, pc, pl);
+    if (pc && !lSlug && !pc.hidden && method === "GET") return coursePage(request, env, null, pc);
     const next = url.pathname + (url.search || "");
     return redirect(`/account/login?next=${encodeURIComponent(next)}`);
   }
@@ -232,7 +260,6 @@ async function route(request, env) {
   const course = findCourse(parts[0]);
   if (!course) return null;
   if (parts.length === 1) return coursePage(request, env, auth, course);
-  if (parts.length === 2 && parts[1] === "unlock" && method === "POST") return unlockCourse(request, env, auth, course);
   if (parts.length === 2 && parts[1] === "record") return recordPage(request, env, auth, course);
   const lesson = findLesson(course, parts[1]);
   if (!lesson) return null;

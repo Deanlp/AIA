@@ -56,7 +56,7 @@
     boxes.forEach(function (b) {
       b.addEventListener("change", function () {
         updateCount();
-        if (preview) { status(lesson, "Preview: create a free account to save your ticks."); return; }
+        if (preview) { status(lesson, "Not saved: log in or create a free account to save your ticks."); return; }
         status(lesson, "Saving…");
         clearTimeout(timer);
         timer = setTimeout(function () {
@@ -106,7 +106,7 @@
     brain.querySelectorAll("input[data-brain]").forEach(function (b) {
       b.addEventListener("change", function () {
         status(brain, "Saving…");
-        post("/api/brain", { page: b.getAttribute("data-brain"), done: b.checked, view: brain.getAttribute("data-view") })
+        post("/api/brain", { page: b.getAttribute("data-brain"), done: b.checked })
           .then(function (r) {
             status(brain, "Saved.");
             var c = brain.querySelector("[data-brain-count]");

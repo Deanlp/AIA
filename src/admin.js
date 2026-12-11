@@ -7,7 +7,7 @@
 import { esc } from "./markdown.js";
 import { layout, html } from "./views.js";
 import { listAll, getRaw, getProgress } from "./store.js";
-import { courses, TRACKS } from "./content.js";
+import { courses } from "./content.js";
 
 export function isAdmin(env, user) {
   const list = String(env.ADMIN_EMAILS || "")
@@ -17,6 +17,8 @@ export function isAdmin(env, user) {
   return Boolean(user && list.includes(String(user.email).toLowerCase()));
 }
 
+// Website forms. The business forms are gone from the site, but their records
+// are kept here so older sign-ups can still be downloaded until they expire.
 const FORM_INTERESTS = {
   masterclass: "Free masterclass",
   kickstart: "AI Kickstart — enrolment enquiry",
@@ -60,19 +62,18 @@ export async function adminPage(request, env, auth) {
     await Promise.all(Object.keys(FORM_INTERESTS).map((i) => listAll(env, `${i}:`)))
   ).flat();
   const by = (fn) => learners.filter(fn).length;
-  const ind = (u) => u.track === "individual";
   const body = `<section class="section"><div class="wrap narrow">
 <span class="eyebrow">Admin</span>
 <h1>Sign-ups</h1>
 <div class="card">
   <h2 class="h3">Learner accounts: ${learners.length}</h2>
-  <p>AI for your business: ${by((u) => !ind(u))} · AI for Everyday Life: ${by(ind)} · opted in to course emails: ${by((u) => u.consent_marketing)}</p>
+  <p>Opted in to course emails: ${by((u) => u.consent_marketing)}</p>
   <p><a class="btn btn-primary" href="/account/admin/learners.csv">Download learners (CSV)</a></p>
-  <p class="small muted">Name, email, programme, sign-up date, marketing consent and lessons completed per course.</p>
+  <p class="small muted">Name, email, sign-up date, marketing consent and lessons completed per course.</p>
 </div>
 <div class="card">
   <h2 class="h3">Website form sign-ups: ${forms.length}</h2>
-  <p class="small muted">Masterclass registrations, "notify me" requests, coaching and course enquiries. These delete themselves after 90 days.</p>
+  <p class="small muted">Older enquiries from the website forms. These delete themselves after 90 days.</p>
   <p><a class="btn btn-primary" href="/account/admin/forms.csv">Download form sign-ups (CSV)</a></p>
 </div>
 <div class="notice"><b>POPIA reminder:</b> only email course offers to people with <b>marketing consent = yes</b>. Keep downloaded files somewhere safe, and delete them when you no longer need them.</div>
@@ -82,28 +83,24 @@ export async function adminPage(request, env, auth) {
 
 export async function learnersCsv(request, env) {
   const keys = await listAll(env, "user:");
-  const paid = courses().filter((c) => !c.reference);
+  const list = courses().filter((c) => !c.reference);
   const rows = [[
-    "First name", "Email", "Programme", "Signed up", "Marketing consent", "Business type",
-    ...paid.map((c) => `${c.title} (lessons done)`),
+    "First name", "Email", "Signed up", "Marketing consent",
+    ...list.map((c) => `${c.title} (lessons done)`),
   ]];
   for (const k of keys) {
     const u = await getRaw(env, k.name);
     if (!u) continue;
     const p = await getProgress(env, u.id);
-    const track = u.track === "individual" ? "individual" : "business";
     rows.push([
       u.first_name,
       u.email,
-      TRACKS[track].name,
       (u.created || "").slice(0, 10),
       u.consent_marketing ? "yes" : "no",
-      u.business_type || "",
-      ...paid.map((c) => {
-        if (c.track !== track) return "";
+      ...list.map((c) => {
         const ls = p.courses[c.slug]?.lessons || {};
-        const done = c.lessons.filter((l) => ls[l.slug]?.done).length;
-        return `${done}/${c.lessons.length}${p.courses[c.slug]?.unlocked ? " (unlocked)" : ""}`;
+        const done = c.core.filter((l) => ls[l.slug]?.done).length;
+        return `${done}/${c.core.length}`;
       }),
     ]);
   }

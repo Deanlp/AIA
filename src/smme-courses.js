@@ -73,30 +73,6 @@ import smme_ai_words_21 from "../site-content/smme/ai-words/21-agi.md";
 import smme_ai_words_22 from "../site-content/smme/ai-words/22-bias.md";
 import smme_ai_words_23 from "../site-content/smme/ai-words/23-guardrails.md";
 import smme_ai_words_24 from "../site-content/smme/ai-words/24-decode-a-headline.md";
-import smme_ai_small_business_01 from "../site-content/smme/ai-small-business/01-answering-enquiries-fast.md";
-import smme_ai_small_business_02 from "../site-content/smme/ai-small-business/02-whatsapp-business-quick-replies.md";
-import smme_ai_small_business_03 from "../site-content/smme/ai-small-business/03-handling-complaints-calmly.md";
-import smme_ai_small_business_04 from "../site-content/smme/ai-small-business/04-chasing-payment-politely.md";
-import smme_ai_small_business_05 from "../site-content/smme/ai-small-business/05-replying-to-reviews.md";
-import smme_ai_small_business_06 from "../site-content/smme/ai-small-business/06-your-faq-page-in-10-minutes.md";
-import smme_ai_small_business_07 from "../site-content/smme/ai-small-business/07-your-business-tone-guide.md";
-import smme_ai_small_business_08 from "../site-content/smme/ai-small-business/08-five-reply-templates.md";
-import smme_ai_small_business_09 from "../site-content/smme/ai-small-business/09-quotes-from-your-notes.md";
-import smme_ai_small_business_10 from "../site-content/smme/ai-small-business/10-quote-from-a-voice-note.md";
-import smme_ai_small_business_11 from "../site-content/smme/ai-small-business/11-clear-invoice-wording.md";
-import smme_ai_small_business_12 from "../site-content/smme/ai-small-business/12-thinking-about-your-prices.md";
-import smme_ai_small_business_13 from "../site-content/smme/ai-small-business/13-a-simple-cash-flow-check.md";
-import smme_ai_small_business_14 from "../site-content/smme/ai-small-business/14-comparing-suppliers.md";
-import smme_ai_small_business_15 from "../site-content/smme/ai-small-business/15-contracts-and-terms-explained.md";
-import smme_ai_small_business_16 from "../site-content/smme/ai-small-business/16-voice-note-to-quote.md";
-import smme_ai_small_business_17 from "../site-content/smme/ai-small-business/17-never-run-out-of-post-ideas.md";
-import smme_ai_small_business_18 from "../site-content/smme/ai-small-business/18-a-30-day-content-plan.md";
-import smme_ai_small_business_19 from "../site-content/smme/ai-small-business/19-flyers-and-adverts-that-work.md";
-import smme_ai_small_business_20 from "../site-content/smme/ai-small-business/20-your-google-business-profile.md";
-import smme_ai_small_business_21 from "../site-content/smme/ai-small-business/21-photos-and-images-for-marketing.md";
-import smme_ai_small_business_22 from "../site-content/smme/ai-small-business/22-simple-automations.md";
-import smme_ai_small_business_23 from "../site-content/smme/ai-small-business/23-customer-data-and-popia.md";
-import smme_ai_small_business_24 from "../site-content/smme/ai-small-business/24-a-week-of-marketing.md";
 import smme_stay_safe_01 from "../site-content/smme/stay-safe/01-why-ai-makes-scams-better.md";
 import smme_stay_safe_02 from "../site-content/smme/stay-safe/02-voice-clones.md";
 import smme_stay_safe_03 from "../site-content/smme/stay-safe/03-deepfake-videos-and-adverts.md";
@@ -138,17 +114,17 @@ import smme_ai_periodic_table_22 from "../site-content/smme/ai-periodic-table/22
 import smme_ai_periodic_table_23 from "../site-content/smme/ai-periodic-table/23-reaction-the-private-assistant.md";
 import smme_ai_periodic_table_24 from "../site-content/smme/ai-periodic-table/24-map-an-app-you-use.md";
 
-// Lesson 1 of every course is a free preview.
+// Lesson 1 of every course is the place to start (every lesson is free to read).
 const FREE = { free: true };
 
 export const SMME_COURSES = [
   {
     slug: "beginner-ai",
-    price: "Price to be announced",
+    price: "Free",
     track: "individual",
     title: "AI for Beginners",
     short: "AI for Beginners",
-    access: "paid",
+    access: "free",
     tagline: "Six weeks of short lessons: what AI is, asking well, everyday writing, life admin and money, staying safe, and building your own AI toolkit.",
     result: "48 short lessons, a weekly badge task and a check question in every lesson",
     time: "6 weeks of 3–5 minute lessons, self-paced, on any phone",
@@ -164,11 +140,11 @@ export const SMME_COURSES = [
   },
   {
     slug: "ai-words",
-    price: "Price to be announced",
+    price: "Free",
     track: "individual",
     title: "AI Words in Plain English",
     short: "AI Words",
-    access: "paid",
+    access: "free",
     tagline: "24 AI terms, one per lesson, each explained in plain words with a South African example. Good as a free taster or a companion to the beginner course.",
     result: "24 short lessons, a weekly badge task and a check question in every lesson",
     time: "3 weeks of 3–5 minute lessons, self-paced, on any phone",
@@ -180,30 +156,12 @@ export const SMME_COURSES = [
     ],
   },
   {
-    slug: "ai-small-business",
-    price: "Price to be announced",
-    track: "business",
-    title: "AI for Your Small Business",
-    short: "AI for Your Small Business",
-    access: "paid",
-    tagline: "Use AI to answer customers faster, write quotes, get paid, keep admin under control and market your business, without losing your voice. AI isn't a lawyer, accountant or tax adviser: check money, tax and legal matters with a qualified person.",
-    result: "24 short lessons, a weekly badge task and a check question in every lesson",
-    time: "3 weeks of 3–5 minute lessons, self-paced, on any phone",
-    series: "SMME AI Academy",
-    prereq: "beginner-ai",
-    modules: [
-      { title: "Week 1: Customers and messages", lessons: [["w1-answering-enquiries-fast", smme_ai_small_business_01, FREE], ["w1-whatsapp-business-quick-replies", smme_ai_small_business_02], ["w1-handling-complaints-calmly", smme_ai_small_business_03], ["w1-chasing-payment-politely", smme_ai_small_business_04], ["w1-replying-to-reviews", smme_ai_small_business_05], ["w1-your-faq-page-in-10-minutes", smme_ai_small_business_06], ["w1-your-business-tone-guide", smme_ai_small_business_07], ["w1-five-reply-templates", smme_ai_small_business_08]] },
-      { title: "Week 2: Quotes, money and admin", lessons: [["w2-quotes-from-your-notes", smme_ai_small_business_09], ["w2-quote-from-a-voice-note", smme_ai_small_business_10], ["w2-clear-invoice-wording", smme_ai_small_business_11], ["w2-thinking-about-your-prices", smme_ai_small_business_12], ["w2-a-simple-cash-flow-check", smme_ai_small_business_13], ["w2-comparing-suppliers", smme_ai_small_business_14], ["w2-contracts-and-terms-explained", smme_ai_small_business_15], ["w2-voice-note-to-quote", smme_ai_small_business_16]] },
-      { title: "Week 3: Marketing and growth", lessons: [["w3-never-run-out-of-post-ideas", smme_ai_small_business_17], ["w3-a-30-day-content-plan", smme_ai_small_business_18], ["w3-flyers-and-adverts-that-work", smme_ai_small_business_19], ["w3-your-google-business-profile", smme_ai_small_business_20], ["w3-photos-and-images-for-marketing", smme_ai_small_business_21], ["w3-simple-automations", smme_ai_small_business_22], ["w3-customer-data-and-popia", smme_ai_small_business_23], ["w3-a-week-of-marketing", smme_ai_small_business_24]] },
-    ],
-  },
-  {
     slug: "stay-safe",
-    price: "Price to be announced",
+    price: "Free",
     track: "individual",
     title: "Stay Safe from AI Scams",
     short: "Stay Safe",
-    access: "paid",
+    access: "free",
     tagline: "How scammers use AI, and simple habits that protect you, your money and your family. Short enough to share with a community group.",
     result: "16 short lessons, a weekly badge task and a check question in every lesson",
     time: "2 weeks of 3–5 minute lessons, self-paced, on any phone",
@@ -215,11 +173,11 @@ export const SMME_COURSES = [
   },
   {
     slug: "ai-periodic-table",
-    price: "Price to be announced",
+    price: "Free",
     track: "individual",
     title: "The Unofficial AI Periodic Table",
     short: "AI Periodic Table",
-    access: "paid",
+    access: "free",
     tagline: "Learn the building blocks of AI systems as “elements” and how they combine. Based on the AI periodic table framework explained by Martin Keen of IBM Technology; this is an unofficial, simplified version.",
     result: "24 short lessons, a weekly badge task and a check question in every lesson",
     time: "3 weeks of 3–5 minute lessons, self-paced, on any phone",

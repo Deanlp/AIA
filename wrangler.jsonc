@@ -16,22 +16,43 @@
     "not_found_handling": "404-page",
     // The learning area and account pages are made by the Worker, so the Worker
     // must answer these paths first (otherwise browsers get the 404 page).
-    "run_worker_first": ["/learn", "/learn/*", "/account", "/account/*", "/api/*"]
+    // The retired pages are listed so the Worker can redirect them (see MOVED in
+    // src/index.js).
+    "run_worker_first": [
+      "/learn", "/learn/*", "/account", "/account/*", "/api/*",
+      "/personal", "/personal.html", "/everyday", "/everyday.html",
+      "/kickstart", "/kickstart.html", "/sprints", "/sprints.html",
+      "/coaching", "/coaching.html", "/masterclass", "/masterclass.html"
+    ]
   },
 
-  // Form sign-ups (KV namespace "academy-signups")
+  // Older form sign-ups, and learner accounts until D1 is added
+  // (KV namespace "academy-signups")
   "kv_namespaces": [
     { "binding": "SIGNUPS", "id": "0b5efeb2113e4b359640fb4217a0abc8" }
   ],
+
+  // Accounts and progress in D1 (recommended: the free plan allows 100,000
+  // writes a day; KV allows 1,000). To switch it on:
+  //   1. Run: npx wrangler d1 create academy
+  //   2. Paste the database_id it prints below, and remove the // marks.
+  //   3. Commit and push. The table is created by itself, and existing
+  //      learners are copied from KV the first time they log in.
+  // "d1_databases": [
+  //   { "binding": "DB", "database_name": "academy", "database_id": "PASTE-ID-HERE" }
+  // ],
 
   // Course lessons are Markdown files in /content, bundled into the Worker as text.
   "rules": [
     { "type": "Text", "globs": ["**/*.md"], "fallthrough": true }
   ],
 
-  // Optional secret (set in the dashboard: Settings → Variables and Secrets):
-  //   ACCESS_CODES — e.g. "KICK-NOV26=kickstart; ALL-PILOT=all".
-  //   While it is not set, every course is open (pre-launch preview).
+  // Optional settings (in the dashboard: Settings → Variables and Secrets):
+  //   RESEND_API_KEY (secret) and MAIL_FROM — send password-reset emails.
+  //     MAIL_FROM looks like "Life AI Academy <hello@yourdomain.co.za>", on a
+  //     domain verified in Resend. Without them, the forgotten-password page
+  //     asks people to email you instead.
+  //   ADMIN_EMAILS — who can download the learner list at /account/admin.
 
   "observability": { "enabled": true }
 }

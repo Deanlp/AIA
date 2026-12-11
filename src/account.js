@@ -1,14 +1,15 @@
-// Learner accounts: sign up, log in, log out, change password, download data,
-// delete account. Passwords are hashed with PBKDF2-SHA256; sessions are random
+// Learner accounts: sign up, log in, log out, change or reset a password,
+// download data, delete account. Passwords are hashed with PBKDF2-SHA256; sessions are random
 // tokens in an HttpOnly cookie, stored in KV only as a SHA-256 hash.
 
 import { esc } from "./markdown.js";
 import { layout, html, redirect, messagePage, readForm, CONTACT } from "./views.js";
-import { TRACKS, trackOf } from "./content.js";
 import { ADMIN_LINK } from "./admin.js";
+import { canSendMail, sendMail } from "./mail.js";
 import {
   hasStore, getUser, putUser, deleteUser, createSession, readSession, endSession,
   hashPassword, verifyPassword, getProgress, tooMany, hit, clearHits, SESSION_TTL,
+  createReset, readReset, endReset, RESET_TTL,
 } from "./store.js";
 
 const COOKIE = "aia_session";
@@ -54,6 +55,8 @@ export async function currentUser(request, env) {
   if (!session) return null;
   const user = await getUser(env, session.email);
   if (!user || user.id !== session.uid) return null;
+  // A password reset logs out every session made before it.
+  if (user.sessions_valid_from && (session.created || "") < user.sessions_valid_from) return null;
   return { user, token };
 }
 
@@ -82,7 +85,7 @@ export function loginPage(request, { error = "", email = "", status = 200 } = {}
   <input id="password" name="password" type="password" autocomplete="current-password" required>
   <button class="btn btn-primary" type="submit">Log in</button>
   <p class="small">New here? <a href="/account/signup?next=${encodeURIComponent(next)}">Create a free account</a>.<br>
-  Forgot your password? Email <a href="mailto:${CONTACT}?subject=Password%20reset">${CONTACT}</a> from the address you signed up with and we'll reset it.</p>
+  <a href="/account/forgot">Forgot your password?</a></p>
 </form>`;
   return html(
     layout({
@@ -99,19 +102,9 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
   const url = new URL(request.url);
   const next = safeNext(url.searchParams.get("next") || values.next);
   const v = (k) => esc(values[k] || "");
-  const pre = values.track || (["business", "individual"].includes(url.searchParams.get("track")) ? url.searchParams.get("track") : "");
-  const programme = `<fieldset class="programme">
-    <legend>Where would you like to start?</legend>
-    <label class="prog"><input type="radio" name="track" value="business" required${pre === "business" ? " checked" : ""}>
-      <span><b>AI for your business</b><br><span class="hint">For owners of small businesses: Stage 1 (the AI Kickstart), Stage 2 and the optional automation course.</span></span></label>
-    <label class="prog"><input type="radio" name="track" value="individual" required${pre === "individual" ? " checked" : ""}>
-      <span><b>AI for Everyday Life</b><br><span class="hint">For individuals: use AI safely in your personal life, build a second brain and your own website.</span></span></label>
-    <p class="hint">One account covers both. After you log in, switch between the business courses and the personal course with the toggle at the top.</p>
-  </fieldset>`;
   const form = `${errorBox(error)}
 <form class="form" method="post" action="/account/signup">
   <input type="hidden" name="next" value="${esc(next)}">
-  ${programme}
   <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <label for="first_name">First name</label>
   <input id="first_name" name="first_name" type="text" autocomplete="given-name" required maxlength="60" value="${v("first_name")}">
@@ -119,13 +112,6 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
   <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" value="${v("email")}">
   <label for="password">Password <span class="hint">— at least ${MIN_PASSWORD} characters. A short sentence is easy to remember.</span></label>
   <input id="password" name="password" type="password" autocomplete="new-password" required minlength="${MIN_PASSWORD}">
-  <label for="business_type">What kind of business do you run? <span class="hint">(business programme only, optional)</span></label>
-  <select id="business_type" name="business_type">
-    <option value="">Choose one</option>
-    ${["Trades and services", "Professional practice", "Hospitality", "Retail or online shop", "Creative or content", "Other"]
-      .map((o) => `<option${values.business_type === o ? " selected" : ""}>${o}</option>`)
-      .join("")}
-  </select>
   <label class="check"><input type="checkbox" name="adult" value="yes" required${values.adult ? " checked" : ""}>
     <span>I am 18 or older.</span></label>
   <label class="check"><input type="checkbox" name="consent_privacy" value="yes" required${values.consent_privacy ? " checked" : ""}>
@@ -140,14 +126,9 @@ export function signupPage(request, { error = "", values = {}, status = 200 } = 
       title: "Create your account",
       active: "learn",
       scripts: false,
-      theme: pre === "individual" ? "personal" : "",
       body: authShell(
-        "Create your account",
-        pre === "individual"
-          ? "Free with your account: Lessons 1 and 4 of the <b>Personal Track</b>, including <b>Stay safe and spot fakes</b>, with your progress saved. Enrolled already? You'll enter your access code once, on the course page."
-          : pre === "business"
-          ? "Your account saves your progress through every business course. Lessons 1 and 2 of Stage 1 are free to read straight away."
-          : "One free account covers both programmes and saves your progress in every course.",
+        "Create your free account",
+        "Every course is free to read. A free account saves the lessons you finish, your ticks and quiz scores, and gives you a completion record for each course.",
         form
       ),
     }),
@@ -163,8 +144,6 @@ export async function handleSignup(request, env) {
   const values = {
     first_name: clean(form.get("first_name"), 60),
     email: clean(form.get("email"), 120).toLowerCase(),
-    business_type: clean(form.get("business_type"), 60),
-    track: ["business", "individual"].includes(form.get("track")) ? form.get("track") : "",
     adult: form.get("adult") === "yes",
     consent_privacy: form.get("consent_privacy") === "yes",
     consent_marketing: form.get("consent_marketing") === "yes",
@@ -175,7 +154,6 @@ export async function handleSignup(request, env) {
   if (clean(form.get("website"), 200) !== "") return redirect("/learn");
 
   const fail = (error) => signupPage(request, { error, values, status: 400 });
-  if (!values.track) return fail("Please choose where you would like to start.");
   if (!values.first_name) return fail("Please enter your first name.");
   if (!EMAIL_RE.test(values.email)) return fail("Please enter a valid email address.");
   if (password.length < MIN_PASSWORD) return fail(`Please choose a password of at least ${MIN_PASSWORD} characters.`);
@@ -195,8 +173,7 @@ export async function handleSignup(request, env) {
     id: crypto.randomUUID(),
     email: values.email,
     first_name: values.first_name,
-    track: values.track,
-    business_type: values.track === "business" ? values.business_type : "",
+    track: "individual",
     password: await hashPassword(password),
     consent_privacy_at: now,
     consent_marketing: values.consent_marketing,
@@ -251,8 +228,6 @@ ${errorBox(error)}${notice ? `<div class="notice" role="status">${esc(notice)}</
   <dl class="details">
     <dt>Name</dt><dd>${esc(u.first_name)}</dd>
     <dt>Email</dt><dd>${esc(u.email)}</dd>
-    <dt>Started with</dt><dd>${esc(TRACKS[trackOf(u)].name)}</dd>
-    ${trackOf(u) === "business" ? `<dt>Business type</dt><dd>${esc(u.business_type || "Not given")}</dd>` : ""}
     <dt>Course emails</dt><dd>${u.consent_marketing ? "Yes — you can unsubscribe from any email" : "No"}</dd>
     <dt>Member since</dt><dd>${esc(created)}</dd>
   </dl>
@@ -337,4 +312,135 @@ function withCookie(response, cookie) {
   const r = new Response(response.body, response);
   r.headers.append("set-cookie", cookie);
   return r;
+}
+
+// ---------- Forgotten password ----------
+
+const SAME_ANSWER =
+  "If there's an account for that address, we've emailed it a link to choose a new password. The link works for one hour. Check your spam folder if it doesn't arrive in a few minutes.";
+
+export function forgotPage(request, env, { error = "", notice = "", email = "", link = "", status = 200 } = {}) {
+  const mail = canSendMail(env);
+  const form = mail
+    ? `${errorBox(error)}${notice ? `<div class="notice" role="status">${esc(notice)}</div>` : ""}${
+        link ? `<div class="notice notice-info"><b>Local testing only:</b> <a href="${esc(link)}">open the reset link</a>.</div>` : ""
+      }
+<form class="form" method="post" action="/account/forgot">
+  <label for="email">Email address</label>
+  <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" value="${esc(email)}">
+  <button class="btn btn-primary" type="submit">Email me a reset link</button>
+  <p class="small">Remembered it? <a href="/account/login">Log in</a>.</p>
+</form>`
+    : `<div class="form"><p>Email <a href="mailto:${CONTACT}?subject=Password%20reset">${CONTACT}</a> from the address you signed up with, and we'll reset your password.</p>
+  <p class="small"><a href="/account/login">Back to log in</a></p></div>`;
+  return html(
+    layout({
+      title: "Forgot your password?",
+      active: "login",
+      scripts: false,
+      body: authShell("Forgot your password?", "Enter the email address you signed up with. We'll send you a link to choose a new password.", form),
+    }),
+    status
+  );
+}
+
+function devLink(request, env, token) {
+  const url = new URL(request.url);
+  const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  return env.DEV_SHOW_RESET_LINK && local ? `${url.origin}/account/reset?token=${token}` : "";
+}
+
+export async function handleForgot(request, env) {
+  if (!hasStore(env) || !canSendMail(env)) return forgotPage(request, env);
+  const form = await readForm(request);
+  const email = clean(form.get("email"), 120).toLowerCase();
+  if (!EMAIL_RE.test(email)) return forgotPage(request, env, { error: "Please enter a valid email address.", email, status: 400 });
+
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  if ((await tooMany(env, "reset-ip", ip, 10)) || (await tooMany(env, "reset", email, 3))) {
+    return forgotPage(request, env, { error: "Too many reset requests. Please wait an hour and try again.", email, status: 429 });
+  }
+  await hit(env, "reset-ip", ip, 3600);
+  await hit(env, "reset", email, 3600);
+
+  // The answer is the same whether or not the account exists, so the page
+  // can't be used to find out who has an account.
+  const user = await getUser(env, email);
+  let link = "";
+  if (user) {
+    const token = await createReset(env, user);
+    const url = `${new URL(request.url).origin}/account/reset?token=${token}`;
+    link = devLink(request, env, token);
+    await sendMail(env, {
+      to: user.email,
+      subject: "Choose a new password for Life AI Academy",
+      text: `Hi ${user.first_name},
+
+Someone asked to reset the password for your Life AI Academy account. To choose a new password, open this link within the next hour:
+
+${url}
+
+If it wasn't you, you can ignore this email. Your password stays the same.
+
+Life AI Academy`,
+    });
+  }
+  return forgotPage(request, env, { notice: SAME_ANSWER, link });
+}
+
+function resetForm(request, token, { error = "", status = 200 } = {}) {
+  const form = `${errorBox(error)}
+<form class="form" method="post" action="/account/reset">
+  <input type="hidden" name="token" value="${esc(token)}">
+  <label for="new_password">New password <span class="hint">— at least ${MIN_PASSWORD} characters. A short sentence is easy to remember.</span></label>
+  <input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="${MIN_PASSWORD}" required>
+  <button class="btn btn-primary" type="submit">Save my new password</button>
+</form>`;
+  return html(
+    layout({ title: "Choose a new password", active: "login", scripts: false, body: authShell("Choose a new password", "This logs you out on every other device.", form) }),
+    status,
+    { "referrer-policy": "no-referrer" }
+  );
+}
+
+function expiredLink() {
+  return messagePage({
+    title: "This link has expired",
+    message: `Reset links work once, for ${RESET_TTL / 60} minutes. Please ask for a new one.`,
+    status: 400,
+    backHref: "/account/forgot",
+    backLabel: "Get a new link",
+  });
+}
+
+export async function resetPage(request, env) {
+  const token = new URL(request.url).searchParams.get("token") || "";
+  if (!hasStore(env) || !(await readReset(env, token))) return expiredLink();
+  return resetForm(request, token);
+}
+
+export async function handleReset(request, env) {
+  if (!hasStore(env)) return expiredLink();
+  const form = await readForm(request);
+  const token = clean(form.get("token"), 100);
+  const password = typeof form.get("new_password") === "string" ? form.get("new_password") : "";
+  const reset = await readReset(env, token);
+  if (!reset) return expiredLink();
+  if (password.length < MIN_PASSWORD || password.length > 200) {
+    return resetForm(request, token, { error: `Please choose a password of at least ${MIN_PASSWORD} characters.`, status: 400 });
+  }
+  const user = await getUser(env, reset.email);
+  if (!user || user.id !== reset.uid) {
+    await endReset(env, token);
+    return expiredLink();
+  }
+  const now = new Date().toISOString();
+  user.password = await hashPassword(password);
+  user.password_changed = now;
+  user.sessions_valid_from = now;
+  await putUser(env, user);
+  await endReset(env, token);
+  await clearHits(env, "login", user.email);
+  const session = await createSession(env, user);
+  return redirect("/learn", { "set-cookie": sessionCookie(session, request) });
 }

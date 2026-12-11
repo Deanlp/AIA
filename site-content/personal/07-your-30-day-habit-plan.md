@@ -72,7 +72,7 @@ If the answer to all three is yes, pay for **one** tool for **one** month, and c
 
 - AI tools change every few months. Your habits do not need to. When a new feature arrives, ask: "Does this help with one of my top three tasks?" If not, ignore it.
 - Keep checking the academy site for short updates and new modules.
-- If you start or run a small business, the academy's **Business Track** builds on this course, with a business version of the second brain.
+- Keep learning with the academy's other free courses: [Stay Safe from AI Scams](/learn/stay-safe) is a good one to share with family.
 - Feeling creative? The **optional weekend project** walks you through building and publishing your own website.
 
 ## Try it now (10 minutes)

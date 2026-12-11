@@ -504,6 +504,13 @@ details.faq p { margin: 0; padding: 0 20px 18px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: 2px; }
 .site-footer strong { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; display: block; margin-bottom: 12px; color: #fff; }
+/* Links to the small-business sites: a full-width row above the fine print. */
+.site-footer .sister { grid-column: 1 / -1; border-top: 1px solid var(--navy-line); padding-top: 18px; }
+.site-footer .sister strong { font-size: 1.1rem; letter-spacing: 0; margin-bottom: 8px; }
+.site-footer .sister ul { display: grid; gap: 10px 32px; }
+@media (min-width: 760px) { .site-footer .sister ul { grid-template-columns: repeat(2, minmax(0, max-content)); } }
+.site-footer .sister b { color: #fff; }
+.site-footer .sister .small { font-size: .9rem; }
 .fine { font-size: .85rem; color: var(--on-dark-faint); margin-top: 18px; grid-column: 1 / -1; border-top: 1px solid var(--navy-line); padding-top: 18px; }
 
 /* ---------- Utilities ---------- */

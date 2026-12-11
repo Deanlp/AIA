@@ -1,104 +1,64 @@
 # Life AI Academy — website
 
-Marketing site **and logged-in learning area** for Life AI Academy (LAIA): practical, safe AI training for South Africans — small business owners and individuals.
+Life AI Academy (LAIA): **free**, practical and safe AI courses for South African individuals. Every course and lesson can be read without an account; a free account saves progress and gives a completion record.
 
-- **Static site:** plain HTML and CSS in `public/`. There is no build step, no framework and no external fonts, so it is fast on mobile data.
-- **Forms:** a small Cloudflare Worker script, `src/index.js`, stores masterclass sign-ups, "notify me" requests and coaching enquiries in Cloudflare KV.
-- **Hosting:** its own Cloudflare Worker, named `aia`, in its own Cloudflare account. It is separate from any other site. Settings live in `wrangler.jsonc`.
+Small-business courses and the agency live on the MAI site. Every page's footer links to them; the addresses are in `src/sister-sites.json`.
+
+- **Static pages:** plain HTML and CSS in `public/`. No build step, no framework, no external fonts, so it is fast on mobile data.
+- **Learning area:** a Cloudflare Worker (`src/`) serves `/learn`, `/account` and `/api/*`.
+- **Hosting:** its own Cloudflare Worker, named `aia`. Settings live in `wrangler.jsonc`.
 - **Address:** https://aia.dean-lepere.workers.dev
-
-Course content source (Dean's vault): `Personal/SMME AI Academy/`.
 
 ## What's in it
 
 | Path | What it is |
 |---|---|
-| `public/index.html` | Home — business side |
-| `public/personal.html` | Home — individuals side ("AI for yourself") |
-| `public/everyday.html` | AI for Everyday Life course page + enrolment form |
-| `public/safe-ai.html` | Landing page for the free "Stay safe and spot fakes" lesson (Personal Track Lesson 4) |
-| `tools/site-chrome.py` | Rewrites the shared header (with the toggle) and footer on every page |
-| `public/masterclass.html` | Free masterclass + registration form |
-| `public/kickstart.html` | AI Kickstart — Stage 1, self-paced (R1,590) + enrolment form |
-| `public/sprints.html` | Brain & Assistants (Stage 2, R1,990), Automation and AI Agents sprints — all self-paced + enrolment form |
-| `public/coaching.html` | Coaching and services + enquiry form |
+| `public/index.html` | Home: the free course list |
+| `public/safe-ai.html` | Landing page for the free "Stay safe and spot fakes" lesson |
 | `public/about.html` | About (host bio is a placeholder) |
 | `public/privacy.html` | Privacy notice (**draft**) |
-| `public/thanks.html` | Thank-you page after a form |
-| `public/404.html` | Not-found page |
-| `public/css/styles.css` | All styles |
-| `src/index.js` | Worker router: form handler → KV (90-day retention); `/learn`, `/account`, `/api/progress`; everything else → static pages |
-| `src/account.js`, `src/learn.js`, `src/store.js`, `src/views.js`, `src/markdown.js`, `src/content.js` | Learning area: accounts, courses, progress, storage, page layout, lesson renderer, course catalogue |
-| `site-content/` | All course lessons (Markdown) — the single source of truth. `site-content/smme/` is generated from `app/content/` (the SMME AI Academy course pack) by `tools/import-smme-courses.py` |
-| `app/content/` | SMME AI Academy course pack: 5 courses, 136 lessons (JSON is the source of truth) |
-| `content/` | Original lessons (reference only; no longer used by the site) |
+| `public/thanks.html`, `public/404.html` | Thank-you and not-found pages |
+| `public/css/styles.css`, `public/css/learn.css`, `public/js/learn.js` | Styles and small learning-area scripts |
+| `tools/site-chrome.py` | Rewrites the header, footer and link-preview tags on the static pages |
+| `src/sister-sites.json` | Names and addresses of the small-business sites in the footer |
+| `src/index.js` | Worker router, plus 301 redirects for retired pages (`MOVED`) |
+| `src/account.js`, `src/learn.js`, `src/store.js`, `src/mail.js`, `src/views.js`, `src/markdown.js`, `src/content.js` | Accounts and password reset, courses and progress, storage (D1 or KV), email, page layout, lesson renderer, course catalogue |
+| `site-content/` | Course lessons (Markdown). `site-content/smme/` is generated from `app/content/` by `tools/import-smme-courses.py` |
+| `site-content/business/`, `site-content/advanced-workshop/` | The old business courses. **No longer served**; kept for the Skills site |
 | `tools/build-content.py` | Checks lesson front matter, updates reading times, builds the `plain-text/` export |
-| `research/` | Course research, plans and materials (source for the lessons) |
-| `public/css/learn.css`, `public/js/learn.js` | Learning-area styles and small scripts (copy buttons, saved ticks, quizzes) |
-| `wrangler.jsonc` | Worker settings: name, static pages folder, KV binding, workers.dev address |
+| `wrangler.jsonc` | Worker settings: static pages, KV, optional D1, redirects |
 
-## Two sides: business and individuals
+## Courses (`/learn`)
 
-A toggle bar above the header on every public page switches between **For my business** (`index.html` and the business pages) and **For myself** (`personal.html`, `everyday.html`, `safe-ai.html`). Each side has its own menu, home page and footer; `about.html` and `privacy.html` are shared.
+All free, in this order on the home page and dashboard (set in `ORDER` in `src/content.js`):
 
-Pages on the individuals side use a grey version of the colour palette (`<body class="theme-personal">`, defined at the end of `public/css/styles.css`); business pages stay navy. The script sets this class automatically.
+| Course | URL | Source |
+|---|---|---|
+| AI for Beginners | `/learn/beginner-ai` | `app/content/` → `site-content/smme/beginner-ai/` |
+| Stay Safe from AI Scams | `/learn/stay-safe` | `app/content/` → `site-content/smme/stay-safe/` |
+| AI for Everyday Life | `/learn/personal` | `site-content/personal/` |
+| AI Words in Plain English | `/learn/ai-words` | `app/content/` → `site-content/smme/ai-words/` |
+| Personal Toolbox | `/learn/personal-toolbox` | `site-content/personal/toolbox/` |
+| The Unofficial AI Periodic Table | `/learn/ai-periodic-table` | `app/content/` → `site-content/smme/ai-periodic-table/` |
 
-The header and footer are generated by `tools/site-chrome.py`. To change a menu, edit the lists at the top of that script and run `python3 tools/site-chrome.py` from the repo root — it rewrites every page's header and footer. Add new pages to its `PAGES` list. The script also writes each page's link-preview tags (the picture and text shown when a link is shared on WhatsApp, Facebook or LinkedIn), using `public/img/og-image.jpg` (1200 × 630). **When the custom domain is live, change `SITE_URL` in the script and run it again.** The learning area shows the toggle too (in `src/views.js`): signed out it links the two home pages; logged in it switches My learning between the business courses and the personal course.
+- **Edit lessons** in `site-content/` (plain Markdown, works in Obsidian). Format and writing rules: `site-content/README.md`.
+- **Before you push:** run `python3 tools/build-content.py`.
+- **Old links still work:** `/personal`, `/everyday` and the old personal-course URLs go to their new place. The business pages (`/kickstart`, `/sprints`, `/coaching`, `/masterclass`) and business course URLs go to the Skills site.
+- Ticks are saved by position. Adding a checklist item in the middle of a lesson shifts later ticks, so add new items at the end.
 
-## The learning area (`/learn`)
+### Accounts, progress and password reset
 
-There are **two programmes**. One account covers both: at sign-up the learner picks where to start, and once logged in a toggle at the top ("Business courses | Personal course") switches My learning between them (`/learn?view=business` or `?view=individual`). Paid courses still each need an access code.
-
-- **AI for your business** (SMME courses below), and
-- **AI for Everyday Life** — the course for individuals (R990), with its public page at `public/everyday.html`. Sign-up link: `/account/signup?track=individual`.
-
-Learners create a free account, then work through the courses online. Progress (lessons done, checklist ticks, quiz scores, Business Brain pages) saves to their account.
-
-| Course (URL) | Folder | Lessons | Access |
-|---|---|---|---|
-| **Personal Track** — AI for Everyday Life (`/learn/personal`) | `site-content/personal/` | 7 + optional weekend website project | Paid — access code. **Lessons 1 and 4 are free previews**, readable without an account |
-| Personal Toolbox (`/learn/personal-toolbox`) | `site-content/personal/toolbox/` | 3 | Anyone who unlocked the Personal Track |
-| **Stage 1: The Business Foundation** (`/learn/business-foundation`) | `site-content/business/foundation/` | 6 | Paid — access code. **Lessons 1 and 2 are free previews** |
-| Stage 2: Practical AI Assistants (`/learn/business-assistants`) | `site-content/business/assistants/` | 6 | Paid — access code |
-| Level 2: Workflows & Automation — optional (`/learn/business-automation`) | `site-content/business/automation/` | 5 | Paid — access code |
-| Business Toolbox (`/learn/business-toolbox`) | `site-content/business/toolbox/` | 4 | Anyone who unlocked a paid business course |
-| Advanced workshop: AI Agents (`/learn/advanced-agents`) | `site-content/advanced-workshop/agents/` | 10 | Paid — access code. **Hidden from the dashboard until unlocked** |
-
-- **Edit lessons** in `site-content/` (plain Markdown — works in Obsidian). Format, front matter and writing rules: `site-content/README.md`. Course order and descriptions: `src/content.js`.
-- **Before you push:** run `python3 tools/build-content.py` — it checks front matter, updates reading times and regenerates the git-ignored `plain-text/` export.
-- **Old links still work:** the earlier course URLs (`/learn/kickstart/...`, `/learn/everyday/...`, `/learn/safety-guide/...` and so on) redirect to the new lessons.
-- `content/` holds the **original** lessons the new tracks were built from. The site no longer reads it; it is kept for reference only (see `content/README.md`).
-- **Pages:** `/learn` dashboard · `/learn/<course>` outline (public: signed-out visitors see the outline, price and an enrol link; hidden courses stay private) · `/learn/<course>/<lesson>` · `/learn/<course>/record` completion record · `/account` (log out, change password, download data, delete account).
-- **Source research and plans:** `research/` (copied from the vault, `Personal/SMME AI Academy/`).
-
-### Access codes (switch on before launch)
-
-While no codes are set, **every course is open** ("pre-launch preview" shows on the dashboard). To lock paid courses:
-
-1. Cloudflare → **Workers & Pages** → `aia` → **Settings** → **Variables and Secrets** → **Add** → type **Secret**, name `ACCESS_CODES`.
-2. Value, e.g. `FOUND-JAN27=business-foundation; SPRINT2-FEB27=business-assistants; LIFE-JAN27=personal; ALL-PILOT=all`. Course names: `personal`, `business-foundation`, `business-assistants`, `business-automation`, `advanced-agents`, or `all`. `all` unlocks every paid course in both tracks, so use it only for pilots or yourself. The old names (`kickstart`, `brain-assistants`, `automation`, `agents`, `everyday`) still work and map to the new courses.
-3. Send the code in the enrolment confirmation. Learners enter it once on the course page. Change codes per cohort; old unlocks stay unlocked.
-
-Secrets survive deploys (unlike dashboard bindings).
-
-### Downloading sign-ups (admin)
-
-1. Add a secret `ADMIN_EMAILS` in Cloudflare (same place as `ACCESS_CODES`), with your own email address. Several addresses: separate with commas.
-2. Create a learner account with that email on the site, log in, open **Account** → **Admin: download sign-ups** (`/account/admin`).
-3. Two downloads, both open in Excel or Google Sheets:
-   - **Learners** — name, email, programme, sign-up date, marketing consent, business type, lessons done per course and whether it's unlocked.
-   - **Form sign-ups** — masterclass registrations, "notify me", coaching and course enquiries (these expire after 90 days, so download regularly).
-
-Only email course offers to people with marketing consent = yes (POPIA s69). Anyone not on the admin list gets "not found" for these pages.
+- Sign up, log in, change password, download data and delete account are under `/account`. A password reset logs the learner out on every other device.
+- **Forgotten password** (`/account/forgot`) emails a one-hour, single-use link through [Resend](https://resend.com). To switch it on: verify your domain in Resend, then in Cloudflare → `aia` → **Settings** → **Variables and Secrets** add a secret `RESEND_API_KEY` and a variable `MAIL_FROM` (e.g. `Life AI Academy <hello@yourdomain.co.za>`). Until then the page asks people to email you.
 
 ### Where learner data lives
 
-In the same KV namespace (`academy-signups`), under separate prefixes: `user:<email>` (password stored as a PBKDF2 hash), `session:<hash>` (30 days), `progress:<id>`, `rl:` (rate limits). To use a separate namespace later, create one and bind it as `ACADEMY` in `wrangler.jsonc` — the code prefers it automatically (existing accounts would need moving).
+- **D1 (recommended).** The KV free plan allows only 1,000 writes a day, and every tick, quiz score and finished lesson is one write. D1's free plan allows 100,000. To switch on: run `npx wrangler d1 create academy`, paste the `database_id` into the commented `d1_databases` block in `wrangler.jsonc`, remove the `//` marks and push. The table creates itself, and existing learners are copied from KV to D1 the first time they're used.
+- **KV** (until D1 is added): the `academy-signups` namespace, under `user:<email>`, `session:<hash>`, `reset:<hash>`, `progress:<id>` and `rl:` (rate limits).
 
-**Limits to know:**
-- **KV free plan: 1,000 writes a day.** Each tick, quiz, "mark done" and login is a write. Fine for a pilot; for several live cohorts, move to the Workers Paid plan (US$5/month) or D1.
-- **No password-reset email yet.** Learners email you; you delete their `user:` key in KV and ask them to sign up again (progress is lost), or add an email provider and a reset flow.
-- Ticks are saved by position. Adding a checklist item in the middle of a lesson shifts later ticks — add new items at the end.
+### Downloading learners (admin)
+
+Add a secret `ADMIN_EMAILS` with your own email address, log in, and open **Account** → **Admin**. You get a CSV of learners (name, email, sign-up date, marketing consent, lessons done per course) and of any older website form sign-ups.
 
 ### Test locally
 
@@ -106,11 +66,11 @@ In the same KV namespace (`academy-signups`), under separate prefixes: `user:<em
 npx wrangler dev
 ```
 
-Then open http://localhost:8787/learn. Put `ACCESS_CODES="TEST=all"` in a `.dev.vars` file to test locked courses.
+Then open http://localhost:8787. To test password reset without sending email, put these in a `.dev.vars` file: `RESEND_API_KEY="test"`, `MAIL_FROM="Test <t@example.com>"` and `DEV_SHOW_RESET_LINK="1"`. The reset link then shows on the page (only on localhost).
 
-## Preview locally
+## Edit the header and footer
 
-Open `public/index.html` in a browser. The pages and links work. The forms only work once the site is deployed, because they need the Worker.
+Run `python3 tools/site-chrome.py` after changing the menu (`NAV`), the footer, `CONTACT` or `src/sister-sites.json`. **When the custom domain is live, change `SITE_URL` in the script and in `src/views.js`, and run it again.**
 
 ---
 
@@ -131,16 +91,10 @@ git push
 - **Worker:** `aia`, connected to `Deanlp/AIA` with Workers Builds. Every push to `main` deploys automatically.
 - **KV namespace:** `academy-signups` (data location: Standard). It is bound as `SIGNUPS` in `wrangler.jsonc`, **not** in the dashboard. A dashboard-only binding is replaced on the next deploy, so always change bindings in `wrangler.jsonc`.
 - **Free address:** turned on by `"workers_dev": true`.
-- **Test:** submit the masterclass form on the live site. You should land on the thank-you page, and a `masterclass:` entry should appear in KV.
 
 ### See who signed up
 
-Go to **Storage & Databases** → **KV** → `academy-signups` → **KV Pairs**.
-- Keys look like `masterclass:2026-11-27T10:15:00.000Z:<id>`.
-- Each value holds the full form details.
-- The key's metadata shows the email and whether the person opted in to marketing.
-
-Records delete themselves after **90 days**. Before then, copy anyone who **opted in to marketing** into your email tool, and send masterclass joining links by hand.
+Use the admin page (`/account/admin`, see above) to download learners as a spreadsheet. Older website form sign-ups stay in KV until they expire after 90 days.
 
 ### Custom domain (later)
 
@@ -151,26 +105,16 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 ## Before going live — replace the placeholders
 
 - [x] Brand name: **Life AI Academy (LAIA)** (Dean, 2026-11-29)
-- [ ] `hello@example.com` (footer on every page, about, privacy)
-- [ ] Privacy notice: Information Officer name, email provider, "last updated" date. **Have it checked by a POPIA practitioner.**
+- [x] Free for individuals; business courses moved to the Skills site (Dean, 2026-12-11)
+- [ ] Contact email: `hello@example.com` in `src/views.js`, `tools/site-chrome.py` (then run it), `public/about.html` and `public/privacy.html`
+- [ ] Privacy notice: Information Officer name, email provider, "last updated" date, retention for inactive accounts. **Have it checked by a POPIA practitioner.**
 - [ ] About page: host bio (see the HTML comment)
-- [ ] Masterclass date (currently "to be announced")
-- [ ] Sprint and coaching prices (currently "to be announced" / "on request")
-- [ ] Payment links for the Kickstart and sprints (enrolment currently goes through the enquiry forms)
-- [ ] Set the `ACCESS_CODES` secret so paid courses lock (add a `personal` code before selling the Personal Track)
-- [ ] AI for Everyday Life: payment link (enrolment currently goes through the interest form), the facts in `research/everyday/16 Sources and Fact-Check List.md`, and fresh Cloudflare screenshots for the weekend website project
-- [ ] Decide retention for inactive learner accounts (privacy notice placeholder)
-- [ ] Legal content in the lessons (POPIA s19/21/22/69/71/72, CPA, ECTA) reviewed by a POPIA practitioner
+- [ ] Password-reset email: `RESEND_API_KEY` and `MAIL_FROM`
+- [ ] D1 database for accounts and progress
+- [ ] The facts in `research/everyday/16 Sources and Fact-Check List.md`, and fresh Cloudflare screenshots for the weekend website project
 - [ ] Tool names, plans and Rand prices in lessons re-checked (marked "last checked November 2026")
 
-## Honest-selling rules (from the course plan)
+## Honest rules
 
-- No fake testimonials, countdown timers or "only 3 seats left" messages.
-- Show the real normal price. Any masterclass discount must really end when it says.
+- No fake testimonials or "only 3 seats left" messages.
 - Marketing emails go only to people who ticked the optional box. Every email has an unsubscribe link.
-
-## Possible next steps
-
-- Add Cloudflare Turnstile to the forms if spam gets past the hidden trap field.
-- Connect an email tool (e.g. Brevo or Mailchimp) to send the masterclass emails automatically.
-- Add payment links (PayFast or Yoco) to the Kickstart and Sprints pages.

@@ -1,40 +1,116 @@
-// Storage for learner accounts, sessions and progress, in Cloudflare KV.
+// Storage for learner accounts, sessions, password resets and progress.
 //
-// Uses the ACADEMY binding if you add one (a dedicated KV namespace), otherwise
-// the existing SIGNUPS namespace. Keys are prefixed so they never clash with
-// form sign-ups:
+// Two back ends:
 //
+// - Cloudflare D1 (the DB binding), when you add one. Recommended: the free
+//   plan allows 100,000 writes a day, so ticks and quiz scores never run out.
+// - Cloudflare KV otherwise: the ACADEMY binding if you add one, or the
+//   existing SIGNUPS namespace. The KV free plan allows only 1,000 writes a
+//   day, and every tick, quiz score and finished lesson is one write.
+//
+// When D1 is added to a site that already has learners in KV, nothing needs
+// copying by hand: an account or its progress that isn't in D1 yet is read
+// from KV and copied into D1 the first time it is used. Website form sign-ups
+// stay in KV.
+//
+// Keys:
 //   user:<email>       account record (password stored as a PBKDF2 hash)
 //   session:<sha256>   login session, expires after 30 days
+//   reset:<sha256>     password-reset link, expires after 1 hour, single use
 //   progress:<userId>  everything the learner has done, in one JSON value
 //   rl:<kind>:<id>     short-lived rate-limit counters
-//
-// KV free plan: 100,000 reads and 1,000 writes per day. Every tick, quiz and
-// "mark complete" is one write. Enough for a pilot cohort; move to the Workers
-// paid plan (or D1) before running several cohorts at once. See README.
 
 const enc = new TextEncoder();
 
 export const SESSION_TTL = 60 * 60 * 24 * 30; // 30 days
+export const RESET_TTL = 60 * 60; // 1 hour
 
-function db(env) {
-  const ns = env.ACADEMY || env.SIGNUPS;
-  if (!ns) throw new Error("No KV namespace bound (ACADEMY or SIGNUPS).");
-  return ns;
+function kv(env) {
+  return env.ACADEMY || env.SIGNUPS || null;
 }
 
 export function hasStore(env) {
-  return Boolean(env.ACADEMY || env.SIGNUPS);
+  return Boolean(env.DB || kv(env));
+}
+
+// ---------- D1 ----------
+
+// Created on first use, once per Worker instance. Safe to run again.
+let tableReady = null;
+function d1(env) {
+  if (!env.DB) return null;
+  tableReady ||= env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT NOT NULL, meta TEXT, exp INTEGER)"
+  ).run().catch((err) => { tableReady = null; throw err; });
+  return tableReady.then(() => env.DB);
+}
+
+// Keys copied from KV into D1 the first time they're read.
+const MIGRATE = ["user:", "progress:"];
+// Keys whose old KV copy is also deleted (they may have been made before D1).
+const LEGACY = ["user:", "progress:", "session:"];
+const starts = (key, list) => list.some((p) => key.startsWith(p));
+const nowSec = () => Math.floor(Date.now() / 1000);
+
+async function rawGet(env, key) {
+  const db = await d1(env);
+  if (db) {
+    const row = await db.prepare("SELECT v, exp FROM kv WHERE k = ?").bind(key).first();
+    if (row) {
+      if (row.exp && row.exp <= nowSec()) {
+        await db.prepare("DELETE FROM kv WHERE k = ?").bind(key).run();
+        return null;
+      }
+      return row.v;
+    }
+    const ns = kv(env);
+    if (!ns) return null;
+    const old = await ns.getWithMetadata(key);
+    if (old.value !== null && starts(key, MIGRATE)) {
+      await db.prepare("INSERT OR IGNORE INTO kv (k, v, meta, exp) VALUES (?, ?, ?, NULL)")
+        .bind(key, old.value, old.metadata ? JSON.stringify(old.metadata) : null).run();
+    }
+    return old.value;
+  }
+  const ns = kv(env);
+  if (!ns) throw new Error("No storage bound (DB, ACADEMY or SIGNUPS).");
+  return ns.get(key);
+}
+
+async function rawPut(env, key, value, opts = {}) {
+  const db = await d1(env);
+  if (db) {
+    const exp = opts.expirationTtl ? nowSec() + opts.expirationTtl : null;
+    await db.prepare("INSERT OR REPLACE INTO kv (k, v, meta, exp) VALUES (?, ?, ?, ?)")
+      .bind(key, value, opts.metadata ? JSON.stringify(opts.metadata) : null, exp).run();
+    // Now and then, clear out expired sessions, links and counters.
+    if (Math.random() < 0.02) {
+      await db.prepare("DELETE FROM kv WHERE exp IS NOT NULL AND exp <= ?").bind(nowSec()).run();
+    }
+    return;
+  }
+  const ns = kv(env);
+  if (!ns) throw new Error("No storage bound (DB, ACADEMY or SIGNUPS).");
+  await ns.put(key, value, opts);
+}
+
+async function rawDelete(env, key) {
+  const db = await d1(env);
+  if (db) {
+    await db.prepare("DELETE FROM kv WHERE k = ?").bind(key).run();
+    if (!starts(key, LEGACY) || !kv(env)) return;
+  }
+  await kv(env).delete(key);
 }
 
 async function getJSON(env, key) {
-  const v = await db(env).get(key);
+  const v = await rawGet(env, key);
   if (!v) return null;
   try { return JSON.parse(v); } catch { return null; }
 }
 
 async function putJSON(env, key, value, opts) {
-  await db(env).put(key, JSON.stringify(value), opts);
+  await rawPut(env, key, JSON.stringify(value), opts);
 }
 
 // ---------- Crypto helpers ----------
@@ -88,7 +164,6 @@ export function putUser(env, user) {
     metadata: {
       kind: "learner",
       first_name: user.first_name,
-      track: user.track || "business",
       consent_marketing: Boolean(user.consent_marketing),
       created: user.created,
     },
@@ -96,8 +171,8 @@ export function putUser(env, user) {
 }
 
 export async function deleteUser(env, user) {
-  await db(env).delete(`user:${user.email}`);
-  await db(env).delete(`progress:${user.id}`);
+  await rawDelete(env, `user:${user.email}`);
+  await rawDelete(env, `progress:${user.id}`);
 }
 
 // ---------- Sessions ----------
@@ -118,7 +193,28 @@ export async function readSession(env, token) {
 
 export async function endSession(env, token) {
   if (!token) return;
-  await db(env).delete(`session:${await sha256Hex(token)}`);
+  await rawDelete(env, `session:${await sha256Hex(token)}`);
+}
+
+// ---------- Password reset links ----------
+
+// Returns the token to put in the emailed link. Only its hash is stored.
+export async function createReset(env, user) {
+  const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  await putJSON(env, `reset:${await sha256Hex(token)}`, { email: user.email, uid: user.id, created: new Date().toISOString() }, {
+    expirationTtl: RESET_TTL,
+  });
+  return token;
+}
+
+export async function readReset(env, token) {
+  if (!token || token.length > 100) return null;
+  return getJSON(env, `reset:${await sha256Hex(token)}`);
+}
+
+export async function endReset(env, token) {
+  if (!token) return;
+  await rawDelete(env, `reset:${await sha256Hex(token)}`);
 }
 
 // ---------- Progress ----------
@@ -138,31 +234,47 @@ export function putProgress(env, uid, progress) {
 
 // ---------- Rate limiting (best effort; KV is eventually consistent) ----------
 
-export async function tooMany(env, kind, id, limit, windowSeconds) {
+export async function tooMany(env, kind, id, limit) {
   const key = `rl:${kind}:${await sha256Hex(id)}`;
-  const n = parseInt((await db(env).get(key)) || "0", 10);
+  const n = parseInt((await rawGet(env, key)) || "0", 10);
   return n >= limit;
 }
 
 export async function hit(env, kind, id, windowSeconds) {
   const key = `rl:${kind}:${await sha256Hex(id)}`;
-  const n = parseInt((await db(env).get(key)) || "0", 10);
-  await db(env).put(key, String(n + 1), { expirationTtl: Math.max(60, windowSeconds) });
+  const n = parseInt((await rawGet(env, key)) || "0", 10);
+  await rawPut(env, key, String(n + 1), { expirationTtl: Math.max(60, windowSeconds) });
 }
 
 export async function clearHits(env, kind, id) {
-  await db(env).delete(`rl:${kind}:${await sha256Hex(id)}`);
+  await rawDelete(env, `rl:${kind}:${await sha256Hex(id)}`);
 }
 
 // ---------- Listing (admin export) ----------
 
-// Every key with a prefix, with its metadata. KV returns up to 1,000 per page.
+// Every key with a prefix, with its metadata, from D1 and KV together (each
+// key once). KV returns up to 1,000 per page.
 export async function listAll(env, prefix) {
   const out = [];
+  const seen = new Set();
+  const db = await d1(env);
+  if (db) {
+    const like = prefix.replace(/[\\%_]/g, (c) => "\\" + c) + "%";
+    const { results } = await db
+      .prepare("SELECT k, meta FROM kv WHERE k LIKE ? ESCAPE '\\' AND (exp IS NULL OR exp > ?) ORDER BY k")
+      .bind(like, nowSec())
+      .all();
+    for (const r of results) {
+      seen.add(r.k);
+      out.push({ name: r.k, metadata: r.meta ? JSON.parse(r.meta) : undefined });
+    }
+  }
+  const ns = kv(env);
+  if (!ns) return out;
   let cursor;
   do {
-    const page = await db(env).list({ prefix, cursor });
-    out.push(...page.keys);
+    const page = await ns.list({ prefix, cursor });
+    for (const k of page.keys) if (!seen.has(k.name)) out.push(k);
     cursor = page.list_complete ? undefined : page.cursor;
   } while (cursor);
   return out;

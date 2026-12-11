@@ -8,7 +8,7 @@
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="theme-personal">
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><span class="brand-mark">LAIA</span>Life AI Academy</a>
@@ -18,12 +18,10 @@
 <main id="main">
   <section class="hero">
     <div class="wrap" style="max-width:720px">
-      <h1 id="title">Thank you. You're on the list! 🎉</h1>
-      <p class="lead" id="message">We've received your details and will email you soon.</p>
-      <div class="notice" id="next">
-        <strong>Check your inbox</strong> for an email from us. If you can't see it, look in your Promotions or Spam folder.
-      </div>
-      <div class="btn-row"><a class="btn btn-ghost" href="/">Back to the home page</a></div>
+      <h1>Thank you</h1>
+      <p class="lead">We've received your details. If you asked us something, we'll reply by email.</p>
+      <p>Every Life AI Academy course is now free. You can start reading straight away, and a free account saves your progress.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/">See the free courses</a></div>
     </div>
   </section>
 </main>
@@ -31,28 +29,9 @@
 <footer class="site-footer">
   <div class="wrap">
     <div><strong style="color:#fff">Life AI Academy</strong></div>
-    <p class="fine">Education, not legal, tax or financial advice. © 2026 Life AI Academy.</p>
+    <p class="fine">General education, not legal, financial, medical or tax advice. © 2026 Life AI Academy.</p>
   </div>
 </footer>
 
-<script>
-  // Tailor the message by interest. Only the interest type is in the URL, never personal details.
-  (function () {
-    var i = new URLSearchParams(location.search).get('i');
-    var copy = {
-      masterclass: ["You're in! 🎉", "Your free seat is saved. We'll email you the masterclass date and joining link. Before the call, think of one question your customers ask you all the time, you'll see why."],
-      kickstart: ["Thanks, we've got your details", "We'll email you how to pay for the AI Kickstart and get your access code."],
-      everyday: ["You're on the list", "We'll email you about enrolling in AI for Everyday Life."],
-      'sprint-brain': ["Thanks, we've got your details", "We'll email you how to pay for the Brain & Assistants Sprint and get your access code."],
-      'sprint-automation': ["You're on the list", "We'll email you as soon as the Automation Sprint price is set."],
-      'sprint-agents': ["You're on the list", "We'll email you as soon as the AI Agents Sprint price is set."],
-      coaching: ["Thanks for your enquiry", "We'll reply by email, usually within two working days."]
-    };
-    if (copy[i]) {
-      document.getElementById('title').textContent = copy[i][0];
-      document.getElementById('message').textContent = copy[i][1];
-    }
-  })();
-</script>
 </body>
 </html>

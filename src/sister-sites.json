@@ -1,0 +1,18 @@
+{
+  "_comment": "Links at the bottom of every page to the small-business sites. Put each site's full address in url (e.g. https://skills.example.co.za). Leave url empty to show the name without a link. After changing this file, run: python3 tools/site-chrome.py. Names are the working names from the MAI site.",
+  "heading": "For small businesses",
+  "sites": [
+    {
+      "key": "skills",
+      "name": "Future Forward Skills",
+      "about": "AI courses for small businesses",
+      "url": "https://mai-academy.dean-lepere.workers.dev/"
+    },
+    {
+      "key": "studio",
+      "name": "Future Forward Studio",
+      "about": "websites and automation, built for your business",
+      "url": "https://mai-academy.dean-lepere.workers.dev/studio"
+    }
+  ]
+}
