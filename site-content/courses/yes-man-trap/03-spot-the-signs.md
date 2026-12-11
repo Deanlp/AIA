@@ -3,8 +3,8 @@ title: "Spot the signs of a yes-man answer"
 track: "personal"
 stage: "core"
 order: 3
-reading_time: "2 min"
-summary: "Five signs that an AI answer is flattering you instead of helping, with examples, plus the simple 'are you sure?' test."
+reading_time: "3 min"
+summary: "Five signs that an AI answer is flattering you instead of helping, with examples, plus three quick checks: 'are you sure?', a fresh chat and a second AI."
 ---
 
 ## You will be able to
@@ -12,6 +12,7 @@ summary: "Five signs that an AI answer is flattering you instead of helping, wit
 1. Spot five signs of a yes-man answer.
 2. Run the "are you sure?" test.
 3. Compare two answers and choose the more useful one.
+4. Ask a second AI to find what's wrong with an answer.
 
 ## Five signs
 
@@ -49,12 +50,29 @@ Are you sure? Don't just agree with me. If your first answer was right, say so a
 > [!tip] Also try a fresh chat
 > Open a new chat and ask the same question in neutral words. If you get a different answer, the first one was probably following your lead.
 
+## Ask a second AI to find faults
+
+Got another free AI app on your phone already? For an answer that matters, copy the first answer, paste it into the other app and ask it to look for problems:
+
+```prompt
+I asked another AI this question: [your question]
+It answered: [paste the answer]
+What's wrong with this answer, or missing from it? Don't just agree with it.
+```
+
+Ask it to find faults, not to agree. Don't go from app to app until one says yes. That's the yes-man trap again.
+
+> [!note] Keep in mind
+> - **Two AIs agreeing isn't proof.** They can be wrong in the same way.
+> - **It uses extra data.** This step is optional. The fresh chat check is often enough.
+> - **For money or health, ask a person.** A doctor, pharmacist or qualified adviser has the last word.
+
 ```quiz
 ? You ask "Are you sure?" and the AI says "You're right, I apologise, the opposite is true." It gives no new reason. What does that tell you?
 + Its answers on this aren't reliable. Check with another source.
 - The second answer is definitely right
 - The first answer is definitely right
-> **Answer:** neither answer is reliable. It flipped because you pushed, not because of new facts. Check with a trusted source or person.
+> **Answer:** neither answer is reliable. It flipped because you pushed, not because of new facts. Check with a trusted source or person. A second AI can help you spot what's wrong, but it isn't proof.
 ```
 
 ## Try it now

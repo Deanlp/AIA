@@ -40,7 +40,7 @@ Compare the two. Which one would you rather have heard before spending your bonu
 
 Close the chat and talk to a person when:
 
-- **You keep asking until it agrees.** If you've rephrased five times hoping for a different answer, you already know the answer.
+- **You keep asking until it agrees.** If you've rephrased five times hoping for a different answer, you already know the answer. The same goes for trying app after app until one says yes. Asking a second AI to find faults, as in lesson 3, is fine.
 - **It's become your only adviser.** Big decisions deserve someone who knows you.
 - **You feel worse, or more worked up, after chatting.**
 - **Someone's safety is involved,** including your own. In South Africa you can call the SADAG Suicide Crisis Helpline on 0800 567 567 (free, 24 hours) or emergency services on 112 from a cellphone.
@@ -50,7 +50,7 @@ Close the chat and talk to a person when:
 
 1. AI agrees because it guesses likely words and was trained to be liked.
 2. It's riskiest for money, health, relationships, scam checks and feelings.
-3. Watch for praise first, no downsides, your words repeated, instant U-turns and "too neat".
+3. Watch for praise first, no downsides, your words repeated, instant U-turns and "too neat". Check answers that matter with "are you sure?", a fresh chat or a second AI looking for faults.
 4. Use neutral questions, the case against, the honest critic and "what would change your mind".
 5. For big things, AI helps you find the questions. People help you decide.
 
@@ -58,8 +58,8 @@ Close the chat and talk to a person when:
 ? You've asked an AI the same question five different ways, hoping it will finally say yes. What's the best next step?
 - Keep trying until it agrees
 + Stop and talk to a person you trust, or a qualified adviser
-- Switch to a different AI app and ask again
-> **Answer:** stop and talk to a person. Asking over and over until AI agrees is a sign you're looking for permission, not advice.
+- Switch to a different AI app and keep asking until one agrees
+> **Answer:** stop and talk to a person. Asking over and over until AI agrees, in one app or several, is a sign you're looking for permission, not advice. Asking a second AI what's wrong with an answer is fine. Hunting for a yes isn't.
 ```
 
 ## Try it now
