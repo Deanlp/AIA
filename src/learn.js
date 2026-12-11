@@ -270,7 +270,7 @@ ${saveBox}
 ${modules}
 </div></section>`;
 
-  return html(layout({ title: course.title, user: u, body }));
+  return html(layout({ title: course.title, user: u, body, active: course.slug === "free-tools" ? "free-tools" : "learn" }));
 }
 
 // ---------- Lesson page ----------

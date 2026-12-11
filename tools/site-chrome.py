@@ -23,16 +23,23 @@ SHARE_IMAGE = "/img/og-image.jpg"
 CONTACT = "hello@example.com"
 SISTER = json.loads((PUBLIC.parent / "src" / "sister-sites.json").read_text(encoding="utf-8"))
 
+# Main menu, in this order on phone and computer. Keep in step with NAV in
+# src/views.js. "My learning" comes first and "Log in" last (public/js/nav.js
+# swaps it for "Account" when the learner is signed in).
 NAV = [
-    ("/", "Courses"),
+    ("/#courses", "Start here"),
+    ("/#get-more", "Get more out of AI"),
+    ("/learn/free-tools", "Free tools"),
     ("/safe-ai", "Free safety guide"),
     ("/about", "About"),
 ]
 BLURB = "Free, practical and safe AI courses for South Africans."
 FINE = "General education, not legal, financial, medical or tax advice."
 
-# 404.html and thanks.html keep their own short header on purpose.
-PAGES = ["index.html", "safe-ai.html", "about.html", "privacy.html"]
+# Every static page gets the full header. 404.html and thanks.html keep their
+# own short footer.
+PAGES = ["index.html", "safe-ai.html", "about.html", "privacy.html", "404.html", "thanks.html"]
+FULL_FOOTER = {"index.html", "safe-ai.html", "about.html", "privacy.html"}
 
 
 def clean(page):
@@ -52,11 +59,11 @@ def json_ld(page):
 
 
 def nav_items(page):
-    out = []
+    out = ['<li><a class="nav-learn" href="/learn">My learning</a></li>']
     for href, label in NAV:
         cur = ' aria-current="page"' if href == clean(page) else ""
         out.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
-    out.append('<li><a class="nav-learn" href="/learn">My learning</a></li>')
+    out.append('<li><a class="nav-auth" href="/account/login">Log in</a></li>')
     return "\n".join("        " + o for o in out)
 
 
@@ -81,7 +88,8 @@ def header(page):
       </nav>
     </details>
   </div>
-</header>'''
+</header>
+<script src="/js/nav.js"></script>'''
 
 
 def sister_links():
@@ -158,16 +166,21 @@ def main():
             continue
         html = path.read_text(encoding="utf-8")
         html = re.sub(r'\s*<div class="audience-bar">.*?</div></div>', "", html, count=1, flags=re.S)
-        html, n1 = re.subn(r'<a class="skip".*?</header>', lambda m: header(name), html, count=1, flags=re.S)
+        html = re.sub(r'\n<script src="/js/nav.js"></script>', "", html)
+        html, n1 = re.subn(r'(?:<a class="skip".*?)?<header class="site-header">.*?</header>', lambda m: header(name), html, count=1, flags=re.S)
         html = re.sub(r"<body[^>]*>", '<body class="theme-personal">', html, count=1)
-        html, n2 = re.subn(r'<footer class="site-footer">.*?</footer>', lambda m: footer(), html, count=1, flags=re.S)
+        n2 = 0
+        if name in FULL_FOOTER:
+            html, n2 = re.subn(r'<footer class="site-footer">.*?</footer>', lambda m: footer(), html, count=1, flags=re.S)
         tags = share_tags(html, name)
-        if "<!-- share -->" in html:
+        if name not in FULL_FOOTER:
+            pass  # 404 and thanks are not shared or indexed
+        elif "<!-- share -->" in html:
             html = re.sub(r"<!-- share -->.*?<!-- /share -->", lambda m: tags, html, count=1, flags=re.S)
         else:
             html = html.replace("</head>", "  " + tags + "\n</head>", 1)
         path.write_text(html, encoding="utf-8")
-        print(f"{name}: header {'ok' if n1 else 'NOT FOUND'}, footer {'ok' if n2 else 'NOT FOUND'}")
+        print(f"{name}: header {'ok' if n1 else 'NOT FOUND'}, footer {'ok' if n2 else ('kept' if name not in FULL_FOOTER else 'NOT FOUND')}")
 
 
 if __name__ == "__main__":

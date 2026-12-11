@@ -28,7 +28,7 @@
 import {
   currentUser, loginPage, signupPage, handleSignup, handleLogin, handleLogout,
   accountPage, handlePassword, handleExport, handleDelete,
-  forgotPage, handleForgot, resetPage, handleReset, promoMode, safeNext,
+  forgotPage, handleForgot, resetPage, handleReset, promoMode, safeNext, signedInMarker,
 } from "./account.js";
 import {
   dashboard, saveBrainForm, coursePage, lessonPage, completeLesson,
@@ -290,7 +290,7 @@ export default {
   async fetch(request, env) {
     try {
       const res = await route(request, env);
-      if (res) return res;
+      if (res) return signedInMarker(request, res);
     } catch (err) {
       console.error(err && err.stack ? err.stack : err);
       return new Response("Something went wrong. Please try again.", {

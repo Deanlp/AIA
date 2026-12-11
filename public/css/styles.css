@@ -124,7 +124,7 @@ main { view-transition-name: page; }
 @media (hover: hover) { .nav a:hover { color: #fff; background-size: calc(100% - 20px) 2px; text-decoration: none; } }
 .nav a:focus-visible, .nav a[aria-current="page"] { color: #fff; background-size: calc(100% - 20px) 2px; }
 .nav a.nav-learn {
-  border: 1.5px solid var(--navy-line); border-radius: 999px; padding: 9px 16px; margin-left: 8px; background-image: none;
+  border: 1.5px solid var(--navy-line); border-radius: 999px; padding: 9px 16px; margin-right: 6px; background-image: none;
   transition: background-color .22s var(--ease), border-color .22s, color .22s;
 }
 @media (hover: hover) { .nav a.nav-learn:hover { background-color: var(--on-dark); color: var(--navy); border-color: var(--on-dark); } }
@@ -144,10 +144,18 @@ main { view-transition-name: page; }
   padding: 8px; min-width: 240px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .6);
 }
 .menu[open] .nav ul { flex-direction: column; }
-.menu[open] .nav a.nav-learn { margin: 6px 0 0; text-align: center; }
+.menu[open] .nav a.nav-learn { margin: 0 0 6px; text-align: center; }
 .menu:not([open]) .nav { display: none; }
 .nav-desktop { display: none; }
-@media (min-width: 900px) { .nav-desktop { display: block; } .menu { display: none; } }
+/* Seven links need the full width, so smaller screens and tablets use Menu. */
+@media (min-width: 1100px) {
+  .nav-desktop { display: block; } .menu { display: none; }
+  .nav-desktop ul { flex-wrap: nowrap; }
+  .nav-desktop a { white-space: nowrap; padding-left: 8px; padding-right: 8px; background-position-x: 8px; font-size: .95rem; }
+  .nav-desktop a:not(.nav-learn):hover, .nav-desktop a:not(.nav-learn):focus-visible, .nav-desktop a[aria-current="page"]:not(.nav-learn) { background-size: calc(100% - 16px) 2px; }
+}
+/* The sticky header must not cover a section that a menu link jumps to. */
+html { scroll-padding-top: 80px; }
 
 /* ---------- Audience toggle ---------- */
 .audience-bar { background: var(--navy-deep); color: var(--on-dark-muted); font-size: .9rem; }

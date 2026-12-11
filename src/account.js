@@ -13,6 +13,7 @@ import {
 } from "./store.js";
 
 const COOKIE = "aia_session";
+const MARKER = "aia_in";
 
 // ---------- Testing phase: sign in with email + promo code ----------
 //
@@ -80,8 +81,19 @@ export function safeNext(value) {
   return /^\/(learn|account)(\/[\w\-/]*)?(\?[\w=&-]*)?$/.test(v) ? v : "/learn";
 }
 
+// Whether currentUser() found a signed-in learner for a request. index.js reads
+// it to keep the "aia_in" cookie in step, which the static pages use to show
+// Account instead of Log in (see public/js/nav.js).
+export const authSeen = new WeakMap();
+
 // Returns { user, token } or null.
 export async function currentUser(request, env) {
+  const auth = await findUser(request, env);
+  authSeen.set(request, !!auth);
+  return auth;
+}
+
+async function findUser(request, env) {
   if (!hasStore(env)) return null;
   const token = getCookie(request, COOKIE);
   if (!token) return null;
@@ -92,6 +104,27 @@ export async function currentUser(request, env) {
   // A password reset logs out every session made before it.
   if (user.sessions_valid_from && (session.created || "") < user.sessions_valid_from) return null;
   return { user, token };
+}
+
+// "aia_in=1" only says "show Account in the menu". It is readable by the page,
+// holds no secret and grants nothing: the HttpOnly session cookie still decides
+// who is signed in.
+export function signedInMarker(request, response) {
+  const setCookies = response.headers.getSetCookie ? response.headers.getSetCookie() : [];
+  const session = setCookies.find((c) => c.startsWith(`${COOKIE}=`));
+  let signedIn;
+  if (session !== undefined) signedIn = !session.startsWith(`${COOKIE}=;`);
+  else if (authSeen.has(request)) signedIn = authSeen.get(request);
+  else return response;
+  const has = getCookie(request, MARKER) === "1";
+  if (signedIn === has) return response;
+  const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
+  const cookie = signedIn
+    ? `${MARKER}=1; Path=/; SameSite=Lax; Max-Age=${SESSION_TTL}${secure}`
+    : `${MARKER}=; Path=/; SameSite=Lax; Max-Age=0${secure}`;
+  const r = new Response(response.body, response);
+  r.headers.append("set-cookie", cookie);
+  return r;
 }
 
 // ---------- Pages ----------
@@ -125,7 +158,7 @@ export function loginPage(request, { error = "", email = "", status = 200, env =
   return html(
     layout({
       title: "Log in",
-      active: "learn",
+      active: "login",
       scripts: false,
       body: authShell("Log in to your learning", "Pick up where you left off. Your progress is saved to your account.", form),
     }),

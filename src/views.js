@@ -18,24 +18,24 @@ export function sisterLinks() {
     .join("");
 }
 
+// Main menu, in this order on phone and computer. Keep in step with NAV in
+// tools/site-chrome.py (the static pages), then run that script.
 const NAV = [
-  ["/", "Courses", "home"],
+  ["/#courses", "Start here", "start"],
+  ["/#get-more", "Get more out of AI", "get-more"],
+  ["/learn/free-tools", "Free tools", "free-tools"],
   ["/safe-ai", "Free safety guide", "safe-ai"],
   ["/about", "About", "about"],
 ];
 
 function navItems(active, user) {
-  const items = NAV.map(
-    ([href, label, key]) =>
-      `<li><a href="${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a></li>`
-  );
-  items.push(
-    `<li><a class="nav-learn" href="/learn"${active === "learn" ? ' aria-current="page"' : ""}>My learning</a></li>`
-  );
+  const cur = (key) => (active === key ? ' aria-current="page"' : "");
+  const items = [`<li><a class="nav-learn" href="/learn"${cur("learn")}>My learning</a></li>`];
+  for (const [href, label, key] of NAV) items.push(`<li><a href="${href}"${cur(key)}>${label}</a></li>`);
   items.push(
     user
-      ? `<li><a href="/account"${active === "account" ? ' aria-current="page"' : ""}>Account</a></li>`
-      : `<li><a href="/account/login"${active === "login" ? ' aria-current="page"' : ""}>Log in</a></li>`
+      ? `<li><a class="nav-auth" href="/account"${cur("account")}>Account</a></li>`
+      : `<li><a class="nav-auth" href="/account/login"${cur("login")}>Log in</a></li>`
   );
   return items.join("");
 }
