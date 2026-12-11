@@ -43,14 +43,6 @@ I got this message and I'm not sure it's real. List the warning signs and what I
 > [!danger] Never paste these into a chatbot
 > Passwords, PINs, one-time codes, ID numbers or full card numbers. AI doesn't need them to help you.
 
-```quiz
-? Sipho used the same password for email, Facebook and his banking app, and his Facebook was hacked. What should he do first?
-+ Change the email and banking passwords right away, to new different ones, and turn on two-step verification
-- Only change the Facebook password
-- Wait and see if anything else happens
-> **Answer:** change them all, starting with email and banking. If one password leaks, criminals try it everywhere. A password manager makes different passwords easy.
-```
-
 ## Try it now
 
 - [ ] Install Bitwarden and save your email and WhatsApp passwords in it.

@@ -39,14 +39,6 @@ If it's not right, change one thing at a time: "Same picture, but with pink icin
 > - **Logos and brands:** don't copy other businesses' logos or characters.
 > - **Public by default:** some free tools (like Ideogram and Leonardo) show your pictures publicly. Don't upload private photos there.
 
-```quiz
-? Lerato wants a poster for her braiding salon with the price "R350" on it. What's the best approach?
-+ Make or choose a picture, then type the price and her number herself in Canva
-- Ask the AI to put the price in the picture and post it without checking
-- Use another salon's poster and change the name
-> **Answer:** type the words yourself. AI image tools often get text and numbers wrong, and copying another business's poster isn't fair or safe.
-```
-
 ## Try it now
 
 - [ ] Make one picture with a free tool for something you need this week.

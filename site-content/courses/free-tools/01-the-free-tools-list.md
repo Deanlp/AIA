@@ -3,7 +3,7 @@ title: "The free tools list"
 track: "personal"
 stage: "toolbox"
 order: 1
-reading_time: "4 min"
+reading_time: "3 min"
 summary: "Free tools that work in South Africa for running a small business, making pictures and videos, getting found online and staying safe, with what each free plan gives you."
 ---
 
@@ -59,10 +59,3 @@ Every tool here has a plan that costs R0. "Free" usually means a limit: a number
 2. **Pick one tool per job.** One invoicing tool, one design tool. Learning five at once wastes data and time.
 3. **Check the limits against your month.** If you send 60 invoices a month, Zoho Invoice's 500 a year is not enough by October.
 
-```quiz
-? Thandi sells clothes and sends about 30 invoices a month. Her turnover is about R400,000 a year and she isn't VAT-registered. Which free tool fits best?
-+ Zoho Books free plan: under R1 million turnover and up to 1,000 invoices a year
-- Zoho Invoice free plan: 500 invoices a year is plenty
-- No free tool can handle 30 invoices a month
-> **Answer:** Zoho Books' free plan. 30 a month is 360 a year, which fits either, but Zoho Books also tracks expenses and bank balances. If she registers for VAT later, she'll need a paid plan because the free one doesn't track VAT.
-```
