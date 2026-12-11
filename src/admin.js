@@ -69,7 +69,8 @@ export async function adminPage(request, env, auth) {
   <h2 class="h3">Learner accounts: ${learners.length}</h2>
   <p>Opted in to course emails: ${by((u) => u.consent_marketing)}</p>
   <p><a class="btn btn-primary" href="/account/admin/learners.csv">Download learners (CSV)</a></p>
-  <p class="small muted">Name, email, sign-up date, marketing consent and lessons completed per course.</p>
+  <p>Email address confirmed: ${by((u) => u.email_verified === true)}</p>
+  <p class="small muted">Name, email, whether the email address is confirmed (blank for accounts made before confirmation existed), sign-up date, marketing consent and lessons completed per course.</p>
 </div>
 <div class="card">
   <h2 class="h3">Website form sign-ups: ${forms.length}</h2>
@@ -85,7 +86,7 @@ export async function learnersCsv(request, env) {
   const keys = await listAll(env, "user:");
   const list = courses().filter((c) => !c.reference);
   const rows = [[
-    "First name", "Email", "Signed up", "Marketing consent",
+    "First name", "Email", "Email confirmed", "Signed up", "Marketing consent",
     ...list.map((c) => `${c.title} (lessons done)`),
   ]];
   for (const k of keys) {
@@ -95,6 +96,7 @@ export async function learnersCsv(request, env) {
     rows.push([
       u.first_name,
       u.email,
+      u.email_verified === true ? "yes" : u.email_verified === false ? "no" : "",
       (u.created || "").slice(0, 10),
       u.consent_marketing ? "yes" : "no",
       ...list.map((c) => {

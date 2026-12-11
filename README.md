@@ -59,7 +59,8 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 - Existing learners keep their account and progress. They can sign in with email + code; their password still works when testing ends.
 - Accounts made in the testing phase have no password. The account page asks them to set one, which they'll need once `PROMO_CODES` is removed (or they can use Forgot password).
 - Sign-up and Forgot password redirect to the sign-in page while the testing phase is on.
-- Anyone with a promo code and a learner's email address can open that learner's account, so share codes only with testers.
+- **Without email set up**, anyone with a promo code and a learner's email address can open that learner's account, so share codes only with testers.
+- **With email set up** (see below), the right code doesn't sign anyone in by itself: it emails a sign-in link to the address typed. So the code decides who may join the test, and the link proves the address is theirs. A new address gets a link to a short "finish your account" form (first name, 18+, privacy).
 
 ### Favourite courses
 
@@ -76,7 +77,30 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 ### Accounts, progress and password reset
 
 - Sign up, log in, change password, download data and delete account are under `/account`. A password reset logs the learner out on every other device.
-- **Forgotten password** (`/account/forgot`) emails a one-hour, single-use link through [Resend](https://resend.com). To switch it on: verify your domain in Resend, then in Cloudflare → `aia` → **Settings** → **Variables and Secrets** add a secret `RESEND_API_KEY` and a variable `MAIL_FROM` (e.g. `Life AI Academy <hello@yourdomain.co.za>`). Until then the page asks people to email you.
+- Email is sent through [Resend](https://resend.com) once two settings are added (see **Switch on email** below). Until then everything keeps working without email: log in with a password (or promo code), and the forgotten-password page asks people to email you.
+- With email on:
+  - **Forgotten password** (`/account/forgot`) emails a reset link (one hour, single use).
+  - **Email me a sign-in link** (under the log-in form, `/account/email-link`) signs in with no password (20 minutes, single use). For an address with no account yet, the link opens a short form that sets up a free account with no password.
+  - **Confirm your email address**: an account made with a password gets a confirmation link (24 hours, single use). Learners can use the site straight away; the account page shows whether the address is confirmed and can send the link again. A sign-in link or a password reset also confirms the address.
+  - If an account was made with a password and the address was never confirmed, and then someone signs in with an emailed link, the password is removed and every other device is signed out (someone else may have signed up with that address). The account page explains this and lets them set a new password.
+- Every emailed link is a random token stored only as a hash, works once, and runs out. Opening the link shows a page with a button, and the link is only used when the button is pressed, so email scanners that open links can't use them up. Requests are limited (3 links an hour per address, 20 an hour per connection; 3 reset emails an hour per address).
+- Accounts made before this have no confirmed/unconfirmed mark and are treated as before.
+
+### Switch on email (Resend free plan)
+
+The free plan allows 100 emails a day and 3,000 a month, on up to 3 of your own domains ([resend.com/pricing](https://resend.com/pricing), checked December 2026). You need a domain you own (for example a `.co.za`); a free `workers.dev` address can't send email.
+
+1. Create a free account at resend.com.
+2. **Domains → Add domain.** Use a subdomain such as `mail.yourdomain.co.za` (Resend recommends a subdomain). Resend shows a few DNS records (TXT and MX for SPF and DKIM). Add them where your domain's DNS is managed. If that's Cloudflare, set any CNAME records to **DNS only** (grey cloud). Wait until Resend says **Verified**.
+3. **API Keys → Create API key** with **Sending access** only. Copy it.
+4. Cloudflare → Workers & Pages → `aia` → **Settings** → **Variables and Secrets**:
+   - add a **Secret** `RESEND_API_KEY` = the key
+   - add a **Text** variable `MAIL_FROM` = `Life AI Academy <hello@mail.yourdomain.co.za>` (any name before the @, on the verified domain)
+5. Try it: on the log-in page, use **Email me a sign-in link** with your own address.
+
+To try Resend before you have a domain: `MAIL_FROM` = `Life AI Academy <onboarding@resend.dev>` sends only to the email address of your own Resend account, so it's good for one test and not for learners.
+
+To switch email off again, delete `RESEND_API_KEY` (or `MAIL_FROM`).
 
 ### Where learner data lives
 
@@ -85,7 +109,7 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 
 ### Downloading learners (admin)
 
-Add a secret `ADMIN_EMAILS` with your own email address, log in, and open **Account** → **Admin**. You get a CSV of learners (name, email, sign-up date, marketing consent, lessons done per course) and of any older website form sign-ups.
+Add a secret `ADMIN_EMAILS` with your own email address, log in, and open **Account** → **Admin**. You get a CSV of learners (name, email, whether the email is confirmed, sign-up date, marketing consent, lessons done per course) and of any older website form sign-ups.
 
 ### Test locally
 
@@ -93,7 +117,7 @@ Add a secret `ADMIN_EMAILS` with your own email address, log in, and open **Acco
 npx wrangler dev
 ```
 
-Then open http://localhost:8787. To test password reset without sending email, put these in a `.dev.vars` file: `RESEND_API_KEY="test"`, `MAIL_FROM="Test <t@example.com>"` and `DEV_SHOW_RESET_LINK="1"`. The reset link then shows on the page (only on localhost).
+Then open http://localhost:8787. To test the email features without sending email, put `DEV_MAIL="1"` in a `.dev.vars` file. Emails are then printed in the terminal instead of sent, and sign-in and reset links show on the page. This only works on localhost; never add `DEV_MAIL` in Cloudflare.
 
 ## Edit the header and footer
 
@@ -136,7 +160,7 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 - [ ] Contact email: `hello@example.com` in `src/views.js`, `tools/site-chrome.py` (then run it), `public/about.html` and `public/privacy.html`
 - [ ] Privacy notice: Information Officer name, email provider, "last updated" date, retention for inactive accounts. **Have it checked by a POPIA practitioner.**
 - [ ] About page: host bio (see the HTML comment)
-- [ ] Password-reset email: `RESEND_API_KEY` and `MAIL_FROM`
+- [ ] Email (password reset, sign-in links, confirm email): a domain verified in Resend, then `RESEND_API_KEY` and `MAIL_FROM`
 - [x] D1 database for accounts and progress
 - [ ] The facts in `research/everyday/16 Sources and Fact-Check List.md`, and fresh Cloudflare screenshots for the weekend website project
 - [ ] Tool names, plans and Rand prices in lessons re-checked (marked "last checked November 2026")

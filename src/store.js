@@ -17,6 +17,8 @@
 //   user:<email>       account record (password stored as a PBKDF2 hash)
 //   session:<sha256>   login session, expires after 30 days
 //   reset:<sha256>     password-reset link, expires after 1 hour, single use
+//   link:<sha256>      emailed sign-in, new-account or confirm-email link,
+//                      single use (see LINK_TTL)
 //   progress:<userId>  everything the learner has done, in one JSON value
 //   rl:<kind>:<id>     short-lived rate-limit counters
 
@@ -24,6 +26,12 @@ const enc = new TextEncoder();
 
 export const SESSION_TTL = 60 * 60 * 24 * 30; // 30 days
 export const RESET_TTL = 60 * 60; // 1 hour
+// How long each kind of emailed link works, in seconds.
+export const LINK_TTL = {
+  signin: 20 * 60, // "email me a sign-in link"
+  signup: 20 * 60, // same, for an address with no account yet
+  confirm: 24 * 60 * 60, // "confirm your email address" after signing up
+};
 
 function kv(env) {
   return env.ACADEMY || env.SIGNUPS || null;
@@ -101,6 +109,21 @@ async function rawDelete(env, key) {
     if (!starts(key, LEGACY) || !kv(env)) return;
   }
   await kv(env).delete(key);
+}
+
+// Reads a key and deletes it in one step, so a single-use link can't be used
+// twice at the same moment. (On KV, which has no such step, it's best effort.)
+async function takeRaw(env, key) {
+  const db = await d1(env);
+  if (db) {
+    const row = await db.prepare("DELETE FROM kv WHERE k = ? RETURNING v, exp").bind(key).first();
+    if (row) return row.exp && row.exp <= nowSec() ? null : row.v;
+  }
+  const ns = kv(env);
+  if (!ns) return null;
+  const v = await ns.get(key);
+  if (v !== null) await ns.delete(key);
+  return v;
 }
 
 async function getJSON(env, key) {
@@ -215,6 +238,40 @@ export async function readReset(env, token) {
 export async function endReset(env, token) {
   if (!token) return;
   await rawDelete(env, `reset:${await sha256Hex(token)}`);
+}
+
+// Takes a reset link (single use). Returns null if it is unknown or used.
+export async function takeReset(env, token) {
+  if (!token || token.length > 100) return null;
+  const v = await takeRaw(env, `reset:${await sha256Hex(token)}`);
+  try { return v ? JSON.parse(v) : null; } catch { return null; }
+}
+
+// ---------- Emailed links (sign in, new account, confirm email) ----------
+
+// `data` is { email, uid?, next?, promo_code? }. Returns the token to put in
+// the emailed link. Only its hash is stored.
+export async function createLink(env, purpose, data) {
+  if (!LINK_TTL[purpose]) throw new Error(`Unknown link purpose: ${purpose}`);
+  const token = b64url(crypto.getRandomValues(new Uint8Array(32)));
+  await putJSON(env, `link:${await sha256Hex(token)}`, { ...data, purpose, created: new Date().toISOString() }, {
+    expirationTtl: LINK_TTL[purpose],
+  });
+  return token;
+}
+
+// Looks at a link without using it up (for the page the link opens).
+export async function readLink(env, token) {
+  if (!token || token.length > 100) return null;
+  return getJSON(env, `link:${await sha256Hex(token)}`);
+}
+
+// Uses a link up. Returns its record, or null if it is unknown, expired or
+// already used.
+export async function takeLink(env, token) {
+  if (!token || token.length > 100) return null;
+  const v = await takeRaw(env, `link:${await sha256Hex(token)}`);
+  try { return v ? JSON.parse(v) : null; } catch { return null; }
 }
 
 // ---------- Progress ----------

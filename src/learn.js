@@ -7,6 +7,7 @@ import { layout, html, json, redirect, progressBar, messagePage, readForm, BRAND
 import { getProgress, putProgress } from "./store.js";
 import { promoMode, safeNext } from "./account.js";
 import { shareBox } from "./share.js";
+import { canSendMail } from "./mail.js";
 
 // ---------- Access ----------
 
@@ -147,7 +148,10 @@ export async function dashboard(request, env, auth) {
 </form>`;
 
   const welcome = url.searchParams.get("welcome")
-    ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Every course here is free. A good place to start is <a href="/learn/ai-without-fear">${esc(findCourse("ai-without-fear")?.title || "the starter course")}</a>.</div>`
+    ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Every course here is free. A good place to start is <a href="/learn/ai-without-fear">${esc(findCourse("ai-without-fear")?.title || "the starter course")}</a>.${
+        u.email_verified === false && canSendMail(env, request)
+          ? ` We've also emailed you a link to confirm your email address.`
+          : ""}</div>`
     : "";
 
   const body = `<section class="section dash"><div class="wrap">

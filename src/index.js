@@ -7,8 +7,10 @@
 //                        read; a free account saves progress
 //   /share/<course>      public page a "share my finished course" link opens
 //   /account/...         sign up, log in, log out, password and password reset,
-//                        data export, delete. While PROMO_CODES is set (testing
-//                        phase), sign-in is email + promo code instead.
+//                        emailed sign-in and confirm-email links, data export,
+//                        delete. While PROMO_CODES is set (testing phase),
+//                        sign-in is email + promo code instead (and, with email
+//                        set up, the code earns an emailed sign-in link).
 //   retired pages        301 redirects (see MOVED)
 //   anything else        passed back to assets (which returns the 404 page)
 //
@@ -17,7 +19,8 @@
 //   SIGNUPS  — KV namespace "academy-signups" (also holds learner accounts
 //              unless you add DB or a separate ACADEMY namespace)
 //   DB       — optional D1 database for accounts and progress (recommended)
-// Optional settings: RESEND_API_KEY and MAIL_FROM for password-reset emails,
+// Optional settings: RESEND_API_KEY and MAIL_FROM for emails (password reset,
+// sign-in links, confirm email),
 // ADMIN_EMAILS for the admin downloads, PROMO_CODES (secret) for the
 // testing-phase sign-in. See README.
 //
@@ -29,6 +32,7 @@ import {
   currentUser, loginPage, signupPage, handleSignup, handleLogin, handleLogout,
   accountPage, handlePassword, handleExport, handleDelete,
   forgotPage, handleForgot, resetPage, handleReset, promoMode, safeNext, signedInMarker,
+  handleEmailLink, linkPage, handleLink, handleConfirmEmail,
 } from "./account.js";
 import {
   dashboard, saveBrainForm, coursePage, lessonPage, completeLesson,
@@ -208,20 +212,27 @@ async function route(request, env) {
   }
   // Testing phase (PROMO_CODES is set): new learners start on the sign-in page,
   // and there are no passwords to forget.
-  if (promoMode(env) && (path === "/account/signup" || path === "/account/forgot")) {
+  if (promoMode(env) && (path === "/account/signup" || path === "/account/forgot" || path === "/account/email-link")) {
     const next = safeNext(url.searchParams.get("next"));
     return redirect(`/account/login?next=${encodeURIComponent(next)}`);
   }
   if (path === "/account/signup") {
     if (method === "POST") return handleSignup(request, env);
     const auth = await currentUser(request, env);
-    return auth ? redirect("/learn") : signupPage(request);
+    return auth ? redirect("/learn") : signupPage(request, { env });
   }
   if (path === "/account/forgot") {
     return method === "POST" ? handleForgot(request, env) : forgotPage(request, env);
   }
   if (path === "/account/reset") {
     return method === "POST" ? handleReset(request, env) : resetPage(request, env);
+  }
+  if (path === "/account/email-link") {
+    return method === "POST" ? handleEmailLink(request, env) : redirect("/account/login#email-link");
+  }
+  if (path === "/account/link") {
+    if (method === "POST") return handleLink(request, env, await currentUser(request, env));
+    return linkPage(request, env);
   }
 
   const auth = await currentUser(request, env);
@@ -264,6 +275,7 @@ async function route(request, env) {
     return null;
   }
   if (path === "/account/password" && method === "POST") return handlePassword(request, env, auth);
+  if (path === "/account/confirm-email" && method === "POST") return handleConfirmEmail(request, env, auth);
   if (path === "/account/export") return handleExport(request, env, auth);
   if (path === "/account/delete" && method === "POST") return handleDelete(request, env, auth);
 

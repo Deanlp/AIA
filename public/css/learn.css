@@ -21,6 +21,8 @@
 .form.flat { border: 0; padding: 0; background: none; max-width: none; }
 .form.flat button { width: auto; }
 .auth .form { margin-top: 10px; }
+.auth .email-link { margin-top: 18px; }
+.email-link h2 { margin-top: 0; }
 .inline-form { display: grid; gap: 0 10px; }
 @media (min-width: 560px) {
   .inline-form { grid-template-columns: 1fr auto; align-items: end; }

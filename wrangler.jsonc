@@ -46,10 +46,12 @@
   ],
 
   // Optional settings (in the dashboard: Settings → Variables and Secrets):
-  //   RESEND_API_KEY (secret) and MAIL_FROM — send password-reset emails.
-  //     MAIL_FROM looks like "Life AI Academy <hello@yourdomain.co.za>", on a
-  //     domain verified in Resend. Without them, the forgotten-password page
-  //     asks people to email you instead.
+  //   RESEND_API_KEY (secret) and MAIL_FROM — send emails: password reset,
+  //     "email me a sign-in link" and "confirm your email address".
+  //     MAIL_FROM looks like "Life AI Academy <hello@mail.yourdomain.co.za>", on
+  //     a domain verified in Resend. Without them, sign-in stays email +
+  //     password (or promo code) and the forgotten-password page asks people
+  //     to email you instead. See README "Switch on email".
   //   ADMIN_EMAILS — who can download the learner list at /account/admin.
 
   "observability": { "enabled": true }
