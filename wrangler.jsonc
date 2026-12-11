@@ -19,7 +19,7 @@
     // The retired pages are listed so the Worker can redirect them (see MOVED in
     // src/index.js).
     "run_worker_first": [
-      "/learn", "/learn/*", "/account", "/account/*", "/api/*",
+      "/learn", "/learn/*", "/account", "/account/*", "/api/*", "/share/*",
       "/personal", "/personal.html", "/everyday", "/everyday.html",
       "/kickstart", "/kickstart.html", "/sprints", "/sprints.html",
       "/coaching", "/coaching.html", "/masterclass", "/masterclass.html"

@@ -160,6 +160,25 @@ li.task input:checked + span { color: var(--muted); text-decoration: line-throug
 .record-result { font-size: .95rem; }
 .fine-print { font-size: .8rem; color: var(--muted); margin-top: 20px; }
 
+/* Share a finished course (completion record) and the public share page */
+.share-box { margin-top: 34px; padding: 24px 22px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--text); border-radius: 4px; }
+.share-box h2 { margin-top: 0; }
+.share-name { margin: 14px 0 4px; }
+.share-name label { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; cursor: pointer; }
+.share-name input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--amber); }
+.share-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 16px 0 12px; }
+@media (min-width: 620px) { .share-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.share-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 14px; border: 2px solid var(--text); border-radius: 4px; background: #fff; color: var(--text); font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease); }
+.share-btn[hidden] { display: none; }
+.share-btn.share-whatsapp { background: var(--text); color: #fff; }
+@media (hover: hover) { .share-btn:hover { background: var(--amber); border-color: var(--amber); color: #fff; text-decoration: none; } }
+.share-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.share-link { overflow-wrap: anywhere; margin: 0; }
+.share-link span { user-select: all; color: var(--text); }
+.share-status:empty { display: none; }
+.share-page .eyebrow { color: var(--amber-ink); }
+.share-page h1 { overflow-wrap: anywhere; }
+
 @media print {
   .site-header, .site-footer, .no-print, .notice, .skip { display: none !important; }
   body { background: #fff; }

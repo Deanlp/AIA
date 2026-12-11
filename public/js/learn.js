@@ -117,6 +117,47 @@
     });
   }
 
+  // Share box on the completion record: name tick box, copy link, phone share sheet
+  var share = document.querySelector("[data-share]");
+  if (share) {
+    var nameBox = share.querySelector("[data-share-name]");
+    var linkText = share.querySelector("[data-share-link]");
+    var shareStatus = share.querySelector(".share-status");
+    var currentUrl = function () {
+      return share.getAttribute(nameBox && nameBox.checked ? "data-url-named" : "data-url-plain");
+    };
+    share.querySelectorAll(".js-hide").forEach(function (el) { el.hidden = true; });
+    if (nameBox) {
+      nameBox.addEventListener("change", function () {
+        var key = nameBox.checked ? "data-named" : "data-plain";
+        share.querySelectorAll("a.share-btn").forEach(function (a) { a.href = a.getAttribute(key); });
+        if (linkText) linkText.textContent = currentUrl();
+        if (shareStatus) shareStatus.textContent = nameBox.checked ? "Your first name will show on the shared page." : "The shared page won't show your name.";
+      });
+    }
+    var copyBtn = share.querySelector("[data-share-copy]");
+    if (copyBtn && navigator.clipboard) {
+      copyBtn.hidden = false;
+      copyBtn.addEventListener("click", function () {
+        navigator.clipboard.writeText(currentUrl()).then(function () {
+          copyBtn.textContent = "Link copied ✔";
+          setTimeout(function () { copyBtn.textContent = "Copy link"; }, 1800);
+        }, function () { copyBtn.textContent = "Select the link below to copy it"; });
+      });
+    }
+    var nativeBtn = share.querySelector("[data-share-native]");
+    if (nativeBtn && navigator.share) {
+      nativeBtn.hidden = false;
+      nativeBtn.addEventListener("click", function () {
+        navigator.share({
+          title: share.getAttribute("data-title"),
+          text: share.getAttribute("data-text"),
+          url: currentUrl(),
+        }).catch(function () {});
+      });
+    }
+  }
+
   document.querySelectorAll("[data-print]").forEach(function (b) {
     b.addEventListener("click", function () { window.print(); });
   });

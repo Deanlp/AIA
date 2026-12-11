@@ -25,6 +25,7 @@ Small-business courses and the agency live on the MAI site. Every page's footer 
 | `src/account.js`, `src/learn.js`, `src/store.js`, `src/mail.js`, `src/views.js`, `src/markdown.js`, `src/content.js` | Accounts and password reset, courses and progress, storage (D1 or KV), email, page layout, lesson renderer, course catalogue |
 | `site-content/` | Course lessons (Markdown). `site-content/smme/` is generated from `app/content/` by `tools/import-smme-courses.py` |
 | `site-content/business/`, `site-content/advanced-workshop/` | The old business courses. **No longer served**; kept for the Skills site |
+| `tools/make-share-images.py` | Draws the link-preview pictures for shared courses (`public/img/share/`) |
 | `tools/build-content.py` | Checks lesson front matter, updates reading times, builds the `plain-text/` export |
 | `wrangler.jsonc` | Worker settings: static pages, KV, optional D1, redirects |
 
@@ -60,6 +61,14 @@ All free, in this order on the home page and dashboard (set in `ORDER` in `src/c
 ### Favourite courses
 
 - Signed-in learners can star a course (on the course page and on each card in My learning). Starred courses show under **Your favourites** at the top of My learning. Saved in the learner's progress as `favourites` (course slug → date starred).
+
+### Sharing a finished course
+
+- When a learner finishes every lesson in a course, the completion record (`/learn/<course>/record`) shows **Share your finished course**: WhatsApp, Facebook, LinkedIn and X buttons, **Copy link**, and **More apps** (the phone's own share menu, where the browser offers it). The course page also gets a **Share this course** button once it's finished.
+- Each button shares a link to a public page, `/share/<course>`, that anyone can open without an account. It shows the course, what you leave with and a **Start this free course** button. WhatsApp and the other apps use its title, description and picture for the link preview.
+- Only the course is shared by default. The learner can tick **Add my first name** to put their first name on the shared page (`/share/<course>?n=Thandi`). Never their email, scores or other account details. Names in a link are limited to two words of letters, and the page says it doesn't confirm who finished the course.
+- Preview pictures (1200 × 630) are in `public/img/share/`, one per course plus `default.png` for a course without its own. After adding or renaming a course, or when the custom domain is set up (change `HOST` first), run `python3 tools/make-share-images.py` (needs Pillow).
+- Code: `src/share.js`; the buttons' small script is in `public/js/learn.js`.
 
 ### Accounts, progress and password reset
 

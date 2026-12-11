@@ -5,6 +5,7 @@
 //                        so older links don't break)
 //   /learn/...           the learning area: every course and lesson is free to
 //                        read; a free account saves progress
+//   /share/<course>      public page a "share my finished course" link opens
 //   /account/...         sign up, log in, log out, password and password reset,
 //                        data export, delete. While PROMO_CODES is set (testing
 //                        phase), sign-in is email + promo code instead.
@@ -36,6 +37,7 @@ import {
 import { findCourse, findLesson, COURSE_ALIASES, LESSON_ALIASES, RETIRED_COURSES } from "./content.js";
 import { isAdmin, adminPage, learnersCsv, formsCsv } from "./admin.js";
 import { json, redirect } from "./views.js";
+import { sharePage } from "./share.js";
 import SISTER from "./sister-sites.json";
 
 const ALLOWED_INTERESTS = [
@@ -177,6 +179,13 @@ async function route(request, env) {
       return new Response("Method not allowed", { status: 405, headers: { allow: "POST" } });
     }
     return handleRegister(request, env);
+  }
+
+  // Public page a "share my finished course" link opens (see src/share.js).
+  if (path.startsWith("/share/") && (method === "GET" || method === "HEAD")) {
+    const [, , slug, extra] = path.split("/");
+    if (!slug || extra) return null;
+    return sharePage(request, env, slug, await currentUser(request, env));
   }
 
   const isLearn = path === "/learn" || path.startsWith("/learn/");

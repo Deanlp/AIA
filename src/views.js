@@ -40,7 +40,9 @@ function navItems(active, user) {
   return items.join("");
 }
 
-export function layout({ title, body, user = null, active = "learn", description = "", scripts = true }) {
+// `og` (optional) sets the link preview for pages that are made to be shared:
+// { title, description, url, image (full address), imageAlt }.
+export function layout({ title, body, user = null, active = "learn", description = "", scripts = true, og = null }) {
   return `<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -51,9 +53,18 @@ export function layout({ title, body, user = null, active = "learn", description
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${BRAND}">
-<meta property="og:title" content="${esc(title)} | ${BRAND}">
+${og ? `<meta property="og:title" content="${esc(og.title)}">
+<meta property="og:description" content="${esc(og.description)}">
+<meta property="og:url" content="${esc(og.url)}">
+<meta property="og:image" content="${esc(og.image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(og.imageAlt || og.title)}">
+<meta name="twitter:title" content="${esc(og.title)}">
+<meta name="twitter:description" content="${esc(og.description)}">
+<meta name="twitter:image" content="${esc(og.image)}">` : `<meta property="og:title" content="${esc(title)} | ${BRAND}">
 <meta property="og:description" content="${esc(description || "Free, practical and safe AI courses for South Africans.")}">
-<meta property="og:image" content="${SITE_URL}/img/og-image.jpg">
+<meta property="og:image" content="${SITE_URL}/img/og-image.jpg">`}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/display-400_900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">

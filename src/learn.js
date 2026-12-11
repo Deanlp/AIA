@@ -6,6 +6,7 @@ import { DEVICES, courses, findCourse, findLesson, SECOND_BRAIN_PAGES, TRACKS } 
 import { layout, html, json, redirect, progressBar, messagePage, readForm, BRAND } from "./views.js";
 import { getProgress, putProgress } from "./store.js";
 import { promoMode, safeNext } from "./account.js";
+import { shareBox } from "./share.js";
 
 // ---------- Access ----------
 
@@ -244,7 +245,7 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
     : `<a class="fav-btn" href="${login}"><span aria-hidden="true">☆</span> Sign in to add to favourites</a>`;
 
   const cta = u && s.complete
-    ? `<a class="btn btn-primary" href="/learn/${course.slug}/record">See your completion record</a>`
+    ? `<a class="btn btn-primary" href="/learn/${course.slug}/record">See your completion record</a><a class="btn btn-ghost" href="/learn/${course.slug}/record#share">Share this course</a>`
     : `<a class="btn btn-primary" href="/learn/${course.slug}/${(s.next || course.lessons[0]).slug}">${s.done ? "Continue" : course.reference ? "Open" : "Start the course"}</a>`;
 
   const body = `<section class="section course-head"><div class="wrap">
@@ -437,10 +438,11 @@ export async function recordPage(request, env, auth, course) {
   const quizzes = course.core.map((l) => ls[l.slug].quiz).filter(Boolean);
   const qScore = quizzes.reduce((n, q) => n + q.score, 0);
   const qTotal = quizzes.reduce((n, q) => n + q.total, 0);
-  const isNew = new URL(request.url).searchParams.get("new");
+  const params = new URL(request.url).searchParams;
+  const isNew = params.get("new");
 
   const body = `<section class="section"><div class="wrap narrow">
-${isNew ? `<div class="notice" role="status"><b>Well done!</b> You've finished every lesson in ${esc(course.title)}.</div>` : ""}
+${isNew ? `<div class="notice" role="status"><b>Well done!</b> You've finished every lesson in ${esc(course.title)}. <a href="#share">Share it with friends</a> if you like.</div>` : ""}
 <div class="record">
   <p class="eyebrow">${BRAND}</p>
   <h1>Course completion record</h1>
@@ -455,6 +457,7 @@ ${isNew ? `<div class="notice" role="status"><b>Well done!</b> You've finished e
   <button class="btn btn-primary" type="button" data-print>Print or save as PDF</button>
   <a class="btn btn-ghost" href="/learn">Back to My learning</a>
 </div>
+${shareBox(request, course, u, params.get("name") === "1")}
 <p class="no-print muted">Ready for more? See <a href="/learn">your other courses</a>.</p>
 </div></section>`;
   return html(layout({ title: `Completion record · ${course.short}`, user: u, body }));
