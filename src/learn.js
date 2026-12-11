@@ -88,6 +88,7 @@ export async function dashboard(request, env, auth) {
   <div class="course-card-top">${status}<span class="muted small">${c.reference ? `${c.lessons.length} pages` : `${c.core.length} lessons${c.optional ? " · optional" : ""}`}</span></div>
   <p class="small muted device device-${c.device}">${esc(DEVICES[c.device] || "")}</p>
   <h3><a href="/learn/${c.slug}">${esc(c.title)}</a></h3>
+  ${c.subtitle ? `<p class="subtitle">${esc(c.subtitle)}</p>` : ""}
   <p>${esc(c.tagline)}</p>
   ${c.reference ? "" : `${progressBar(s.pct, `${c.title} progress`)}<p class="small muted">${s.done} of ${s.total} lessons done</p>`}
   ${btn}
@@ -200,6 +201,7 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
 <p class="crumbs">${u ? `<a href="/learn">My learning</a>` : `<a href="/">${esc(TRACKS.individual.name)}</a>`} › ${esc(course.title)}</p>
 ${notice ? `<div class="notice" role="status">${esc(notice)}</div>` : ""}
 <h1>${esc(course.title)}</h1>
+${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
 <p class="lead">${esc(course.tagline)}</p>
 <div class="facts">
   <div><b>You leave with</b><span>${esc(course.result)}</span></div>

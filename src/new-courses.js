@@ -84,6 +84,7 @@ export const NEW_COURSES = [
     price: "Free",
     track: "individual",
     title: "Start Here: AI Without the Fear",
+    subtitle: "Use AI with confidence",
     short: "Start Here",
     access: "free",
     device: "phone",
