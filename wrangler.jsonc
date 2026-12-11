@@ -32,15 +32,13 @@
     { "binding": "SIGNUPS", "id": "0b5efeb2113e4b359640fb4217a0abc8" }
   ],
 
-  // Accounts and progress in D1 (recommended: the free plan allows 100,000
-  // writes a day; KV allows 1,000). To switch it on:
-  //   1. Run: npx wrangler d1 create academy
-  //   2. Paste the database_id it prints below, and remove the // marks.
-  //   3. Commit and push. The table is created by itself, and existing
-  //      learners are copied from KV the first time they log in.
-  // "d1_databases": [
-  //   { "binding": "DB", "database_name": "academy", "database_id": "PASTE-ID-HERE" }
-  // ],
+  // Accounts and progress in D1 (the free plan allows 100,000 writes a day;
+  // KV allows 1,000). The table is created by itself, and learners who signed
+  // up before D1 are copied from KV the first time they're read. Sessions made
+  // before the switch keep working (they're read from KV until they end).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "academy", "database_id": "aca63d06-288a-4fea-8aed-cc985dfde9fe" }
+  ],
 
   // Course lessons are Markdown files in /content, bundled into the Worker as text.
   "rules": [

@@ -80,8 +80,8 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 
 ### Where learner data lives
 
-- **D1 (recommended).** The KV free plan allows only 1,000 writes a day, and every tick, quiz score and finished lesson is one write. D1's free plan allows 100,000. To switch on: run `npx wrangler d1 create academy`, paste the `database_id` into the commented `d1_databases` block in `wrangler.jsonc`, remove the `//` marks and push. The table creates itself, and existing learners are copied from KV to D1 the first time they're used.
-- **KV** (until D1 is added): the `academy-signups` namespace, under `user:<email>`, `session:<hash>`, `reset:<hash>`, `progress:<id>` and `rl:` (rate limits).
+- **D1 (on since 11 December 2026).** Database `academy`, binding `DB`, set in `wrangler.jsonc`. The KV free plan allows only 1,000 writes a day, and every tick, quiz score and finished lesson is one write; D1's free plan allows 100,000. The table creates itself, and learners who signed up before D1 are copied from KV to D1 the first time they're used.
+- **KV**: website form sign-ups, and learners from before D1 until they're copied over: the `academy-signups` namespace, under `user:<email>`, `session:<hash>`, `reset:<hash>`, `progress:<id>` and `rl:` (rate limits).
 
 ### Downloading learners (admin)
 
@@ -137,7 +137,7 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 - [ ] Privacy notice: Information Officer name, email provider, "last updated" date, retention for inactive accounts. **Have it checked by a POPIA practitioner.**
 - [ ] About page: host bio (see the HTML comment)
 - [ ] Password-reset email: `RESEND_API_KEY` and `MAIL_FROM`
-- [ ] D1 database for accounts and progress
+- [x] D1 database for accounts and progress
 - [ ] The facts in `research/everyday/16 Sources and Fact-Check List.md`, and fresh Cloudflare screenshots for the weekend website project
 - [ ] Tool names, plans and Rand prices in lessons re-checked (marked "last checked November 2026")
 
