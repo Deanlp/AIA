@@ -231,8 +231,10 @@ fieldset.programme legend { font-weight: 700; color: var(--navy); margin-bottom:
 .up-next-more a { font-weight: 700; }
 .up-next-more .meta { display: block; margin-top: 2px; }
 .record ~ .no-print .up-next { margin-top: 28px; text-align: left; }
-.course-path { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; }
-.course-path b { display: inline-block; min-width: 9.5em; }
+.course-path { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.course-path li { display: grid; gap: 2px; }
+.course-path b { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+@media (min-width: 620px) { .course-path li { grid-template-columns: 10em 1fr; gap: 12px; align-items: baseline; } .course-path b { font-size: inherit; text-transform: none; letter-spacing: 0; color: var(--text); } }
 .course-path .tick { display: inline-grid; place-items: center; width: 20px; height: 20px; vertical-align: -3px; }
 .pager-course { display: grid; }
 
@@ -255,12 +257,11 @@ fieldset.programme legend { font-weight: 700; color: var(--navy); margin-bottom:
 .fav-compact { padding: 0; width: 40px; height: 40px; justify-content: center; }
 
 /* ---------- Start here steps strip ---------- */
-.steps { list-style: none; display: flex; gap: 6px; margin: 14px 0; padding: 0; counter-reset: none; }
-.step { flex: 1 1 0; min-width: 0; }
-.step a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; border-radius: 10px; text-decoration: none; color: var(--muted); font-size: .78rem; text-align: center; }
-.step-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #c9ceda; background: #fff; font-weight: 800; color: var(--text); }
-.step-name { overflow-wrap: anywhere; line-height: 1.2; }
-.step.done .step-n { background: var(--ok); border-color: var(--ok); color: #fff; }
-.step.current a { color: var(--text); font-weight: 700; background: var(--tint); }
-.step.current .step-n { border-color: var(--text); }
-.step a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+/* Numbered chips that wrap onto a new line rather than squeezing names. */
+.start-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; padding: 0; }
+.start-step a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: 1px solid var(--line); border-radius: 99px; background: #fff; text-decoration: none; color: var(--text); font-size: .9rem; white-space: nowrap; }
+.start-step-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 2px solid #c9ceda; background: #fff; font-weight: 800; font-size: .85rem; color: var(--text); }
+.start-step.done .start-step-n { background: var(--ok); border-color: var(--ok); color: #fff; }
+.start-step.current a { border-color: var(--text); font-weight: 700; background: var(--tint); }
+.start-step.current .start-step-n { border-color: var(--text); }
+.start-step a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }

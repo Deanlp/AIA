@@ -84,11 +84,11 @@ function courseFacts(c) {
 function startSteps(progress, currentSlug = "") {
   const list = START_HERE.map((slug) => courses().find((c) => c.slug === slug)).filter((c) => c && !c.hidden);
   const doneCount = list.filter((c) => stats(c, progress).complete).length;
-  return `<ol class="steps" aria-label="Start here: ${list.length} courses, ${doneCount} finished">${list
+  return `<ol class="start-steps" aria-label="Start here: ${list.length} courses, ${doneCount} finished">${list
     .map((c, i) => {
       const done = stats(c, progress).complete;
       const cur = c.slug === currentSlug;
-      return `<li class="step${done ? " done" : ""}${cur ? " current" : ""}"><a href="/learn/${c.slug}"${cur ? ' aria-current="page"' : ""}><span class="step-n" aria-hidden="true">${done ? "✔" : i + 1}</span><span class="step-name">${esc(c.short)}</span><span class="sr-only">${done ? ", finished" : ""}${cur ? ", this course" : ""}</span></a></li>`;
+      return `<li class="start-step${done ? " done" : ""}${cur ? " current" : ""}"><a href="/learn/${c.slug}"${cur ? ' aria-current="page"' : ""}><span class="start-step-n" aria-hidden="true">${done ? "✔" : i + 1}</span><span class="start-step-name">${esc(c.short)}</span><span class="sr-only">${done ? ", finished" : ""}${cur ? ", this course" : ""}</span></a></li>`;
     })
     .join("")}</ol>`;
 }
@@ -377,9 +377,9 @@ ${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
 </div>
 ${step ? startSteps(progress, course.slug) : ""}
 ${(section && !step) || before || after ? `<ul class="course-path small">
-  ${section && !step ? `<li><b>Part of</b> ${esc(section)}</li>` : ""}
-  ${before ? `<li><b>Good to do first</b> <a href="/learn/${before.slug}">${esc(before.title)}</a>${beforeDone ? ` <span class="tick" aria-label="Done">✔</span>` : before.slug === "ai-without-fear" ? ` <span class="muted">if you're new to AI</span>` : ""}</li>` : ""}
-  ${after ? `<li><b>Leads on to</b> <a href="/learn/${after.course.slug}">${esc(after.course.title)}</a></li>` : ""}
+  ${section && !step ? `<li><b>Part of</b><span>${esc(section)}</span></li>` : ""}
+  ${before ? `<li><b>Good to do first</b><span><a href="/learn/${before.slug}">${esc(before.title)}</a>${beforeDone ? ` <span class="tick" aria-label="Done">✔</span>` : before.slug === "ai-without-fear" ? ` <span class="muted">(if you're new to AI)</span>` : ""}</span></li>` : ""}
+  ${after ? `<li><b>Leads on to</b><span><a href="/learn/${after.course.slug}">${esc(after.course.title)}</a></span></li>` : ""}
 </ul>` : ""}
 ${u && !course.reference ? `${progressBar(s.pct, "Course progress")}<p class="small muted">${s.done} of ${s.total} lessons done</p>` : ""}
 <div class="btn-row">${cta}${fav}</div>
