@@ -3,9 +3,12 @@ title: "Your personal second brain"
 track: "personal"
 stage: "core"
 order: 6
-reading_time: "10 min"
+reading_time: "11 min"
 summary: "Write a one-page \"About me\" starter in 20 minutes, test it in two AI tools, then grow it into a small set of notes that makes every AI tool more helpful each month."
 ---
+
+> [!note] Best on a computer
+> You can start your first note on a phone, but building and organising a second brain is much easier on a computer, with a bigger screen and a keyboard. If you don't have one, a library or community centre computer works. See *AI on Your Phone and a Small Data Budget*, Lesson 4.
 
 ## You will be able to
 

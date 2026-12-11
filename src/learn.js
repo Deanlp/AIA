@@ -2,7 +2,7 @@
 // completion record.
 
 import { esc, renderMarkdown } from "./markdown.js";
-import { courses, findCourse, findLesson, SECOND_BRAIN_PAGES, TRACKS } from "./content.js";
+import { DEVICES, courses, findCourse, findLesson, SECOND_BRAIN_PAGES, TRACKS } from "./content.js";
 import { layout, html, json, redirect, progressBar, messagePage, readForm, BRAND } from "./views.js";
 import { getProgress, putProgress } from "./store.js";
 
@@ -86,6 +86,7 @@ export async function dashboard(request, env, auth) {
       }
       return `<div class="card course-card">
   <div class="course-card-top">${status}<span class="muted small">${c.reference ? `${c.lessons.length} pages` : `${c.core.length} lessons${c.optional ? " · optional" : ""}`}</span></div>
+  <p class="small muted device device-${c.device}">${esc(DEVICES[c.device] || "")}</p>
   <h3><a href="/learn/${c.slug}">${esc(c.title)}</a></h3>
   <p>${esc(c.tagline)}</p>
   ${c.reference ? "" : `${progressBar(s.pct, `${c.title} progress`)}<p class="small muted">${s.done} of ${s.total} lessons done</p>`}
@@ -107,7 +108,7 @@ export async function dashboard(request, env, auth) {
 </form>`;
 
   const welcome = url.searchParams.get("welcome")
-    ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Every course here is free. A good place to start is <a href="/learn/beginner-ai">${esc(findCourse("beginner-ai")?.title || "the beginner course")}</a>.</div>`
+    ? `<div class="notice" role="status"><b>Welcome, ${esc(u.first_name)}!</b> Your account is ready. Every course here is free. A good place to start is <a href="/learn/ai-without-fear">${esc(findCourse("ai-without-fear")?.title || "the starter course")}</a>.</div>`
     : "";
 
   const body = `<section class="section dash"><div class="wrap">
@@ -170,7 +171,7 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
         .map((l) => {
           const st = ls[l.slug] || {};
           const mark = !u ? "" : st.done ? `<span class="tick" aria-label="Done">✔</span>` : `<span class="tick todo" aria-hidden="true"></span>`;
-          const meta = [l.minutes ? minutes(l.minutes) : "", l.quizQuestions ? "quiz" : "", l.tasks ? `${l.tasks} ${l.tasks === 1 ? "check" : "checks"}` : ""]
+          const meta = [l.minutes ? minutes(l.minutes) : "", course.device !== "computer" && l.device === "computer" ? "best on a computer" : "", l.quizQuestions ? "quiz" : "", l.tasks ? `${l.tasks} ${l.tasks === 1 ? "check" : "checks"}` : ""]
             .filter(Boolean)
             .join(" · ");
           const name = `${l.label ? `${esc(l.label)}: ` : ""}${esc(l.title)}`;
@@ -203,6 +204,7 @@ ${notice ? `<div class="notice" role="status">${esc(notice)}</div>` : ""}
 <div class="facts">
   <div><b>You leave with</b><span>${esc(course.result)}</span></div>
   <div><b>Time</b><span>${esc(course.time)}</span></div>
+  <div><b>Device</b><span>${esc(DEVICES[course.device] || "")}</span></div>
   <div><b>Lessons</b><span>${course.core.length}${course.lessons.length > course.core.length ? ` + ${course.lessons.length - course.core.length} optional` : ""}${course.minutes ? ` · about ${minutes(course.minutes)} of reading, plus the exercises` : ""}</span></div>
 </div>
 ${prereq ? `<p class="small muted">Best after: <a href="/learn/${prereq.slug}">${esc(prereq.title)}</a>.</p>` : ""}
@@ -280,7 +282,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
   ${previewTop}
   <p class="crumbs">${preview ? `<a href="/">${esc(TRACKS.individual.name)}</a>` : `<a href="/learn">My learning</a>`} › <a href="/learn/${course.slug}">${esc(course.short)}</a>${mod.title ? ` › ${esc(mod.title.split(" — ")[0])}` : ""}</p>
   <h1>${esc(lesson.title)}</h1>
-  <p class="lesson-meta">${lesson.optional ? esc(lesson.label || "Optional") : `${lesson.label ? esc(lesson.label) : "Lesson"} ${lesson.index + 1} of ${course.core.length}`}${lesson.minutes ? ` · about ${minutes(lesson.minutes)} reading` : ""}${
+  <p class="lesson-meta">${lesson.optional ? esc(lesson.label || "Optional") : `${lesson.label ? esc(lesson.label) : "Lesson"} ${lesson.index + 1} of ${course.core.length}`}${lesson.minutes ? ` · about ${minutes(lesson.minutes)} reading` : ""}${lesson.device === "computer" ? " · best on a computer" : ""}${
     rendered.tasks ? ` · <span data-task-count>${(st.checks || []).length} of ${rendered.tasks} checks ticked</span>` : ""
   }</p>
   ${lesson.summary ? `<p class="lead">${esc(lesson.summary)}</p>` : ""}

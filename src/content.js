@@ -22,6 +22,7 @@
 
 import { parseFrontMatter, renderMarkdown } from "./markdown.js";
 import { SMME_COURSES } from "./smme-courses.js";
+import { NEW_COURSES } from "./new-courses.js";
 
 import personal_01 from "../site-content/personal/01-how-ai-works.md";
 import personal_02 from "../site-content/personal/02-how-to-ask-well.md";
@@ -73,11 +74,38 @@ const CATALOGUE = [
   // Four courses of 3–5 minute lessons. Edit the course pack, then run
   // python3 tools/import-smme-courses.py — see src/smme-courses.js.
   ...SMME_COURSES,
+
+  // ---------- Short courses for people new to AI or wary of it ----------
+  // See src/new-courses.js.
+  ...NEW_COURSES,
 ];
 
 // The order courses appear in, on the dashboard and the home page. AI for
 // Beginners is the place to start. Any course not listed goes at the end.
-const ORDER = ["beginner-ai", "stay-safe", "personal", "ai-words", "personal-toolbox", "ai-periodic-table"];
+const ORDER = [
+  "ai-without-fear", "yes-man-trap", "safe-and-unsafe", "check-ai", "stay-safe", "beginner-ai",
+  "write-like-you", "small-data", "helping-family", "job-seekers", "money-and-rights", "studying",
+  "home-language", "side-hustle", "personal", "ai-words", "ai-periodic-table", "personal-toolbox",
+];
+
+// Where each course works best. "phone": works on a phone. "computer": best on
+// a computer. "mixed": mostly phone, with some lessons best on a computer.
+// Courses in src/new-courses.js set their own `device`.
+export const DEVICES = {
+  phone: "Works on your phone",
+  computer: "Best on a computer",
+  mixed: "Mostly phone, some lessons best on a computer",
+};
+const COURSE_DEVICE = {
+  "beginner-ai": "phone", "stay-safe": "phone", "ai-words": "phone", "ai-periodic-table": "phone",
+  personal: "mixed", "personal-toolbox": "mixed",
+};
+// Lessons that are best on a computer, inside courses that are mostly phone.
+const LESSON_DEVICE = {
+  "personal/your-personal-second-brain": "computer",
+  "personal/build-a-website": "computer",
+  "personal-toolbox/second-brain-templates": "computer",
+};
 
 // Old course slugs → new ones, so old links and bookmarks still work.
 export const COURSE_ALIASES = {
@@ -132,6 +160,7 @@ function build() {
           label: opts.label || meta.label || "",
           // Every lesson is free to read, with or without an account.
           free: true,
+          device: opts.device || LESSON_DEVICE[`${c.slug}/${slug}`] || (c.device === "computer" || COURSE_DEVICE[c.slug] === "computer" ? "computer" : "phone"),
           optional: Boolean(m.optional),
           minutes: parseInt(meta.reading_time || meta.minutes || "0", 10) || null,
           summary: meta.summary || "",
@@ -148,7 +177,8 @@ function build() {
     // `core` = the lessons that count towards completion (not optional extras).
     const core = lessons.filter((l) => !l.optional);
     const minutes = core.reduce((n, l) => n + (l.minutes || 0), 0);
-    return { ...c, modules, lessons, core, minutes };
+    const device = c.device || COURSE_DEVICE[c.slug] || "phone";
+    return { ...c, device, modules, lessons, core, minutes };
   });
 }
 
