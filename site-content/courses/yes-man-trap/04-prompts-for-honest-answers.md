@@ -74,7 +74,7 @@ Be honest with me, even when it's not what I want to hear. Don't praise my ideas
 | A suspicious message | "List every sign this could be a scam" |
 
 ```quiz
-? Lerato wants feedback on her CV. Which prompt is most likely to give honest feedback?
+? Lindiwe wants feedback on her CV. Which prompt is most likely to give honest feedback?
 - "My CV is good, isn't it?"
 + "Act as a strict recruiter. Tell me the five biggest weaknesses in this CV."
 - "Make my CV sound amazing."

@@ -54,7 +54,7 @@ The **Protection of Personal Information Act (POPIA)** applies to how you collec
 Education, not legal advice.
 
 ```quiz
-? A customer bought one cake from Nomsa. Can she add them to her 200-person "Cake Lovers" group without asking?
+? A customer bought one cake from Ayesha. Can she add them to her 200-person "Cake Lovers" group without asking?
 - Yes, they're a customer now
 + No. She should ask first, because everyone in the group would see their number
 - Yes, as long as she sends lots of specials

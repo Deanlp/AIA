@@ -13,9 +13,9 @@ summary: "AI can help you start a small side hustle. It can't make you rich over
 2. Say realistically what AI can do for a small side hustle.
 3. Decide whether you're ready to start.
 
-## Meet Nomsa
+## Meet Ayesha
 
-Nomsa bakes on weekends and wanted to sell cakes. On TikTok she saw an advert: "Make R30,000 a month with AI. No skills needed. Join my course for R1,999." She nearly paid. Instead, she used free AI to help her price her cakes, write a menu and make a simple WhatsApp catalogue. Her first month brought in R1,800. Real money, from a real business.
+Ayesha bakes on weekends and wanted to sell cakes. On TikTok she saw an advert: "Make R30,000 a month with AI. No skills needed. Join my course for R1,999." She nearly paid. Instead, she used free AI to help her price her cakes, write a menu and make a simple WhatsApp catalogue. Her first month brought in R1,800. Real money, from a real business.
 
 ## The hype
 

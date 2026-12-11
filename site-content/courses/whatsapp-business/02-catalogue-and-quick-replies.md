@@ -47,7 +47,7 @@ Write 4 WhatsApp quick replies for my [business]: prices, delivery, how to pay (
 
 ## Greeting and away messages
 
-- **Greeting message:** sent automatically when someone messages you for the first time, or after a long gap. "Hi! Thanks for contacting Nomsa's Cakes. See our catalogue for prices. I'll reply within a few hours."
+- **Greeting message:** sent automatically when someone messages you for the first time, or after a long gap. "Hi! Thanks for contacting Ayesha's Cakes. See our catalogue for prices. I'll reply within a few hours."
 - **Away message:** sent outside your hours. "Thanks for your message. We're closed now and will reply from 8am tomorrow."
 
 Find both under **Settings**, then **Business tools**.

@@ -17,7 +17,7 @@ Choose a next step for your AI skills.
 
 Go deeper on what helped most: writing, money, documents or images. Practise one area each week.
 
-If you run a business or side-hustle, AI can help with quotes, invoices, customer replies and marketing. That's a whole next course.
+If you have a side hustle, AI can help with prices, quotes and customer replies. The free side hustle course shows you how.
 
 Teach someone else. Showing a friend or family member how to write a 4-part prompt is the best way to lock in what you know.
 

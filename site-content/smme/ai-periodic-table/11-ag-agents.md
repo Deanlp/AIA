@@ -17,7 +17,7 @@ Explain agents as a deployment of several elements.
 
 An agent uses an LLM (Lg) plus tools (Fc) in a loop: think, act, observe, repeat, until the task is done.
 
-Example: “Reschedule my three client meetings to next week.” The agent checks calendars, proposes times, drafts emails and asks you to approve.
+Example: “Move my dentist appointment and two school meetings to next week.” The agent checks calendars, proposes times, drafts emails and asks you to approve.
 
 Agents need strong guardrails (Gr), because a mistake isn't just a wrong answer: it's a wrong action.
 

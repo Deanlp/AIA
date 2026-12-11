@@ -30,7 +30,7 @@ Rule of thumb: fine-tune for how to answer, use RAG for what to answer.
 
 ## Try it now
 
-- [ ] Think of your own business or job. What would you fine-tune for (style) and what would you RAG (facts)?
+- [ ] Think of a chatbot you use, like your bank's or your cellphone network's. What would its makers fine-tune for (style), and what should it look up with RAG (facts)?
 
 > [!tip] Remember
 > Ft, Fine-tuning changes how a model answers; RAG changes what it knows at answer time.

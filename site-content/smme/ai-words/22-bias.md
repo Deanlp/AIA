@@ -31,7 +31,7 @@ Watch for it, especially in hiring, lending and anything about people. Ask for d
 
 ## Try it now
 
-- [ ] Ask an AI image tool for “a successful business owner”. Who does it show? Ask again with more detail.
+- [ ] Ask an AI image tool for “a nurse”. Who does it show? Ask again with more detail.
 
 > [!tip] Remember
 > AI bias comes from its data; watch for it in anything about people.

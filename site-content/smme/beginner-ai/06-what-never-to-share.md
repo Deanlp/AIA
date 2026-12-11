@@ -17,9 +17,9 @@ Know which details to keep out of AI chats.
 
 Never share: ID numbers, bank or card details, passwords, PINs, OTPs, or medical records. No genuine helper needs these to draft a message or plan a budget.
 
-Be careful with other people's details too. Use “my client”, “my neighbour” or a made-up name instead of real names, phone numbers and addresses. That's respectful, and it's in line with POPIA.
+Be careful with other people's details too. Use “my colleague”, “my neighbour” or a made-up name instead of real names, phone numbers and addresses. That's respectful, and it's in line with POPIA.
 
-You can still get great help. Swap real details for placeholders: “[account number]”, “[client name]”. Fill them in yourself after you copy the answer out.
+You can still get great help. Swap real details for placeholders: “[account number]”, “[name]”. Fill them in yourself after you copy the answer out.
 
 ```quiz
 ? You want AI to help write a complaint to your bank. What should you include?

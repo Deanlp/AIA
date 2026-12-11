@@ -43,7 +43,7 @@ AI can write the words. Keep it short: what, how much, where, how to order. Many
 - **Customer details:** if you keep customers' names and numbers, keep them private and only use them for their orders, in line with POPIA.
 
 ```quiz
-? AI wrote "The best cakes in Durban, guaranteed!" for Nomsa's flyer. What should she do?
+? AI wrote "The best cakes in Cape Town, guaranteed!" for Ayesha's flyer. What should she do?
 + Change it to something true, like "Homemade cakes, baked to order in Umlazi"
 - Keep it. It sounds good.
 - Add "award-winning" too
