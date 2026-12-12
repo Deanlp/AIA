@@ -9,10 +9,6 @@ source: "beginner-ai w1-l3"
 ---
 What you type into an AI tool is called a prompt. A vague prompt gets a vague answer. A clear one gets something you can actually use.
 
-## You will be able to
-
-Write a clear first request to an AI tool.
-
 ## The lesson
 
 A prompt is just a request, written like you'd ask a helpful colleague. You don't need special words or codes. Plain, everyday English works best.
@@ -26,7 +22,7 @@ Start with what you want, then add one or two details that matter: who it's for,
 - “Help me with a birthday.”
 + “Plan a birthday party for my 8-year-old: 10 kids, at home, budget R800.”
 - “Birthday party ideas please, thanks.”
-> **Answer:** “Plan a birthday party for my 8-year-old: 10 kids, at home, budget R800.” Why not “Help me with a birthday.”? The AI doesn't know whose birthday, how many people or your budget, so it will guess. Why not “Birthday party ideas please, thanks.”? Being polite is fine, but without details you'll get a generic list.
+> *“Help me with a birthday.”*: The AI doesn't know whose birthday, how many people or your budget, so it will guess. *“Birthday party ideas please, thanks.”*: Being polite is fine, but without details you'll get a generic list.
 ```
 
 ## Try it now

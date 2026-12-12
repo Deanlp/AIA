@@ -9,10 +9,6 @@ source: "beginner-ai w4-l7"
 ---
 When your head is full of to-dos, getting them out and in order is half the battle.
 
-## You will be able to
-
-Turn a messy brain-dump into an ordered to-do list.
-
 ## The lesson
 
 Brain-dump everything, in any order: “renew licence, pay school fees, buy cement, call gogo, fix the tap, medical aid forms...”
@@ -26,7 +22,7 @@ Then put the important dates into your phone's calendar or reminders yourself. A
 - Trust the AI to remind you
 + Add them to your phone's calendar or reminders
 - Memorise them
-> **Answer:** “Add them to your phone's calendar or reminders”. Why not “Trust the AI to remind you”? Most AI chats won't remind you later. Why not “Memorise them”? That's what we're trying to avoid.
+> *Trust the AI to remind you*: Most AI chats won't remind you later. *Memorise them*: That's what we're trying to avoid.
 ```
 
 ## Try it now

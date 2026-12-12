@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w3-l6"
 ---
 Second recipe: an agent that takes real actions. More power, more to go wrong.
 
-## You will be able to
-
-Predict the risks of an action-taking agent.
-
 ## The lesson
 
 Recipe: Lg (or Th) + Fc + Fw + Gr. The model plans, tools act, a framework connects them, guardrails limit them.
@@ -26,7 +22,7 @@ Predicted failure: a tricky message tricks it into ignoring rules. Fix: red team
 + Human approval before payments or sending
 - A faster model
 - More tools
-> **Answer:** “Human approval before payments or sending”. Why not “A faster model”? Speed doesn't prevent mistakes. Why not “More tools”? More tools can mean more ways to go wrong.
+> *A faster model*: Speed doesn't prevent mistakes. *More tools*: More tools can mean more ways to go wrong.
 ```
 
 ## Try it now

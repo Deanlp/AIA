@@ -9,10 +9,6 @@ source: "stay-safe safe-w2-l6"
 ---
 Older relatives are often targeted. A kind, practical chat helps more than a lecture.
 
-## You will be able to
-
-Help older family members stay safe without scaring them.
-
 ## The lesson
 
 Share one rule at a time: “If anyone asks for money urgently, call me first.”
@@ -26,7 +22,7 @@ Make it safe to ask. Say: “There's no silly question. Call me anytime somethin
 - Long lectures about every scam
 + One simple rule and an open invitation to ask
 - Taking their phone away
-> **Answer:** “One simple rule and an open invitation to ask”. Why not “Long lectures about every scam”? Too much at once is easy to forget. Why not “Taking their phone away”? That removes their independence and connection.
+> *Long lectures about every scam*: Too much at once is easy to forget. *Taking their phone away*: That removes their independence and connection.
 ```
 
 ## Try it now

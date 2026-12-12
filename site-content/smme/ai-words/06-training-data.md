@@ -9,10 +9,6 @@ source: "ai-words words-w1-l6"
 ---
 AI learns from examples. What it learns from shapes what it knows, and what it gets wrong.
 
-## You will be able to
-
-Explain what training data is and why it matters.
-
 ## The lesson
 
 Training data is the information an AI model learned from: books, websites, articles and other text, images or audio.
@@ -26,7 +22,7 @@ Training data has a cut-off date. Unless the tool can search the web, it may not
 - It's being rude
 + Its training data stopped before then
 - News isn't allowed
-> **Answer:** “Its training data stopped before then”. Why not “It's being rude”? It has no attitude. It just wasn't trained on it. Why not “News isn't allowed”? News is fine. It's about when the training data was collected.
+> *It's being rude*: It has no attitude. It just wasn't trained on it. *News isn't allowed*: News is fine. It's about when the training data was collected.
 ```
 
 ## Try it now

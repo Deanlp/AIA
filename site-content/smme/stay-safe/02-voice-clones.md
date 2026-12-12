@@ -9,10 +9,6 @@ source: "stay-safe safe-w1-l2"
 ---
 Your daughter calls, crying, saying she's in trouble and needs money now. It sounds exactly like her. It might not be.
 
-## You will be able to
-
-Recognise and respond to a voice-clone call.
-
 ## The lesson
 
 AI can copy a voice from a few seconds of audio, like a voice note or a video posted online.
@@ -26,7 +22,7 @@ Protect yourself: hang up and call the person back on the number you already hav
 - Send it quickly
 + Hang up and call them back on their usual number
 - Ask them to send a voice note
-> **Answer:** “Hang up and call them back on their usual number”. Why not “Send it quickly”? Urgency is the scammer's main tool. Why not “Ask them to send a voice note”? A voice note can be cloned too.
+> *Send it quickly*: Urgency is the scammer's main tool. *Ask them to send a voice note*: A voice note can be cloned too.
 ```
 
 ## Try it now

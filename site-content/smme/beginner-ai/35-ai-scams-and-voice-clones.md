@@ -9,10 +9,6 @@ source: "beginner-ai w5-l3"
 ---
 Scammers now use AI to copy voices and write perfect messages. The old “bad spelling” clue doesn't work anymore.
 
-## You will be able to
-
-Recognise common AI-powered scam tricks.
-
 ## The lesson
 
 Voice cloning: a scammer copies a family member's voice from a short clip and calls you in a panic asking for money. It can sound exactly like them.
@@ -26,7 +22,7 @@ Red flags: urgency, secrecy, unusual payment methods (vouchers, crypto, “send 
 - Send it quickly, it's an emergency
 + Hang up and call him back on his usual number
 - Ask the caller to send a voice note to prove it's him
-> **Answer:** “Hang up and call him back on his usual number”. Why not “Send it quickly, it's an emergency”? Urgency is the scammer's main tool. A call-back takes one minute. Why not “Ask the caller to send a voice note to prove it's him”? Voices can be cloned, so a voice note proves nothing.
+> *Send it quickly, it's an emergency*: Urgency is the scammer's main tool. A call-back takes one minute. *Ask the caller to send a voice note to prove it's him*: Voices can be cloned, so a voice note proves nothing.
 ```
 
 ## Try it now

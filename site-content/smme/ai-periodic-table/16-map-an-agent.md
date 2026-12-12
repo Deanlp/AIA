@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w2-l8"
 ---
 This week's task: design an AI agent for a real job, element by element.
 
-## You will be able to
-
-Design an agent on paper using the table.
-
 ## Real task
 
 Step 1: Pick a task from your own life, like “track my parcels and tell me when each one will arrive”.
@@ -26,12 +22,9 @@ Step 3: Write one red-team test: a tricky message that might break it, and how a
 + Guardrails
 - Embeddings
 - Multimodal
-> **Answer:** “Guardrails”. Why not “Embeddings”? Embeddings help search, not enforce rules. Why not “Multimodal”? Multimodal handles images, not rules.
+> *Embeddings*: Embeddings help search, not enforce rules. *Multimodal*: Multimodal handles images, not rules.
 ```
 
 ## Try it now
 
 - [ ] Do it now: one task, its elements, one red-team test.
-
-> [!tip] Remember
-> You designed an agent element by element, with a safety test.

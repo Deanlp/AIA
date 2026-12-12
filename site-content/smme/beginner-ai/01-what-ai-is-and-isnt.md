@@ -3,15 +3,11 @@ title: "What AI is (and isn't)"
 track: "personal"
 stage: "smme"
 order: 1
-reading_time: "2 min"
+reading_time: "1 min"
 summary: "Explain in one sentence what an AI chat tool does."
 source: "beginner-ai w1-l1"
 ---
 Everyone's talking about AI, but nobody explains it simply. Here's the short version, in plain words, before your number is called.
-
-## You will be able to
-
-Explain in one sentence what an AI chat tool does.
 
 ## The lesson
 
@@ -26,7 +22,7 @@ It is not a search engine, a calculator you can trust blindly, or a person. It c
 - A search engine that always finds the right answer
 + A fast, well-read assistant whose work you check
 - A person who knows you and your situation
-> **Answer:** “A fast, well-read assistant whose work you check”. Why not “A search engine that always finds the right answer”? It predicts answers from what it has read, so it can be wrong. It doesn't look things up like a search engine unless the tool says so. Why not “A person who knows you and your situation”? It only knows what you tell it in the chat. It has no memory of your life unless you give it details.
+> *A search engine that always finds the right answer*: It predicts answers from what it has read, so it can be wrong. It doesn't look things up like a search engine unless the tool says so. *A person who knows you and your situation*: It only knows what you tell it in the chat. It has no memory of your life unless you give it details.
 ```
 
 ## Try it now

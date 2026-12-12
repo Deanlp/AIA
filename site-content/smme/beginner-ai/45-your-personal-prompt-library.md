@@ -9,10 +9,6 @@ source: "beginner-ai w6-l5"
 ---
 Remember saving good prompts in week 2? Now you'll turn them into a library you can reach for in any queue.
 
-## You will be able to
-
-Organise your saved prompts into a reusable library.
-
 ## The lesson
 
 Create one note called “My AI prompts”. Group them: Messages, Money, Home, Family, Work.
@@ -26,7 +22,7 @@ Add a new prompt whenever something works well. Delete ones you never use. A sho
 - Hundreds of prompts copied from the internet
 + A short list of your own tested prompts with [gaps]
 - Prompts saved in a hundred different chats
-> **Answer:** “A short list of your own tested prompts with [gaps]”. Why not “Hundreds of prompts copied from the internet”? Too many to scan. Your own tested prompts are faster. Why not “Prompts saved in a hundred different chats”? Scattered prompts are hard to find. One note is quicker.
+> *Hundreds of prompts copied from the internet*: Too many to scan. Your own tested prompts are faster. *Prompts saved in a hundred different chats*: Scattered prompts are hard to find. One note is quicker.
 ```
 
 ## Try it now

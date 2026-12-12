@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w1-l6"
 ---
 If embeddings turn meaning into numbers, you need somewhere to store and search millions of them.
 
-## You will be able to
-
-Explain what a vector database stores.
-
 ## The lesson
 
 A vector database stores embeddings and finds the ones closest in meaning to your question, very fast.
@@ -26,7 +22,7 @@ It's the “memory shelf” many AI products search before answering.
 + Items closest in meaning to your question
 - Only exact word matches
 - Your phone's photos
-> **Answer:** “Items closest in meaning to your question”. Why not “Only exact word matches”? That's a normal keyword search. Why not “Your phone's photos”? It searches whatever data it was given, not your phone.
+> *Only exact word matches*: That's a normal keyword search. *Your phone's photos*: It searches whatever data it was given, not your phone.
 ```
 
 ## Try it now

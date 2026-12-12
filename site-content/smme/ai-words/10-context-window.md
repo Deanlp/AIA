@@ -9,10 +9,6 @@ source: "ai-words words-w2-l2"
 ---
 Ever noticed AI forgetting something you said at the start of a long chat? That's the context window.
 
-## You will be able to
-
-Explain why long chats can “forget” earlier details.
-
 ## The lesson
 
 The context window is how much text the AI can “see” at once: your messages, its replies and any documents, measured in tokens.
@@ -26,7 +22,7 @@ Fix: for long tasks, start a fresh chat with a short summary of the key details,
 - It's broken
 + The early message fell outside the context window
 - It disagrees with your budget
-> **Answer:** “The early message fell outside the context window”. Why not “It's broken”? It's normal behaviour, not a fault. Why not “It disagrees with your budget”? It has no opinion. It just can't see that part any more.
+> *It's broken*: It's normal behaviour, not a fault. *It disagrees with your budget*: It has no opinion. It just can't see that part any more.
 ```
 
 ## Try it now

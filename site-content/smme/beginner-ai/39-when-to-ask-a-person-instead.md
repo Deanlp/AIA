@@ -9,10 +9,6 @@ source: "beginner-ai w5-l7"
 ---
 AI is a great helper, but some decisions need a real, qualified person who's responsible for their advice.
 
-## You will be able to
-
-Know which decisions need a qualified person.
-
 ## The lesson
 
 Ask a person for: health symptoms (a nurse, doctor or pharmacist), legal problems (Legal Aid or a lawyer), big money decisions (a registered financial adviser) and safety emergencies (10111 or your local emergency number).
@@ -26,7 +22,7 @@ If you're in danger or someone's health is at risk, don't type: call for help.
 - Ask AI what it might be
 + Get medical help straight away
 - Wait and see
-> **Answer:** “Get medical help straight away”. Why not “Ask AI what it might be”? Chest pain can be an emergency. Get medical help first. Why not “Wait and see”? Don't wait with chest pain. Get help.
+> *Ask AI what it might be*: Chest pain can be an emergency. Get medical help first. *Wait and see*: Don't wait with chest pain. Get help.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "beginner-ai w2-l5"
 ---
 AI loves long answers. You're reading on a phone in a queue. Here's how to get exactly the length you need.
 
-## You will be able to
-
-Control the length and reading level of an answer.
-
 ## The lesson
 
 Give a number: “under 50 words”, “3 bullet points”, “one paragraph”. Numbers work better than “short”.
@@ -26,7 +22,7 @@ Need more detail? Ask: “Expand point 2 with an example.” Grow just the part 
 - “Keep it short.”
 + “Under 40 words.”
 - “Not too long please.”
-> **Answer:** “Under 40 words.” Why not “Keep it short.”? “Short” could mean 20 words or 200. A number is clearer. Why not “Not too long please.”? This is vague, so the AI will guess.
+> *“Keep it short.”*: “Short” could mean 20 words or 200. A number is clearer. *“Not too long please.”*: This is vague, so the AI will guess.
 ```
 
 ## Try it now

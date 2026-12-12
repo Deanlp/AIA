@@ -9,10 +9,6 @@ source: "beginner-ai w2-l7"
 ---
 When a prompt works well, don't lose it. Good prompts are like good recipes: write them down.
 
-## You will be able to
-
-Keep good prompts so you can reuse them.
-
 ## The lesson
 
 Copy prompts that worked into your phone's notes app, or send them to yourself on WhatsApp. Give each a short name, like “Late payment reminder”.
@@ -26,7 +22,7 @@ Over time you'll build a personal prompt kit: messages, budgets, meal plans, sum
 - Real names and amounts left in
 + Gaps like [name] and [amount] you fill in each time
 - Making it as long as possible
-> **Answer:** “Gaps like [name] and [amount] you fill in each time”. Why not “Real names and amounts left in”? You'd have to edit them every time, and it risks sharing old private details. Why not “Making it as long as possible”? Length doesn't help. Clear gaps do.
+> *Real names and amounts left in*: You'd have to edit them every time, and it risks sharing old private details. *Making it as long as possible*: Length doesn't help. Clear gaps do.
 ```
 
 ## Try it now

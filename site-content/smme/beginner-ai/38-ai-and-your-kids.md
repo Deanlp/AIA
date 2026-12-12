@@ -9,10 +9,6 @@ source: "beginner-ai w5-l6"
 ---
 Kids pick up new tech faster than adults. A few simple family rules help them use AI well and safely.
 
-## You will be able to
-
-Set simple, sensible rules for children using AI.
-
 ## The lesson
 
 Homework: AI can explain and quiz, but copying its answers means they don't learn, and teachers notice. Rule of thumb: “Use it to understand, not to finish.”
@@ -26,7 +22,7 @@ Talk about it: ask your child to show you how they use AI. Try it together. They
 - Let it, everyone does it
 + Ask AI to explain the topic and quiz them, then they write it
 - Ban all technology
-> **Answer:** “Ask AI to explain the topic and quiz them, then they write it”. Why not “Let it, everyone does it”? They won't learn, and schools are getting good at spotting AI work. Why not “Ban all technology”? AI is part of their world. Teaching good habits works better than a ban.
+> *Let it, everyone does it*: They won't learn, and schools are getting good at spotting AI work. *Ban all technology*: AI is part of their world. Teaching good habits works better than a ban.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "beginner-ai w1-l7"
 ---
 AI can be wrong while sounding completely sure of itself. Knowing when to double-check is the most important AI skill there is.
 
-## You will be able to
-
-Spot the signs that an AI answer needs checking.
-
 ## The lesson
 
 AI sometimes invents facts, numbers, laws or phone numbers that look real. This is called “making things up”, and it happens most with specific details.
@@ -26,7 +22,7 @@ Writing help is low risk: you can see if a message sounds right. Facts are highe
 - Trust it, it sounds confident
 + Check the official website or call before you go
 - Ask the AI again until it agrees
-> **Answer:** “Check the official website or call before you go”. Why not “Trust it, it sounds confident”? Confidence isn't accuracy. Opening times change and AI may be out of date or wrong. Why not “Ask the AI again until it agrees”? Asking again doesn't make it right. Check a real source.
+> *Trust it, it sounds confident*: Confidence isn't accuracy. Opening times change and AI may be out of date or wrong. *Ask the AI again until it agrees*: Asking again doesn't make it right. Check a real source.
 ```
 
 ## Try it now

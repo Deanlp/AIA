@@ -9,10 +9,6 @@ source: "beginner-ai w6-l4"
 ---
 AI is quietly showing up in apps you already have. You might not need a new app at all.
 
-## You will be able to
-
-Find AI features inside the apps on your phone.
-
 ## The lesson
 
 Look for AI features in: WhatsApp (Meta AI), your phone's keyboard (writing suggestions), Gmail or Outlook (help me write), and your photos app (search by what's in the picture).
@@ -26,7 +22,7 @@ Not sure if an app has AI? Look for a sparkle icon or words like “Help me writ
 + A sparkle icon or “Help me write”
 - A red notification
 - A paywall
-> **Answer:** “A sparkle icon or “Help me write””. Why not “A red notification”? Notifications can be anything. Why not “A paywall”? Many AI features are free.
+> *A red notification*: Notifications can be anything. *A paywall*: Many AI features are free.
 ```
 
 ## Try it now

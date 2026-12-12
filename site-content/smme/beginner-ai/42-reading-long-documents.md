@@ -9,10 +9,6 @@ source: "beginner-ai w6-l2"
 ---
 A 20-page document and 10 minutes in a queue? AI can pull out what matters to you.
 
-## You will be able to
-
-Get the key points from a long document fast.
-
 ## The lesson
 
 Upload the document (many apps accept PDFs) or paste the text. Remove personal details first.
@@ -26,7 +22,7 @@ Ask where it found the answer: “Quote the section you're using.” Then look a
 - “Summarise this.”
 + “What are the fees and how do I cancel? Quote the sections.”
 - “Is this good?”
-> **Answer:** “What are the fees and how do I cancel? Quote the sections.” Why not “Summarise this.”? You'll get a general summary that may skip what you need. Why not “Is this good?”? Too vague. Ask about what matters to you.
+> *“Summarise this.”*: You'll get a general summary that may skip what you need. *“Is this good?”*: Too vague. Ask about what matters to you.
 ```
 
 ## Try it now

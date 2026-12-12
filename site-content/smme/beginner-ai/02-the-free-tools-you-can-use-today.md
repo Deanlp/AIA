@@ -9,10 +9,6 @@ source: "beginner-ai w1-l2"
 ---
 You don't need to pay anything to start. You may already have an AI tool on your phone without knowing it.
 
-## You will be able to
-
-Pick one free AI chat tool to use for this course.
-
 ## The lesson
 
 The best-known free AI chat tools are ChatGPT, Claude, Gemini and Microsoft Copilot. Each has a free app and a website. They all work in a similar way: you type or speak, and they answer.
@@ -28,7 +24,7 @@ For free tools beyond chat, like invoicing, pictures, video and a password manag
 - Paying for the most expensive one
 - Testing all of them every day
 + Picking one free tool and starting
-> **Answer:** “Picking one free tool and starting”. Why not “Paying for the most expensive one”? The free versions are more than enough for everything in this course. Why not “Testing all of them every day”? Switching between tools slows you down. The skills carry over, so one is enough for now.
+> *Paying for the most expensive one*: The free versions are more than enough for everything in this course. *Testing all of them every day*: Switching between tools slows you down. The skills carry over, so one is enough for now.
 ```
 
 ## Try it now

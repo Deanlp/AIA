@@ -9,10 +9,6 @@ source: "stay-safe safe-w1-l7"
 ---
 Someone kind and attentive online, but they can never video call, and eventually they need money.
 
-## You will be able to
-
-Recognise online relationship scams.
-
 ## The lesson
 
 Scammers build trust over weeks, sometimes using AI to write warm messages and fake photos.
@@ -26,7 +22,7 @@ Never send money to someone you haven't met in person. Talk to a trusted friend:
 - Send a little to help
 + Don't send money; talk to someone you trust
 - Send gift vouchers instead
-> **Answer:** “Don't send money; talk to someone you trust”. Why not “Send a little to help”? Small amounts often lead to bigger requests. Why not “Send gift vouchers instead”? Vouchers are a favourite scammer payment.
+> *Send a little to help*: Small amounts often lead to bigger requests. *Send gift vouchers instead*: Vouchers are a favourite scammer payment.
 ```
 
 ## Try it now

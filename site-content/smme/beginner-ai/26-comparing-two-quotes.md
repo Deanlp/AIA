@@ -9,10 +9,6 @@ source: "beginner-ai w4-l2"
 ---
 Two quotes for the same job rarely list things the same way. AI can line them up so you compare like with like.
 
-## You will be able to
-
-Use AI to compare two quotes side by side.
-
 ## The lesson
 
 Paste or type both quotes, without the companies' private details if you prefer: “Quote A: [items and prices]. Quote B: [items and prices].”
@@ -26,7 +22,7 @@ The cheapest quote isn't always best. Look at what's missing: call-out fees, par
 - Choose A, it's cheaper
 + Ask supplier A whether there's a call-out fee
 - Ask the AI to guess the fee
-> **Answer:** “Ask supplier A whether there's a call-out fee”. Why not “Choose A, it's cheaper”? A hidden fee could make it more expensive. Find out first. Why not “Ask the AI to guess the fee”? The AI can't know. Only the supplier can tell you.
+> *Choose A, it's cheaper*: A hidden fee could make it more expensive. Find out first. *Ask the AI to guess the fee*: The AI can't know. Only the supplier can tell you.
 ```
 
 ## Try it now

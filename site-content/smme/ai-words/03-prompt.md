@@ -9,10 +9,6 @@ source: "ai-words words-w1-l3"
 ---
 People say “write a better prompt” as if it's a secret skill. It's simpler than it sounds.
 
-## You will be able to
-
-Use the word “prompt” correctly.
-
 ## The lesson
 
 A prompt is whatever you type or say to an AI tool: a question, a request or instructions.
@@ -26,7 +22,7 @@ A good prompt is clear and specific. “Write a message” is a weak prompt. “
 - The AI's answer
 + What you type or say to the AI
 - The app's settings page
-> **Answer:** “What you type or say to the AI”. Why not “The AI's answer”? That's the output or response. Why not “The app's settings page”? Settings change how the app works, not what you ask.
+> *The AI's answer*: That's the output or response. *The app's settings page*: Settings change how the app works, not what you ask.
 ```
 
 ## Try it now

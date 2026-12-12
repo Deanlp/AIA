@@ -9,10 +9,6 @@ source: "ai-words words-w1-l7"
 ---
 When AI makes something up and says it confidently, there's a name for it.
 
-## You will be able to
-
-Recognise an AI hallucination.
-
 ## The lesson
 
 A hallucination is when AI gives an answer that sounds real but is false: a fake statistic, a made-up law, a phone number that doesn't exist.
@@ -26,7 +22,7 @@ Protect yourself by checking specific facts (numbers, dates, names, laws) agains
 - AI writes a polite email
 + AI quotes a law section that doesn't exist
 - AI refuses to answer
-> **Answer:** “AI quotes a law section that doesn't exist”. Why not “AI writes a polite email”? That's normal, useful output. Why not “AI refuses to answer”? Refusing isn't hallucinating. It's just not answering.
+> *AI writes a polite email*: That's normal, useful output. *AI refuses to answer*: Refusing isn't hallucinating. It's just not answering.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "stay-safe safe-w2-l3"
 ---
 One tap on the wrong link can hand over your details. A quick check takes seconds.
 
-## You will be able to
-
-Check a link before clicking.
-
 ## The lesson
 
 On a phone, press and hold a link to preview the address without opening it.
@@ -26,7 +22,7 @@ Safest habit: don't click links in messages about money or accounts. Type the we
 - A link in an SMS
 + Typing the address yourself or using the official app
 - A link from a friend's forward
-> **Answer:** “Typing the address yourself or using the official app”. Why not “A link in an SMS”? SMS links are a common phishing trick. Why not “A link from a friend's forward”? Forwards can be fake or compromised.
+> *A link in an SMS*: SMS links are a common phishing trick. *A link from a friend's forward*: Forwards can be fake or compromised.
 ```
 
 ## Try it now

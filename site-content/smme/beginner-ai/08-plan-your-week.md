@@ -9,10 +9,6 @@ source: "beginner-ai w1-l8"
 ---
 Time to use everything from this week on something real. You'll plan your week with AI and correct it like a boss.
 
-## You will be able to
-
-Use AI to plan your week, then fix one thing it got wrong.
-
 ## Real task
 
 Step 1: Ask your AI tool: “Help me plan my week. I work [days and hours], I need to [two or three tasks], and I want time for [one thing you enjoy].”
@@ -26,12 +22,9 @@ Step 3: Follow up and fix it: “Move the shopping to Saturday morning, I work l
 - “Start over.”
 + “Move the gym to after work, around 18:00. I'm not a morning person.”
 - Accept it and hope for the best
-> **Answer:** “Move the gym to after work, around 18:00. I'm not a morning person.” Why not “Start over.”? Starting over loses the good parts. Fix just the part that's wrong. Why not “Accept it and hope for the best”? You're the boss. A plan that doesn't fit your life won't get used.
+> *“Start over.”*: Starting over loses the good parts. Fix just the part that's wrong. *Accept it and hope for the best*: You're the boss. A plan that doesn't fit your life won't get used.
 ```
 
 ## Try it now
 
 - [ ] Do it now: plan your week with AI, fix one thing, and screenshot the final plan.
-
-> [!tip] Remember
-> You planned a real week with AI and fixed what it got wrong.

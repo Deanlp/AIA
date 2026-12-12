@@ -9,10 +9,6 @@ source: "beginner-ai w1-l5"
 ---
 Typing on a small screen in a queue is slow. Most AI apps let you just talk, like sending a voice note.
 
-## You will be able to
-
-Choose between voice and typing for a task.
-
 ## The lesson
 
 Look for the microphone icon in your AI app. Tap it and speak your request. The app turns your speech into text, then answers. Some apps can even talk back.
@@ -26,7 +22,7 @@ Speak like you'd explain to a friend: what you need and the details. Don't worry
 + Typing
 - Voice
 - Wait until you get home
-> **Answer:** “Typing”. Why not “Voice”? Background noise can garble your words, and people nearby can hear you. Why not “Wait until you get home”? No need to wait: typing works fine here.
+> *Voice*: Background noise can garble your words, and people nearby can hear you. *Wait until you get home*: No need to wait: typing works fine here.
 ```
 
 ## Try it now

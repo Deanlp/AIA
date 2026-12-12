@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w1-l7"
 ---
 RAG is your first “compound”: it mixes elements you've already met.
 
-## You will be able to
-
-Explain RAG as a combination of elements.
-
 ## The lesson
 
 RAG (retrieval-augmented generation) = Em + Vx + Lg. Your question becomes an embedding, the vector database finds matching documents, and the LLM answers using them.
@@ -26,7 +22,7 @@ Weak spot: if the right document isn't found, the answer can still be wrong. Goo
 + Embeddings, vector database and LLM
 - Prompts and guardrails only
 - Small models and red teaming
-> **Answer:** “Embeddings, vector database and LLM”. Why not “Prompts and guardrails only”? Those help, but RAG's core is retrieval plus generation. Why not “Small models and red teaming”? Those are deployment elements, not RAG's core.
+> *Prompts and guardrails only*: Those help, but RAG's core is retrieval plus generation. *Small models and red teaming*: Those are deployment elements, not RAG's core.
 ```
 
 ## Try it now

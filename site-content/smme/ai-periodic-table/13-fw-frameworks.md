@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w2-l5"
 ---
 Builders don't wire every element by hand. Frameworks are the toolkits that connect them.
 
-## You will be able to
-
-Explain what AI frameworks do.
-
 ## The lesson
 
 Frameworks are software toolkits that connect models, tools, retrieval and memory into working systems: the orchestration family.
@@ -26,7 +22,7 @@ You don't need to use frameworks yourself. Knowing they exist helps you understa
 + Orchestration
 - Validation
 - Models
-> **Answer:** “Orchestration”. Why not “Validation”? Frameworks coordinate; validation checks. Why not “Models”? Frameworks connect models, they aren't models.
+> *Validation*: Frameworks coordinate; validation checks. *Models*: Frameworks connect models, they aren't models.
 ```
 
 ## Try it now

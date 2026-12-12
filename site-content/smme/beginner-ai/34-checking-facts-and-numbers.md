@@ -9,10 +9,6 @@ source: "beginner-ai w5-l2"
 ---
 You don't need to be an expert to fact-check. You need a habit: two real sources.
 
-## You will be able to
-
-Use a simple 2-source check on AI facts.
-
 ## The lesson
 
 The 2-source rule: before relying on an AI fact, find it in two trustworthy places. Think official websites (ending in .gov.za), the company itself, or a known news site.
@@ -26,7 +22,7 @@ If you can't confirm it, treat it as a guess. Say so if you pass it on: “AI sa
 - A WhatsApp forward that agrees
 + The official government website and one trusted news site
 - Asking the AI if it's sure
-> **Answer:** “The official government website and one trusted news site”. Why not “A WhatsApp forward that agrees”? Forwards are often wrong and spread fast. Not a reliable source. Why not “Asking the AI if it's sure”? It may say yes and still be wrong.
+> *A WhatsApp forward that agrees*: Forwards are often wrong and spread fast. Not a reliable source. *Asking the AI if it's sure*: It may say yes and still be wrong.
 ```
 
 ## Try it now

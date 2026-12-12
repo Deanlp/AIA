@@ -9,10 +9,6 @@ source: "beginner-ai w5-l4"
 ---
 Proof of payment screenshots, celebrity endorsements and shocking photos can all be faked in seconds now.
 
-## You will be able to
-
-Be sceptical of screenshots and images used as proof.
-
 ## The lesson
 
 A proof-of-payment screenshot proves nothing. Only trust money when it reflects in your own banking app. This catches many marketplace scams.
@@ -26,7 +22,7 @@ Before you share something shocking, pause. Search for it on a trusted news site
 - Hand it over, there's proof
 + Wait until the money shows in your own banking app
 - Ask for a second screenshot
-> **Answer:** “Wait until the money shows in your own banking app”. Why not “Hand it over, there's proof”? Screenshots are easy to fake. Only your bank balance is proof. Why not “Ask for a second screenshot”? A second fake screenshot is still fake.
+> *Hand it over, there's proof*: Screenshots are easy to fake. Only your bank balance is proof. *Ask for a second screenshot*: A second fake screenshot is still fake.
 ```
 
 ## Try it now

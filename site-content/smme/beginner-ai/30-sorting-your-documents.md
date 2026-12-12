@@ -9,10 +9,6 @@ source: "beginner-ai w4-l6"
 ---
 Lost a slip you needed? AI can help you set up a simple filing system, on paper or on your phone.
 
-## You will be able to
-
-Use AI to make a simple system for your paperwork.
-
 ## The lesson
 
 Ask: “Suggest a simple way to organise my household documents: ID copies, payslips, school letters, municipal bills, medical aid. Paper and phone folders.”
@@ -26,7 +22,7 @@ On your phone, make folders in your photos or files app and snap documents as th
 - Uploaded to an AI chat to sort
 + A private folder on your phone
 - Your WhatsApp status
-> **Answer:** “A private folder on your phone”. Why not “Uploaded to an AI chat to sort”? Never upload ID or bank documents to an AI chat. Why not “Your WhatsApp status”? Never post personal documents anywhere public.
+> *Uploaded to an AI chat to sort*: Never upload ID or bank documents to an AI chat. *Your WhatsApp status*: Never post personal documents anywhere public.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w2-l6"
 ---
 Before launching, good companies pay people to break their AI. That's red teaming.
 
-## You will be able to
-
-Explain why AI systems are attacked on purpose before launch.
-
 ## The lesson
 
 Red teaming means deliberately testing an AI system with tricky, misleading or harmful requests to find weaknesses before real users do.
@@ -26,7 +22,7 @@ If a company launches a chatbot without red teaming, its customers, people like 
 + To find weaknesses before real users do
 - To make it slower
 - To choose its colours
-> **Answer:** “To find weaknesses before real users do”. Why not “To make it slower”? The goal is safety, not speed. Why not “To choose its colours”? Design isn't the focus.
+> *To make it slower*: The goal is safety, not speed. *To choose its colours*: Design isn't the focus.
 ```
 
 ## Try it now

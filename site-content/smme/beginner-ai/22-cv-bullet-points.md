@@ -9,10 +9,6 @@ source: "beginner-ai w3-l6"
 ---
 Many people undersell themselves on a CV. AI is good at turning “I helped customers” into something that shows your value.
 
-## You will be able to
-
-Turn your experience into strong CV bullet points.
-
 ## The lesson
 
 Tell it what you actually did, in plain words: “I worked at a spaza shop for 3 years, handled cash, ordered stock and trained a new helper.”
@@ -26,7 +22,7 @@ Never let AI invent experience or qualifications. If a bullet says something you
 - Keep it, it sounds impressive
 + Change it to what's true: “Trained a new staff member”
 - Make it a team of 20
-> **Answer:** “Change it to what's true: “Trained a new staff member””. Why not “Keep it, it sounds impressive”? Employers check references. Untrue claims can cost you the job. Why not “Make it a team of 20”? That's worse: honesty matters on a CV.
+> *Keep it, it sounds impressive*: Employers check references. Untrue claims can cost you the job. *Make it a team of 20*: That's worse: honesty matters on a CV.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "ai-words words-w3-l5"
 ---
 Headlines say AGI is coming soon, or never. What are they actually arguing about?
 
-## You will be able to
-
-Explain what AGI means and why people argue about it.
-
 ## The lesson
 
 AGI stands for artificial general intelligence: AI that could do most thinking tasks as well as a human, across many fields.
@@ -26,7 +22,7 @@ For everyday use, AGI debates matter less than learning to use today's tools wel
 + AI as capable as humans across most thinking tasks
 - A specific app
 - A type of phone
-> **Answer:** “AI as capable as humans across most thinking tasks”. Why not “A specific app”? It's a concept, not a product. Why not “A type of phone”? It's nothing to do with phones.
+> *A specific app*: It's a concept, not a product. *A type of phone*: It's nothing to do with phones.
 ```
 
 ## Try it now

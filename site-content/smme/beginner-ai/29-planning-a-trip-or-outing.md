@@ -9,10 +9,6 @@ source: "beginner-ai w4-l5"
 ---
 Visiting family for the holidays or planning a day out? AI can sort the plan, the budget and the packing list.
 
-## You will be able to
-
-Use AI to plan a trip and a packing list.
-
 ## The lesson
 
 Prompt: “Plan a 3-day visit to my family in East London from Cape Town, by bus, budget R2 500 for 2 people. Include a packing list.”
@@ -26,7 +22,7 @@ AI may suggest places that have closed or prices that are out of date. Use it to
 - Book based on that price
 + Check the current price on the bus company's website
 - Ask the AI again
-> **Answer:** “Check the current price on the bus company's website”. Why not “Book based on that price”? Prices change and AI may be out of date. Why not “Ask the AI again”? Asking again doesn't make it current. Check the source.
+> *Book based on that price*: Prices change and AI may be out of date. *Ask the AI again*: Asking again doesn't make it current. Check the source.
 ```
 
 ## Try it now

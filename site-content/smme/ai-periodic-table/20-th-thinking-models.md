@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w3-l4"
 ---
 Some new models pause to “think” before answering. That changes what they're good at.
 
-## You will be able to
-
-Explain thinking (reasoning) models.
-
 ## The lesson
 
 Thinking models work through a problem step by step before answering, instead of replying straight away.
@@ -26,7 +22,7 @@ Use them for hard problems. For a quick WhatsApp reply, a fast standard model is
 + Planning a complex budget with many rules
 - Saying thank you to a friend
 - Fixing a spelling mistake
-> **Answer:** “Planning a complex budget with many rules”. Why not “Saying thank you to a friend”? A fast model handles simple messages well. Why not “Fixing a spelling mistake”? Simple fixes don't need deep reasoning.
+> *Saying thank you to a friend*: A fast model handles simple messages well. *Fixing a spelling mistake*: Simple fixes don't need deep reasoning.
 ```
 
 ## Try it now

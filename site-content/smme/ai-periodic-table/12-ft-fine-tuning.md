@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w2-l4"
 ---
 Should a company teach the model new skills, or give it documents to read? That's fine-tuning versus RAG.
 
-## You will be able to
-
-Compare fine-tuning and RAG.
-
 ## The lesson
 
 Fine-tuning trains a model further on specific examples, changing how it behaves: its style, format or skill at a narrow task.
@@ -25,7 +21,7 @@ Rule of thumb: fine-tune for how to answer, use RAG for what to answer.
 ? A company's prices change monthly. Fine-tuning or RAG?
 + RAG
 - Fine-tuning
-> **Answer:** “RAG”. Why not “Fine-tuning”? You'd have to retrain monthly. RAG just reads the latest price list.
+> *Fine-tuning*: You'd have to retrain monthly. RAG just reads the latest price list.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "beginner-ai w2-l3"
 ---
 One answer is a guess. Three answers give you a choice.
 
-## You will be able to
-
-Ask for several options and pick the best.
-
 ## The lesson
 
 Add “give me 3 options” to your prompt. You'll get different versions to compare, and you'll often like parts of more than one.
@@ -26,7 +22,7 @@ Options work well for names, slogans, message openings, gift ideas and meal plan
 - “Name my business.”
 + “Give me 5 name options for a home baking business in Soweto, warm and easy to say.”
 - “What's the best business name?”
-> **Answer:** “Give me 5 name options for a home baking business in Soweto, warm and easy to say.” Why not “Name my business.”? You'll get one generic name with no choice. Why not “What's the best business name?”? There's no single best name. Asking for options lets you choose.
+> *“Name my business.”*: You'll get one generic name with no choice. *“What's the best business name?”*: There's no single best name. Asking for options lets you choose.
 ```
 
 ## Try it now

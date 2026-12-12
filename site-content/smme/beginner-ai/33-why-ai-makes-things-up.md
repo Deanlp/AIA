@@ -9,10 +9,6 @@ source: "beginner-ai w5-l1"
 ---
 AI doesn't lie on purpose. But it can produce confident, wrong answers. Knowing why helps you catch them.
 
-## You will be able to
-
-Explain why AI sometimes gives wrong answers.
-
 ## The lesson
 
 AI predicts what a good answer looks like, word by word. When it doesn't know, it can still produce something that sounds right. This is called a “hallucination”.
@@ -26,7 +22,7 @@ Some tools can search the web and show sources. Even then, open the source and c
 - When explaining a general idea
 + When giving specific facts like phone numbers and dates
 - When you ask it to be friendly
-> **Answer:** “When giving specific facts like phone numbers and dates”. Why not “When explaining a general idea”? General explanations are usually more reliable, though still worth a sense-check. Why not “When you ask it to be friendly”? Tone doesn't affect accuracy.
+> *When explaining a general idea*: General explanations are usually more reliable, though still worth a sense-check. *When you ask it to be friendly*: Tone doesn't affect accuracy.
 ```
 
 ## Try it now

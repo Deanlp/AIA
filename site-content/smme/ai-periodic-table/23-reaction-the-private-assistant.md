@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w3-l7"
 ---
 Third recipe: an assistant for sensitive information, like your family's medical records, where privacy comes first.
 
-## You will be able to
-
-Design a privacy-friendly AI setup.
-
 ## The lesson
 
 Recipe: Sm + Em + Vx + Gr, run on your own computer or phone. A small model keeps your data at home.
@@ -26,7 +22,7 @@ Predicted failure: you get impatient and paste the sensitive document into a pub
 + Data stays on your own device
 - It's always smarter
 - It needs no rules
-> **Answer:** “Data stays on your own device”. Why not “It's always smarter”? Small models are usually less capable. Why not “It needs no rules”? It still needs guardrails and a policy.
+> *It's always smarter*: Small models are usually less capable. *It needs no rules*: It still needs guardrails and a policy.
 ```
 
 ## Try it now

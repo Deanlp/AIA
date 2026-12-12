@@ -9,10 +9,6 @@ source: "beginner-ai w2-l4"
 ---
 The same message can sound rude, cold or kind. Tone decides how people react to it.
 
-## You will be able to
-
-Adjust the tone of an answer to suit who will read it.
-
 ## The lesson
 
 Tell the AI who will read it and how you want to come across: “friendly but firm”, “respectful and formal”, “warm and encouraging”.
@@ -26,7 +22,7 @@ If the tone is off, say what's wrong: “Too pushy, soften it” or “Too casua
 - “Fix it.”
 + “Make it respectful and formal, this is for the principal.”
 - “Add more emojis.”
-> **Answer:** “Make it respectful and formal, this is for the principal.” Why not “Fix it.”? “Fix it” doesn't say what's wrong, so the AI has to guess. Why not “Add more emojis.”? That would make it more casual, not less.
+> *“Fix it.”*: “Fix it” doesn't say what's wrong, so the AI has to guess. *“Add more emojis.”*: That would make it more casual, not less.
 ```
 
 ## Try it now

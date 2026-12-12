@@ -9,10 +9,6 @@ source: "beginner-ai w3-l5"
 ---
 AI can translate between English, Afrikaans, isiZulu, isiXhosa and more. It's useful, but not perfect.
 
-## You will be able to
-
-Translate a message and check it makes sense.
-
 ## The lesson
 
 Prompt: “Translate this into isiXhosa for a friendly message to my neighbour: [text].” Say who it's for, so the tone fits.
@@ -26,7 +22,7 @@ Check important translations with a fluent speaker. Or ask the AI to translate i
 - Trust it, AI is always right
 + Ask it to translate the result back into English
 - Make the text longer
-> **Answer:** “Ask it to translate the result back into English”. Why not “Trust it, AI is always right”? AI makes mistakes, especially in languages with less online text. Why not “Make the text longer”? Longer text is harder to translate well. Shorter is safer.
+> *Trust it, AI is always right*: AI makes mistakes, especially in languages with less online text. *Make the text longer*: Longer text is harder to translate well. Shorter is safer.
 ```
 
 ## Try it now

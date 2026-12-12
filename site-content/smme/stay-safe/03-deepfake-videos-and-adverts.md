@@ -9,10 +9,6 @@ source: "stay-safe safe-w1-l3"
 ---
 A famous South African on video promising you'll double your money. It looks real. It's probably fake.
 
-## You will be able to
-
-Spot deepfake investment and celebrity adverts.
-
 ## The lesson
 
 Deepfake videos use AI to make real people appear to say things they never said. Celebrity investment adverts are a common example.
@@ -26,7 +22,7 @@ Real public figures rarely promote get-rich-quick schemes. Check the person's of
 + A guaranteed high return
 - A nice background
 - A long video
-> **Answer:** “A guaranteed high return”. Why not “A nice background”? Backgrounds are easy to fake. Why not “A long video”? Length doesn't matter. The promise does.
+> *A nice background*: Backgrounds are easy to fake. *A long video*: Length doesn't matter. The promise does.
 ```
 
 ## Try it now

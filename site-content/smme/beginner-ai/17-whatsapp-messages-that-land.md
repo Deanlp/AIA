@@ -9,10 +9,6 @@ source: "beginner-ai w3-l1"
 ---
 Some messages are hard to write: a reminder, a no, a sorry. AI can give you a first draft in seconds.
 
-## You will be able to
-
-Draft a clear WhatsApp message with AI.
-
 ## The lesson
 
 Tell the AI who it's to, what you need to say and how you feel: “A message to my cousin saying I can't lend money this month, kind but clear.”
@@ -26,7 +22,7 @@ Always read it aloud in your head. If it doesn't sound like you, follow up: “M
 - “Make it more formal.”
 + “Make it casual, under 40 words, start with ‘Hey Thabo’.”
 - Send it as is
-> **Answer:** “Make it casual, under 40 words, start with ‘Hey Thabo’.” Why not “Make it more formal.”? It's already too formal for WhatsApp. Why not “Send it as is”? Your cousin will wonder who's writing. Match how you usually talk.
+> *“Make it more formal.”*: It's already too formal for WhatsApp. *Send it as is*: Your cousin will wonder who's writing. Match how you usually talk.
 ```
 
 ## Try it now

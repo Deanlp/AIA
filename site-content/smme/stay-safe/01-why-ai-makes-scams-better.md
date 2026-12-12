@@ -9,10 +9,6 @@ source: "stay-safe safe-w1-l1"
 ---
 Scams used to be easy to spot: bad spelling, strange stories. AI has changed that.
 
-## You will be able to
-
-Explain how AI changes scams.
-
 ## The lesson
 
 Scammers use AI to write perfect messages, copy voices, fake videos and create real-looking documents, quickly and cheaply.
@@ -26,7 +22,7 @@ The new rule: judge the request, not how real it looks. Urgent money, secrecy an
 - Spelling mistakes
 + An urgent request for money or secrecy
 - A professional logo
-> **Answer:** “An urgent request for money or secrecy”. Why not “Spelling mistakes”? AI writes perfect spelling now. Why not “A professional logo”? Logos are easy to copy.
+> *Spelling mistakes*: AI writes perfect spelling now. *A professional logo*: Logos are easy to copy.
 ```
 
 ## Try it now

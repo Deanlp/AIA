@@ -9,10 +9,6 @@ source: "beginner-ai w4-l8"
 ---
 There's probably a letter, policy or bill you don't fully understand. Today you'll make it clear.
 
-## You will be able to
-
-Turn a confusing letter or policy into a 5-point summary.
-
 ## Real task
 
 Step 1: Pick one: a municipal letter, an insurance policy, a cellphone contract, a school notice. Remove names, ID and account numbers.
@@ -26,12 +22,9 @@ Step 3: Check the summary against the original for dates and amounts. Note one q
 + Check the date in the original letter
 - Assume 30 days from today
 - Ignore it
-> **Answer:** “Check the date in the original letter”. Why not “Assume 30 days from today”? The 30 days may count from the letter's date, not today. Check the original. Why not “Ignore it”? Deadlines in official letters matter.
+> *Assume 30 days from today*: The 30 days may count from the letter's date, not today. Check the original. *Ignore it*: Deadlines in official letters matter.
 ```
 
 ## Try it now
 
 - [ ] Do it now: one confusing document, a 5-point summary, one question to follow up.
-
-> [!tip] Remember
-> You turned confusing paperwork into a clear summary and a next step.

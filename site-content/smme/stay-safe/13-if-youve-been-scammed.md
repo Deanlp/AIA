@@ -9,10 +9,6 @@ source: "stay-safe safe-w2-l5"
 ---
 If it happens, speed matters. Shame doesn't help; acting fast does.
 
-## You will be able to
-
-Know what to do immediately after a scam.
-
 ## The lesson
 
 Call your bank's fraud line immediately: the number on the back of your card or in the official app. Ask them to stop or reverse the payment and block your card.
@@ -28,7 +24,7 @@ If your ID number or ID document was used or stolen, apply for free protective r
 - A helpful service
 + Probably another scam
 - A bank service
-> **Answer:** “Probably another scam”. Why not “A helpful service”? Recovery-fee offers are a common second scam. Why not “A bank service”? Banks don't charge you to investigate fraud.
+> *A helpful service*: Recovery-fee offers are a common second scam. *A bank service*: Banks don't charge you to investigate fraud.
 ```
 
 ## Try it now

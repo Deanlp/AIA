@@ -9,10 +9,6 @@ source: "ai-words words-w2-l3"
 ---
 Some AI tools “remember” you between chats. Others start fresh every time. Here's how to tell.
 
-## You will be able to
-
-Tell the difference between chat context and memory.
-
 ## The lesson
 
 Within one chat, AI uses the conversation so far. Start a new chat and, by default, that's gone.
@@ -26,7 +22,7 @@ Treat memory like a notebook someone else can read: don't let it store private d
 + Its settings
 - Your phone's gallery
 - It can't be checked
-> **Answer:** “Its settings”. Why not “Your phone's gallery”? Memories are stored in the AI app, not your photos. Why not “It can't be checked”? Most tools with memory let you view and delete it.
+> *Your phone's gallery*: Memories are stored in the AI app, not your photos. *It can't be checked*: Most tools with memory let you view and delete it.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w2-l3"
 ---
 Agents are the most talked-about element. They're really a combination put to work.
 
-## You will be able to
-
-Explain agents as a deployment of several elements.
-
 ## The lesson
 
 An agent uses an LLM (Lg) plus tools (Fc) in a loop: think, act, observe, repeat, until the task is done.
@@ -26,7 +22,7 @@ Agents need strong guardrails (Gr), because a mistake isn't just a wrong answer:
 + They take actions, so mistakes have real effects
 - They use more colours
 - They're slower
-> **Answer:** “They take actions, so mistakes have real effects”. Why not “They use more colours”? Design doesn't create risk. Why not “They're slower”? Speed isn't the main risk.
+> *They use more colours*: Design doesn't create risk. *They're slower*: Speed isn't the main risk.
 ```
 
 ## Try it now

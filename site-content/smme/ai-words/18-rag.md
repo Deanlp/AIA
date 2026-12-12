@@ -9,10 +9,6 @@ source: "ai-words words-w3-l2"
 ---
 RAG is the reason a company's chatbot can answer questions about its own products. Here's the idea.
 
-## You will be able to
-
-Explain RAG with an everyday example.
-
 ## The lesson
 
 RAG stands for retrieval-augmented generation. Before answering, the AI first finds (retrieves) relevant information from a set of documents, then writes its answer using it.
@@ -26,7 +22,7 @@ RAG reduces made-up answers because the AI uses real documents. It's only as goo
 + Finds relevant information before answering
 - Deletes old chats
 - Translates the answer
-> **Answer:** “Finds relevant information before answering”. Why not “Deletes old chats”? Retrieval is about finding information, not deleting. Why not “Translates the answer”? Translation is a different task.
+> *Deletes old chats*: Retrieval is about finding information, not deleting. *Translates the answer*: Translation is a different task.
 ```
 
 ## Try it now

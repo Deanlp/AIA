@@ -9,10 +9,6 @@ source: "ai-words words-w3-l1"
 ---
 “Agents” are the big buzzword. The idea is simple: AI that doesn't just answer, but does things.
 
-## You will be able to
-
-Explain the difference between a chatbot and an agent.
-
 ## The lesson
 
 A chatbot answers your question. An agent takes steps to complete a task: searching, filling forms, sending emails or booking things.
@@ -26,7 +22,7 @@ Agents can make mistakes at each step. Good agents ask before doing anything tha
 - It has a name
 + It takes actions to complete a task
 - It uses emojis
-> **Answer:** “It takes actions to complete a task”. Why not “It has a name”? Many chatbots have names. Why not “It uses emojis”? Style doesn't matter. Actions do.
+> *It has a name*: Many chatbots have names. *It uses emojis*: Style doesn't matter. Actions do.
 ```
 
 ## Try it now

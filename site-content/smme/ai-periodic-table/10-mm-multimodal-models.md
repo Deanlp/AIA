@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w2-l2"
 ---
 Models that can see, hear and speak open up whole new products.
 
-## You will be able to
-
-Explain where multimodal models fit.
-
 ## The lesson
 
 Multimodal models handle text, images and audio together, in the models family.
@@ -26,7 +22,7 @@ Combined with function calling (Fc), a multimodal model can read a photo and the
 + Photographing a meter reading to submit it
 - A text-only FAQ
 - A calculator
-> **Answer:** “Photographing a meter reading to submit it”. Why not “A text-only FAQ”? Text only needs no vision. Why not “A calculator”? Calculators don't need AI.
+> *A text-only FAQ*: Text only needs no vision. *A calculator*: Calculators don't need AI.
 ```
 
 ## Try it now

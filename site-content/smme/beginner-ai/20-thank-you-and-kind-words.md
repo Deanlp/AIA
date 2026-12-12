@@ -9,10 +9,6 @@ source: "beginner-ai w3-l4"
 ---
 Sometimes the hardest messages are the kind ones. Finding the right words for thanks or sympathy is hard.
 
-## You will be able to
-
-Write a warm, personal thank-you or condolence message.
-
 ## The lesson
 
 AI can help you start, but the personal detail is what makes it real. Tell it one specific thing: “She fetched my kids for a week when I was sick.”
@@ -26,7 +22,7 @@ Then make it yours: change a word, add a name, mention a memory. People can tell
 + A specific detail you add
 - Making it very long
 - Lots of exclamation marks
-> **Answer:** “A specific detail you add”. Why not “Making it very long”? Long can feel like a template. Short and specific feels real. Why not “Lots of exclamation marks”? That doesn't add warmth. A personal detail does.
+> *Making it very long*: Long can feel like a template. Short and specific feels real. *Lots of exclamation marks*: That doesn't add warmth. A personal detail does.
 ```
 
 ## Try it now

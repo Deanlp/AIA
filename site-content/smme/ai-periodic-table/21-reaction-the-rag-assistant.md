@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w3-l5"
 ---
 The power of a periodic table is predicting reactions. First recipe: an assistant that answers from documents, like your medical aid's chatbot.
 
-## You will be able to
-
-Predict how a RAG assistant succeeds and fails.
-
 ## The lesson
 
 Recipe: Pr + Em + Vx + Lg + Gr. Prompts set the rules, retrieval finds policies, the LLM answers, guardrails keep it safe.
@@ -26,7 +22,7 @@ Predicted failure: questions outside the documents get made-up answers. Fix: a r
 + Keep the document store up to date
 - Use a bigger model
 - Add more colours
-> **Answer:** “Keep the document store up to date”. Why not “Use a bigger model”? A bigger model still reads the old list. Why not “Add more colours”? Design won't fix data.
+> *Use a bigger model*: A bigger model still reads the old list. *Add more colours*: Design won't fix data.
 ```
 
 ## Try it now

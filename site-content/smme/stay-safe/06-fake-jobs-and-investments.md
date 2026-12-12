@@ -9,10 +9,6 @@ source: "stay-safe safe-w1-l6"
 ---
 A great job offer on WhatsApp, a fee to start. Or a group where everyone is making money. Too good to be true usually is.
 
-## You will be able to
-
-Spot fake job offers and investment schemes.
-
 ## The lesson
 
 Fake job offers often ask for a fee for training, uniforms or “admin”. Real employers don't charge you to start work.
@@ -26,7 +22,7 @@ Check the company is real: an official website, a physical address, and news sea
 - A normal process
 + A scam
 - A great deal
-> **Answer:** “A scam”. Why not “A normal process”? Genuine employers don't charge you to start. Why not “A great deal”? Paying to work is a classic warning sign.
+> *A normal process*: Genuine employers don't charge you to start. *A great deal*: Paying to work is a classic warning sign.
 ```
 
 ## Try it now

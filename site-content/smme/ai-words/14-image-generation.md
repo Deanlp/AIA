@@ -9,10 +9,6 @@ source: "ai-words words-w2-l6"
 ---
 Type “a sunset over Table Mountain in watercolour” and get a picture. Here's what's going on.
 
-## You will be able to
-
-Explain how AI makes images from words.
-
 ## The lesson
 
 Image generation is AI creating new pictures from a text description. It learned from millions of images and their captions.
@@ -26,7 +22,7 @@ AI images often struggle with text, hands and exact logos. Add your own text aft
 - Colours
 + Text and hands
 - Skies
-> **Answer:** “Text and hands”. Why not “Colours”? Colour is usually handled well. Why not “Skies”? Landscapes and skies are usually strong.
+> *Colours*: Colour is usually handled well. *Skies*: Landscapes and skies are usually strong.
 ```
 
 ## Try it now

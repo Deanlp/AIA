@@ -9,10 +9,6 @@ source: "ai-words words-w2-l7"
 ---
 A video of a famous person saying something they never said. That's a deepfake, and they're getting easier to make.
 
-## You will be able to
-
-Explain what a deepfake is and why it matters.
-
 ## The lesson
 
 A deepfake is fake video, audio or images made with AI to look or sound like a real person.
@@ -26,7 +22,7 @@ Rule: be suspicious of any video or voice asking for money or urgent action. Ver
 - A great opportunity
 + A deepfake scam
 - A normal advert
-> **Answer:** “A deepfake scam”. Why not “A great opportunity”? Guaranteed doubling is a classic scam promise. Why not “A normal advert”? Real public figures rarely promote get-rich-quick schemes.
+> *A great opportunity*: Guaranteed doubling is a classic scam promise. *A normal advert*: Real public figures rarely promote get-rich-quick schemes.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "ai-words words-w1-l1"
 ---
 “AI” is on every advert and news report. But what does it actually mean when people say it today?
 
-## You will be able to
-
-Explain what people mean by AI.
-
 ## The lesson
 
 Artificial intelligence means computer programs that do things we used to think needed a human brain: understanding language, recognising faces, writing, or making predictions.
@@ -26,7 +22,7 @@ AI doesn't think or feel like a person. It finds patterns in huge amounts of dat
 - A calculator adding numbers
 + Your bank flagging an unusual card payment
 - A light switch
-> **Answer:** “Your bank flagging an unusual card payment”. Why not “A calculator adding numbers”? A calculator follows fixed rules. It doesn't learn patterns from data. Why not “A light switch”? A switch just turns on and off. No pattern-finding involved.
+> *A calculator adding numbers*: A calculator follows fixed rules. It doesn't learn patterns from data. *A light switch*: A switch just turns on and off. No pattern-finding involved.
 ```
 
 ## Try it now

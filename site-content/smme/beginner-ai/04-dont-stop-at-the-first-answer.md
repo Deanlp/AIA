@@ -3,15 +3,11 @@ title: "Don't stop at the first answer"
 track: "personal"
 stage: "smme"
 order: 4
-reading_time: "2 min"
+reading_time: "1 min"
 summary: "Use follow-up messages to improve an answer."
 source: "beginner-ai w1-l4"
 ---
 Most people read the first answer, shrug and close the app. The real magic happens in the second and third message.
-
-## You will be able to
-
-Use follow-up messages to improve an answer.
 
 ## The lesson
 
@@ -28,7 +24,7 @@ Watch for the yes-man. AI tends to agree with you and praise your ideas. If an a
 - Close the app and start a new chat
 + Reply “Make it shorter, under 50 words”
 - Copy it and cut it down yourself every time
-> **Answer:** “Reply “Make it shorter, under 50 words””. Why not “Close the app and start a new chat”? A new chat loses the context. A quick follow-up in the same chat is faster. Why not “Copy it and cut it down yourself every time”? You can, but asking for the length you want saves time and teaches you a skill.
+> *Close the app and start a new chat*: A new chat loses the context. A quick follow-up in the same chat is faster. *Copy it and cut it down yourself every time*: You can, but asking for the length you want saves time and teaches you a skill.
 ```
 
 ## Try it now

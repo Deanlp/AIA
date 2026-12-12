@@ -9,10 +9,6 @@ source: "beginner-ai w6-l7"
 ---
 You've learned the basics most people never do. Here's where you can go from here.
 
-## You will be able to
-
-Choose a next step for your AI skills.
-
 ## The lesson
 
 Go deeper on what helped most: writing, money, documents or images. Practise one area each week.
@@ -26,7 +22,7 @@ Teach someone else. Showing a friend or family member how to write a 4-part prom
 - Never use it again
 + Teach someone else
 - Read the lessons once more and stop
-> **Answer:** “Teach someone else”. Why not “Never use it again”? Skills fade without use. Why not “Read the lessons once more and stop”? Reading helps a bit, but teaching and doing help more.
+> *Never use it again*: Skills fade without use. *Read the lessons once more and stop*: Reading helps a bit, but teaching and doing help more.
 ```
 
 ## Try it now

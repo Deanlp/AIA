@@ -9,10 +9,6 @@ source: "ai-words words-w2-l4"
 ---
 AI used to be text only. Now many tools can see photos, hear voice notes and make pictures.
 
-## You will be able to
-
-Explain what “multimodal” means.
-
 ## The lesson
 
 Multimodal means an AI can work with more than one type of input or output: text, images, audio and sometimes video.
@@ -26,7 +22,7 @@ The same privacy rules apply to photos: crop out faces, ID numbers and addresses
 - Asking a typed question
 + Uploading a photo of a label and asking what it says
 - Reading a news article
-> **Answer:** “Uploading a photo of a label and asking what it says”. Why not “Asking a typed question”? Text only is one mode. Why not “Reading a news article”? That's not using AI at all.
+> *Asking a typed question*: Text only is one mode. *Reading a news article*: That's not using AI at all.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "ai-words words-w3-l4"
 ---
 You'll hear “open-source model” in the news. It's about who can download and change the AI.
 
-## You will be able to
-
-Explain open and closed AI models.
-
 ## The lesson
 
 A closed model is only available through the company's app or service. You can use it, but not download or change it.
@@ -26,7 +22,7 @@ Open models give more control and privacy for businesses. Closed models are usua
 - Chat with it
 + Download and run it yourself
 - Ask it questions
-> **Answer:** “Download and run it yourself”. Why not “Chat with it”? You can chat with both. Why not “Ask it questions”? You can ask questions of both.
+> *Chat with it*: You can chat with both. *Ask it questions*: You can ask questions of both.
 ```
 
 ## Try it now

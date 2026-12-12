@@ -48,21 +48,24 @@ def one_line(s):
     return re.sub(r"\s+", " ", (s or "").strip())
 
 
-def quoted(s):
-    s = one_line(s).rstrip(".")
-    return s if s[:1] in "“\"'" else f"“{s}”"
+def label(s):
+    # A wrong option's own words, in italics, so the reason after it has something to point to.
+    # Italics, not quote marks: many options already contain quotes, and nesting them read badly.
+    return f"*{one_line(s).rstrip('.')}*"
 
 
 def lesson_md(course_id, track, week, lesson, order):
     c = lesson["check"]
     opts = c["options"]
     right = c["correct"]
-    whys = [f"Why not {quoted(opts[int(i)])}? {one_line(w)}" for i, w in sorted(c.get("why", {}).items(), key=lambda kv: int(kv[0]))]
-    ans = quoted(opts[right])
-    ans += "" if re.search(r"[.!?][\"”’']?$", ans) else "."
-    explain = f"**Answer:** {ans}" + (" " + " ".join(whys) if whys else "")
+    # After "Check my answers" the page already highlights the right option, so the
+    # explanation doesn't repeat it: it only says why each other option is wrong.
+    whys = [f"{label(opts[int(i)])}: {one_line(w)}" for i, w in sorted(c.get("why", {}).items(), key=lambda kv: int(kv[0]))]
+    explain = " ".join(whys)
 
-    parts = [one_line(lesson["hook"]), "", "## You will be able to", "", one_line(lesson["outcome"]) + ".", ""]
+    # The lesson page shows the outcome as its lead line (the summary below), so the body
+    # starts with the hook rather than repeating the outcome under "You will be able to".
+    parts = [one_line(lesson["hook"]), ""]
     if lesson.get("task"):
         parts += ["## Real task", ""]
         for t in lesson["teach"]:
@@ -74,10 +77,14 @@ def lesson_md(course_id, track, week, lesson, order):
     parts += ["```quiz", f"? {one_line(c['q'])}"]
     for i, o in enumerate(opts):
         parts.append(("+ " if i == right else "- ") + one_line(o))
-    parts += [f"> {explain}", "```", ""]
+    if explain:
+        parts.append(f"> {explain}")
+    parts += ["```", ""]
     if lesson.get("try"):
         parts += ["## Try it now", "", f"- [ ] {one_line(lesson['try'])}", ""]
-    parts += ["> [!tip] Remember", f"> {one_line(lesson['recap'])}", ""]
+    # A "Real task" recap only says the task was done, so it isn't something to remember.
+    if not lesson.get("task"):
+        parts += ["> [!tip] Remember", f"> {one_line(lesson['recap'])}", ""]
     body = "\n".join(parts)
 
     words = len(re.findall(r"\w+", body))

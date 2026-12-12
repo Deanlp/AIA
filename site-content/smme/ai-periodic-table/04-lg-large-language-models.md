@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w1-l4"
 ---
 The LLM is the engine most AI products run on. But on its own, it's just one element.
 
-## You will be able to
-
-Place LLMs in the table and explain their role.
-
 ## The lesson
 
 An LLM is a model trained on huge amounts of text that generates language by predicting the next word.
@@ -26,7 +22,7 @@ Most useful products combine an LLM with other elements. That's what the rest of
 - Write a paragraph
 + Look up your company's latest documents
 - Answer a question
-> **Answer:** “Look up your company's latest documents”. Why not “Write a paragraph”? Writing is exactly what it's good at. Why not “Answer a question”? It can answer, though not always correctly.
+> *Write a paragraph*: Writing is exactly what it's good at. *Answer a question*: It can answer, though not always correctly.
 ```
 
 ## Try it now

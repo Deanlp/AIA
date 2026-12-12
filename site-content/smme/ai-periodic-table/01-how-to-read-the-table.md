@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w1-l1"
 ---
 AI is full of jargon: agents, RAG, embeddings. A “periodic table” for AI puts the pieces in order, so you can see how products are built.
 
-## You will be able to
-
-Explain the rows and families of the AI periodic table.
-
 ## The lesson
 
 This is an unofficial framework, inspired by one explained by Martin Keen of IBM. It treats AI building blocks like chemical elements that combine into systems.
@@ -26,7 +22,7 @@ Families (columns) show the job each piece does: reacting to input, finding info
 + How mature or advanced the element is
 - Its price
 - Which company made it
-> **Answer:** “How mature or advanced the element is”. Why not “Its price”? The table isn't about cost. Why not “Which company made it”? Elements are ideas, not company products.
+> *Its price*: The table isn't about cost. *Which company made it*: Elements are ideas, not company products.
 ```
 
 ## Try it now

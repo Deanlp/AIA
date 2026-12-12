@@ -9,10 +9,6 @@ source: "beginner-ai w2-l1"
 ---
 You asked AI to “write a message to my landlord” and got something stiff and too long. The problem isn't the AI. It's the question.
 
-## You will be able to
-
-Write a prompt with who, what, context and format.
-
 ## The lesson
 
 Good prompts have 4 parts: who the AI should be, what you want, the context it needs, and the format you want back.
@@ -26,7 +22,7 @@ After: “You're helping a polite tenant (who). Write a WhatsApp message asking 
 - Format
 + Context
 - What
-> **Answer:** “Context”. Why not “Format”? Short and friendly is the format, so that's there. Why not “What”? Asking for a refund is the what, so that's there.
+> *Format*: Short and friendly is the format, so that's there. *What*: Asking for a refund is the what, so that's there.
 ```
 
 ## Try it now

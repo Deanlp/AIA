@@ -9,10 +9,6 @@ source: "beginner-ai w4-l4"
 ---
 “What's for supper?” every single night. AI can plan the week and the shopping list in one go.
 
-## You will be able to
-
-Plan a week of meals around your budget and what's in the cupboard.
-
 ## The lesson
 
 Prompt: “Plan 5 suppers for a family of 4, total budget R700, using what I have: rice, samp, frozen chicken, onions. No pork. Include a shopping list.”
@@ -26,7 +22,7 @@ Prices change, so treat any costs as rough estimates. Check at your local store.
 - “Make it nice.”
 + What's already in your cupboard and your budget
 - Your favourite restaurant
-> **Answer:** “What's already in your cupboard and your budget”. Why not “Make it nice.”? Too vague to change the plan. Why not “Your favourite restaurant”? That won't help plan home cooking on a budget.
+> *“Make it nice.”*: Too vague to change the plan. *Your favourite restaurant*: That won't help plan home cooking on a budget.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "ai-words words-w1-l4"
 ---
 You'll hear “the new model is out” or “which model are you using?” Here's what a model is.
 
-## You will be able to
-
-Explain what an AI “model” is.
-
 ## The lesson
 
 An AI model is the trained “brain” behind an AI tool. The app is the shop front; the model is the engine inside.
@@ -26,7 +22,7 @@ You don't need to know model names to use AI well. A clear prompt matters more t
 - The app's logo
 + The engine inside the app
 - Your phone
-> **Answer:** “The engine inside the app”. Why not “The app's logo”? The logo is branding. The model does the work. Why not “Your phone”? Your phone just runs the app. The model usually runs on the company's computers.
+> *The app's logo*: The logo is branding. The model does the work. *Your phone*: Your phone just runs the app. The model usually runs on the company's computers.
 ```
 
 ## Try it now

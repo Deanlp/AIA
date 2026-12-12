@@ -9,10 +9,6 @@ source: "ai-words words-w3-l6"
 ---
 AI learns from human data, and human data carries human bias.
 
-## You will be able to
-
-Explain how AI can be biased.
-
 ## The lesson
 
 AI bias is when a model gives unfair or skewed results for certain groups, because of patterns in its training data.
@@ -26,7 +22,7 @@ Watch for it, especially in hiring, lending and anything about people. Ask for d
 - The AI's personal opinions
 + Patterns in the data it learned from
 - Your phone settings
-> **Answer:** “Patterns in the data it learned from”. Why not “The AI's personal opinions”? AI has no personal opinions. It reflects its data. Why not “Your phone settings”? Phone settings don't create bias.
+> *The AI's personal opinions*: AI has no personal opinions. It reflects its data. *Your phone settings*: Phone settings don't create bias.
 ```
 
 ## Try it now

@@ -9,10 +9,6 @@ source: "stay-safe safe-w1-l5"
 ---
 “Your account has been suspended. Click here to verify.” Perfect grammar, real-looking logo, fake link.
 
-## You will be able to
-
-Recognise AI-written phishing SMSs and emails.
-
 ## The lesson
 
 Phishing messages try to get you to click a link and enter passwords, OTPs or card details. AI makes them look professional.
@@ -26,7 +22,7 @@ If in doubt, don't click. Open your bank's app yourself, or call the number on t
 - Click the link quickly
 + Ignore the link and open your bank's app yourself
 - Reply with your OTP
-> **Answer:** “Ignore the link and open your bank's app yourself”. Why not “Click the link quickly”? That's exactly what the scammer wants. Why not “Reply with your OTP”? Never share an OTP with anyone.
+> *Click the link quickly*: That's exactly what the scammer wants. *Reply with your OTP*: Never share an OTP with anyone.
 ```
 
 ## Try it now

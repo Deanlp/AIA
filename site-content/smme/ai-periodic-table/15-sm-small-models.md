@@ -9,10 +9,6 @@ source: "ai-periodic-table pt-w2-l7"
 ---
 Bigger isn't always better. Small models are cheaper, faster and can run on a phone.
 
-## You will be able to
-
-Explain when small models beat big ones.
-
 ## The lesson
 
 Small models have fewer parameters, so they're less capable at hard reasoning but much cheaper and faster.
@@ -26,7 +22,7 @@ Good fit: simple, repeated tasks like sorting messages or suggesting replies. Po
 + Sorting incoming messages into categories
 - Writing a detailed legal analysis
 - Planning a complex project
-> **Answer:** “Sorting incoming messages into categories”. Why not “Writing a detailed legal analysis”? Complex reasoning needs a larger model. Why not “Planning a complex project”? Complex planning suits a larger model.
+> *Writing a detailed legal analysis*: Complex reasoning needs a larger model. *Planning a complex project*: Complex planning suits a larger model.
 ```
 
 ## Try it now
