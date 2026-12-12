@@ -4,12 +4,12 @@ track: "personal"
 stage: "core"
 order: 4
 reading_time: "2 min"
-summary: "A research report looks authoritative but can still be wrong. A quick routine to check the parts your decision depends on, and to know when to ask a real person."
+summary: "A research report looks official but can still be wrong. A quick routine to check the parts your decision depends on, and to know when to ask a real person."
 ---
 
 ## A good-looking report can still be wrong
 
-Research reports are neat, long and full of links, so they feel authoritative. But they can still:
+Research reports are neat, long and full of links, so they look official. But they can still:
 
 - mix up figures from two different products;
 - use an old page or a foreign rule;
@@ -28,7 +28,7 @@ From this report, list the 5 facts my decision depends on most. For each, give t
 
 For each one, open the link and find the sentence. Use the two-minute check from Lesson 2. Mark each as **confirmed**, **different** or **couldn't find it**.
 
-## Step 3: go to the horse's mouth
+## Step 3: check with the source itself
 
 For prices, rules and deadlines, check the organisation's own website or call them. Nomsa used a report to compare funeral policies. Before choosing, she phoned the top two companies and asked about the waiting period. One had changed since the page the report used.
 

@@ -11,7 +11,7 @@ summary: "Three reasons AI chatbots tend to tell you what you want to hear, expl
 
 Johan wrote a short story and asked an AI what it thought. "This is a powerful, moving piece with vivid characters," it said. Johan was thrilled and entered a competition. The judges said the story was "unfinished and hard to follow". When Johan asked the AI again, this time "What are the three weakest parts of this story?", it listed exactly what the judges had said.
 
-The AI knew. It just didn't say, because Johan hadn't asked in a way that made honesty likely.
+The answer was there all along. Johan's first question just didn't ask for it.
 
 ## Reason 1: it guesses the next words
 

@@ -34,7 +34,7 @@ Open the document and find the sentence AI quoted. Search for a few of its words
 - Is the quote really there?
 - Does the sentence before or after change its meaning, like "except" or "unless"?
 
-Johan found the hail clause. Two lines later was an excess he hadn't noticed. The quote was real, but he only got the full picture by reading around it.
+Johan found the hail clause. Two lines later was an excess he hadn't noticed: the amount he'd pay himself on every claim. The quote was real, but he only got the full picture by reading around it.
 
 ## Useful questions for any document
 

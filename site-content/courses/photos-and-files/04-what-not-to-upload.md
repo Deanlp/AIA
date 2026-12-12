@@ -38,7 +38,7 @@ The same goes for:
 
 ## Safer ways to get the same help
 
-- **Describe instead of upload:** "A letter says my rates are in arrears by R3,200. What are my options?"
+- **Describe instead of upload:** "A letter says my rates are in arrears (overdue) by R3,200. What are my options?"
 - **Copy only the part you need:** paste one paragraph, not the whole document.
 - **Use made-up details:** "Client A owes R4,500" works as well as a real name.
 - **Use a temporary or incognito chat** for anything sensitive.

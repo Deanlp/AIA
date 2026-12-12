@@ -27,7 +27,7 @@ My father was just diagnosed with type 2 diabetes. Explain what that means in si
 
 ## Amber: understand, then check
 
-- "What could these symptoms mean?" AI may list possibilities, but it can't examine you. Common things are common, and frightening lists can mislead you in either direction.
+- "What could these symptoms mean?" AI may list possibilities, but it can't examine you. It can list scary illnesses you probably don't have, or miss the one you do.
 - Side effects and drug interactions: useful to read about, but ask the pharmacist before acting.
 
 ## Red: never leave these to AI

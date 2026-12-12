@@ -23,7 +23,7 @@ Look for a **+**, a **paperclip** or a **camera** button next to where you type.
 
 ## Nomsa's school form
 
-Nomsa helps her grandson with school forms. She took a photo of an indemnity form and asked:
+Nomsa helps her grandson with school forms. She took a photo of an indemnity form (a form that says the school isn't to blame if something goes wrong) and asked:
 
 ```prompt
 This is a school form. Explain in simple words what it's asking me to agree to, and which parts I must fill in. Point out anything I should ask the school about before I sign.

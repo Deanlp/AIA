@@ -19,11 +19,11 @@ summary: "Make a short video for WhatsApp Status, TikTok or Reels with free edit
 ## Make a 30-second product video (phone)
 
 1. Film 4 or 5 short clips (3 to 5 seconds each) in good daylight. Hold the phone upright for Status, TikTok and Reels.
-2. Open CapCut or Canva and start a new vertical (9:16) project.
+2. Open CapCut or Canva and start a new vertical project (9:16, the shape of a phone screen).
 3. Add your clips in order. Cut out shaky bits.
 4. Add captions, because many people watch with the sound off. Check the spelling of automatic captions.
 5. Add your price and how to order at the end.
-6. Export at 720p if data is tight. It looks fine on a phone.
+6. Export at 720p (a lower quality that makes a smaller file) if data is tight. It looks fine on a phone.
 
 ## Let AI help with the words
 

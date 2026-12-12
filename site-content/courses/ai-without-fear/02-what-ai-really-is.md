@@ -32,7 +32,7 @@ Once you know AI is a word-guesser, three things make sense:
 
 - **No feelings.** When it says "I understand how hard this is", those are likely words, not care.
 - **No knowledge of you,** unless you tell it or the app saves your chats.
-- **No conscience.** It doesn't know when it's lying. It doesn't know it's lying at all.
+- **No conscience.** It doesn't know when it's wrong.
 - **No guarantee of being up to date.** Some tools can search the internet; some only know what they read up to a certain date.
 
 ## Who makes it

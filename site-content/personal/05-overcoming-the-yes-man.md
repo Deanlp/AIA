@@ -17,7 +17,7 @@ The first answer felt better. The second was more useful.
 
 ## The yes-man problem
 
-A **yes-man** agrees with the boss to keep them happy. AI chatbots can do the same. Researchers call it **sycophancy**: the AI matches what you seem to believe instead of telling you the truth. It shows up as praise for any idea, agreeing with a wrong fact you stated confidently, or changing a correct answer the moment you push back.
+A **yes-man** agrees with the boss to keep them happy. AI chatbots can do the same: they match what you seem to believe instead of telling you the truth. It shows up as praise for any idea, agreeing with a wrong fact you stated confidently, or changing a correct answer the moment you push back.
 
 It happens because AI is trained partly on people rating answers, and people rate agreement highly. Studies by AI companies and universities have found it in every major assistant, and found that people *prefer* the flattering AI even when its advice is worse. It matters most for big decisions, arguments, health, money and feedback on your own work.
 
@@ -65,7 +65,7 @@ For decisions about your health, money, legal position or relationships, use AI 
 - [ ] Add the standing instruction above to your AI tool's settings.
 
 ```quiz
-? What is AI sycophancy?
+? What is the yes-man trap?
 - When AI refuses to answer.
 + When AI agrees with or flatters the user instead of giving an honest answer.
 - When AI is slow.

@@ -24,7 +24,7 @@ Make a simple table of my debts with columns for who I owe, how much, the monthl
 ```
 
 > [!tip] Understand, don't decide
-> AI can explain options. Whether to consolidate a loan, stop a payment or take on more credit is a decision for you, with a qualified person.
+> AI can explain options. Whether to consolidate a loan (combine your debts into one new loan), stop a payment or take on more credit is a decision for you, with a qualified person.
 
 ## Get your free credit report
 
@@ -35,7 +35,7 @@ In South Africa you're entitled to a free credit report from each credit bureau 
 If you can't keep up with payments:
 
 - Talk to the creditor early. Many will discuss a payment plan.
-- A **debt counsellor** registered with the **National Credit Regulator (NCR)** can help with debt review. Check their registration on the NCR's website.
+- A **debt counsellor** registered with the **National Credit Regulator (NCR)** can help with debt review (a legal process that lowers your monthly payments and protects you from creditors while you pay off what you owe). Check their registration on the NCR's website.
 - Be very careful of anyone who promises to "clear your name" or "remove you from the blacklist" for a fee.
 
 ```quiz

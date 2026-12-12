@@ -28,7 +28,7 @@ Every tool here has a plan that costs R0. "Free" usually means a limit: a number
 | [Google Gemini](https://gemini.google.com/) | Make and edit pictures from a description | Free image making with limits that refresh during the week. No free video. | Phone or computer |
 | [ChatGPT](https://chatgpt.com/) | Pictures from a description | A small number of images on the free plan | Phone or computer |
 | [Microsoft Copilot / Bing Image Creator](https://www.bing.com/images/create) | Pictures from a description | About 15 fast pictures a day, then slower ones | Phone or computer |
-| [Adobe Firefly](https://firefly.adobe.com/) | Pictures and short video clips | A small number of free generations | Phone or computer |
+| [Adobe Firefly](https://firefly.adobe.com/) | Pictures and short video clips | A small number of free pictures or clips | Phone or computer |
 | Meta AI (inside WhatsApp, Facebook and Instagram) | Quick pictures in a chat | Free, in the apps you already have | Phone |
 | [CapCut](https://www.capcut.com/) | Edit videos for TikTok, Reels and Status | Free plan for basic editing | Phone or computer |
 | [Clipchamp](https://clipchamp.com/) | Edit videos (Microsoft) | Free exports without a watermark. Premium stock blocks export until you pay. | Computer |

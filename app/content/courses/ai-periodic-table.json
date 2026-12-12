@@ -124,7 +124,7 @@
           "recap": "Rt, Red teaming: attacking your own AI to find and fix weaknesses." },
         { "id": "pt-w2-l7", "title": "Sm: Small models", "minutes": 3, "element": "Sm", "outcome": "Explain when small models beat big ones",
           "hook": "Bigger isn't always better. Small models are cheaper, faster and can run on a phone.",
-          "teach": ["Small models have fewer parameters, so they're less capable at hard reasoning but much cheaper and faster.", "They can run on a phone or laptop without internet, which helps privacy and data costs.", "Good fit: simple, repeated tasks like sorting messages or suggesting replies. Poor fit: complex research or long documents."],
+          "teach": ["Small models have fewer parameters (the settings a model learns in training), so they're less capable at hard reasoning but much cheaper and faster.", "They can run on a phone or laptop without internet, which helps privacy and data costs.", "Good fit: simple, repeated tasks like sorting messages or suggesting replies. Poor fit: complex research or long documents."],
           "check": { "q": "Which task suits a small model best?", "options": ["Sorting incoming messages into categories", "Writing a detailed legal analysis", "Planning a complex project"], "correct": 0, "why": { "1": "Complex reasoning needs a larger model.", "2": "Complex planning suits a larger model." } },
           "try": "Notice your phone's smart reply suggestions. They're often powered by small models on the device.",
           "recap": "Sm, Small models: cheaper, faster, can run on-device; best for simple tasks." },

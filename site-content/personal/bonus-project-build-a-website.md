@@ -162,11 +162,11 @@ My website has a problem: [describe what you see, e.g. "the photos do not show o
 
 ### B2. Put your files on GitHub by browser upload (15 minutes)
 
-1. On GitHub, select **+** (top right) → **New repository**.
+1. On GitHub, select **+** (top right) → **New repository**. A repository is your project folder on GitHub.
 2. Name it the same as in your `wrangler.jsonc`, e.g. `my-website`. Select **Private** (your files are hidden; the published site is still public). Tick **Add a README file**. Select **Create repository**.
 3. Select **Add file > Upload files**.
 4. Open your `my-website` folder. Select `wrangler.jsonc` **and** the `public` folder together and drag them into the upload area.
-5. Wait until every file shows. Under **Commit changes**, type `First version of my website`, then select **Commit changes**.
+5. Wait until every file shows. Committing saves a version of your files. Under **Commit changes**, type `First version of my website`, then select **Commit changes**.
 6. Check the repository shows `wrangler.jsonc` and a `public` folder at the **top level**.
 
 > [!warning] Check the top level

@@ -40,7 +40,7 @@ Quick sense-checks:
 
 Loan maths is easy to get wrong and expensive when you do. If AI works out what a loan will cost you:
 
-- ask the lender for the **total cost of credit**, in writing; in South Africa they must show you this in a pre-agreement quote;
+- ask the lender for the **total cost of credit**, in writing; in South Africa they must show you this in a pre-agreement quote (the written cost breakdown you get before you sign);
 - compare that with what AI calculated;
 - trust the lender's written figure over the AI, and ask questions if they differ.
 

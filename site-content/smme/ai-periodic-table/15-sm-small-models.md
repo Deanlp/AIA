@@ -11,7 +11,7 @@ Bigger isn't always better. Small models are cheaper, faster and can run on a ph
 
 ## The lesson
 
-Small models have fewer parameters, so they're less capable at hard reasoning but much cheaper and faster.
+Small models have fewer parameters (the settings a model learns in training), so they're less capable at hard reasoning but much cheaper and faster.
 
 They can run on a phone or laptop without internet, which helps privacy and data costs.
 
