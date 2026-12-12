@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Do one real, useful thing with AI together, and agree simple ground rules for when they use it alone."
 ---
 
-## You will be able to
-
-1. Complete one real task with AI, together.
-2. Check the answer together.
-3. Agree ground rules for using AI alone.
-
 ## Do the thing you chose
 
 In Lesson 1 you chose one real use. Do it now, with them holding the phone. Some ready-made prompts:

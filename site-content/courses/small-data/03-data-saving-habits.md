@@ -3,15 +3,9 @@ title: "Data-saving habits, and Wi-Fi safety"
 track: "personal"
 stage: "core"
 order: 3
-reading_time: "2 min"
+reading_time: "1 min"
 summary: "Simple habits that keep AI cheap on mobile data, and how to use free Wi-Fi safely."
 ---
-
-## You will be able to
-
-1. Set up your phone to save data.
-2. Ask questions in a data-friendly way.
-3. Use free Wi-Fi without putting your accounts at risk.
 
 ## Set up your phone
 

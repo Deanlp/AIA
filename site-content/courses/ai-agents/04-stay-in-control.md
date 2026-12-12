@@ -7,13 +7,6 @@ reading_time: "2 min"
 summary: "Watch the agent, answer its questions carefully, never hand over passwords or banking, beware of websites that try to trick it, and check the result before you act on it."
 ---
 
-## You will be able to
-
-1. Supervise an agent while it works.
-2. Protect your accounts and money.
-3. Spot when a website might be trying to trick an agent.
-4. Check the result before you use it.
-
 ## Watch, at least at first
 
 Most agents show what they're doing: which page they're on and what they're clicking. For your first few jobs, watch. You'll learn how it works and spot problems early. Most let you **pause** or **stop** at any time. Find that button before you start.

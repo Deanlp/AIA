@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Turn AI into a patient tutor: explanations at your level, examples, practice questions and feedback, with checks against your notes."
 ---
 
-## You will be able to
-
-1. Get an explanation at the right level for you.
-2. Make AI quiz you on what you're learning.
-3. Check AI's explanations against your course material.
-
 ## Explain it my way
 
 ```prompt

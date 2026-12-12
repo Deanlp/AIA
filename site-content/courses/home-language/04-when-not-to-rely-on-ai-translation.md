@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "For legal, medical and official matters, and for very personal messages, AI translation isn't enough. Plus: scams now come in every language."
 ---
 
-## You will be able to
-
-1. Recognise when you need a human translator or interpreter.
-2. Find better help for important documents.
-3. Spot scams written in your home language.
-
 ## When AI isn't enough
 
 Get a person, not just AI, when the words could affect your rights, health or money:

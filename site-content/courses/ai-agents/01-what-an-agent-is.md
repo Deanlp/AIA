@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "An AI agent doesn't just answer: it takes steps for you, like opening web pages, filling in tables or sorting files. What that means, what's available and what it costs."
 ---
 
-## You will be able to
-
-1. Explain the difference between a chat and an agent.
-2. Know what agents can and can't do well today.
-3. Find out what's available to you, free or paid.
-
 ## Chat versus agent
 
 - **A chat answers.** You ask, it replies, and you do the work.

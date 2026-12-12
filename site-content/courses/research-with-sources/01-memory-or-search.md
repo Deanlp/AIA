@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "AI answers either from what it learned during training or from a live web search. Learn to tell which, and how to make it search when the answer depends on today's facts."
 ---
 
-## You will be able to
-
-1. Explain why AI can give out-of-date answers.
-2. Tell whether an answer came from a web search.
-3. Ask AI to search when you need current, local facts.
-
 ## Two ways AI answers
 
 1. **From what it learned.** AI was trained on a huge amount of text, up to a cut-off date. Anything after that, it doesn't know. It may still answer, from older information, without warning you.

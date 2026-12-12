@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Set up one AI app safely on their phone, with privacy settings, bigger text and voice, and protect their WhatsApp at the same time."
 ---
 
-## You will be able to
-
-1. Install one real AI app, checking it's official.
-2. Make the phone easier to use: bigger text and voice.
-3. Protect their WhatsApp and phone from takeovers.
-
 ## One app, the real one
 
 Choose one app and stick to it. Too many choices is confusing. In the app store, check the maker's name:

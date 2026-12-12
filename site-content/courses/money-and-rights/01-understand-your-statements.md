@@ -10,12 +10,6 @@ summary: "Use AI to make sense of bank statements, debit orders and bills, safel
 > [!note] Education, not financial advice
 > This course helps you understand money matters and your rights. Check anything important with your bank, the provider or a qualified person. Rules and amounts change; last checked December 2026.
 
-## You will be able to
-
-1. Use AI to explain confusing charges on a statement or bill.
-2. Spot debit orders you don't recognise.
-3. Keep your account details private while you do it.
-
 ## Meet Johan
 
 Johan noticed his bank balance was lower than he expected every month. His statement was full of short codes he didn't understand. He typed out the lines he didn't recognise, without his account number, and asked AI to explain them.

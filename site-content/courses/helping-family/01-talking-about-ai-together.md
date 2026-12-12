@@ -10,12 +10,6 @@ summary: "This course is for doing together. Start with a calm conversation: wha
 > [!note] How this course works
 > Do these four short lessons **together**, an adult child or grandchild with a parent, grandparent or older friend. Sit side by side with one phone. Take your time.
 
-## You will be able to
-
-1. Explain AI simply to someone who is wary of it.
-2. Listen to their worries without brushing them off.
-3. Find one thing AI could genuinely help them with.
-
 ## Start with their worries, not the technology
 
 Ask: **"What have you heard about AI? What worries you?"**

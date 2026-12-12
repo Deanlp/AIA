@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Where your chats go, who can see them, and the settings that give you more privacy."
 ---
 
-## You will be able to
-
-1. Explain where your AI chats are stored and who might see them.
-2. Find the privacy settings in your AI app.
-3. Remove personal details before you paste something in.
-
 ## Meet Nomsa
 
 Nomsa got a confusing letter from her medical aid. She took a photo and was about to upload it to an AI app, with her name, member number, ID number and diagnosis on it. Then she stopped and asked herself: "Who else will see this?"

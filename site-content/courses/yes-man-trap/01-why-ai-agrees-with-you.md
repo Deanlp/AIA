@@ -3,15 +3,9 @@ title: "Why AI agrees with you"
 track: "personal"
 stage: "core"
 order: 1
-reading_time: "3 min"
+reading_time: "2 min"
 summary: "Three reasons AI chatbots tend to tell you what you want to hear, explained without jargon."
 ---
-
-## You will be able to
-
-1. Give three reasons AI tends to agree with you.
-2. Explain why this isn't the same as a friend being kind.
-3. Say why memory and "personalised" AI can make it worse.
 
 ## Meet Johan
 

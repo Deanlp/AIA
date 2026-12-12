@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI as a patient practice partner: realistic questions, honest feedback and help with the questions you dread."
 ---
 
-## You will be able to
-
-1. Run a practice interview with AI, by typing or talking.
-2. Get honest feedback on your answers.
-3. Prepare for the questions you find hardest.
-
 ## A patient practice partner
 
 AI never gets bored of asking the same question again. That makes it a good place to practise, especially if interviews make you nervous.

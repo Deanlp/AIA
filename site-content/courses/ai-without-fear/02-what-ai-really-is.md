@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "A chatbot is a very advanced word-predictor. Knowing that one fact explains why it's useful, why it makes mistakes and why it flatters you."
 ---
 
-## You will be able to
-
-1. Explain in one sentence how a chatbot like ChatGPT works.
-2. Say why it can sound sure and still be wrong.
-3. Say what AI doesn't have: feelings, memory of you, or a conscience.
-
 ## The one-sentence version
 
 > [!info] How a chatbot works

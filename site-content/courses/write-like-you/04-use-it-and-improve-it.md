@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Paste your style guide into a chat whenever you want AI to write for you, fix what's off, and update your note so it gets better over time."
 ---
 
-## You will be able to
-
-1. Use your style guide to get writing that sounds like you.
-2. Give quick corrections when it's not quite right.
-3. Improve your guide so every future chat is better.
-
 ## Using it
 
 Start a new chat and paste your style guide first, then your request:

@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Once a month, check your instructions, memory, projects and prompt library so AI keeps fitting your life and doesn't hold on to things it shouldn't."
 ---
 
-## You will be able to
-
-1. Run a quick monthly check of your AI setup.
-2. Spot when old information is giving you worse answers.
-3. Keep your privacy settings the way you want them.
-
 ## Why tidy?
 
 Life changes. Johan's son moved to high school. Ayesha finished one bookkeeping module and started another. If your AI still "knows" last year's facts, its answers drift. Old memories and forgotten projects can also hold private things you no longer want kept.

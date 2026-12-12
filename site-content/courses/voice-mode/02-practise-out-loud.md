@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use voice mode to rehearse a job interview, a difficult conversation or a new language, with honest feedback after each try."
 ---
 
-## You will be able to
-
-1. Set up a practice conversation with clear rules.
-2. Get useful feedback on how you answered.
-3. Use the camera features carefully, where your app has them.
-
 ## Practice without an audience
 
 Some things only get easier when you say them out loud: an interview answer, asking for a raise, a hard talk with a family member, or ordering in isiXhosa. Voice mode lets you practise as often as you like, with nobody watching.

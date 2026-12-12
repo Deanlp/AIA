@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "When to say AI helped, when not to use it, and why scammers copying people's writing styles is one more reason for a family code word."
 ---
 
-## You will be able to
-
-1. Decide when to mention that AI helped.
-2. Know where using AI to write would be dishonest.
-3. Protect yourself from scammers who copy how people write.
-
 ## When to say AI helped
 
 There's no rule that you must announce it for an everyday message. A good test: **would the person feel misled if they knew?**

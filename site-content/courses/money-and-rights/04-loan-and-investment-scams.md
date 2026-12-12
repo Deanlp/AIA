@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "AI has made money scams more convincing, from fake celebrity adverts to 'AI trading bots'. Learn the signs and how to check before you pay."
 ---
 
-## You will be able to
-
-1. Recognise common loan and investment scams.
-2. Check whether a lender or investment company is registered.
-3. Use AI to spot scam signs without being flattered into a yes.
-
 ## Fake loans
 
 Typical signs:

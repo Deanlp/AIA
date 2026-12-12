@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Protect your side hustle from payment scams and fake customers, and know where to learn more when you're ready to grow."
 ---
 
-## You will be able to
-
-1. Spot fake proof of payment and other scams aimed at small sellers.
-2. Set simple payment rules.
-3. Know where to learn more about AI for a growing business.
-
 ## Scams aimed at small sellers
 
 - **Fake proof of payment:** a screenshot or PDF that looks like a bank payment, made with an editing app or AI. The money never arrives. See [Stay Safe from AI Scams: fake proof of payment](/learn/stay-safe/w1-fake-proof-of-payment).

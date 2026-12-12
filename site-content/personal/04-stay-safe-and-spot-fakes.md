@@ -7,14 +7,6 @@ reading_time: "6 min"
 summary: "Five habits that keep you and your family safe: what to keep out of AI, a quick check before you act, and how to beat voice-clone and deepfake scams."
 ---
 
-## You will be able to
-
-1. Sort information into green, amber and red before you type it into an AI tool.
-2. Find the main privacy settings in your AI tool.
-3. Check an AI answer before you act on it, and check more when more is at stake.
-4. Recognise the signs of a voice-clone, deepfake or AI-written scam.
-5. Set up a family code word and a "hang up and call back" rule.
-
 ## Why this lesson comes now
 
 You've used AI for real tasks in Lessons 2 and 3. That's when the risks become real: you're pasting letters, asking about money and health, and acting on the answers. This lesson gives you the five habits in short. Each one links to a free course that goes deeper.

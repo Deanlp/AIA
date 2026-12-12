@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Fake 'WhatsApp support', fake payments and account takeovers target small sellers. Learn the signs and the rules that protect you."
 ---
 
-## You will be able to
-
-1. Recognise scams aimed at WhatsApp Business users.
-2. Protect your account from takeover.
-3. Check payments safely before you deliver.
-
 ## Fake "WhatsApp" or "Meta" messages
 
 Scammers message sellers pretending to be WhatsApp, Meta or "Meta Verified":

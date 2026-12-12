@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI to make a realistic study plan around your life, and know where to turn when exam stress gets too much."
 ---
 
-## You will be able to
-
-1. Make a realistic study plan with AI.
-2. Break a big task into small steps.
-3. Know where to get support for stress.
-
 ## A plan that fits your life
 
 Many students work, care for family or travel long distances. Give AI the real picture:

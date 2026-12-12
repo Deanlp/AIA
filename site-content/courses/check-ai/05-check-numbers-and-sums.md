@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "AI can make maths and money mistakes. Learn quick ways to check totals, percentages and budgets before you rely on them."
 ---
 
-## You will be able to
-
-1. Check AI's sums with a calculator.
-2. Ask AI to show its working so mistakes are easier to spot.
-3. Sense-check a number in a few seconds.
-
 ## Why AI makes maths mistakes
 
 A chatbot is a word-guesser, not a calculator. Many apps now use a built-in calculator for maths, which helps a lot, but mistakes still happen, especially with long lists, percentages and anything copied from a messy document.

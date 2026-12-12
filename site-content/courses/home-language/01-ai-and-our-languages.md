@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "AI works in many South African languages, but not equally well. Learn why, and what that means for you."
 ---
 
-## You will be able to
-
-1. Explain why AI is better in some languages than others.
-2. Set realistic expectations for your home language.
-3. Try AI in your own language safely.
-
 ## Meet Gogo Martha
 
 Gogo Martha in Mthatha speaks isiXhosa at home and some English. Her grandson showed her that she could ask AI questions in isiXhosa. Some answers were good. Others used strange, old-fashioned or wrong words. "It speaks isiXhosa like a tourist," she laughed.

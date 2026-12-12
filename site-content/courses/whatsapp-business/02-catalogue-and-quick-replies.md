@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Add your products to a free catalogue, save quick replies for common questions, and set greeting and away messages."
 ---
 
-## You will be able to
-
-1. Add products or services to your catalogue.
-2. Save quick replies for questions you answer every day.
-3. Set a greeting message and an away message.
-
 ## The catalogue
 
 Your catalogue is a free mini-shop inside WhatsApp. Go to **Settings**, then **Business tools**, then **Catalogue**.

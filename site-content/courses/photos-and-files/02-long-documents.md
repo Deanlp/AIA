@@ -3,15 +3,9 @@ title: "Long documents: summarise and ask questions"
 track: "personal"
 stage: "core"
 order: 2
-reading_time: "3 min"
+reading_time: "2 min"
 summary: "Upload a long PDF like a policy, contract or study guide, get a summary, ask questions and make AI show you exactly where in the document each answer comes from."
 ---
-
-## You will be able to
-
-1. Upload a PDF or document and get a useful summary.
-2. Ask questions about it in plain language.
-3. Make AI quote the exact words, so you can check them.
 
 ## When this helps
 

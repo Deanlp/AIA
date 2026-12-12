@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "A simple three-step routine for checking any important fact: find the original source, find a second source, and check the date."
 ---
 
-## You will be able to
-
-1. Find the original source for a fact.
-2. Confirm it with a second, independent source.
-3. Check that the information is current.
-
 ## Step 1: go to the source
 
 Ask: **who would actually know this?** Go there directly.

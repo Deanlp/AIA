@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Many South Africans meet AI first inside WhatsApp. Learn what Meta AI is, what happens to what you tell it, and how to avoid fake 'AI' numbers."
 ---
 
-## You will be able to
-
-1. Recognise Meta AI in WhatsApp.
-2. Understand how chatting to AI differs from chatting to people.
-3. Avoid fake AI numbers and bots.
-
 ## Meta AI in WhatsApp
 
 If your WhatsApp shows a coloured circle or "Meta AI" in your chat list or search bar, that's Meta's AI assistant. You can ask it questions, like any chatbot. It's convenient because you already have WhatsApp.

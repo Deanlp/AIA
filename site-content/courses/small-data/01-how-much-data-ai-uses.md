@@ -3,15 +3,9 @@ title: "How much data does AI use?"
 track: "personal"
 stage: "core"
 order: 1
-reading_time: "2 min"
+reading_time: "1 min"
 summary: "Typing to AI uses very little data. Voice, photos and video use much more. Learn which is which so data doesn't run out."
 ---
-
-## You will be able to
-
-1. Say which AI activities use little data and which use a lot.
-2. Choose the cheapest way to get help.
-3. Notice when an app is using more data than you expected.
 
 ## Meet Sipho
 

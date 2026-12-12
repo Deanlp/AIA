@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Learn the difference between voice typing and voice mode, when talking beats typing, and how to start a voice conversation in your AI app."
 ---
 
-## You will be able to
-
-1. Tell voice typing and voice mode apart.
-2. Start a voice conversation in your AI app.
-3. Choose when talking is better than typing.
-
 ## Two different things
 
 - **Voice typing:** you tap the **microphone** on your keyboard and speak. Your words become text, and the AI answers in text as usual. Works in any app.

@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "AI can help you understand contracts, quotes and official letters. It shouldn't decide where your money goes or how you handle a legal problem."
 ---
 
-## You will be able to
-
-1. Use AI to understand money and legal documents.
-2. Know which decisions need a qualified person.
-3. Check whether a financial "opportunity" is legal.
-
 ## Understand: green and amber
 
 AI is good at turning complicated language into plain words. Useful jobs:

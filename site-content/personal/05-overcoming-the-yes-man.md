@@ -3,17 +3,9 @@ title: "Overcoming the yes-man: get honest answers from AI"
 track: "personal"
 stage: "core"
 order: 5
-reading_time: "5 min"
+reading_time: "4 min"
 summary: "Why AI tends to tell you what you want to hear, and simple ways to get an honest answer instead."
 ---
-
-## You will be able to
-
-1. Explain in plain words what "sycophancy" is and why AI tools do it.
-2. Spot the signs that an AI is flattering you or just agreeing.
-3. Ask questions in a way that gets a more honest answer.
-4. Use prompts that make AI challenge your thinking.
-5. Decide when to stop asking AI and ask a person instead.
 
 ## Meet Thabo
 

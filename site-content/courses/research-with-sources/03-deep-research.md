@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Deep research tools read dozens of web pages and write a report with sources. Learn when it's worth using one of your limited free runs and how to brief it well."
 ---
 
-## You will be able to
-
-1. Explain what a deep research tool does.
-2. Decide when a question deserves one.
-3. Write a clear brief so the report answers what you need.
-
 ## What it is
 
 A normal search answer looks at a few pages in seconds. **Deep research** works for several minutes: it searches many times, reads dozens of pages and writes a long report with sources.

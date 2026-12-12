@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "AI is most often wrong about specific details: names, numbers, dates, laws, links, quotes and recent or local news. Know where to look first."
 ---
 
-## You will be able to
-
-1. List the kinds of detail AI most often gets wrong.
-2. Explain why specific details are risky.
-3. Spot the risky parts of any answer quickly.
-
 ## Why details go wrong
 
 AI is good at the general shape of things. It's weaker on exact details, because it writes what *sounds* likely. A made-up phone number looks just as likely as a real one. People call this "hallucinating".

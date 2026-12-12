@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Write a short, personal cover letter or application message for each job, in your own voice, with AI's help."
 ---
 
-## You will be able to
-
-1. Match your experience to a job advert.
-2. Write a short cover letter or email that sounds like you.
-3. Avoid the "AI-sounding" letter that recruiters skip.
-
 ## Why one-size-fits-all doesn't work
 
 Recruiters read many applications. A letter full of "I am a passionate, dynamic, results-driven individual" sounds like everyone else, and lately like AI. A short letter that connects **your** experience to **this** job stands out.

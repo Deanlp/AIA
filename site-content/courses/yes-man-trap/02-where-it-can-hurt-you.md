@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Flattery is harmless for recipes and risky for money, health, relationships and scam checks. Learn where to be most careful."
 ---
 
-## You will be able to
-
-1. Name five areas where an agreeable AI is risky.
-2. Recognise the "checking a scam" trap.
-3. Know when to switch from AI to a person.
-
 ## Low risk, high risk
 
 If AI says your braai menu is "perfect", nobody gets hurt. These areas are different:

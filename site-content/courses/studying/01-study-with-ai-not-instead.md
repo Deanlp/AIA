@@ -10,12 +10,6 @@ summary: "Use AI as a patient tutor that helps you learn, without breaking your 
 > [!note] Who this course is for
 > Adult learners: students at university, TVET college or doing a matric rewrite, and parents helping children with homework. Lesson 4 is for parents. Accounts on this site are for people aged 18 and over.
 
-## You will be able to
-
-1. Tell the difference between AI helping you learn and AI doing the work.
-2. Find out your institution's rules on AI.
-3. Avoid the risks of handing in AI work.
-
 ## Meet Zanele
 
 Zanele is studying bookkeeping at a TVET college in East London. Her friend uses AI to write whole assignments. Zanele uses it differently: when she doesn't understand depreciation, she asks AI to explain it three different ways until it clicks. Then she does the assignment herself.

@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI to write clear, firm complaints, and learn the basics of the Consumer Protection Act and the free ombuds who can help."
 ---
 
-## You will be able to
-
-1. Write a clear complaint letter with AI.
-2. Know the basic consumer rights most people use.
-3. Know which ombud to go to if the company doesn't help.
-
 ## Meet Ayesha
 
 Ayesha's new fridge stopped cooling after three months. The shop said, "Contact the manufacturer." She used AI to write a short, firm letter. It mentioned when she bought it, what went wrong, what she wanted, and her rights. The shop replaced the fridge.

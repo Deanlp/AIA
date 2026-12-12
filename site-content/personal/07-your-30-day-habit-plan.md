@@ -7,13 +7,6 @@ reading_time: "4 min"
 summary: "Turn what you learnt into a weekly habit, with one focus a week, a personal AI rules card and a simple tracker that shows whether AI is really helping."
 ---
 
-## You will be able to
-
-1. Write your personal AI rules on one card.
-2. Follow a four-week plan, one focus per week.
-3. Track whether AI is actually saving you time.
-4. Decide, after 30 days, whether a paid plan is worth it.
-
 ## Meet Johan
 
 Johan finished the course full of ideas, then got busy. Two weeks later, he was back to doing everything by hand. What worked for him in the end: one small thing per week, a reminder on his phone every Sunday, and a list on the fridge.

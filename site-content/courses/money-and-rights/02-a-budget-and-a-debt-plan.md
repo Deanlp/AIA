@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI to turn rough notes into a simple budget and see your debts clearly, and know when to get help from a registered debt counsellor."
 ---
 
-## You will be able to
-
-1. Make a simple monthly budget with AI's help.
-2. List your debts clearly.
-3. Know where to get real help with debt.
-
 ## A budget from rough notes
 
 You don't need a spreadsheet. Type or say what comes in and goes out, roughly:

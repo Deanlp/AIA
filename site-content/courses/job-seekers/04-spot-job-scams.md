@@ -7,12 +7,6 @@ reading_time: "3 min"
 summary: "Job seekers are a favourite target for scammers, and AI makes fake adverts more convincing. Learn the signs and how to check."
 ---
 
-## You will be able to
-
-1. Recognise the most common job scams in South Africa.
-2. Check whether a job and recruiter are real.
-3. Use AI to help spot scam signs, without the yes-man trap.
-
 ## Why job seekers are targeted
 
 When you need work badly, an offer that looks good is hard to question. Scammers know this. AI lets them write perfect adverts, fake company websites and friendly recruiter messages in minutes.

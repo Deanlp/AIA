@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Start with low-risk jobs where a mistake costs you nothing: comparing, collecting and sorting. A simple test for deciding what to hand over."
 ---
 
-## You will be able to
-
-1. Use a simple test to choose a safe job for an agent.
-2. Pick a good first job from a list of examples.
-3. Know which jobs to keep for yourself.
-
 ## The safe-job test
 
 Before you hand a job to an agent, ask three questions:

@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "AI summaries can leave out what matters, and AI images can look real. Finish with a one-page checklist for deciding whether to trust any AI output."
 ---
 
-## You will be able to
-
-1. Check that an AI summary didn't leave out something important.
-2. Look at an image or video critically.
-3. Use a simple trust checklist on any AI answer.
-
 ## Summaries leave things out
 
 AI is useful for summarising long documents. But a summary is a choice about what to leave out, and AI may leave out the part that matters to you: a fee, a deadline, a cancellation rule.

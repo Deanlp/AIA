@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Learn to spot AI hype in headlines and adverts, and see what AI can and can't really do today."
 ---
 
-## You will be able to
-
-1. Spot three signs of AI hype in a headline or advert.
-2. Name what AI does well today and what it does badly.
-3. Think calmly about AI and jobs.
-
 ## Why there is so much hype
 
 AI companies are competing for money and customers. News sites get more clicks from "AI will change everything" or "AI will destroy us" than from "AI is a useful writing tool that sometimes makes mistakes". Both kinds of story are louder than the truth.

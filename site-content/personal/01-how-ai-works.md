@@ -3,16 +3,9 @@ title: "How AI works, and why it gives generic answers"
 track: "personal"
 stage: "core"
 order: 1
-reading_time: "8 min"
+reading_time: "7 min"
 summary: "Understand what an AI chatbot really does, why its first answers sound generic, and the one habit that fixes it, then have your first useful conversation."
 ---
-
-## You will be able to
-
-1. Explain in one sentence how an AI chatbot produces an answer.
-2. Say why a fresh chatbot gives you generic answers, and how to fix it.
-3. Name three things AI does well and three things it does badly.
-4. Choose a free AI tool, create an account and have a short, useful conversation about something in your own life.
 
 ## Meet Nomsa
 

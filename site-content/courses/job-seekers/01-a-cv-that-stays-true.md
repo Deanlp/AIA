@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI to turn your real experience into clear CV lines, without inventing anything or sharing details you don't need to."
 ---
 
-## You will be able to
-
-1. Turn your real experience into strong CV bullet points with AI.
-2. Spot when AI has added things that aren't true.
-3. Leave out personal details a CV doesn't need.
-
 ## Meet Lindiwe
 
 Lindiwe from Pietermaritzburg has worked as a cashier, helped at her aunt's spaza shop and volunteered at church. She thought she had "nothing to put on a CV". When she described her work to an AI in her own words, it helped her see she had handled cash, served customers, kept stock and trained a new cashier.

@@ -3,15 +3,9 @@ title: "Memory: what AI keeps about you"
 track: "personal"
 stage: "core"
 order: 2
-reading_time: "3 min"
+reading_time: "2 min"
 summary: "Many AI apps now remember things from your chats. Learn how memory works, how to see and delete what's saved, and when to use a chat that isn't remembered."
 ---
-
-## You will be able to
-
-1. Explain the difference between your saved instructions and AI memory.
-2. See, correct and delete what your AI app remembers about you.
-3. Use a private or temporary chat when you don't want something remembered.
 
 ## Instructions versus memory
 

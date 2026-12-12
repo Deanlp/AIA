@@ -7,12 +7,6 @@ reading_time: "6 min"
 summary: "Use AI for real South African life admin (letters, budgets, study, health prep, school chaos, side-hustles and trips) with a ready prompt for each."
 ---
 
-## You will be able to
-
-1. Use AI for seven common areas of personal life.
-2. Choose the right level of checking for each area.
-3. Pick the two or three uses that will save you the most time.
-
 ## How to use this lesson
 
 **Why it matters:** this is where AI starts paying you back in hours. Most people use AI for one or two things; the ones who get the most out of it have a ready prompt for each corner of their week.

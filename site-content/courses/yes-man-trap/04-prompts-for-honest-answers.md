@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Six copy-and-paste prompts that push AI to be honest instead of agreeable, and a standing instruction you can save in your app."
 ---
 
-## You will be able to
-
-1. Use six prompts that reduce flattery.
-2. Save a standing "be honest with me" instruction.
-3. Choose the right prompt for the situation.
-
 ## 1. The neutral question
 
 Remove your opinion from the question.

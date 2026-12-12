@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Most everyday AI help works well on a phone. Some bigger jobs are much easier on a computer. Know which is which."
 ---
 
-## You will be able to
-
-1. Choose the right device for an AI task.
-2. Know which jobs are best kept for a computer.
-3. Find a computer to use if you don't have one.
-
 ## Phone-friendly
 
 These work well on a phone, even on a small data budget:

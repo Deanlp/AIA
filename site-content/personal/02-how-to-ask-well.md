@@ -7,14 +7,6 @@ reading_time: "8 min"
 summary: "Get three useful results from AI in ten minutes, then learn the five-part method that turns vague answers into ones you can actually use."
 ---
 
-## You will be able to
-
-1. Get three real, useful results from AI today.
-2. Write a request using the five parts: Role, Task, Context, Format, Example.
-3. Steer an answer with follow-up messages instead of starting again.
-4. Ask the AI to interview you when you do not know what to say.
-5. Save your best prompts for reuse.
-
 ## Start with three quick wins
 
 **Why start here:** the fastest way to trust a new tool is to see it save you time on something real. Each win below takes about three minutes. Copy the prompt, swap in your own details, and try it.

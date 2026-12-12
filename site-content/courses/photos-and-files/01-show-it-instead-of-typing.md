@@ -3,15 +3,9 @@ title: "Show it instead of typing it"
 track: "personal"
 stage: "core"
 order: 1
-reading_time: "3 min"
+reading_time: "2 min"
 summary: "Take a photo or screenshot and ask AI about it: a confusing form, a label, an error message, a plant. Learn what works well and what to cover up first."
 ---
-
-## You will be able to
-
-1. Add a photo or screenshot to a chat on your phone.
-2. Ask questions that get useful answers about a picture.
-3. Cover up private details before you share.
 
 ## Why pictures help
 

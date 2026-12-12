@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Keep track of orders with labels, tell customers about specials without spamming them, and treat their information with care."
 ---
 
-## You will be able to
-
-1. Use labels to track orders and payments.
-2. Send updates to customers who want them.
-3. Handle customers' details in line with POPIA.
-
 ## Labels
 
 Labels are coloured tags for chats. Long-press a chat and choose **Label**. Useful labels:

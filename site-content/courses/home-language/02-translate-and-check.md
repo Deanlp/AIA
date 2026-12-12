@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI to translate everyday messages and documents, and two simple ways to check the translation before you rely on it."
 ---
 
-## You will be able to
-
-1. Ask for a clear, natural translation.
-2. Check a translation with the back-translation trick.
-3. Know when to ask a person to check.
-
 ## Ask for the right kind of translation
 
 Tell AI who it's for and how it should sound:

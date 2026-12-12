@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI to write your price list, WhatsApp catalogue, flyer text and customer messages, while keeping your own voice and checking every detail."
 ---
 
-## You will be able to
-
-1. Write a clear price list and short description of what you offer.
-2. Draft customer messages that sound like you.
-3. Know the basic admin to keep in mind.
-
 ## A clear offer
 
 ```prompt

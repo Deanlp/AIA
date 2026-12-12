@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "AI will tell you your idea is brilliant. Use it to find the weak spots instead, then test the idea with real people before you spend money."
 ---
 
-## You will be able to
-
-1. Get honest feedback on your idea from AI.
-2. Work out your costs and a sensible price.
-3. Test demand with real people before spending money.
-
 ## Don't ask "Is this a good idea?"
 
 That's the yes-man trap. AI will almost always say yes. Ask instead:

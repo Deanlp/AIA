@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "AI sometimes invents articles, links and quotes. Learn how to check them, and how to click links safely."
 ---
 
-## You will be able to
-
-1. Check whether a source or quote AI gives you is real.
-2. Check that a source actually says what AI claims.
-3. Click links from AI safely.
-
 ## Invented sources
 
 AI can produce a list of "sources" that look perfect: a title, an author, a website, a date. Some may not exist. This has caught out students, journalists and even lawyers, who handed courts AI-written documents with made-up cases.

@@ -7,12 +7,6 @@ reading_time: "3 min"
 summary: "Have one short, safe, useful conversation with an AI chatbot, step by step, using everything from this course."
 ---
 
-## You will be able to
-
-1. Open a free AI chatbot from a trusted source.
-2. Ask a green question and improve the answer.
-3. Check your privacy settings.
-
 ## Step 1: get the real app
 
 Scammers make fake AI apps. Use one of these, from the official app store or website:

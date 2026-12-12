@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Don't trust AI completely or reject it completely. Learn to decide how much checking an answer needs, based on what's at stake."
 ---
 
-## You will be able to
-
-1. Explain why "always trust" and "never trust" are both mistakes.
-2. Use two questions to decide how much to check an answer.
-3. Know that AI sounding confident tells you nothing.
-
 ## Meet Johan
 
 Johan asked AI how long to boil an egg: it said 9 minutes for hard-boiled. He didn't check. Good choice; if it's wrong, he gets a slightly soft egg.

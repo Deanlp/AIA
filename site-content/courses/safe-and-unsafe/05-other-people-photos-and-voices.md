@@ -3,15 +3,9 @@ title: "Other people: photos, voices and private details"
 track: "personal"
 stage: "core"
 order: 5
-reading_time: "3 min"
+reading_time: "2 min"
 summary: "What's fair and safe when AI involves other people's photos, voices, messages and information, especially children's."
 ---
-
-## You will be able to
-
-1. Decide whether it's okay to put someone else's information into AI.
-2. Know why fake images and voices of real people are harmful.
-3. Protect your children's photos and information.
 
 ## The golden rule
 

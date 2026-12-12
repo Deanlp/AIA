@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Ask AI to describe how you write from your samples, correct its description, and save a short style guide you can reuse."
 ---
 
-## You will be able to
-
-1. Get AI to describe your writing style.
-2. Correct the description so it's accurate.
-3. Save a short style guide you can paste into any chat.
-
 ## Step 1: ask AI to describe your style
 
 Paste your samples from Lesson 2 with this prompt:

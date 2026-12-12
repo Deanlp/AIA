@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "A clear list of files and photos that shouldn't go into an AI app, other people's privacy, and what to do instead."
 ---
 
-## You will be able to
-
-1. Decide quickly whether a file is safe to upload.
-2. Protect other people's information, not only your own.
-3. Use safer alternatives for sensitive documents.
-
 ## Uploads are stored like chats
 
 When you upload a file or photo, it's stored with your chat on the company's computers, often for a long time. On some settings it can also help train future AI. Treat an upload like sending the file to a stranger who promises to be careful. (Check your app's data settings; last checked December 2026.)

@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Practise the scams AI makes more convincing, like cloned voices and fake bank calls, so the right response becomes a habit."
 ---
 
-## You will be able to
-
-1. Explain how AI can copy a voice.
-2. Practise the "pause, check, call back" habit.
-3. Agree a family code word.
-
 ## Voices can be copied
 
 Tell them plainly: **"A scammer can copy my voice from a short video or voice note. If 'I' ever call or send a voice note asking for money urgently, it might not be me."**

@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "A research report looks authoritative but can still be wrong. A quick routine to check the parts your decision depends on, and to know when to ask a real person."
 ---
 
-## You will be able to
-
-1. Find the few claims in a report that your decision depends on.
-2. Check those claims against their sources.
-3. Turn a report into a clear next step.
-
 ## A good-looking report can still be wrong
 
 Research reports are neat, long and full of links, so they feel authoritative. But they can still:

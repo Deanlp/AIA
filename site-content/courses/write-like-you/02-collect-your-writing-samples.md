@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Gather three to five short examples of your own writing, safely, so AI can learn your style."
 ---
 
-## You will be able to
-
-1. Choose good examples of your own writing.
-2. Remove other people's details before you use them.
-3. Keep your samples in one note on your phone.
-
 ## What makes a good sample
 
 Pick 3 to 5 short pieces you wrote yourself, without AI, that sound like you:

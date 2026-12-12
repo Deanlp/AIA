@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Give AI a spreadsheet or exported statement to sort, total and explain your spending, and learn the checks that stop wrong totals from fooling you."
 ---
 
-## You will be able to
-
-1. Turn a list of expenses into categories and totals with AI.
-2. Ask AI to show its working so you can check it.
-3. Remove private details from a bank statement before uploading it.
-
 ## Best on a computer
 
 This lesson works best on a computer, where it's easier to open and check a spreadsheet. A phone works for small lists.

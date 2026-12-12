@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "A simple traffic-light guide to what you can safely use AI for, what needs care, and what you should never do with it."
 ---
 
-## You will be able to
-
-1. Sort any AI task into green, amber or red.
-2. Know the five things you never type into a chatbot.
-3. Know what to do before trusting an "amber" answer.
-
 ## The traffic-light rule
 
 Before you ask AI anything, ask yourself two questions:

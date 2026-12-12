@@ -3,20 +3,12 @@ title: "Your personal second brain"
 track: "personal"
 stage: "core"
 order: 6
-reading_time: "11 min"
+reading_time: "10 min"
 summary: "Write a one-page \"About me\" starter in 20 minutes, test it in two AI tools, then grow it into a small set of notes that makes every AI tool more helpful each month."
 ---
 
 > [!note] Best on a computer
 > You can start your first note on a phone, but building and organising a second brain is much easier on a computer, with a bigger screen and a keyboard. If you don't have one, a library or community centre computer works. See [AI on Your Phone and a Small Data Budget: phone or computer](/learn/small-data/phone-or-computer).
-
-## You will be able to
-
-1. Explain why AI "forgets" you, and the difference between chatbot memory and notes you own.
-2. Write a one-page Me Starter and test it in two different AI tools.
-3. Grow it into a six-page second brain, including "About me" and "How I want AI to work with me".
-4. Use the end-of-chat capture loop so your notes grow by themselves.
-5. Keep your notes safe, current and portable between AI tools.
 
 ## Meet Ayesha
 

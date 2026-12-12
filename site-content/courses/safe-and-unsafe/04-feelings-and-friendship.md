@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Some people talk to AI when they're lonely or upset. Learn where that can help, where it can hurt, and how to keep real people in your life."
 ---
 
-## You will be able to
-
-1. Understand why talking to AI can feel comforting.
-2. Spot signs that it's replacing people instead of helping.
-3. Know where to turn when you need real support.
-
 ## Why it feels good
 
 AI chatbots are available at 2am, never get tired of you, and almost always agree. Some apps are built as "AI friends" or "AI partners". When you're lonely or stressed, that can feel like a relief.

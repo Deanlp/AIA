@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI to plan your week of job searching, tidy your LinkedIn profile and keep track of applications, while staying safe and honest."
 ---
 
-## You will be able to
-
-1. Make a simple weekly job search plan.
-2. Write a short, honest online profile.
-3. Keep track of where you've applied.
-
 ## A weekly plan
 
 Job searching is tiring. A simple routine helps.

@@ -3,15 +3,9 @@ title: "Build your own prompt library"
 track: "personal"
 stage: "core"
 order: 4
-reading_time: "3 min"
+reading_time: "2 min"
 summary: "Save the prompts that work as fill-in-the-blank templates in a notes app, so you can reuse them in seconds in any AI app."
 ---
-
-## You will be able to
-
-1. Spot which of your prompts are worth saving.
-2. Turn a good prompt into a fill-in-the-blank template.
-3. Keep a small library you can use on your phone.
 
 ## Stop writing the same prompt twice
 

@@ -3,15 +3,9 @@ title: "Projects: one place for an ongoing job"
 track: "personal"
 stage: "core"
 order: 3
-reading_time: "3 min"
+reading_time: "2 min"
 summary: "Use a project, Gem or similar workspace to keep the instructions, files and chats for one ongoing job together, so you don't start from scratch every time."
 ---
-
-## You will be able to
-
-1. Explain what a project (or Gem) is and when it beats a normal chat.
-2. Set one up for something you do every week.
-3. Write project instructions that keep the answers on track.
 
 ## The problem with one long chat
 

@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI to find the right questions before a big money decision, and know who to ask for real advice."
 ---
 
-## You will be able to
-
-1. Use AI to prepare for a big money decision.
-2. Avoid being flattered into a decision.
-3. Know who gives qualified, accountable advice.
-
 ## Big decisions
 
 Buying a car, signing a lease, taking a loan, cashing in a pension or helping family with money: these are decisions where a mistake can follow you for years.

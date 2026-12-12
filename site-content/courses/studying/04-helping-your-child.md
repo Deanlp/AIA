@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "For parents and caregivers: how to help children use AI for learning, the age rules to check, and the safety talk every family needs."
 ---
 
-## You will be able to
-
-1. Help your child use AI to learn, not to copy.
-2. Check the age rules for AI apps.
-3. Have a short safety talk about AI with your child.
-
 ## You don't need to be an expert
 
 Many parents feel their children know more about technology than they do. That's fine. You know about honesty, safety and effort. Those matter more here than technical skill.

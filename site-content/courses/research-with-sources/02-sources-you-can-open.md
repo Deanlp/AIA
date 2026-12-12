@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Ask AI for a short list of real, reliable sources, prefer official South African sites, and check in two minutes that each source says what AI claims."
 ---
 
-## You will be able to
-
-1. Ask for sources that are specific and checkable.
-2. Prefer official and well-known sources.
-3. Check a source quickly before you rely on it.
-
 ## Ask for fewer, better sources
 
 A list of twenty links is hard to check. Ask for three good ones:

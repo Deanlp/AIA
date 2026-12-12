@@ -7,13 +7,6 @@ reading_time: "3 min"
 summary: "Five signs that an AI answer is flattering you instead of helping, with examples, plus three quick checks: 'are you sure?', a fresh chat and a second AI."
 ---
 
-## You will be able to
-
-1. Spot five signs of a yes-man answer.
-2. Run the "are you sure?" test.
-3. Compare two answers and choose the more useful one.
-4. Ask a second AI to find what's wrong with an answer.
-
 ## Five signs
 
 1. **Praise first.** "What a fantastic idea!" before any real information.

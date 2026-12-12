@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "You don't have to use perfect English with AI. Learn how to ask in your own language, mix languages, and use voice."
 ---
 
-## You will be able to
-
-1. Ask AI questions in your home language or a mix of languages.
-2. Ask for the answer in the language you prefer.
-3. Try voice mode, where your app has it.
-
 ## You don't need perfect English
 
 AI is usually good at understanding what you mean, even with spelling mistakes, slang or mixed languages. South Africans switch between languages all the time, and you can do the same with AI.

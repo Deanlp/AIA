@@ -3,15 +3,9 @@ title: "It's okay to be wary of AI"
 track: "personal"
 stage: "core"
 order: 1
-reading_time: "3 min"
+reading_time: "2 min"
 summary: "Your worries about AI are reasonable. This course turns them into clear rules, so you can decide for yourself what AI is good for."
 ---
-
-## You will be able to
-
-1. Name what worries you about AI, in your own words.
-2. Tell the difference between a useful worry and a scary headline.
-3. Know what this course will and won't ask you to do.
 
 ## Meet Pieter
 

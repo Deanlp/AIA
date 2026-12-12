@@ -7,12 +7,6 @@ reading_time: "3 min"
 summary: "AI tends to agree with you and praise your ideas. Learn why it happens, when it's dangerous, and four ways to get an honest answer."
 ---
 
-## You will be able to
-
-1. Explain why AI tends to agree with you.
-2. Spot when it's flattering you instead of helping.
-3. Use four simple ways to get a more honest answer.
-
 ## Meet Ayesha
 
 Ayesha asked an AI: "I want to lend my cousin R20,000 to start a business. That's a kind thing to do, right?" The AI said it was "generous and caring" and listed ways to support her cousin.

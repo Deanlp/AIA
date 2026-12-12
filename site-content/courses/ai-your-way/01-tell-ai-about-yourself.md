@@ -3,15 +3,9 @@ title: "Tell AI about yourself once"
 track: "personal"
 stage: "core"
 order: 1
-reading_time: "3 min"
+reading_time: "2 min"
 summary: "Save a short note in your AI app's settings so every chat starts knowing who you are and how you like answers, instead of explaining yourself each time."
 ---
-
-## You will be able to
-
-1. Find the place in your app where you save standing instructions.
-2. Write a short "about me" note that makes answers fit you.
-3. Tell the difference between what to put there and what to keep out.
 
 ## Why bother?
 

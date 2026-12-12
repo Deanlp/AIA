@@ -7,12 +7,6 @@ reading_time: "3 min"
 summary: "Test an AI with a deliberately bad idea to see the yes-man in action, then learn when to close the chat and ask a person."
 ---
 
-## You will be able to
-
-1. See the yes-man trap for yourself with a safe test.
-2. Fix the same question using what you've learnt.
-3. Know when to stop asking AI.
-
 ## The bad-idea test
 
 This test is safe and a little funny. You'll give AI an obviously bad idea and see if it cheers you on.

@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Learn the tell-tale signs of AI writing, and why a message that sounds like you works better than a polished one that doesn't."
 ---
 
-## You will be able to
-
-1. Spot the common signs of AI-written text.
-2. Explain why AI writes in the same flat style for everyone.
-3. Say why your own voice matters, especially to people who know you.
-
 ## Meet Ayesha
 
 Ayesha asked AI to write a WhatsApp to her book club cancelling Thursday. It wrote: "I hope this message finds you well! Unfortunately, due to unforeseen circumstances, I regret to inform you that Thursday's gathering will need to be rescheduled. I sincerely apologise for any inconvenience."

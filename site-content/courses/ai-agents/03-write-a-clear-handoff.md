@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Agents do exactly what you ask, including the parts you didn't mean. A five-part handoff with a goal, limits and stop points that keeps the job on track."
 ---
 
-## You will be able to
-
-1. Write a handoff an agent can follow without guessing.
-2. Set limits and "stop and ask me" points.
-3. Describe what a finished job looks like.
-
 ## Agents fill the gaps themselves
 
 With a chat, a vague question gets a vague answer, and you ask again. With an agent, a vague job gets **actions**. If you say "sort out my downloads folder", it decides what "sort out" means. That could include deleting things.

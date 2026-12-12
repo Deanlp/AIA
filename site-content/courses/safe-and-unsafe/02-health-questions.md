@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Use AI to understand health information and prepare for appointments, never to diagnose yourself or change your medication."
 ---
 
-## You will be able to
-
-1. Use AI to understand health information safely.
-2. Prepare better questions for your doctor or clinic.
-3. Know the health questions you should never leave to AI.
-
 ## Meet Thabo
 
 Thabo's dad came home from the clinic with a diagnosis of type 2 diabetes and a page of instructions. They were both overwhelmed. Thabo used AI to explain the words on the page in simple terms and to write a list of questions for the next visit. He did **not** ask AI what dose his dad should take.

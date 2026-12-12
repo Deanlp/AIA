@@ -10,12 +10,6 @@ summary: "Install the free WhatsApp Business app, choose a number, and set up a 
 > [!note] Who this is for
 > Anyone selling something on the side: cakes, hair, repairs, clothes, lifts, tutoring. The WhatsApp Business app is free. Features and menus change; last checked December 2026.
 
-## You will be able to
-
-1. Decide which number to use for your business.
-2. Install the real WhatsApp Business app.
-3. Fill in a business profile customers can trust.
-
 ## Meet Ayesha
 
 Ayesha was selling cakes from her personal WhatsApp. Orders got lost between family messages, and customers messaged her at 11pm. WhatsApp Business gave her a separate profile, opening hours, an automatic "we're closed" reply and a catalogue of her cakes. It cost nothing.

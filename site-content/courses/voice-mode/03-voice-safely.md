@@ -7,12 +7,6 @@ reading_time: "2 min"
 summary: "Voice mode uses more data, can be overheard and sounds very sure of itself. Simple habits to keep voice chats cheap, private and honest."
 ---
 
-## You will be able to
-
-1. Keep the data cost of voice chats down.
-2. Protect your privacy and other people's when you talk to AI.
-3. Remember that a friendly voice is still a machine that can be wrong.
-
 ## Data
 
 Voice mode sends and receives sound all the time it's open. It uses more data than typing, and camera or screen sharing uses much more. To keep it cheap:
