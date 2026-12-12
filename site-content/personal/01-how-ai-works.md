@@ -79,7 +79,7 @@ If you live in WhatsApp, **Meta AI** is already there: look for the blue-purple 
 
 For this course, any of them works. Pick one and stick with it for the first few weeks. Install a second one later as a backup, because free plans have usage limits that can run out in the middle of a task.
 
-**Free or paid?** The standard paid plans cost about US$20 a month, which is roughly R330 a month at the exchange rate on 29 November 2026. Some tools also have cheaper plans from about US$5–8 a month. Prices change often, and most of these plans are billed in US dollars, so your bank may add a foreign-transaction fee.
+**Free or paid?** Every tool here has a free plan, and that is all you need for this course. Lesson 7 helps you decide if a paid plan is ever worth it.
 
 > [!tip] Our advice
 > Stay on a free plan until you hit the limits at least once a week for a month. Then pay for one tool, not three.

@@ -16,7 +16,7 @@ Every tool here has a plan that costs R0. "Free" usually means a limit: a number
 
 | Tool | What it's for | What the free plan gives you | Device |
 |---|---|---|---|
-| [Zoho Books](https://www.zoho.com/za/books/pricing/) | Invoices, expenses and simple bookkeeping | Free while your yearly turnover stays under R1 million. 1 user plus your accountant, 1,000 invoices a year, bank reconciliation. No VAT tracking. | Computer to set up, phone app for daily use |
+| [Zoho Books](https://www.zoho.com/za/books/pricing/) | Invoices, expenses and simple bookkeeping | Free while your yearly turnover stays under R1 million. [Limits in the guide](/learn/free-tools/invoices-with-zoho). | Computer to set up, phone app for daily use |
 | [Zoho Invoice](https://www.zoho.com/za/invoice/pricing/) | Just invoices and quotes | Completely free. 2 users, 500 invoices a year. | Phone or computer |
 | [WhatsApp Business](https://business.whatsapp.com/) | Talk to customers, catalogue, automatic replies | The app is free. Meta Verified and ads cost money. | Phone |
 

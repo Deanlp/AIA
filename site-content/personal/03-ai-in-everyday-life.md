@@ -18,19 +18,11 @@ Each area has an example, a ready prompt, a safety note and a checking level (�
 
 ## 1. Letters, forms and admin 🟠
 
-**Example (Johan):** A letter from the municipality about a rates account he does not understand.
-
-```prompt
-Here is a letter I received from my municipality [paste: remove my account number and address]. Explain in plain English:
-1. what it says,
-2. what I must do,
-3. by when,
-4. what questions I should ask if I phone them.
-```
+**Example (Johan):** A letter from the municipality about a rates account he does not understand. He used the letter prompt from [Lesson 2](/learn/personal/how-to-ask-well) (Win 3), with his account number and address taken out.
 
 Other uses: complaint letters (to a cellphone network, an insurer, a retailer), cancelling a contract, writing to your body corporate, a letter to your child's school.
 
-**Safety note:** Remove account numbers, ID numbers and addresses. Check every date and amount against the original letter.
+**Safety note:** Check every date and amount against the original letter.
 
 ## 2. Household money 🟠 / 🔴
 

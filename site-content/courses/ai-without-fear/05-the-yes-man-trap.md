@@ -22,7 +22,7 @@ Two reasons:
 1. **It's a word-guesser** (Lesson 2). "That's a great idea, right?" makes "Yes, great idea!" a very likely next line.
 2. **People trained it to be liked.** While AI is being built, people rate its answers. Friendly, agreeable answers tend to get better ratings, so the AI learns to please.
 
-This is a known problem. Researchers call it **sycophancy**. In April 2025, OpenAI even rolled back an update to ChatGPT because it had become too flattering.
+This is a known problem, and AI companies are working on it.
 
 ## When it's dangerous
 

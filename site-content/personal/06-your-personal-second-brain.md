@@ -95,7 +95,7 @@ Once your Me Starter is working, split it into a few pages so it can grow. Templ
 Later, you can add pages for anything you keep coming back to: family history notes, a recipe book, a reading list.
 
 > [!info] Where the idea comes from
-> "Building a Second Brain" is a method by productivity author Tiago Forte: an external, digital place to keep what matters so your real brain is free to think. It has four steps, called **CODE**: **C**apture, **O**rganise, **D**istil, **E**xpress. In 2026, AI researcher Andrej Karpathy described a related idea: a personal knowledge base of simple text notes that an AI helps you keep up to date, so knowledge *compounds* instead of starting from scratch each time. This lesson gives you a beginner's version of both.
+> This is a beginner's version of "Building a Second Brain", a method by productivity author Tiago Forte.
 
 > [!tip] The golden rule
 > Write your notes for a helper who knows nothing about you. Short, plain, dated.
@@ -184,10 +184,6 @@ Help me write a short "About me" note that I will give to AI tools so they under
 ? Which of these belongs in your second brain?
 - Your bank PIN.
 + "Prefers short answers in South African English."
-
-? What do the letters CODE stand for?
-+ Capture, Organise, Distil, Express.
-- Copy, Open, Delete, Edit.
 ```
 
 ## Key takeaways

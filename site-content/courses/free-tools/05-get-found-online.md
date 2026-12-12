@@ -8,7 +8,7 @@ summary: "Put your business on Google Maps with a free Google Business Profile, 
 ---
 
 > [!note] Last checked December 2026
-> A Google Business Profile is free. Google says it lets you appear on Maps and Search, share hours and contact details, add photos, reply to reviews and post offers. See [Google Business Profile](https://business.google.com/en-all/business-profile/).
+> A Google Business Profile is free. See [Google Business Profile](https://business.google.com/en-all/business-profile/).
 
 ## Step 1: Google Business Profile (phone or computer)
 

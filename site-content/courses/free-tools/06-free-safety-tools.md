@@ -8,7 +8,7 @@ summary: "A free password manager, two-step verification and free fraud protecti
 ---
 
 > [!note] Last checked December 2026
-> Bitwarden's free plan has no limit on passwords or devices. SAFPS offers free protective registration if your identity has been stolen or misused.
+> Both tools are free. The [free tools list](/learn/free-tools/the-free-tools-list) has the details.
 
 ## 1. A password manager
 

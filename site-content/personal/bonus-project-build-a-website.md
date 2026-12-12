@@ -184,9 +184,6 @@ My website has a problem: [describe what you see, e.g. "the photos do not show o
 
 🎉 **Your website is live.**
 
-> [!info] Workers or Pages?
-> Cloudflare has two ways to host sites: **Pages** (older) and **Workers** (newer, recommended for new projects). This project uses Workers. Older videos that use Pages will look different.
-
 ### B4. Update your site (5 minutes each time)
 
 On GitHub, open the file (e.g. `public/about.html`) → **pencil** icon → make the change → **Commit changes** with a short note like `Updated my prices` → wait a minute or two → refresh your site. To add a photo, open `public/images` → **Add file > Upload files** → commit.

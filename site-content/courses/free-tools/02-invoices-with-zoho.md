@@ -8,7 +8,7 @@ summary: "Set up Zoho Books or Zoho Invoice for free, send your first invoice an
 ---
 
 > [!note] Last checked December 2026
-> Zoho's free plans for South Africa: **Zoho Books** is free while your turnover for the financial year stays under R1,000,000 (1 user plus an accountant, 1,000 invoices and 1,000 expenses a year, bank reconciliation, no VAT tracking and no automatic bank feeds). **Zoho Invoice** is completely free for up to 500 invoices a year. See [Zoho Books pricing](https://www.zoho.com/za/books/pricing/) and [Zoho Invoice pricing](https://www.zoho.com/za/invoice/pricing/).
+> Zoho's free plans for South Africa: **Zoho Books** is free while your turnover for the financial year stays under R1,000,000 (1 user plus an accountant, 1,000 invoices and 1,000 expenses a year, bank reconciliation, which matches your records to your bank statement; no VAT tracking; and no automatic bank feeds, so you enter bank payments yourself). **Zoho Invoice** is completely free for up to 500 invoices a year. See [Zoho Books pricing](https://www.zoho.com/za/books/pricing/) and [Zoho Invoice pricing](https://www.zoho.com/za/invoice/pricing/).
 
 ## Which one?
 

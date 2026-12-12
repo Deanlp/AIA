@@ -12,7 +12,7 @@ summary: "Get three useful results from AI in ten minutes, then learn the five-p
 **Why start here:** the fastest way to trust a new tool is to see it save you time on something real. Each win below takes about three minutes. Copy the prompt, swap in your own details, and try it.
 
 > [!warning] Before you paste anything
-> Leave out ID numbers, account numbers, bank details, passwords and other people's names and phone numbers. Use "my landlord" or "my sister" instead of a name.
+> Leave out ID numbers, account numbers, passwords and other people's names. [Lesson 4](/learn/personal/stay-safe-and-spot-fakes) has the full list.
 
 ### Win 1: An annoying message → a calm, firm reply
 
@@ -147,13 +147,10 @@ When a prompt works well, save it. Keep a note on your phone called "My prompts"
 - [ ] Steer the better one twice with follow-up messages.
 - [ ] Save the prompt in your "My prompts" note.
 
-### Five ready prompts to adapt
+### Four ready prompts to adapt
 
 ```prompt
 Explain [topic] to me as if I am a smart 14-year-old. Use one everyday South African example. Then ask me two questions to check I understood.
-```
-```prompt
-Here is a letter I received: [paste, remove personal details]. Explain what it means in plain language, what I must do, and by when.
 ```
 ```prompt
 Help me write a reply to this message: [paste]. I want to be polite but firm. Give me two versions: one short, one detailed.

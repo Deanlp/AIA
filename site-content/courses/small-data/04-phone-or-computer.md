@@ -28,7 +28,6 @@ Some jobs are frustrating on a small screen:
 - **A second brain:** a set of notes about you, your goals and your preferences that you reuse with AI. Keeping several notes organised and pasting them in is a computer-first skill. See [AI for Everyday Life: your personal second brain](/learn/personal/your-personal-second-brain).
 - **Spreadsheets and budgets** with many rows.
 - **Building a simple website.**
-- **AI assistants that work with your files:** some apps can now read and organise files and folders on your computer for you (for example, Claude's Cowork). They need a computer, and care about what you let them see. Names and features change; last checked December 2026.
 
 ## A sensible split
 

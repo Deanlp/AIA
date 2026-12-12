@@ -8,7 +8,7 @@ summary: "Make a poster, a product photo background or a social post with free A
 ---
 
 > [!note] Last checked December 2026
-> Free limits change often. At the time of writing: Gemini has free image making with limits that refresh during the week; ChatGPT's free plan allows a small number of images; Bing Image Creator gives about 15 fast pictures a day; Adobe Firefly and Canva give a small free allowance. Meta AI makes pictures inside WhatsApp.
+> Free limits change often. The [free tools list](/learn/free-tools/the-free-tools-list) shows each tool's limit.
 
 ## Pick a tool
 
