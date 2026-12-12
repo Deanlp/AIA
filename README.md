@@ -81,6 +81,7 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 - **Start here** is the one way in for new learners: five short courses, numbered in order (`START_HERE` in `src/paths.js`). Their course pages say "Start here: course 2 of 5" and show the five as steps, ticked once finished. AI for Beginners (the daily version) and AI for Everyday Life (the deeper version) are both suggested after Start here.
 - **My learning** groups courses under the home page section headings (`SECTIONS`), one compact row per course with its status, one button and a star for favourites. A section whose courses are all finished starts folded shut.
 - **Look things up**: AI Words, the AI Periodic Table and the Personal Toolbox sit under their own heading inside Go further on the home page, and as their own group in My learning. AI Words and the Periodic Table still count as courses (they have records and progress); only the Toolbox is a reference.
+- **Reference sets** (`reference: true`: the Personal Toolbox and Free Tools) are shown as resources, not lessons: no lesson numbers, progress, quizzes, "mark done", completion record or next-course links. Their `pages` field names the pages ("resources", "guides").
 - The home page order of courses is `ORDER` in `src/content.js`. Keep it, `SECTIONS` and the home page in step.
 
 ### Sharing a finished course

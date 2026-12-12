@@ -11,8 +11,10 @@
 // ticks, quiz scores and second-brain notes).
 //
 // A module with `optional: true` (e.g. the weekend project) doesn't count
-// towards course completion. A course with `reference: true` (the Toolbox) is a
-// set of reference pages, not a course to complete.
+// towards course completion. A course with `reference: true` (the Toolbox and
+// Free Tools) is a set of reference pages, not a course to complete: no lesson
+// numbers, progress, "mark done" or next-course links. `pages` names its pages
+// ("resources", "guides").
 //
 // The business courses (Stage 1, Stage 2, Automation, the Business Toolbox, the
 // AI Agents workshop and "AI for Your Small Business") moved to Future Forward
@@ -64,9 +66,11 @@ const CATALOGUE = [
     short: "Toolbox",
     access: "free",
     reference: true,
+    // What to call each page of a reference set, singular and plural.
+    pages: ["resource", "resources"],
     tagline: "The prompt cheat sheet, your second-brain templates, the glossary, the FAQ and our sources.",
     result: "Everything you need to keep going on your own",
-    time: "Reference: dip in when you need it",
+    time: "Dip in whenever you need it",
     modules: [{ title: "", lessons: [["prompt-cheat-sheet", personal_toolbox_01], ["second-brain-templates", personal_toolbox_02], ["glossary-and-faq", personal_toolbox_03]] }],
   },
 

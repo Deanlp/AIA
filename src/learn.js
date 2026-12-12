@@ -73,8 +73,15 @@ function minutes(m) {
 
 // Short facts for a suggested course, worded like the home page's course list.
 const DEVICE_SHORT = { phone: "phone", computer: "best on a computer", mixed: "phone and computer" };
+// What a reference set calls its pages: "resources", "guides".
+function pageWord(c, n) {
+  const [one, many] = c.pages || ["page", "pages"];
+  return n === 1 ? one : many;
+}
+
 function courseFacts(c) {
-  return [LEVELS[c.level] || "", c.reference ? `${c.lessons.length} quick guides` : `${c.core.length} short lessons`, DEVICE_SHORT[c.device] || ""]
+  if (c.reference) return [`${c.lessons.length} ${pageWord(c, c.lessons.length)}`, "dip in any time", DEVICE_SHORT[c.device] || ""].filter(Boolean).join(" · ");
+  return [LEVELS[c.level] || "", `${c.core.length} short lessons`, DEVICE_SHORT[c.device] || ""]
     .filter(Boolean)
     .join(" · ");
 }
@@ -106,7 +113,7 @@ function startLink(c, progress, cls = "btn btn-primary") {
   if (s.done && s.next) {
     return `<a class="${cls}" href="/learn/${c.slug}/${s.next.slug}">Continue: lesson ${s.next.index + 1} of ${s.total}</a>`;
   }
-  return `<a class="${cls}" href="/learn/${c.slug}/${c.lessons[0].slug}">${c.reference ? "Open the guides" : "Start this course"}</a>`;
+  return `<a class="${cls}" href="/learn/${c.slug}/${c.lessons[0].slug}">${c.reference ? `Open the ${pageWord(c, 2)}` : "Start this course"}</a>`;
 }
 
 // "Up next" card: one main suggestion with its reason, and up to two others.
@@ -316,7 +323,16 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
   const section = sectionName(course);
   const step = startStep(course);
 
-  const modules = course.modules
+  // A reference set is a plain list of pages: no numbers, ticks or quizzes.
+  const resources = `<h2>What's inside</h2>
+<ul class="resource-list">${course.lessons
+    .map((l) => {
+      const meta = [l.minutes ? `${minutes(l.minutes)} to read` : "", course.device !== "computer" && l.device === "computer" ? "best on a computer" : ""].filter(Boolean).join(" · ");
+      return `<li><a class="resource-title" href="/learn/${course.slug}/${l.slug}">${esc(l.title)}</a><p class="small muted">${esc(l.summary)}${meta ? ` <span class="meta">${meta}</span>` : ""}</p></li>`;
+    })
+    .join("")}</ul>`;
+
+  const modules = course.reference ? resources : course.modules
     .map(
       (m) => `<div class="module">
   ${m.title ? `<h2 class="h3">${esc(m.title)}</h2>` : ""}
@@ -340,7 +356,7 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
   const signup = `/account/signup?next=${encodeURIComponent(here)}`;
   const login = `/account/login?next=${encodeURIComponent(here)}`;
   const promo = promoMode(env);
-  const saveBox = u
+  const saveBox = u || course.reference
     ? ""
     : promo
     ? `<div class="card unlock">
@@ -357,7 +373,9 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
     ? favouriteButton(course, isFavourite(progress, course.slug), here)
     : `<a class="fav-btn" href="${login}"><span aria-hidden="true">☆</span> Sign in to add to favourites</a>`;
 
-  const cta = u && s.complete
+  const cta = course.reference
+    ? ""
+    : u && s.complete
     ? `<a class="btn btn-primary" href="/learn/${course.slug}/record">See your completion record</a><a class="btn btn-ghost" href="/learn/${course.slug}/record#share">Share this course</a>`
     : `<a class="btn btn-primary" href="/learn/${course.slug}/${(s.next || course.lessons[0]).slug}">${s.done ? "Continue" : course.reference ? "Open" : "Start the course"}</a>`;
 
@@ -368,18 +386,22 @@ ${step ? `<p class="eyebrow">Start here: course ${step} of ${START_HERE.length}<
 <h1>${esc(course.title)}</h1>
 ${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
 <p class="lead">${esc(course.tagline)}</p>
-<div class="facts">
+${course.reference ? `<div class="facts">
+  <div><b>What it's for</b><span>${esc(course.result)}</span></div>
+  <div><b>How to use it</b><span>Dip in whenever you need it. There's no order and nothing to finish.</span></div>
+  <div><b>What's in it</b><span>${course.lessons.length} ${pageWord(course, course.lessons.length)}${course.device === "mixed" ? ", most of them fine on your phone" : ""}</span></div>
+</div>` : `<div class="facts">
   <div><b>You leave with</b><span>${esc(course.result)}</span></div>
   <div><b>Time</b><span>${esc(course.time)}</span></div>
   <div><b>Level</b><span>${esc(LEVELS[course.level] || "")}</span></div>
   <div><b>Device</b><span>${esc(DEVICES[course.device] || "")}</span></div>
   <div><b>Lessons</b><span>${course.core.length}${course.lessons.length > course.core.length ? ` + ${course.lessons.length - course.core.length} optional` : ""}${course.minutes ? ` · about ${minutes(course.minutes)} of reading, plus the exercises` : ""}</span></div>
-</div>
+</div>`}
 ${step ? startSteps(progress, course.slug) : ""}
 ${(section && !step) || before || after ? `<ul class="course-path small">
   ${section && !step ? `<li><b>Part of</b><span>${esc(section)}</span></li>` : ""}
   ${before ? `<li><b>Good to do first</b><span><a href="/learn/${before.slug}">${esc(before.title)}</a>${beforeDone ? ` <span class="tick" aria-label="Done">✔</span>` : before.slug === "ai-without-fear" ? ` <span class="muted">(if you're new to AI)</span>` : ""}</span></li>` : ""}
-  ${after ? `<li><b>Leads on to</b><span><a href="/learn/${after.course.slug}">${esc(after.course.title)}</a></span></li>` : ""}
+  ${after ? `<li><b>${course.reference ? "Goes with" : "Leads on to"}</b><span><a href="/learn/${after.course.slug}">${esc(after.course.title)}</a></span></li>` : ""}
 </ul>` : ""}
 ${u && !course.reference ? `${progressBar(s.pct, "Course progress")}<p class="small muted">${s.done} of ${s.total} lessons done</p>` : ""}
 <div class="btn-row">${cta}${fav}</div>
@@ -408,7 +430,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
   const next = course.lessons[lesson.index + 1];
   const mod = course.modules[lesson.module];
   // On the last lesson, the pager points to the suggested next course.
-  const nextCourse = next ? null : nextCourses(course, (slug) => {
+  const nextCourse = next || course.reference ? null : nextCourses(course, (slug) => {
     const c = courses().find((x) => x.slug === slug);
     return Boolean(c && !c.reference && stats(c, progress).complete);
   })[0];
@@ -416,14 +438,14 @@ export async function lessonPage(request, env, auth, course, lesson) {
   const toc = course.modules
     .map(
       (m) =>
-        `${m.title ? `<p class="toc-mod">${esc(m.title)}</p>` : ""}<ol class="toc" start="${m.lessons[0].index + 1}">${m.lessons
+        `${m.title ? `<p class="toc-mod">${esc(m.title)}</p>` : ""}<${course.reference ? "ul" : "ol"} class="toc${course.reference ? " toc-plain" : ""}" start="${m.lessons[0].index + 1}">${m.lessons
           .map(
             (l) =>
               `<li class="${l.slug === lesson.slug ? "current" : ""}${ls[l.slug]?.done ? " done" : ""}"><a href="/learn/${course.slug}/${l.slug}"${
                 l.slug === lesson.slug ? ' aria-current="page"' : ""
               }>${l.label ? `${esc(l.label)}: ` : ""}${esc(l.title)}</a></li>`
           )
-          .join("")}</ol>`
+          .join("")}</${course.reference ? "ul" : "ol"}>`
     )
     .join("");
 
@@ -432,12 +454,18 @@ export async function lessonPage(request, env, auth, course, lesson) {
   const signup = `/account/signup?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
   const login = `/account/login?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
   const promo = promoMode(env);
-  const previewTop = preview && promo
+  const previewTop = course.reference
+    ? ""
+    : preview && promo
     ? `<div class="notice" role="status">You're reading without signing in, so your ticks and quiz score won't be saved. <a href="${login}">Sign in with your email and tester code</a> to save your progress. You don't need to sign in to keep reading.</div>`
     : preview
     ? `<div class="notice" role="status">You're reading without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> or <a href="${login}">log in</a> to save your progress. You don't need one to keep reading.</div>`
     : "";
-  const doneBox = preview && promo
+  const doneBox = course.reference
+    ? `<div class="complete-box"><p class="muted small">Keep this page handy and come back whenever you need it.</p>${
+        next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next: ${esc(next.title)}</a>` : `<a class="btn btn-ghost" href="/learn/${course.slug}">Back to ${esc(course.title)}</a>`
+      }</div>`
+    : preview && promo
     ? `<div class="complete-box"><h2 class="h3 mt0">Want to keep track?</h2>
   <p>Sign in with your email address and tester code to save the lessons you've finished, your ticks and your quiz scores.</p>
   <div class="btn-row">${next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next lesson</a>` : ""}<a class="btn ${next ? "btn-ghost" : "btn-primary"}" href="${login}">Sign in</a></div></div>`
@@ -459,8 +487,8 @@ export async function lessonPage(request, env, auth, course, lesson) {
   const body = `<div class="wrap lesson-wrap">
 <aside class="lesson-side">
   <details class="toc-box" data-toc>
-    <summary>All lessons in ${esc(course.short)}</summary>
-    <p class="small"><a href="/learn/${course.slug}">Course overview</a></p>
+    <summary>${course.reference ? `Everything in ${esc(course.title)}` : `All lessons in ${esc(course.short)}`}</summary>
+    <p class="small"><a href="/learn/${course.slug}">${course.reference ? `Back to ${esc(course.title)}` : "Course overview"}</a></p>
     ${toc}
   </details>
 </aside>
@@ -468,14 +496,16 @@ export async function lessonPage(request, env, auth, course, lesson) {
   ${previewTop}
   <p class="crumbs">${preview ? `<a href="/">${esc(TRACKS.individual.name)}</a>` : `<a href="/learn">My learning</a>`} › <a href="/learn/${course.slug}">${esc(course.short)}</a>${mod.title ? ` › ${esc(mod.title.split(" — ")[0])}` : ""}</p>
   <h1>${esc(lesson.title)}</h1>
-  <p class="lesson-meta">${lesson.optional ? esc(lesson.label || "Optional") : `${lesson.label ? esc(lesson.label) : "Lesson"} ${lesson.index + 1} of ${course.core.length}`}${lesson.minutes ? ` · about ${minutes(lesson.minutes)} reading` : ""}${lesson.device === "computer" ? " · best on a computer" : ""}${
+  ${course.reference
+    ? `<p class="lesson-meta">${[lesson.minutes ? `About ${minutes(lesson.minutes)} to read` : "", lesson.device === "computer" ? "best on a computer" : ""].filter(Boolean).join(" · ")}</p>`
+    : `<p class="lesson-meta">${lesson.optional ? esc(lesson.label || "Optional") : `${lesson.label ? esc(lesson.label) : "Lesson"} ${lesson.index + 1} of ${course.core.length}`}${lesson.minutes ? ` · about ${minutes(lesson.minutes)} reading` : ""}${lesson.device === "computer" ? " · best on a computer" : ""}${
     rendered.tasks ? ` · <span data-task-count>${(st.checks || []).length} of ${rendered.tasks} checks ticked</span>` : ""
-  }</p>
+  }</p>`}
   ${lesson.summary ? `<p class="lead">${esc(lesson.summary)}</p>` : ""}
   <div class="lesson-body">${rendered.html}</div>
   <p class="save-status small muted" aria-live="polite"></p>
   ${doneBox}
-  <nav class="pager" aria-label="Lessons">
+  <nav class="pager" aria-label="${course.reference ? "Pages" : "Lessons"}">
     ${prev ? `<a href="/learn/${course.slug}/${prev.slug}">← ${esc(prev.title)}</a>` : "<span></span>"}
     ${next ? `<a href="/learn/${course.slug}/${next.slug}">${esc(next.title)} →</a>` : nextCourse ? `<a class="pager-course" href="/learn/${nextCourse.course.slug}"><span class="small muted">Next course</span> ${esc(nextCourse.course.title)} →</a>` : "<span></span>"}
   </nav>

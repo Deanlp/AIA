@@ -371,6 +371,7 @@ export const NEW_COURSES = [
     short: "Free Tools",
     access: "free",
     reference: true,
+    pages: ["guide", "guides"],
     device: "mixed",
     tagline: "Free tools that work in South Africa: invoices and books, pictures and videos, getting found on Google, and staying safe. With quick how-to guides.",
     result: "The right free tool for each job, set up safely",

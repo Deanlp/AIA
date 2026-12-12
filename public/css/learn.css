@@ -265,3 +265,10 @@ fieldset.programme legend { font-weight: 700; color: var(--navy); margin-bottom:
 .start-step.current a { border-color: var(--text); font-weight: 700; background: var(--tint); }
 .start-step.current .start-step-n { border-color: var(--text); }
 .start-step a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* ---------- Reference sets (Toolbox, Free Tools): a plain list of pages ---------- */
+.resource-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.resource-list li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.resource-title { font-weight: 700; font-size: 1.05rem; }
+.resource-list p { margin: 4px 0 0; }
+.toc-plain { list-style: none; padding-left: 0; }
