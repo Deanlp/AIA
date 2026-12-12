@@ -15,7 +15,7 @@ AI can copy a voice from a few seconds of audio, like a voice note or a video po
 
 Scammers use cloned voices of family members or bosses to ask for urgent money or gift vouchers.
 
-Protect yourself: hang up and call the person back on the number you already have. Agree a family code word for emergencies.
+Protect yourself: hang up and call the person back on the number you already have. Lesson 8 helps you set up a family code word.
 
 ```quiz
 ? A familiar voice begs for urgent money. What's your first move?
@@ -27,7 +27,7 @@ Protect yourself: hang up and call the person back on the number you already hav
 
 ## Try it now
 
-- [ ] Agree on a family code word with the people you'd send money to in an emergency.
+- [ ] Tell one person you'd send money to that voices can be copied, and that you'll always call them back first.
 
 > [!tip] Remember
 > Voices can be cloned: hang up, call back on a known number, use a code word.

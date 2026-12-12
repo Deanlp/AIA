@@ -20,7 +20,6 @@ Your personal WhatsApp chats with people are end-to-end encrypted: WhatsApp says
 So the green-amber-red rule applies (see [Start Here: green, amber, red](/learn/ai-without-fear/green-amber-red)):
 
 - never type ID numbers, bank details, passwords, PINs, OTPs or other people's private details;
-- don't share other people's private details;
 - treat it like a conversation in a public place.
 
 ## Fake AI numbers and bots

@@ -41,7 +41,7 @@ Useful, but a wrong answer could cost you. Use AI to **understand and prepare**,
 
 ### Red: don't do it
 
-- Typing **ID numbers, bank details, passwords, PINs or OTPs**
+- Typing any of the **five things** below
 - Sharing someone else's private information or photos without their permission
 - Letting AI decide on medication, a big loan, a court matter or an investment
 - Using AI as your only support in a crisis. Talk to a person instead.
