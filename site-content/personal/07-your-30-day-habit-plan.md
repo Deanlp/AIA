@@ -30,7 +30,7 @@ MY AI RULES
 
 | Week | Focus | Do this | Time |
 |---|---|---|---|
-| **1** | **One real task** | Use AI for your top time-waster from Lesson 3, three times this week. Use the five-part method. | 3 × 15 min |
+| **1** | **One real task** | Use AI for your top time-waster from Lesson 3, three times this week. Use the 4-part prompt. | 3 × 15 min |
 | **2** | **Second brain** | Finish your six starter pages. Run the capture loop after every useful chat. Do your first Sunday review. | 30 min + 10 min |
 | **3** | **Honest second opinions** | Before any decision this week, use one anti-yes-man technique. Note one thing AI told you that you did not want to hear. | 2 × 15 min |
 | **4** | **Share or build** | Try the optional weekend website project, *or* show one family member the safety rules from Lesson 4. | 30 min |

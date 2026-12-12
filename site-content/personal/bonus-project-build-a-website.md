@@ -3,7 +3,7 @@ title: "Optional weekend project: build and publish your own website"
 track: "personal"
 stage: "bonus"
 order: 8
-reading_time: "12 min"
+reading_time: "11 min"
 summary: "A fun, optional weekend challenge: plan a small personal website with AI, build it without learning to code, and publish it for free with GitHub and Cloudflare."
 ---
 

@@ -4,7 +4,7 @@ track: "personal"
 stage: "core"
 order: 2
 reading_time: "8 min"
-summary: "Get three useful results from AI in ten minutes, then learn the five-part method that turns vague answers into ones you can actually use."
+summary: "Get three useful results from AI in ten minutes, then learn the 4-part prompt that turns vague answers into ones you can actually use."
 ---
 
 ## Start with three quick wins
@@ -77,11 +77,11 @@ Ayesha typed "write me a CV" and got a generic CV for a person who does not exis
 
 AI fills every gap in your request with a guess. "Write me a CV" leaves almost everything out: which job, which country, what experience, what length, what tone. So the AI guesses the most average CV it can. The more of *your* situation you give it, the less it has to guess.
 
-## 2. The five-part request method
+## 2. The 4-part prompt, plus an example
 
-You do not need all five parts every time. For anything that matters, use at least Task, Context and Format.
+You do not need every part every time. For anything that matters, use at least Task, Context and Format. An example of what good looks like helps even more.
 
-If you've done [AI for Beginners](/learn/beginner-ai), this is the same 4-part prompt (who, what, context, format) with an example added. Role is the "who" and Task is the "what".
+If you've done [AI for Beginners](/learn/beginner-ai), this is the same 4-part prompt. Role is the "who" and Task is the "what".
 
 | Part | Question it answers | Example (Ayesha) |
 |---|---|---|

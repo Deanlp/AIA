@@ -11,7 +11,7 @@ One habit stops most scams: pause, check, call back.
 
 ## The lesson
 
-Pause: scammers create urgency. Real emergencies survive a five-minute check.
+Pause: scammers create urgency. Real emergencies can wait a few minutes while you check.
 
 Check: is this person, company or account real? Look up official contact details yourself, not from the message.
 

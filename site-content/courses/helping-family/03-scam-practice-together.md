@@ -35,7 +35,7 @@ Take turns. One plays the scammer, one practises saying no. It feels silly, and 
 
 ## Pause, check, call back
 
-1. **Pause.** Urgency is a trick. Real emergencies can wait two minutes.
+1. **Pause.** Urgency is a trick. Real emergencies can wait a few minutes while you check.
 2. **Check.** Ask for the code word. Look for signs: new numbers, pressure, secrecy.
 3. **Call back** on a number you already have, never one they give you.
 

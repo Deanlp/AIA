@@ -3,7 +3,7 @@ title: "Quick guide: free invoices and books with Zoho"
 track: "personal"
 stage: "toolbox"
 order: 2
-reading_time: "2 min"
+reading_time: "3 min"
 summary: "Set up Zoho Books or Zoho Invoice for free, send your first invoice and record an expense."
 ---
 

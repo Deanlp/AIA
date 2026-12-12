@@ -4,7 +4,7 @@ track: "personal"
 stage: "toolbox"
 order: 1
 reading_time: "2 min"
-summary: "The traffic light, the five-part method, steering phrases, anti-yes-man prompts and the capture loop on one page."
+summary: "The traffic light, the 4-part prompt, steering phrases, anti-yes-man prompts and the capture loop on one page."
 ---
 
 ## 1. Before you type: the traffic light
@@ -13,9 +13,9 @@ summary: "The traffic light, the five-part method, steering phrases, anti-yes-ma
 - 🟠 **Amber (remove details first):** names, addresses, account and file numbers.
 - 🔴 **Red (never):** ID and passport numbers, bank and card numbers, PINs, OTPs, passwords, other people's private details.
 
-## 2. Ask well: the five parts
+## 2. Ask well: the 4-part prompt
 
-**Role** (who) · **Task** (what) · **Context** · **Format** · **Example**
+**Role** (who) · **Task** (what) · **Context** · **Format** · plus an **Example** if you have one
 
 Add: *"Do not invent anything. If you need information you do not have, ask me."*
 

@@ -68,7 +68,7 @@
       "lessons": [
         { "id": "safe-w2-l1", "title": "Pause, check, call back", "minutes": 3, "outcome": "Use a simple three-step habit for any money request",
           "hook": "One habit stops most scams: pause, check, call back.",
-          "teach": ["Pause: scammers create urgency. Real emergencies survive a five-minute check.", "Check: is this person, company or account real? Look up official contact details yourself, not from the message.", "Call back: phone them on a number you already have or found yourself. Then decide."],
+          "teach": ["Pause: scammers create urgency. Real emergencies can wait a few minutes while you check.", "Check: is this person, company or account real? Look up official contact details yourself, not from the message.", "Call back: phone them on a number you already have or found yourself. Then decide."],
           "check": { "q": "Where should you get the number to call back?", "options": ["From the suspicious message", "From your own contacts or the official website", "From the caller"], "correct": 1, "why": { "0": "Scammers put their own numbers in messages.", "2": "The caller could be the scammer." } },
           "try": "Write “Pause, check, call back” somewhere you'll see it: your phone wallpaper or fridge.",
           "recap": "Pause, check, call back on a number you found yourself." },
