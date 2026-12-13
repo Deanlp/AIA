@@ -35,7 +35,7 @@ Before you send it:
 
 ## If the company doesn't help: ombuds
 
-Ombuds handle complaints for free. You usually have to complain to the company first.
+An ombud is a free, independent complaint service. If a company won't fix your problem, the ombud for that industry can look at it and help sort it out. You usually have to complain to the company first.
 
 | Problem with | Who to try |
 |---|---|

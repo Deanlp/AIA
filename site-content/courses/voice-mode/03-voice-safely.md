@@ -17,6 +17,10 @@ Voice mode sends and receives sound all the time it's open. It uses more data th
 
 The [AI on Your Phone and a Small Data Budget](/learn/small-data) course has more data-saving habits.
 
+## Not while you drive
+
+Don't use voice mode while you're driving. A conversation takes your attention off the road, even with your hands free. Pull over first, or wait until you've arrived.
+
 ## Who else is listening?
 
 - In a taxi, office or queue, people can hear both sides of your conversation.

@@ -19,8 +19,8 @@ AI learns from huge amounts of written text. There's far more English writing on
 
 - **English** usually works best.
 - **Afrikaans** often works well, because there's a lot written in it.
-- **isiZulu, isiXhosa and others** often work, but with more mistakes, odd grammar or words nobody uses.
-- **Languages with less writing online** may work poorly or mix in words from other languages.
+- **isiZulu, isiXhosa, Sesotho, Setswana and Sepedi** often work, but with more mistakes, odd grammar or words nobody uses.
+- **Xitsonga, Tshivenda, siSwati and isiNdebele**, with less writing online, may work poorly or mix in words from other languages.
 
 AI companies are improving this, and South African researchers and companies are working on local-language AI. Quality changes from app to app and year to year, so test it yourself. Last checked: December 2026.
 

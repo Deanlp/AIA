@@ -34,7 +34,7 @@ AI can be wrong about South African law. It may quote rules from another country
 
 > [!info] Free and low-cost help
 > - **Legal Aid South Africa** helps people who can't afford a lawyer.
-> - **Ombuds** handle complaints about banks, insurers, credit and retailers for free.
+> - **Ombuds** are free, independent complaint services. If a bank, insurer, credit provider or shop won't sort out your complaint, an ombud can look at it. The [Money and Your Rights](/learn/money-and-rights) course lists which one to use.
 > - **Your local advice office** or a university law clinic may help too.
 >
 > Check each one's website for who qualifies. Last checked: December 2026.
