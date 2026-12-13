@@ -20,8 +20,8 @@ Talk about it: ask your child to show you how they use AI. Try it together. They
 ```quiz
 ? Your child asks AI to write their whole essay. What's a better way to use it?
 - Let it, everyone does it
-+ Ask AI to explain the topic and quiz them, then they write it
 - Ban all technology
++ Ask AI to explain the topic and quiz them, then they write it
 > **Answer:** ask AI to explain the topic and quiz them, then they write it. *Let it, everyone does it*: They won't learn, and schools are getting good at spotting AI work. *Ban all technology*: AI is part of their world. Teaching good habits works better than a ban.
 ```
 

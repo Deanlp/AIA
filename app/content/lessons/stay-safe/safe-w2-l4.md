@@ -27,12 +27,12 @@ This isn't about fear. It's about making yourself a harder target than the next 
 question: Which is safest to keep private?
 options:
   - A) Your children's school and daily routine
-  - B) A photo of a sunset
-  - C) Your favourite recipe
+  - B) Holiday photos, posted after you're home
+  - C) Your favourite sports team
 correct: A
 why:
-  B: A sunset reveals little.
-  C: Recipes don't help scammers much.
+  B: Posting after the trip is much safer.
+  C: That helps scammers very little.
 
 ## Try it
 Check your main social media account's privacy settings and make one change.

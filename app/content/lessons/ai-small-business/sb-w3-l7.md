@@ -26,12 +26,12 @@ Check your AI app's settings to stop your chats being used for training, and agr
 ## Check
 question: You want AI to help write a reminder to a customer. What do you paste?
 options:
-  - A) Their full name, number and address
-  - B) The situation, with [customer] as a placeholder
+  - A) The situation, with [customer] as a placeholder
+  - B) Their full name, number and address
   - C) Their ID number for accuracy
-correct: B
+correct: A
 why:
-  A: That shares personal information unnecessarily.
+  B: That shares personal information unnecessarily.
   C: Never share ID numbers with AI tools.
 
 ## Try it

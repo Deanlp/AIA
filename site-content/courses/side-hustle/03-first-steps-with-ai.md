@@ -38,9 +38,9 @@ AI can write the words. Keep it short: what, how much, where, how to order. Many
 
 ```quiz
 ? AI wrote "The best cakes in Cape Town, guaranteed!" for Ayesha's flyer. What should she do?
-+ Change it to something true, like "Homemade cakes, baked to order in the Northern Suburbs"
-- Keep it. It sounds good.
-- Add "award-winning" too
++ Change it to something true, like "Homemade cakes, baked to order"
+- Keep it. Flyers always exaggerate a bit.
+- Change "guaranteed" to "probably" and keep the rest
 > **Answer:** change it to something true. Honest, specific words build trust, and she can't prove "best" or "guaranteed".
 ```
 

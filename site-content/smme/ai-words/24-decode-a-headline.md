@@ -19,10 +19,10 @@ Step 3: Write one sentence: what is this story really saying, without the buzzwo
 
 ```quiz
 ? A headline says “New agent uses RAG to cut hallucinations”. What's the plain meaning?
-+ A new AI that takes actions looks up real documents to make fewer mistakes
-- A new phone was released
-- AI is now always right
-> **Answer:** a new AI that takes actions looks up real documents to make fewer mistakes. *A new phone was released*: Nothing in the headline is about phones. *AI is now always right*: Fewer mistakes doesn't mean none.
+- A new chatbot can answer in more languages
+- AI will now never make mistakes
++ An AI that acts looks up real documents to make fewer mistakes
+> **Answer:** an AI that acts looks up real documents to make fewer mistakes. *A new chatbot can answer in more languages*: Nothing in the headline is about languages. *AI will now never make mistakes*: Fewer mistakes doesn't mean none.
 ```
 
 ## Try it now

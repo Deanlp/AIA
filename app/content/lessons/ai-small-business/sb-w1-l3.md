@@ -26,12 +26,12 @@ Wait ten minutes before sending. Read it as the customer would. Remove anything 
 ## Check
 question: What should a complaint reply avoid?
 options:
-  - A) Offering a solution
-  - B) Arguing about who's right
+  - A) Arguing about who's right
+  - B) Offering a solution
   - C) Acknowledging their frustration
-correct: B
+correct: A
 why:
-  A: A clear solution is exactly what calms things down.
+  B: A clear solution is exactly what calms things down.
   C: Acknowledging feelings helps, even if you disagree.
 
 ## Try it

@@ -41,11 +41,11 @@ AI chatbots are products made by large companies: OpenAI (ChatGPT), Google (Gemi
 
 ```quiz
 ? Why can a chatbot give a wrong answer that sounds completely sure?
-- Because it is trying to trick you
-+ Because it writes what sounds likely, not what it has checked is true
-- Because it is broken
-> **Answer:** it writes what sounds likely. It isn't lying on purpose and it isn't broken. Sounding sure is simply how it writes, whether the answer is right or wrong.
-```
+- Because it's built to sound sure so you keep using it
+- Because it searched the internet and found a wrong page
++ Because it writes what sounds likely, not what it has checked
+
+> **Answer:** it writes what sounds likely. It isn't lying on purpose, and it often hasn't searched anything. Sounding sure is simply how it writes, whether the answer is right or wrong.```
 
 ## Try it now
 

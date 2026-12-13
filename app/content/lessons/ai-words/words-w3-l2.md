@@ -27,11 +27,11 @@ RAG reduces made-up answers because the AI uses real documents. It's only as goo
 question: What does the “retrieval” in RAG do?
 options:
   - A) Finds relevant information before answering
-  - B) Deletes old chats
+  - B) Saves your chats for later
   - C) Translates the answer
 correct: A
 why:
-  B: Retrieval is about finding information, not deleting.
+  B: Retrieval is about finding information, not saving chats.
   C: Translation is a different task.
 
 ## Try it

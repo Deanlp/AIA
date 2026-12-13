@@ -40,9 +40,9 @@ If you can't keep up with payments:
 
 ```quiz
 ? AI says your budget leaves R4,000 spare each month, which seems too good. What do you do?
+- Plan to save the R4,000 every month from now
+- Ask the AI whether R4,000 spare is a normal amount
 + Add it up yourself with a calculator before planning around it
-- Spend the R4,000
-- Ask AI to make the budget look better
 > **Answer:** check it yourself. If it seems too good, a number may have been missed or added wrongly.
 ```
 

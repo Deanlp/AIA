@@ -26,13 +26,13 @@ Fix: for long tasks, start a fresh chat with a short summary of the key details,
 ## Check
 question: The AI forgot your budget from the start of a very long chat. Why?
 options:
-  - A) It's broken
-  - B) The early message fell outside the context window
-  - C) It disagrees with your budget
-correct: B
+  - A) The early message fell outside the context window
+  - B) It deleted the message to save space
+  - C) It only remembers questions, not numbers
+correct: A
 why:
-  A: It's normal behaviour, not a fault.
-  C: It has no opinion. It just can't see that part any more.
+  B: Nothing was deleted. It just can't see that far back.
+  C: It can remember numbers. That part was just too far back.
 
 ## Try it
 Next long task, start with a 3-line summary of the key details at the top.

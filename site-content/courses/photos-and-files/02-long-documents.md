@@ -51,9 +51,9 @@ Johan found the hail clause. Two lines later was an excess he hadn't noticed: th
 
 ```quiz
 ? Why add "quote the exact sentence" to your question?
-- It makes the answer shorter
+- It makes the answer shorter and easier to read
 + So you can find and check the words in the real document
-- AI is required to quote by law
+- It stops the AI from using other websites
 > **Answer:** so you can check it. A quote with a page number takes seconds to verify; a confident summary doesn't.
 ```
 

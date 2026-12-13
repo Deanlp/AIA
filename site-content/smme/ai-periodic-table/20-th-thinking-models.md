@@ -19,8 +19,8 @@ Use them for hard problems. For a quick WhatsApp reply, a fast standard model is
 
 ```quiz
 ? When is a thinking model worth the wait?
-+ Planning a complex budget with many rules
 - Saying thank you to a friend
++ Planning a complex budget with many rules
 - Fixing a spelling mistake
 > **Answer:** planning a complex budget with many rules. *Saying thank you to a friend*: A fast model handles simple messages well. *Fixing a spelling mistake*: Simple fixes don't need deep reasoning.
 ```

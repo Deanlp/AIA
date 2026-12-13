@@ -43,9 +43,9 @@ Scammers used to write in clumsy English, which was a clue. AI now lets them wri
 
 ```quiz
 ? A SASSA letter arrives and you're unsure what it means. What's the best approach?
-- Rely completely on an AI translation
+- Rely on an AI translation, since it's a short letter
 + Use AI for a rough idea, then confirm with SASSA or an advice office
-- Ignore the letter
+- Wait for a second letter that explains it more clearly
 > **Answer:** rough idea from AI, then confirm with someone who knows. Official letters can affect your grant, so the details matter.
 ```
 

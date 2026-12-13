@@ -19,8 +19,8 @@ Safest habit: don't click links in messages about money or accounts. Type the we
 
 ```quiz
 ? Which is the safest way to visit your bank's site?
-- A link in an SMS
 + Typing the address yourself or using the official app
+- A link in an SMS
 - A link from a friend's forward
 > **Answer:** typing the address yourself or using the official app. *A link in an SMS*: SMS links are a common phishing trick. *A link from a friend's forward*: Forwards can be fake or compromised.
 ```

@@ -56,9 +56,9 @@ As agents get better and you learn how one works, you may hand over more. Start 
 
 ```quiz
 ? Which is the best first job for an agent?
-- Pay your DStv account
-+ Compare the prices of a kettle at three online shops and put them in a table
-- Send your CV to ten companies
+- Pay this month's DStv account from your bank app
+- Apply for ten jobs and send your CV to each one
++ Compare a kettle's price at three online shops in a table
 > **Answer:** comparing prices. It's easy to check, involves no money and nothing happens until you decide.
 ```
 

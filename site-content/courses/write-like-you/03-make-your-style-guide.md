@@ -50,8 +50,8 @@ Never use: "I hope this message finds you well", "delve", "furthermore", "seamle
 
 ```quiz
 ? AI describes your style as "very formal and detailed", but you know you write short, casual messages. What do you do?
-+ Correct the description before saving it
 - Accept it. AI knows best.
++ Correct the description before saving it
 - Start writing more formally to match
 > **Answer:** correct it. You're the expert on how you write. The style guide is only useful if it's accurate.
 ```

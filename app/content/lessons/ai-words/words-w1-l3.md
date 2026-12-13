@@ -27,12 +27,12 @@ A good prompt is clear and specific. “Write a message” is a weak prompt. “
 question: Which is a prompt?
 options:
   - A) The AI's answer
-  - B) What you type or say to the AI
-  - C) The app's settings page
-correct: B
+  - B) The app's settings page
+  - C) What you type or say to the AI
+correct: C
 why:
   A: That's the output or response.
-  C: Settings change how the app works, not what you ask.
+  B: Settings change how the app works, not what you ask.
 
 ## Try it
 Rewrite one vague request you've made recently into a clear, specific prompt.

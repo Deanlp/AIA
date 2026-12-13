@@ -43,9 +43,9 @@ For more help running your side hustle, the free [WhatsApp Business for Your Sid
 
 ```quiz
 ? A customer sends a proof-of-payment screenshot and asks you to deliver now. What do you do?
-+ Check your own banking app to see that the money has cleared first
-- Deliver. The screenshot looks real.
-- Ask AI if the screenshot is real
+- Deliver. The screenshot shows the right amount.
++ Check your own banking app to see the money has cleared
+- Ask AI to check whether the screenshot is real
 > **Answer:** check your own banking app. Screenshots are easy to fake, and AI can't confirm whether the money is in your account.
 ```
 

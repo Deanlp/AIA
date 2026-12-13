@@ -19,9 +19,9 @@ Step 3: Write down which of this week's words you found, and one thing you chang
 
 ```quiz
 ? Where are you most likely to find memory and model options?
-+ The app's settings
 - Your phone's camera
 - Your contacts list
++ The app's settings
 > **Answer:** the app's settings. *Your phone's camera*: The camera takes photos; it doesn't control the AI. *Your contacts list*: Contacts aren't related to AI settings.
 ```
 

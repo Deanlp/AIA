@@ -20,9 +20,9 @@ Step 3: Note one thing it did badly and which element was probably weak.
 ```quiz
 ? A support bot gives a confident but wrong answer about a company policy. Which element is probably weak?
 + Retrieval: it didn't find the right document
-- The colour scheme
-- The app icon
-> **Answer:** retrieval: it didn't find the right document. *The colour scheme*: Design doesn't affect accuracy. *The app icon*: The icon has nothing to do with answers.
+- Multimodal: it can't read pictures
+- Speed: it replied too quickly
+> **Answer:** retrieval: it didn't find the right document. *Multimodal: it can't read pictures*: The question was text, so pictures don't matter. *Speed: it replied too quickly*: Speed doesn't make it pick the wrong policy.
 ```
 
 ## Try it now

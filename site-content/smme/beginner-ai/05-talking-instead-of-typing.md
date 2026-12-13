@@ -19,9 +19,9 @@ Speak like you'd explain to a friend: what you need and the details. Don't worry
 
 ```quiz
 ? You're in a loud taxi rank and need help writing a message. What's the better choice?
-+ Typing
 - Voice
 - Wait until you get home
++ Typing
 > **Answer:** typing. *Voice*: Background noise can garble your words, and people nearby can hear you. *Wait until you get home*: No need to wait: typing works fine here.
 ```
 

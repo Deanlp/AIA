@@ -65,9 +65,9 @@ Check the memory settings afterwards. Not every app acts on these requests the s
 
 ```quiz
 ? Ayesha's AI keeps saying she works at a hospital. She works at a medical practice. What's the best fix?
-- Start a new chat and hope it forgets
-+ Check the memory settings and correct or delete the wrong item
-- Stop using AI
++ Check the memory settings and fix or delete the wrong item
+- Start a new chat so it forgets the mistake
+- Ask it to stop mentioning where she works
 > **Answer:** fix it in the memory settings. A new chat doesn't clear memory, and a wrong memory will keep shaping answers until you correct it.
 ```
 

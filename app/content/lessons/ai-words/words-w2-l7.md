@@ -26,12 +26,12 @@ Rule: be suspicious of any video or voice asking for money or urgent action. Ver
 ## Check
 question: A video shows a well-known businessperson promoting an investment that doubles your money. What's most likely?
 options:
-  - A) A great opportunity
-  - B) A deepfake scam
+  - A) A deepfake scam
+  - B) A great opportunity
   - C) A normal advert
-correct: B
+correct: A
 why:
-  A: Guaranteed doubling is a classic scam promise.
+  B: Guaranteed doubling is a classic scam promise.
   C: Real public figures rarely promote get-rich-quick schemes.
 
 ## Try it

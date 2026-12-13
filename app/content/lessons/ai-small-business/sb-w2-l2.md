@@ -26,12 +26,12 @@ Background noise can garble numbers. Read every figure back before sending.
 ## Check
 question: Why read back every number from a voice quote?
 options:
-  - A) Background noise can garble what you said
-  - B) AI dislikes numbers
+  - A) AI rounds numbers off in voice mode
+  - B) Background noise can garble what you said
   - C) It's a legal requirement
-correct: A
+correct: B
 why:
-  B: It handles numbers fine if it hears them right.
+  A: It handles numbers fine if it hears them right.
   C: It's about accuracy, not law.
 
 ## Try it

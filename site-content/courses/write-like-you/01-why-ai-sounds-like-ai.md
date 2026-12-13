@@ -36,9 +36,9 @@ The good news: you can teach AI how you write. That's what this course is about.
 
 ```quiz
 ? Why does AI often write in a formal, flat style?
-+ It writes the most likely words, which are an average of many people's writing
-- It has a formal personality
-- It's trying to impress you
+- It's set to formal unless you pay for a plan
+- It learnt only from business letters and reports
++ It writes the most likely words: an average of many people's writing
 > **Answer:** it writes the average. Without your guidance, it produces the most common style, which sounds like nobody in particular.
 ```
 

@@ -48,9 +48,9 @@ Act as a strict recruiter for [type of job] in South Africa. Give me the five bi
 
 ```quiz
 ? The AI wrote "Managed a team of 10" but Lindiwe trained one new cashier. What should she do?
-- Keep it. It sounds better.
-+ Change it to what's true, like "Trained a new cashier on till and cash-up procedures"
-- Remove all mention of training
+- Keep it. Employers expect a bit of stretching.
++ Change it to what's true, like "Trained a new cashier on till and cash-up"
+- Remove it, since training one person is too small to mention
 > **Answer:** change it to the truth. Her real experience is good, and she can talk about it confidently in an interview.
 ```
 

@@ -43,9 +43,9 @@ Then open the link and find that sentence yourself.
 
 ```quiz
 ? AI says the SASSA office in your town is open on Saturdays. How should you check?
-- Ask the AI again
-+ Check SASSA's official website or call the official number
-- Ask in a Facebook group
++ Check SASSA's official website or call its official number
+- Ask the AI to double-check its answer
+- Ask in a local community Facebook group
 > **Answer:** the official source. A Facebook group might help, but the people who actually know are SASSA.
 ```
 

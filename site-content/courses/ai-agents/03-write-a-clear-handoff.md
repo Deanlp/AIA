@@ -56,9 +56,9 @@ Before giving the full job, try a tiny version: one website instead of ten, or f
 
 ```quiz
 ? Which line is most important to add to "Find me a cheap flight to Johannesburg"?
-- "Please be quick."
 + "Don't book or pay. Stop and show me the options."
-- "Use your best judgement."
+- "Please be quick, I need it by tonight."
+- "Use your best judgement to get the cheapest one."
 > **Answer:** the limit. Without it, an agent might try to complete the booking. "Use your best judgement" invites it to guess.
 ```
 

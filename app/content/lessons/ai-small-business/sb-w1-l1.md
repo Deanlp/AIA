@@ -28,11 +28,11 @@ question: What should every enquiry reply end with?
 options:
   - A) A long list of your services
   - B) A clear next step, like a booking question
-  - C) Your company history
+  - C) A thank-you for getting in touch
 correct: B
 why:
   A: Too much information slows the customer down.
-  C: They want an answer, not a history lesson.
+  C: Polite, but it doesn't move the customer forward.
 
 ## Try it
 Take a real enquiry from this week and ask AI for a reply that ends with a booking question.

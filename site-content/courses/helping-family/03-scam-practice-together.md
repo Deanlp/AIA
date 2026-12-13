@@ -44,8 +44,8 @@ Take turns. One plays the scammer, one practises saying no. It feels silly, and 
 
 ```quiz
 ? A voice note that sounds exactly like Thabo asks his mother for R2,000 urgently. What should she do?
-+ Ask for the code word and call Thabo back on his saved number
 - Send the money. It's definitely his voice.
++ Ask for the code word and call Thabo back on his saved number
 - Reply to the voice note asking if it's really him
 > **Answer:** code word and call back. Voices can be copied, and replying goes straight to whoever sent it.
 ```

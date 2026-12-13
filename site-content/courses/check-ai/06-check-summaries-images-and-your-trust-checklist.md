@@ -49,9 +49,9 @@ Before you rely on any AI output, run through this:
 
 ```quiz
 ? AI summarises your cellphone contract and says "No cancellation fees." What should you do before cancelling?
-- Cancel straight away
-+ Read the cancellation section of the actual contract, or ask the provider in writing
-- Ask the AI to summarise it again
+- Cancel now, since the summary says there's no fee
+- Ask the AI to summarise the contract a second time
++ Read the cancellation section of the contract, or ask the provider in writing
 > **Answer:** read the actual section or ask the provider. Summaries can leave out or misread the part that matters, and the contract is what counts.
 ```
 

@@ -28,7 +28,7 @@ question: Which post type usually builds the most trust?
 options:
   - A) “Buy now!” every day
   - B) Helpful tips and behind-the-scenes
-  - C) Stock photos only
+  - C) Stock photos of happy customers
 correct: B
 why:
   A: Constant selling tires people out.

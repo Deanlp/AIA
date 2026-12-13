@@ -27,12 +27,12 @@ If you can't confirm it, don't forward it. Forwarding fake news can cause panic 
 question: A shocking image is only on WhatsApp, not on any news site. What do you do?
 options:
   - A) Forward it to warn people
-  - B) Don't forward until it's confirmed
-  - C) Add your own comment and forward
-correct: B
+  - B) Add your own comment and forward
+  - C) Don't forward until it's confirmed
+correct: C
 why:
   A: You may spread fake news.
-  C: That still spreads it.
+  B: That still spreads it.
 
 ## Try it
 Next shocking forward you get, search for it on a trusted news site before reacting.

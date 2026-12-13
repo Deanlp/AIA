@@ -169,21 +169,24 @@ Help me write a short "About me" note that I will give to AI tools so they under
 ```quiz
 ? The AI got a fact about you wrong. What's the best fix?
 - Correct it in the chat.
-+ Fix your note, then test again in a new chat.
 - Switch to a different AI tool.
++ Fix your note, then test again in a new chat.
 > Fixes in the chat vanish. Fixes in your notes work in every tool, every time.
 
 ? Why keep your own notes when the app has a memory feature?
-- App memory is always wrong.
+- App memory deletes itself every month.
+- Notes make AI answer faster.
 + Your own notes are yours, you can see all of them, and they work in any tool.
 
 ? What does the capture loop do?
-+ At the end of a chat, the AI suggests short notes to add; you check them and save them.
-- It deletes your chat history.
+- It saves every chat to your notes automatically.
++ At the end of a chat, AI suggests short notes; you check and save them.
+- It reminds you to open the AI app each day.
 
 ? Which of these belongs in your second brain?
-- Your bank PIN.
 + "Prefers short answers in South African English."
+- Your ID number, so forms are faster.
+- Your passwords, in case you forget them.
 ```
 
 ## Key takeaways

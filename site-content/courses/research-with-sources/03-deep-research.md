@@ -56,9 +56,9 @@ A good brief has:
 
 ```quiz
 ? Which question best deserves one of your limited deep research runs?
-- "What's the capital of Mpumalanga?"
-+ "Compare three affordable funeral policies for a pensioner in Gauteng, with costs and waiting periods."
-- "Give me a recipe for chakalaka."
++ "Compare three funeral policies for a pensioner, with costs and waiting periods."
+- "What time does my local Pick n Pay close today?"
+- "Give me a chakalaka recipe that feeds eight people."
 > **Answer:** the comparison. It needs many sources and careful reading. The others take one search, or none.
 ```
 

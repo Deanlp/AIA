@@ -20,8 +20,8 @@ The cheapest quote isn't always best. Look at what's missing: call-out fees, par
 ```quiz
 ? Quote A is R600 cheaper but doesn't mention a call-out fee. What should you do?
 - Choose A, it's cheaper
-+ Ask supplier A whether there's a call-out fee
 - Ask the AI to guess the fee
++ Ask supplier A whether there's a call-out fee
 > **Answer:** ask supplier A whether there's a call-out fee. *Choose A, it's cheaper*: A hidden fee could make it more expensive. Find out first. *Ask the AI to guess the fee*: The AI can't know. Only the supplier can tell you.
 ```
 

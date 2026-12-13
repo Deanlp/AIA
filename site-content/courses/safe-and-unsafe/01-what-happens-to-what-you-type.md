@@ -55,8 +55,8 @@ In South Africa, the Protection of Personal Information Act (POPIA) gives you ri
 ```quiz
 ? Nomsa wants AI to explain a medical aid letter. What's the safest approach?
 - Upload the whole letter. AI apps are private.
-+ Type out the confusing part without her name, ID and member number
 - Don't ask anyone about the letter
++ Type out the confusing part without her name, ID and member number
 > **Answer:** type out the confusing part without personal details. She gets the help she needs and keeps her private information private.
 ```
 

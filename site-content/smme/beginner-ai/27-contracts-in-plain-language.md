@@ -19,10 +19,10 @@ AI isn't a lawyer. For anything big, like a lease, a loan or a job contract, use
 
 ```quiz
 ? What's the best way to use an AI summary of a lease before you sign?
-- Sign based on the summary alone
 + Use it to list questions to ask the landlord or an adviser
-- Ask the AI to sign for you
-> **Answer:** use it to list questions to ask the landlord or an adviser. *Sign based on the summary alone*: Summaries can miss things. Use it to understand, not instead of reading the important parts. *Ask the AI to sign for you*: AI can't sign anything, and you need to understand what you agree to.
+- Sign based on the summary alone
+- Ask the AI if the lease is fair
+> **Answer:** use it to list questions to ask the landlord or an adviser. *Sign based on the summary alone*: Summaries can miss things. Use it to understand, not instead of reading the important parts. *Ask the AI if the lease is fair*: It can't know your full situation. Take your questions to a person.
 ```
 
 ## Try it now

@@ -26,13 +26,13 @@ List three tasks you do the same way every week. Those are your automation candi
 ## Check
 question: Which task is the best candidate to automate?
 options:
-  - A) Sending the same booking confirmation every time
-  - B) Handling an angry customer
-  - C) Deciding your prices
-correct: A
+  - A) Handling an angry customer
+  - B) Deciding your prices
+  - C) Sending the same booking confirmation every time
+correct: C
 why:
-  B: That needs your judgement and a personal touch.
-  C: That's a business decision, not a repeat task.
+  A: That needs your judgement and a personal touch.
+  B: That's a business decision, not a repeat task.
 
 ## Try it
 List three tasks you repeat every week. Ask AI how to automate one in the apps you already use.

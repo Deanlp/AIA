@@ -50,8 +50,8 @@ Explain this section of my [municipal / cellphone] bill in plain English. What a
 
 ```quiz
 ? What's the safest way to get AI's help with your bank statement?
-- Upload the full statement PDF
 + Type out only the confusing lines, without account numbers or your name
+- Upload the full statement PDF
 - Give AI your banking app password so it can look
 > **Answer:** only the confusing lines, cleaned. Never share passwords, and don't upload full statements with your details on them.
 ```

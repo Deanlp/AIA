@@ -20,8 +20,8 @@ Ask where it found the answer: “Quote the section you're using.” Then look a
 ```quiz
 ? Which question will get the most useful answer from a long policy document?
 - “Summarise this.”
-+ “What are the fees and how do I cancel? Quote the sections.”
 - “Is this good?”
++ “What are the fees and how do I cancel? Quote the sections.”
 > **Answer:** “What are the fees and how do I cancel? Quote the sections.” *“Summarise this.”*: You'll get a general summary that may skip what you need. *“Is this good?”*: Too vague. Ask about what matters to you.
 ```
 

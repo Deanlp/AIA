@@ -55,8 +55,8 @@ Write these on a card and stick it near where they use their phone:
 
 ```quiz
 ? What's the most important thing to leave behind after this course?
-+ A written card of simple ground rules near their phone
 - As many AI apps as possible
++ A written card of simple ground rules near their phone
 - Their banking app linked to the AI app
 > **Answer:** the ground rules card. Simple, written rules are what they'll remember when you're not there.
 ```

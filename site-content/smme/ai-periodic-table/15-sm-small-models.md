@@ -19,9 +19,9 @@ Good fit: simple, repeated tasks like sorting messages or suggesting replies. Po
 
 ```quiz
 ? Which task suits a small model best?
-+ Sorting incoming messages into categories
 - Writing a detailed legal analysis
 - Planning a complex project
++ Sorting incoming messages into categories
 > **Answer:** sorting incoming messages into categories. *Writing a detailed legal analysis*: Complex reasoning needs a larger model. *Planning a complex project*: Complex planning suits a larger model.
 ```
 

@@ -19,10 +19,10 @@ Check the maths with your phone's calculator. AI can add wrong. AI isn't a finan
 
 ```quiz
 ? The AI's budget says you have R1 900 left over. What should you do first?
-- Spend it
+- Plan how to spend it
+- Ask the AI where to save it
 + Add the numbers yourself with a calculator
-- Ask the AI to invest it
-> **Answer:** add the numbers yourself with a calculator. *Spend it*: First check it's actually right. AI can make adding mistakes. *Ask the AI to invest it*: AI isn't a financial adviser. Speak to a qualified person about investing.
+> **Answer:** add the numbers yourself with a calculator. *Plan how to spend it*: First check it's actually right. AI can make adding mistakes. *Ask the AI where to save it*: First check the money is really there. AI can make adding mistakes.
 ```
 
 ## Try it now

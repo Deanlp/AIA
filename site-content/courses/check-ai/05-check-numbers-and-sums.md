@@ -48,9 +48,9 @@ Education, not financial advice.
 
 ```quiz
 ? AI says 15% of R2,000 is R3,000. What's the quickest way to see it's wrong?
-+ 15% must be less than the full R2,000, so R3,000 can't be right
-- Ask the AI if it's sure
-- Look it up in a textbook
++ 15% is only part of R2,000, so it can't be more than R2,000
+- Ask the AI if it's sure about the answer
+- Look up the percentage formula in a maths book
 > **Answer:** sense-check it. A part (15%) can't be bigger than the whole. The right answer is R300.
 ```
 

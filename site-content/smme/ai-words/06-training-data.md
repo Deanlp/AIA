@@ -19,10 +19,10 @@ Training data has a cut-off date. Unless the tool can search the web, it may not
 
 ```quiz
 ? Why might an AI not know about last month's news?
-- It's being rude
 + Its training data stopped before then
-- News isn't allowed
-> **Answer:** its training data stopped before then. *It's being rude*: It has no attitude. It just wasn't trained on it. *News isn't allowed*: News is fine. It's about when the training data was collected.
+- It doesn't search unless you pay
+- News sites block all AI tools
+> **Answer:** its training data stopped before then. *It doesn't search unless you pay*: Many free apps can search. The issue is when it was trained. *News sites block all AI tools*: Some do, but the main reason is when its training data stopped.
 ```
 
 ## Try it now

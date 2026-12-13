@@ -41,9 +41,9 @@ While you're there:
 
 ```quiz
 ? Why should they never share the 6-digit code WhatsApp sends by SMS?
+- Because sharing it costs money from their airtime
+- Because sharing it deletes their old chats and photos
 + Because it lets someone take over their WhatsApp account
-- Because it costs money to send
-- Because it deletes their chats
 > **Answer:** it lets someone take over the account, and then the scammer can message all their contacts asking for money.
 ```
 

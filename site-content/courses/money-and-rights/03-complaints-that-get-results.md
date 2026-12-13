@@ -52,8 +52,8 @@ Check each website for exactly what they handle and how to lodge a complaint. La
 ```quiz
 ? Before you contact an ombud, what do you usually need to do first?
 + Complain to the company and give them a chance to fix it
-- Post on social media
-- Get a lawyer
+- Post about it on social media to get their attention
+- Pay a lawyer to send the company a letter of demand
 > **Answer:** complain to the company first. Ombuds usually ask what you've already tried.
 ```
 

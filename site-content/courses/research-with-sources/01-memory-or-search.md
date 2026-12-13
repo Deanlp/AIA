@@ -49,9 +49,9 @@ When was the information on each of those pages last updated? Tell me if any of 
 
 ```quiz
 ? You ask AI for the current SASSA grant amounts and the answer has no links. What's the best next step?
-- Use the amounts. They're probably right.
-+ Ask it to search and give links, then check the figures on the official SASSA site
-- Ask the same question again
+- Use the amounts. Grant figures rarely change.
++ Ask it to search and give links, then check SASSA's own site
+- Ask the same question again and compare the answers
 > **Answer:** make it search, then check the official site. Grant amounts change and an answer from memory may be out of date.
 ```
 

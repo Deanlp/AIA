@@ -19,10 +19,10 @@ Step 3: Share this course or one rule with someone who might need it.
 
 ```quiz
 ? Which of these makes the biggest difference quickly?
+- A new, stronger phone
 + Transaction notifications and a family code word
-- A new phone cover
-- Changing your ringtone
-> **Answer:** transaction notifications and a family code word. *A new phone cover*: Nice, but not a safety measure. *Changing your ringtone*: Doesn't affect scams.
+- Changing your phone number
+> **Answer:** transaction notifications and a family code word. *A new, stronger phone*: Scams target people, not phones. *Changing your phone number*: Scammers will find the new number. Habits protect you.
 ```
 
 ## Try it now

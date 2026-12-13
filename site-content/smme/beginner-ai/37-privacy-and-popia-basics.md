@@ -20,8 +20,8 @@ In AI chats: check the app's settings for an option to stop your chats being use
 ```quiz
 ? A company keeps sending you marketing SMSs you never agreed to. What can you do?
 - Nothing, that's normal
-+ Ask them to stop, and complain to the Information Regulator if they don't
 - Reply with your ID number to unsubscribe
++ Ask them to stop, and complain to the Information Regulator if they don't
 > **Answer:** ask them to stop, and complain to the Information Regulator if they don't. *Nothing, that's normal*: Under POPIA you can object to direct marketing. *Reply with your ID number to unsubscribe*: Never send your ID number to unsubscribe.
 ```
 

@@ -19,10 +19,10 @@ You don't need to know model names to use AI well. A clear prompt matters more t
 
 ```quiz
 ? In the shop-front comparison, what is the model?
-- The app's logo
+- The app's design and buttons
 + The engine inside the app
 - Your phone
-> **Answer:** the engine inside the app. *The app's logo*: The logo is branding. The model does the work. *Your phone*: Your phone just runs the app. The model usually runs on the company's computers.
+> **Answer:** the engine inside the app. *The app's design and buttons*: That's the shop front. The model does the work. *Your phone*: Your phone just runs the app. The model usually runs on the company's computers.
 ```
 
 ## Try it now

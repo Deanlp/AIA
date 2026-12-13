@@ -19,10 +19,10 @@ If a company launches a chatbot without red teaming, its customers, people like 
 
 ```quiz
 ? Why red team an AI before launch?
+- To make it answer faster
+- To train it on more data
 + To find weaknesses before real users do
-- To make it slower
-- To choose its colours
-> **Answer:** to find weaknesses before real users do. *To make it slower*: The goal is safety, not speed. *To choose its colours*: Design isn't the focus.
+> **Answer:** to find weaknesses before real users do. *To make it answer faster*: The goal is safety, not speed. *To train it on more data*: Red teaming tests it. It doesn't train it.
 ```
 
 ## Try it now

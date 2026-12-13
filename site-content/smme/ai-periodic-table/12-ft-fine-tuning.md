@@ -19,8 +19,8 @@ Rule of thumb: fine-tune for how to answer, use RAG for what to answer.
 
 ```quiz
 ? A company's prices change monthly. Fine-tuning or RAG?
-+ RAG
 - Fine-tuning
++ RAG
 > **Answer:** RAG. *Fine-tuning*: You'd have to retrain monthly. RAG just reads the latest price list.
 ```
 

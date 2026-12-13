@@ -19,10 +19,10 @@ Prices change, so treat any costs as rough estimates. Check at your local store.
 
 ```quiz
 ? Which detail will most improve your meal plan?
-- “Make it nice.”
 + What's already in your cupboard and your budget
-- Your favourite restaurant
-> **Answer:** what's already in your cupboard and your budget. *“Make it nice.”*: Too vague to change the plan. *Your favourite restaurant*: That won't help plan home cooking on a budget.
+- “Make it nice.”
+- A request for healthy meals
+> **Answer:** what's already in your cupboard and your budget. *“Make it nice.”*: Too vague to change the plan. *A request for healthy meals*: Useful, but your cupboard and budget change the plan most.
 ```
 
 ## Try it now

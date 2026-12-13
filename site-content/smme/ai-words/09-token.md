@@ -20,8 +20,8 @@ Tokens matter because AI tools limit and charge by them. Long chats and document
 ```quiz
 ? Roughly how many English words fit into 100 tokens?
 - About 10
-+ About 75
 - About 1 000
++ About 75
 > **Answer:** about 75. *About 10*: Tokens are usually a word or part of one, so far more than 10. *About 1 000*: That's far too many. Tokens are smaller than sentences.
 ```
 

@@ -77,16 +77,19 @@ If the answer to all three is yes, pay for **one** tool for **one** month, and c
 
 ```quiz
 ? What is the Week 3 focus?
-- Building a new website.
+- Finishing your six second-brain pages.
+- Trying the weekend website project.
 + Using an anti-yes-man technique before decisions.
 
 ? What tells you whether AI is really helping?
-- A feeling.
-+ A simple tracker of time and results.
++ A simple tracker of time saved and results.
+- How often you open the app.
+- Whether the answers sound confident.
 
 ? When is a paid plan worth trying?
-+ When you hit free limits often, need a specific feature, and the time saved is worth the cost.
++ When you often hit free limits, need a feature, and the time saved is worth it.
 - As soon as you finish the course.
+- When the app offers you a discount.
 ```
 
 ## Key takeaways

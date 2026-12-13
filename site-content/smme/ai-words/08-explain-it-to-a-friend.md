@@ -20,8 +20,8 @@ Step 3: Ask them to explain one back to you. If they can, you've nailed it.
 ```quiz
 ? What's the best sign you understand a word?
 - You can spell it
-+ You can explain it simply with an example
 - You've heard it many times
++ You can explain it simply with an example
 > **Answer:** you can explain it simply with an example. *You can spell it*: Spelling isn't understanding. *You've heard it many times*: Hearing a word often doesn't mean you can use it.
 ```
 

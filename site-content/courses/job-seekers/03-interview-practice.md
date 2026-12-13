@@ -57,8 +57,8 @@ Give me 5 good questions to ask at the end of an interview for [job]. Nothing ab
 ```quiz
 ? What's the best way to use AI for interview practice?
 - Get it to write perfect answers and memorise them word for word
-+ Practise answering out loud and ask for honest feedback each time
 - Ask it whether you'll get the job
++ Practise answering out loud and ask for honest feedback each time
 > **Answer:** practise out loud with honest feedback. Memorised scripts sound stiff, and AI can't know whether you'll get the job.
 ```
 

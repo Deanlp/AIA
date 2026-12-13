@@ -20,8 +20,8 @@ Options work well for names, slogans, message openings, gift ideas and meal plan
 ```quiz
 ? You need a name for your baking side-hustle. What's the best prompt?
 - “Name my business.”
-+ “Give me 5 name options for a home baking business in Soweto, warm and easy to say.”
 - “What's the best business name?”
++ “Give me 5 name options for a home baking business in Soweto, warm and easy to say.”
 > **Answer:** “Give me 5 name options for a home baking business in Soweto, warm and easy to say.” *“Name my business.”*: You'll get one generic name with no choice. *“What's the best business name?”*: There's no single best name. Asking for options lets you choose.
 ```
 

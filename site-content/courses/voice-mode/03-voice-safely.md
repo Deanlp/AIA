@@ -44,9 +44,9 @@ Talking to an AI that's always patient and always available can feel comforting.
 
 ```quiz
 ? Thabo asked voice mode for a client's quote total and got "R7,850". What should he do before sending the quote?
-- Send it. It sounded certain.
 + Ask for the working as text and check it with a calculator
-- Ask again in a louder voice
+- Send it, since it read the total back to him
+- Ask again in voice mode and see if it matches
 > **Answer:** get it as text and check it. Voice answers are no more reliable than text, and harder to review.
 ```
 

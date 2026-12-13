@@ -50,9 +50,9 @@ It's still your message. You're responsible for it.
 
 ```quiz
 ? You keep telling the AI "make it shorter". What's the best long-term fix?
-- Keep saying it in every chat
+- Say it at the start of every chat
+- Start a new chat whenever it gets too long
 + Add "Keep it short: 2 to 3 sentences for messages" to your style guide
-- Switch to a different AI app
 > **Answer:** add it to your style guide. Then you don't have to repeat yourself in every chat.
 ```
 

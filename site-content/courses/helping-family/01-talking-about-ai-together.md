@@ -42,9 +42,9 @@ Pick **one**. That's what you'll try in Lesson 4.
 
 ```quiz
 ? Your gran says "AI is for young people, and it's full of scams." What's the best reply?
-- "No it's not, you're being silly."
-+ "You're right about scams. That's why I'd like to show you how to spot them, and one thing it might help with."
-- Ignore it and set up an app on her phone anyway
++ "You're right about scams. I'd like to show you how to spot them, and one thing it might help with."
+- "It's safe now, as long as you use the big apps."
+- Set up an app on her phone anyway, so she can see for herself
 > **Answer:** agree with what's true and invite her in. She'll only use it if she feels respected and in control.
 ```
 

@@ -26,13 +26,13 @@ Sometimes guardrails are too cautious. Rephrasing with your real, legitimate rea
 ## Check
 question: Why might an AI add “speak to a doctor” to a health answer?
 options:
-  - A) A guardrail for safety
-  - B) It's broken
-  - C) It wants payment
-correct: A
+  - A) It wasn't trained on health topics
+  - B) A guardrail for safety
+  - C) The law makes every app say it
+correct: B
 why:
-  B: It's working as designed.
-  C: It's about safety, not money.
+  A: It knows a lot about health. The line is a safety rule.
+  C: It's a rule the company chose, not a law for every app.
 
 ## Try it
 Notice the next time AI adds a safety note. What risk is it guarding against?

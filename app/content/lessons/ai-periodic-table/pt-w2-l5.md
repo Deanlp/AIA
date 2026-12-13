@@ -27,12 +27,12 @@ You don't need to use frameworks yourself. Knowing they exist helps you understa
 ## Check
 question: What family do frameworks belong to?
 options:
-  - A) Orchestration
-  - B) Validation
+  - A) Validation
+  - B) Orchestration
   - C) Models
-correct: A
+correct: B
 why:
-  B: Frameworks coordinate; validation checks.
+  A: Frameworks coordinate; validation checks.
   C: Frameworks connect models, they aren't models.
 
 ## Try it

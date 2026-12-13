@@ -37,9 +37,9 @@ Turn on **two-step verification**: in WhatsApp, go to **Settings**, then **Accou
 
 ```quiz
 ? Someone sends you a WhatsApp number for "ChatGPT Premium, R49 a month, pay by eWallet". What do you do?
-- Pay. It's cheap.
-+ Don't pay. Use AI only through the official apps, websites or features you can verify.
-- Send them your WhatsApp code to activate it
++ Don't pay. Use AI only through official apps and websites.
+- Pay. R49 is cheaper than the real app.
+- Ask them for a free trial week before paying
 > **Answer:** don't pay. It's very likely a scam, and you should never share your WhatsApp code.
 ```
 

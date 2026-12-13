@@ -19,8 +19,8 @@ Most useful products combine an LLM with other elements. That's what the rest of
 
 ```quiz
 ? What can a plain LLM NOT do on its own?
-- Write a paragraph
 + Look up your company's latest documents
+- Write a paragraph
 - Answer a question
 > **Answer:** look up your company's latest documents. *Write a paragraph*: Writing is exactly what it's good at. *Answer a question*: It can answer, though not always correctly.
 ```

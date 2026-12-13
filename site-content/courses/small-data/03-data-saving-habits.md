@@ -35,9 +35,9 @@ Free Wi-Fi at malls, libraries, taxi ranks and restaurants can save a lot of dat
 
 ```quiz
 ? You're on free Wi-Fi at a mall. What's safest?
-+ Use it for AI questions and browsing, and switch to mobile data for banking
-- Do your banking because the Wi-Fi is free
-- Enter your ID number to get faster Wi-Fi
+- Do your banking, because the mall's Wi-Fi has a password
++ Use it for AI questions, and switch to mobile data for banking
+- Use it for everything, as long as the site shows a lock
 > **Answer:** browse on Wi-Fi, bank on mobile data. Public networks can be watched or faked.
 ```
 

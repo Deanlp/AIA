@@ -26,12 +26,12 @@ Ask AI to write captions for your real photos: “Write a short caption for a be
 ## Check
 question: When is an AI image a bad idea?
 options:
-  - A) For a festive poster background
-  - B) Pretending it's a job you completed
+  - A) Pretending it's a job you completed
+  - B) For a festive poster background
   - C) For a generic idea sketch
-correct: B
+correct: A
 why:
-  A: That's a fair use.
+  B: That's a fair use.
   C: That's fine as long as it's not passed off as real work.
 
 ## Try it

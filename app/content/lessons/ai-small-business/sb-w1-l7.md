@@ -26,13 +26,13 @@ Paste this tone guide at the top of any customer-facing prompt. Staff can use it
 ## Check
 question: What helps AI match your voice most?
 options:
-  - A) Asking it to “be professional”
-  - B) A short tone description plus two real examples
-  - C) Using lots of capital letters
-correct: B
+  - A) A short tone description plus two real examples
+  - B) Asking it to “be professional”
+  - C) A long list of words to avoid
+correct: A
 why:
-  A: “Professional” is vague. Examples show exactly what you mean.
-  C: That won't help it learn your voice.
+  B: “Professional” is vague. Examples show exactly what you mean.
+  C: Rules alone don't show it how you sound. Examples do.
 
 ## Try it
 Write your three-line tone guide and save it with two example messages.

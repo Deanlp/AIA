@@ -20,8 +20,8 @@ It's not great in public queues (people can hear you) or for anything private. T
 ```quiz
 ? What's a good use of voice mode?
 - Sharing your banking PIN
-+ Practising answers for a job interview
 - Discussing private medical details in a queue
++ Practising answers for a job interview
 > **Answer:** practising answers for a job interview. *Sharing your banking PIN*: Never share a PIN with anyone or anything. *Discussing private medical details in a queue*: People around you can hear. Keep it private.
 ```
 

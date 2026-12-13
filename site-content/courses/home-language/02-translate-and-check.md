@@ -47,9 +47,9 @@ Remove names, ID numbers and account numbers before you paste it.
 
 ```quiz
 ? You translated a message and translated it back, and the meaning changed. What do you do?
-+ Rewrite your original more simply, translate again, and ask a fluent speaker to check
-- Send it anyway
-- Use the back-translation instead of your message
+- Send it anyway, since most of the meaning came through
++ Rewrite your original more simply, translate again, and ask a fluent speaker
+- Send the back-translation, because it's closer to English
 > **Answer:** simplify, try again and ask a speaker. Simple sentences translate better, and a person can catch what AI misses.
 ```
 

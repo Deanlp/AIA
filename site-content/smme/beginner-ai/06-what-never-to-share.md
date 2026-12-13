@@ -19,8 +19,8 @@ You can still get great help. Swap real details for placeholders: “[account nu
 
 ```quiz
 ? You want AI to help write a complaint to your bank. What should you include?
-- Your account number so it's accurate
 + What happened, with “[account number]” as a placeholder
+- Your account number so it's accurate
 - Your online banking password so it can check
 > **Answer:** what happened, with “[account number]” as a placeholder. *Your account number so it's accurate*: The AI doesn't need your real account number to write a good letter. Add it yourself afterwards. *Your online banking password so it can check*: Never share a password with any tool or person. No real service will ask for it.
 ```

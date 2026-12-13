@@ -24,7 +24,7 @@ Step 2: List the elements: which model (Lg or Sm)? Which tools (Fc)? Where does 
 Step 3: Write one red-team test: a tricky message that might break it, and how a guardrail would stop it.
 
 ## Check
-question: Your delivery agent must never promise refunds. Which element handles that?
+question: Your parcel agent must never pay a fee without asking you. Which element handles that?
 options:
   - A) Guardrails
   - B) Embeddings

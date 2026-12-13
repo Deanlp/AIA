@@ -26,13 +26,13 @@ Real public figures rarely promote get-rich-quick schemes. Check the person's of
 ## Check
 question: Which is the biggest red flag in an investment advert?
 options:
-  - A) A guaranteed high return
-  - B) A nice background
-  - C) A long video
-correct: A
+  - A) A nice background
+  - B) A long video
+  - C) A guaranteed high return
+correct: C
 why:
-  B: Backgrounds are easy to fake.
-  C: Length doesn't matter. The promise does.
+  A: Backgrounds are easy to fake.
+  B: Length doesn't matter. The promise does.
 
 ## Try it
 Search “deepfake scam advert South Africa” to see real warnings from news sites or banks.

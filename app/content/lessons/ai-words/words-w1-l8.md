@@ -27,12 +27,12 @@ Step 3: Ask them to explain one back to you. If they can, you've nailed it.
 question: What's the best sign you understand a word?
 options:
   - A) You can spell it
-  - B) You can explain it simply with an example
-  - C) You've heard it many times
-correct: B
+  - B) You've heard it many times
+  - C) You can explain it simply with an example
+correct: C
 why:
   A: Spelling isn't understanding.
-  C: Hearing a word often doesn't mean you can use it.
+  B: Hearing a word often doesn't mean you can use it.
 
 ## Try it
 Do it now or at your next chat with someone: three words, three examples.

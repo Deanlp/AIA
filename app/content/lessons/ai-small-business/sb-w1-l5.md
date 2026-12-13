@@ -26,12 +26,12 @@ Prompt: “Reply to this Google review as the owner of a small [business]. Warm,
 ## Check
 question: Who are you really writing for when you reply to a bad review?
 options:
-  - A) Only the unhappy customer
-  - B) Future customers reading it
+  - A) Future customers reading it
+  - B) Only the unhappy customer
   - C) Your competitors
-correct: B
+correct: A
 why:
-  A: You're replying to them, but future customers judge you by how you handle it.
+  B: You're replying to them, but future customers judge you by how you handle it.
   C: Competitors aren't the audience.
 
 ## Try it

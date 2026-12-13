@@ -26,13 +26,13 @@ Keep it honest. Don't claim awards, years or certifications you don't have.
 ## Check
 question: Which words help customers find you on Google?
 options:
-  - A) The words customers actually type, with your area
-  - B) Fancy industry terms
-  - C) Your company registration number
-correct: A
+  - A) Technical terms from your trade
+  - B) Your business name only
+  - C) The words customers actually type, with your area
+correct: C
 why:
-  B: Customers rarely search using jargon.
-  C: Nobody searches for that.
+  A: Customers rarely search using jargon.
+  B: New customers don't know your name yet.
 
 ## Try it
 Ask AI to rewrite your Google profile description using search words and your areas.

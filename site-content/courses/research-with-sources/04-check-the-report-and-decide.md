@@ -48,8 +48,8 @@ For big money, health or legal decisions, a report helps you ask better question
 ```quiz
 ? A 12-page report recommends a cell phone contract. What's the best use of your time?
 - Read every line carefully before deciding
-+ Check the few facts your decision depends on, like the monthly price and contract length, on the provider's own site
-- Trust it. It has lots of sources.
+- Trust it. It quotes lots of sources.
++ Check the facts your choice depends on, like the price and contract length
 > **Answer:** check what your decision depends on. That's where a mistake would cost you, and it takes minutes.
 ```
 

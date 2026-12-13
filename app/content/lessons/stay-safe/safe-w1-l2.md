@@ -26,12 +26,12 @@ Protect yourself: hang up and call the person back on the number you already hav
 ## Check
 question: A familiar voice begs for urgent money. What's your first move?
 options:
-  - A) Send it quickly
-  - B) Hang up and call them back on their usual number
+  - A) Hang up and call them back on their usual number
+  - B) Send a small amount first to check
   - C) Ask them to send a voice note
-correct: B
+correct: A
 why:
-  A: Urgency is the scammer's main tool.
+  B: Any amount helps the scammer. Check first.
   C: A voice note can be cloned too.
 
 ## Try it

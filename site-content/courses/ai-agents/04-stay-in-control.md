@@ -49,9 +49,9 @@ Then open a few of the links yourself, especially for the option you'd choose.
 
 ```quiz
 ? Halfway through a job, the agent asks: "This site needs your email password to continue. Shall I enter it?" What do you do?
-- Say yes. It's only email.
-+ Say no, stop the agent, and do that step yourself if it's really needed
-- Give it a different password
+- Say yes. It's only email, and the agent is careful.
++ Say no, stop the agent, and do that step yourself
+- Make a new password just for this site and give it that
 > **Answer:** say no. Your email password can unlock your other accounts. That step is yours.
 ```
 

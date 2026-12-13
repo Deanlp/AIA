@@ -20,9 +20,9 @@ Predicted failure: you get impatient and paste the sensitive document into a pub
 ```quiz
 ? Why choose a small, local model for sensitive records?
 + Data stays on your own device
-- It's always smarter
-- It needs no rules
-> **Answer:** data stays on your own device. *It's always smarter*: Small models are usually less capable. *It needs no rules*: It still needs guardrails and a policy.
+- It gives more detailed answers
+- It never makes mistakes
+> **Answer:** data stays on your own device. *It gives more detailed answers*: Small models are usually less capable. *It never makes mistakes*: It can still be wrong, so it still needs checks.
 ```
 
 ## Try it now

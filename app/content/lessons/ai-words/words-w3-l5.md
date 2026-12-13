@@ -27,12 +27,12 @@ For everyday use, AGI debates matter less than learning to use today's tools wel
 question: What does AGI describe?
 options:
   - A) AI as capable as humans across most thinking tasks
-  - B) A specific app
-  - C) A type of phone
+  - B) A new app from one company
+  - C) AI that can make images and video
 correct: A
 why:
   B: It's a concept, not a product.
-  C: It's nothing to do with phones.
+  C: That's multimodal AI. AGI is about thinking across most tasks.
 
 ## Try it
 Next time you see “AGI” in a headline, ask yourself: is this a prediction or a fact?

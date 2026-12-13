@@ -27,13 +27,13 @@ In real products, there's often a hidden “system prompt” too: instructions t
 ## Check
 question: Why are prompts called “reactive”?
 options:
-  - A) Small wording changes can change the output a lot
-  - B) They react to the weather
-  - C) They only work once
-correct: A
+  - A) They make the AI answer faster
+  - B) They can only be used once
+  - C) Small wording changes can change the output a lot
+correct: C
 why:
-  B: It's about sensitivity to wording.
-  C: Prompts can be reused many times.
+  A: It's about sensitivity to wording, not speed.
+  B: Prompts can be reused many times.
 
 ## Try it
 Ask the same question twice with one word changed. Compare the answers.

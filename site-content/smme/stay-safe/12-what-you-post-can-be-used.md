@@ -20,9 +20,9 @@ This isn't about fear. It's about making yourself a harder target than the next 
 ```quiz
 ? Which is safest to keep private?
 + Your children's school and daily routine
-- A photo of a sunset
-- Your favourite recipe
-> **Answer:** your children's school and daily routine. *A photo of a sunset*: A sunset reveals little. *Your favourite recipe*: Recipes don't help scammers much.
+- Holiday photos, posted after you're home
+- Your favourite sports team
+> **Answer:** your children's school and daily routine. *Holiday photos, posted after you're home*: Posting after the trip is much safer. *Your favourite sports team*: That helps scammers very little.
 ```
 
 ## Try it now

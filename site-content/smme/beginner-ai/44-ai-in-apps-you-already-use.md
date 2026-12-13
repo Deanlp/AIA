@@ -20,9 +20,9 @@ Not sure if an app has AI? Look for a sparkle icon or words like “Help me writ
 ```quiz
 ? What's the usual sign that an app has an AI feature?
 + A sparkle icon or “Help me write”
-- A red notification
-- A paywall
-> **Answer:** a sparkle icon or “Help me write”. *A red notification*: Notifications can be anything. *A paywall*: Many AI features are free.
+- A red dot on the app icon
+- A lock symbol next to a feature
+> **Answer:** a sparkle icon or “Help me write”. *A red dot on the app icon*: A red dot means notifications. *A lock symbol next to a feature*: A lock usually means a paid feature.
 ```
 
 ## Try it now

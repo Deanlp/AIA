@@ -50,9 +50,9 @@ Mark my answer strictly, like an examiner. What marks would I lose and why? [pas
 
 ```quiz
 ? AI's formula for depreciation is different from the one in Zanele's textbook. What should she do?
+- Use the AI's formula, because AI is more up to date
+- Use whichever formula gives the easier answer
 + Use the textbook's formula and ask her lecturer if she's unsure
-- Use the AI's formula because it's newer
-- Use both and hope one is right
 > **Answer:** use the textbook and ask the lecturer. The course material is what she'll be marked on, and AI can be wrong.
 ```
 

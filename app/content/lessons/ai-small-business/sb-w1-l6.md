@@ -26,13 +26,13 @@ Use it on your website, Google Business profile, WhatsApp catalogue or as a pinn
 ## Check
 question: Where does a FAQ save you the most time?
 options:
-  - A) Hidden in your files
-  - B) Where customers see it before messaging you
-  - C) Printed in a drawer
-correct: B
+  - A) Where customers see it before messaging you
+  - B) Saved in a folder on your laptop
+  - C) In a document you email when asked
+correct: A
 why:
-  A: It only helps if customers can find it.
-  C: Customers can't read a drawer.
+  B: It only helps if customers can find it.
+  C: Customers still have to ask you first.
 
 ## Try it
 Ask AI to turn your common questions into an 8-question FAQ.

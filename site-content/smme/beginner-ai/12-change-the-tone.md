@@ -19,10 +19,10 @@ If the tone is off, say what's wrong: “Too pushy, soften it” or “Too casua
 
 ```quiz
 ? Your message to your child's school principal came out too chatty. What's the best follow-up?
-- “Fix it.”
 + “Make it respectful and formal, this is for the principal.”
-- “Add more emojis.”
-> **Answer:** “Make it respectful and formal, this is for the principal.” *“Fix it.”*: “Fix it” doesn't say what's wrong, so the AI has to guess. *“Add more emojis.”*: That would make it more casual, not less.
+- “Fix it, it doesn't sound right.”
+- “Make it shorter.”
+> **Answer:** “Make it respectful and formal, this is for the principal.” *“Fix it, it doesn't sound right.”*: “Fix it” doesn't say what's wrong, so the AI has to guess. *“Make it shorter.”*: Shorter doesn't fix the tone.
 ```
 
 ## Try it now

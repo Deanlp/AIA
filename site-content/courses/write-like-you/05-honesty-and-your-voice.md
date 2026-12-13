@@ -40,8 +40,8 @@ The same skill you've learnt can be used against you. A scammer who has hacked a
 ```quiz
 ? A WhatsApp sounds exactly like your brother and asks you to send R2,000 urgently to a new account. What do you do?
 - Send it. It sounds just like him.
-+ Call him on the number you already have before doing anything
-- Reply asking if it's really him
++ Call him on the number you already have
+- Reply with a question only he would know
 > **Answer:** call him on his known number. AI can copy writing styles, and if his account is hacked, a reply will go straight to the scammer.
 ```
 

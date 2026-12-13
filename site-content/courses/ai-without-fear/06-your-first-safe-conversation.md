@@ -60,9 +60,9 @@ In Lesson 1 you wrote down your biggest worry. Does it feel different now? You m
 
 ```quiz
 ? You find an app called "ChatGPT Pro AI" made by "Smart Apps Ltd" that asks for R99 before you can try it. What do you do?
-- Pay. It says ChatGPT.
-+ Don't install it. The real ChatGPT is made by OpenAI and has a free version.
-- Install it and give your bank details later.
+- Pay. It says ChatGPT, so it must be the real one.
++ Don't install it. The real ChatGPT is made by OpenAI and is free to try.
+- Install it, pay, and check the reviews afterwards.
 > **Answer:** don't install it. The maker's name is wrong and it wants money upfront. The real app is made by OpenAI and you can try it for free.
 ```
 

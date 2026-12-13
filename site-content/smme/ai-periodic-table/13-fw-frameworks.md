@@ -19,8 +19,8 @@ You don't need to use frameworks yourself. Knowing they exist helps you understa
 
 ```quiz
 ? What family do frameworks belong to?
-+ Orchestration
 - Validation
++ Orchestration
 - Models
 > **Answer:** orchestration. *Validation*: Frameworks coordinate; validation checks. *Models*: Frameworks connect models, they aren't models.
 ```

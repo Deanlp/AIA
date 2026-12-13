@@ -20,8 +20,8 @@ Add a new prompt whenever something works well. Delete ones you never use. A sho
 ```quiz
 ? What makes a prompt library useful in a queue?
 - Hundreds of prompts copied from the internet
-+ A short list of your own tested prompts with [gaps]
 - Prompts saved in a hundred different chats
++ A short list of your own tested prompts with [gaps]
 > **Answer:** a short list of your own tested prompts with [gaps]. *Hundreds of prompts copied from the internet*: Too many to scan. Your own tested prompts are faster. *Prompts saved in a hundred different chats*: Scattered prompts are hard to find. One note is quicker.
 ```
 

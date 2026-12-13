@@ -19,10 +19,10 @@ It's still an emerging field. For now, ask AI to explain its reasoning, but don'
 
 ```quiz
 ? Why does interpretability matter?
+- It makes AI answer faster
+- It makes AI cheaper to run
 + It helps spot bias and errors in AI decisions
-- It makes AI faster
-- It changes the app design
-> **Answer:** it helps spot bias and errors in AI decisions. *It makes AI faster*: It's about understanding, not speed. *It changes the app design*: It's about the model's insides, not the app.
+> **Answer:** it helps spot bias and errors in AI decisions. *It makes AI answer faster*: It's about understanding, not speed. *It makes AI cheaper to run*: It's about understanding, not cost.
 ```
 
 ## Try it now

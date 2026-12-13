@@ -19,8 +19,8 @@ If you're in danger or someone's health is at risk, don't type: call for help.
 
 ```quiz
 ? You have chest pain. What's the right first step?
-- Ask AI what it might be
 + Get medical help straight away
+- Ask AI what it might be
 - Wait and see
 > **Answer:** get medical help straight away. *Ask AI what it might be*: Chest pain can be an emergency. Get medical help first. *Wait and see*: Don't wait with chest pain. Get help.
 ```

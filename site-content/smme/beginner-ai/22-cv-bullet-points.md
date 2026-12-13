@@ -20,9 +20,9 @@ Never let AI invent experience or qualifications. If a bullet says something you
 ```quiz
 ? The AI's bullet says you “managed a team of 10”. You trained one helper. What do you do?
 - Keep it, it sounds impressive
+- Change it to “Supervised staff”
 + Change it to what's true: “Trained a new staff member”
-- Make it a team of 20
-> **Answer:** change it to what's true: “Trained a new staff member”. *Keep it, it sounds impressive*: Employers check references. Untrue claims can cost you the job. *Make it a team of 20*: That's worse: honesty matters on a CV.
+> **Answer:** change it to what's true: “Trained a new staff member”. *Keep it, it sounds impressive*: Employers check references. Untrue claims can cost you the job. *Change it to “Supervised staff”*: That's still not true. Say what you really did.
 ```
 
 ## Try it now

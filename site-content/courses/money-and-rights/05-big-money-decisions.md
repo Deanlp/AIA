@@ -55,9 +55,9 @@ Then check the numbers yourself.
 
 ```quiz
 ? What's the best use of AI before signing a car finance agreement?
-- Ask AI whether you should sign
-+ Ask AI for the questions to ask and the risks to check, then read the agreement and get advice
-- Ask AI to negotiate for you
++ Ask AI for the questions and risks to check, then get advice
+- Ask the AI whether you should sign the agreement
+- Ask AI to work out a better deal and send it to the dealer
 > **Answer:** use it to find the questions. The decision is yours, ideally with the full written cost of credit and qualified advice.
 ```
 

@@ -22,8 +22,8 @@ Watch for the yes-man. AI tends to agree with you and praise your ideas. If an a
 ```quiz
 ? The AI's answer is good but too long. What should you do?
 - Close the app and start a new chat
-+ Reply “Make it shorter, under 50 words”
 - Copy it and cut it down yourself every time
++ Reply “Make it shorter, under 50 words”
 > **Answer:** reply “Make it shorter, under 50 words”. *Close the app and start a new chat*: A new chat loses the context. A quick follow-up in the same chat is faster. *Copy it and cut it down yourself every time*: You can, but asking for the length you want saves time and teaches you a skill.
 ```
 

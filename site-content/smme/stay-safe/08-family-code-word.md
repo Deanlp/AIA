@@ -19,8 +19,8 @@ Step 3: Agree the rule: any urgent money request means the code word plus a call
 
 ```quiz
 ? Where should you share your family code word?
-- On your Facebook page
 + In person or on a call
+- On your Facebook page
 - In a big WhatsApp group
 > **Answer:** in person or on a call. *On your Facebook page*: Anyone could see it. *In a big WhatsApp group*: Groups can be large and accounts can be hacked.
 ```

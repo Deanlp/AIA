@@ -52,8 +52,8 @@ Nomsa started with something low-stakes. She opened voice mode and said:
 ```quiz
 ? You need AI to help write a WhatsApp message you'll copy and send. Which is better?
 - Voice mode, so it can read the message to you
-+ Voice typing or typing, so you get text you can copy
 - Neither. AI can't help with messages.
++ Voice typing or typing, so you get text you can copy
 > **Answer:** text. Voice mode is great for talking things through, but you need text to copy and check before sending.
 ```
 

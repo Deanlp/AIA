@@ -62,8 +62,8 @@ Useful, but a wrong answer could cost you. Use AI to **understand and prepare**,
 
 ```quiz
 ? Nomsa wants AI to explain the side effects listed on her new medicine's leaflet. Which colour is that?
-- Green: go ahead and follow the answer
 + Amber: useful for understanding, then check with the pharmacist or doctor
+- Green: go ahead and follow the answer
 - Red: never ask AI about health
 > **Answer:** amber. AI can help her understand the leaflet and prepare questions. But a wrong answer about medicine could hurt her, so she checks with the pharmacist before changing anything.
 ```

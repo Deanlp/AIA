@@ -20,9 +20,9 @@ Combined with function calling (Fc), a multimodal model can read a photo and the
 ```quiz
 ? Which product most needs a multimodal model?
 + Photographing a meter reading to submit it
-- A text-only FAQ
-- A calculator
-> **Answer:** photographing a meter reading to submit it. *A text-only FAQ*: Text only needs no vision. *A calculator*: Calculators don't need AI.
+- A text-only FAQ page
+- A tool that adds up monthly costs
+> **Answer:** photographing a meter reading to submit it. *A text-only FAQ page*: Text only needs no vision. *A tool that adds up monthly costs*: Adding numbers needs no vision.
 ```
 
 ## Try it now

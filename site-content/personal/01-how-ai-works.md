@@ -128,13 +128,13 @@ Ask me three short questions first so you understand what I need. Then write a f
 
 ? AI invented a source that does not exist. What is this called?
 + A hallucination.
-- A virus.
-- A memory.
+- A bug.
+- A deepfake.
 
 ? When is a paid plan worth it?
 - Immediately, before you start.
-+ When you hit the free limits regularly.
 - Never.
++ When you hit the free limits regularly.
 ```
 
 ## Key takeaways

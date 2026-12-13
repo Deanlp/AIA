@@ -20,9 +20,9 @@ Agents need strong guardrails (Gr), because a mistake isn't just a wrong answer:
 ```quiz
 ? What makes agents riskier than chatbots?
 + They take actions, so mistakes have real effects
-- They use more colours
-- They're slower
-> **Answer:** they take actions, so mistakes have real effects. *They use more colours*: Design doesn't create risk. *They're slower*: Speed isn't the main risk.
+- They use more data and cost more
+- They're slower to reply
+> **Answer:** they take actions, so mistakes have real effects. *They use more data and cost more*: Cost isn't the main risk. *They're slower to reply*: Speed isn't the main risk.
 ```
 
 ## Try it now

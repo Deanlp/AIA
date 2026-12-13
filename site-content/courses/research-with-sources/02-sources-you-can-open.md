@@ -45,9 +45,9 @@ The [Checking AI's Answers](/learn/check-ai) course covers checking in more dept
 
 ```quiz
 ? AI gives you a link and says the page states "applications close on 31 January". You open it and can't find that sentence. What should you do?
-- Trust the AI. It read the page.
-+ Treat the date as unconfirmed and look for it on the official site yourself
-- Assume the page has a hidden version
+- Trust the AI, since it read the whole page
++ Treat the date as unconfirmed and look for it on the official site
+- Assume the date is on another page of the same site
 > **Answer:** treat it as unconfirmed. If the source doesn't say it, the claim isn't backed up.
 ```
 

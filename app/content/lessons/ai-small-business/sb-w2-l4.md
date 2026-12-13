@@ -26,12 +26,12 @@ Use it to think, not decide. You know your market and customers; AI doesn't.
 ## Check
 question: What's the best use of AI for pricing?
 options:
-  - A) Let it set your prices
-  - B) Use it to work out your real costs, then decide yourself
+  - A) Use it to work out your real costs, then decide yourself
+  - B) Let it set your prices
   - C) Copy a competitor's prices
-correct: B
+correct: A
 why:
-  A: It doesn't know your market or customers.
+  B: It doesn't know your market or customers.
   C: Their costs may be very different from yours.
 
 ## Try it

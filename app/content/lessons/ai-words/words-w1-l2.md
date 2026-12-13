@@ -27,12 +27,12 @@ ChatGPT, Claude, Gemini and Meta AI are AI chatbots. They're powerful, but they 
 question: What's the main difference between old and new chatbots?
 options:
   - A) New ones follow a stricter script
-  - B) New ones understand normal language
-  - C) Old ones are always more accurate
-correct: B
+  - B) Old ones are always more accurate
+  - C) New ones understand normal language
+correct: C
 why:
   A: It's the other way round: old bots follow scripts.
-  C: Scripted bots are predictable, but they can't handle most questions.
+  B: Scripted bots are predictable, but they can't handle most questions.
 
 ## Try it
 Ask your AI chatbot the same question you'd ask a bank's help bot. Compare how they'd answer.

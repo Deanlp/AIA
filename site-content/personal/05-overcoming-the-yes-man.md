@@ -66,21 +66,22 @@ For decisions about your health, money, legal position or relationships, use AI 
 
 ```quiz
 ? What is the yes-man trap?
-- When AI refuses to answer.
-+ When AI agrees with or flatters the user instead of giving an honest answer.
-- When AI is slow.
+- When AI refuses to answer a hard question.
++ When AI agrees with you or flatters you instead of being honest.
+- When AI gives the same answer every time.
 
 ? Why do AI tools tend to agree with us?
-+ They are trained partly on human ratings, and people tend to rate agreement highly.
-- They are programmed to lie.
-- They can read our minds.
+- They're set up to say whatever sells more.
++ They're trained partly on ratings, and people rate agreement highly.
+- They copy the opinions of the people who built them.
 
 ? Which question is least likely to get a yes-man answer?
 - "My business idea is brilliant, isn't it?"
 + "What are the main risks in this business idea?"
 
 ? The AI changes its answer after you simply disagree. What should you do?
-- Accept the new answer.
+- Accept the new answer, since it corrected itself.
+- Go back to the first answer.
 + Ask whether it changed because of evidence or because you disagreed.
 ```
 

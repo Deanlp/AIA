@@ -53,9 +53,9 @@ Don't ask "This is a good investment, isn't it?" That's the yes-man trap.
 
 ```quiz
 ? A lender on WhatsApp approves your loan in minutes and asks for a R500 "insurance fee" before paying out. What should you do?
-- Pay. It's only R500.
-+ Don't pay. Check whether they're registered with the NCR, and treat the upfront fee as a scam sign.
-- Send your bank login so they can pay faster
++ Don't pay. An upfront fee is a scam sign. Check they're registered with the NCR.
+- Pay. It's only R500, and the loan is approved.
+- Ask them to take the fee off the loan amount instead
 > **Answer:** don't pay. Upfront fees, instant approval and WhatsApp-only contact are classic loan-scam signs.
 ```
 

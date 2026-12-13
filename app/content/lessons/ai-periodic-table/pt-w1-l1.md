@@ -26,13 +26,13 @@ Families (columns) show the job each piece does: reacting to input, finding info
 ## Check
 question: What does a row in the table tell you?
 options:
-  - A) How mature or advanced the element is
-  - B) Its price
-  - C) Which company made it
-correct: A
+  - A) How much the element costs to use
+  - B) Which company first made the element
+  - C) How mature or advanced the element is
+correct: C
 why:
-  B: The table isn't about cost.
-  C: Elements are ideas, not company products.
+  A: The table isn't about cost.
+  B: Elements are ideas, not company products.
 
 ## Try it
 Think of ChatGPT or Claude. Which pieces do you think it's built from? Keep your guess for later.

@@ -42,8 +42,8 @@ It's a fair worry. Some tasks, especially routine writing and admin, are changin
 
 ```quiz
 ? An advert says: "Our AI thinks for you and guarantees R5,000 a week." What's the best response?
-- Sign up quickly before it's gone
 + Treat it as hype and a likely scam
+- Sign up quickly before it's gone
 - Ask the advert for more details
 > **Answer:** treat it as hype and a likely scam. It uses human words ("thinks for you") and makes a big promise with no details. Guaranteed income is a classic scam sign.
 ```

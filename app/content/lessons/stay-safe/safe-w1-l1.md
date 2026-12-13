@@ -27,12 +27,12 @@ The new rule: judge the request, not how real it looks. Urgent money, secrecy an
 question: Which is now the better clue that something is a scam?
 options:
   - A) Spelling mistakes
-  - B) An urgent request for money or secrecy
-  - C) A professional logo
-correct: B
+  - B) A message from an unknown number
+  - C) An urgent request for money or secrecy
+correct: C
 why:
   A: AI writes perfect spelling now.
-  C: Logos are easy to copy.
+  B: Many real messages come from new numbers. Judge the request.
 
 ## Try it
 Think of the last suspicious message you got. What was it asking you to do?

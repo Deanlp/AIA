@@ -20,8 +20,8 @@ Notice the wins: time saved, a message finally sent, money noticed. Wins keep ha
 ```quiz
 ? What's the best way to make an AI habit stick?
 - Use AI for everything, all day
-+ Tie one small task to a moment you already have each week
 - Wait until you have lots of free time
++ Tie one small task to a moment you already have each week
 > **Answer:** tie one small task to a moment you already have each week. *Use AI for everything, all day*: Too much at once usually fades fast. Start small. *Wait until you have lots of free time*: Free time rarely shows up. Use the moments you already have.
 ```
 

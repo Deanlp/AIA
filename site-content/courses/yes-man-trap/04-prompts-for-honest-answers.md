@@ -70,8 +70,8 @@ Be honest with me, even when it's not what I want to hear. Don't praise my ideas
 ```quiz
 ? Lindiwe wants feedback on her CV. Which prompt is most likely to give honest feedback?
 - "My CV is good, isn't it?"
-+ "Act as a strict recruiter. Tell me the five biggest weaknesses in this CV."
 - "Make my CV sound amazing."
++ "Act as a strict recruiter. Tell me the five biggest weaknesses in this CV."
 > **Answer:** the strict recruiter prompt. It gives the AI a critic's job and asks for weaknesses. The others invite praise.
 ```
 

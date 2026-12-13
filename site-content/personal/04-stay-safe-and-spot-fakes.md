@@ -92,25 +92,29 @@ If you see even one, stop. Open the official app or website yourself and never c
 
 ```quiz
 ? Which of these should you never type into an AI chatbot?
-- A recipe.
 + Your banking OTP.
+- A recipe.
 - A question about how tax brackets work.
 
 ? AI gives you a quote with a link. What do you do before using it?
 - Use it, because it has a link.
+- Ask the AI whether the quote is accurate.
 + Open the link and check the quote is really there.
 
 ? Which task needs the most checking?
-- A birthday message.
 + Advice about a SARS tax return.
+- A birthday message for your boss.
+- A weekly shopping list.
 
 ? Your "son" calls in a panic and asks for money. What do you do first?
 - Pay quickly in case it is real.
-+ Ask for the family code word, or hang up and call him on his usual number.
+- Ask him to send a voice note to prove it's him.
++ Ask for the code word, or hang up and call his usual number.
 
 ? A scam message has perfect spelling. Does that make it safe?
-- Yes.
-+ No. AI writes perfect scam messages.
++ No. AI writes scam messages with perfect spelling.
+- Yes. Scammers usually make spelling mistakes.
+- Only if it comes from a number you know.
 ```
 
 ## Key takeaways

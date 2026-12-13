@@ -20,8 +20,8 @@ Writing help is low risk: you can see if a message sounds right. Facts are highe
 ```quiz
 ? AI tells you the closing time for your local Home Affairs office. What should you do?
 - Trust it, it sounds confident
-+ Check the official website or call before you go
 - Ask the AI again until it agrees
++ Check the official website or call before you go
 > **Answer:** check the official website or call before you go. *Trust it, it sounds confident*: Confidence isn't accuracy. Opening times change and AI may be out of date or wrong. *Ask the AI again until it agrees*: Asking again doesn't make it right. Check a real source.
 ```
 

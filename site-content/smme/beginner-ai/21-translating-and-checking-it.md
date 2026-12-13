@@ -19,10 +19,10 @@ Check important translations with a fluent speaker. Or ask the AI to translate i
 
 ```quiz
 ? How can you quickly check an AI translation if you don't speak the language well?
-- Trust it, AI is always right
+- Trust it, AI translates well
 + Ask it to translate the result back into English
-- Make the text longer
-> **Answer:** ask it to translate the result back into English. *Trust it, AI is always right*: AI makes mistakes, especially in languages with less online text. *Make the text longer*: Longer text is harder to translate well. Shorter is safer.
+- Ask it if the translation is correct
+> **Answer:** ask it to translate the result back into English. *Trust it, AI translates well*: AI makes mistakes, especially in languages with less online text. *Ask it if the translation is correct*: It may say yes and still be wrong. A back-translation shows you.
 ```
 
 ## Try it now

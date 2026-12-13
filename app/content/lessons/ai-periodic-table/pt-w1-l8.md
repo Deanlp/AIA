@@ -27,12 +27,12 @@ Step 3: Note one thing it did badly and which element was probably weak.
 question: A support bot gives a confident but wrong answer about a company policy. Which element is probably weak?
 options:
   - A) Retrieval: it didn't find the right document
-  - B) The colour scheme
-  - C) The app icon
+  - B) Multimodal: it can't read pictures
+  - C) Speed: it replied too quickly
 correct: A
 why:
-  B: Design doesn't affect accuracy.
-  C: The icon has nothing to do with answers.
+  B: The question was text, so pictures don't matter.
+  C: Speed doesn't make it pick the wrong policy.
 
 ## Try it
 Do it now: one chatbot, its elements, one weakness.

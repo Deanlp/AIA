@@ -47,9 +47,9 @@ If any of these sound familiar, it's worth talking to a person about it.
 
 ```quiz
 ? Which is a healthy way to use AI when you're upset?
-+ Use it to plan what to say to a friend, then talk to the friend
 - Talk only to the AI because it always agrees
 - Pay for an AI partner so you don't need anyone else
++ Use it to plan what to say to a friend, then talk to the friend
 > **Answer:** use it to prepare, then talk to a person. AI can help you find the words, but people give the support.
 ```
 

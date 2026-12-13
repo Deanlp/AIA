@@ -19,8 +19,8 @@ Some tools can search the web and show sources. Even then, open the source and c
 
 ```quiz
 ? When is AI most likely to make something up?
-- When explaining a general idea
 + When giving specific facts like phone numbers and dates
+- When explaining a general idea
 - When you ask it to be friendly
 > **Answer:** when giving specific facts like phone numbers and dates. *When explaining a general idea*: General explanations are usually more reliable, though still worth a sense-check. *When you ask it to be friendly*: Tone doesn't affect accuracy.
 ```

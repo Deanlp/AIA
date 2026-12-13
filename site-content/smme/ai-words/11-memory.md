@@ -19,8 +19,8 @@ Treat memory like a notebook someone else can read: don't let it store private d
 
 ```quiz
 ? Where should you look to see what an AI tool remembers about you?
-+ Its settings
 - Your phone's gallery
++ Its settings
 - It can't be checked
 > **Answer:** its settings. *Your phone's gallery*: Memories are stored in the AI app, not your photos. *It can't be checked*: Most tools with memory let you view and delete it.
 ```

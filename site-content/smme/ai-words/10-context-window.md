@@ -19,10 +19,10 @@ Fix: for long tasks, start a fresh chat with a short summary of the key details,
 
 ```quiz
 ? The AI forgot your budget from the start of a very long chat. Why?
-- It's broken
 + The early message fell outside the context window
-- It disagrees with your budget
-> **Answer:** the early message fell outside the context window. *It's broken*: It's normal behaviour, not a fault. *It disagrees with your budget*: It has no opinion. It just can't see that part any more.
+- It deleted the message to save space
+- It only remembers questions, not numbers
+> **Answer:** the early message fell outside the context window. *It deleted the message to save space*: Nothing was deleted. It just can't see that far back. *It only remembers questions, not numbers*: It can remember numbers. That part was just too far back.
 ```
 
 ## Try it now

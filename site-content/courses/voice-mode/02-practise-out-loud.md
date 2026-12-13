@@ -46,9 +46,9 @@ Some apps let the AI see through your camera or your screen while you talk, so y
 
 ```quiz
 ? Why ask the AI to "wait for my answer" and "ask one question at a time"?
-- It makes the AI speak faster
 + It turns a long speech into real back-and-forth practice
-- It's required for voice mode to work
+- It makes the AI speak more slowly and clearly
+- It saves data during a voice chat
 > **Answer:** real practice. Without those rules, AI tends to ask all its questions at once and answer them itself.
 ```
 

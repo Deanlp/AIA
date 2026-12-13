@@ -27,11 +27,11 @@ Step 3: Predict one likely failure from a missing or weak element, and the eleme
 question: An app's AI gives confident answers but never shows sources. Which element might strengthen it?
 options:
   - A) RAG with source links
-  - B) A new logo
+  - B) A bigger context window
   - C) Synthetic data
 correct: A
 why:
-  B: Branding doesn't add accuracy.
+  B: More room doesn't show users where answers came from.
   C: Synthetic data helps training, not showing sources to users.
 
 ## Try it

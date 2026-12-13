@@ -20,9 +20,9 @@ Then put the important dates into your phone's calendar or reminders yourself. A
 ```quiz
 ? After AI sorts your list, how do you make sure you don't forget the deadlines?
 - Trust the AI to remind you
+- Keep the chat open on your phone
 + Add them to your phone's calendar or reminders
-- Memorise them
-> **Answer:** add them to your phone's calendar or reminders. *Trust the AI to remind you*: Most AI chats won't remind you later. *Memorise them*: That's what we're trying to avoid.
+> **Answer:** add them to your phone's calendar or reminders. *Trust the AI to remind you*: Most AI chats won't remind you later. *Keep the chat open on your phone*: Chats get lost. A reminder will alert you.
 ```
 
 ## Try it now

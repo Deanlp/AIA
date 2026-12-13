@@ -51,9 +51,9 @@ Find both under **Settings**, then **Business tools**.
 
 ```quiz
 ? What does an away message do?
-+ Automatically replies to customers who message outside your business hours
-- Hides your profile from customers
-- Deletes old chats
++ Replies to customers who message outside your hours
+- Hides your profile while you're away
+- Marks all messages as read while you're away
 > **Answer:** it replies automatically when you're closed, so customers know you've received their message.
 ```
 

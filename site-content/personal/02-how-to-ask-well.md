@@ -165,28 +165,30 @@ Turn these messy notes into a clear list I can follow: [paste notes].
 ```quiz
 ? In Win 1, why tell AI what you do NOT want to say?
 - To make the reply shorter.
-+ So it stays inside what you've actually decided, instead of adding threats or promises.
-- Because AI always gets angry.
++ So it stays inside what you've decided, without threats or promises.
+- Because AI adds jokes unless you say not to.
 > Limits keep AI inside your decisions.
 
 ? What does the [CHECK] instruction do?
+- It checks your spelling and grammar.
 + It marks gaps instead of letting AI guess.
-- It checks your spelling.
+- It makes AI search the internet first.
 > A marked gap is safe. A confident guess is not.
 
 ? Which part of the method tells the AI what the answer should look like?
 - Role
-+ Format
 - Context
++ Format
 
 ? The first answer is too long. What is the best next step?
 - Start a new chat with the same question.
+- Ask the same question again in this chat.
 + Reply "Half the length, keep the main points."
-- Give up.
 
 ? Which sentence most reduces invented content?
-- "Be creative."
-+ "Do not invent anything. If you need information you do not have, ask me."
+- "Be accurate and professional."
++ "Don't invent anything. Ask me for what you don't know."
+- "Use only reliable sources."
 ```
 
 ## Key takeaways

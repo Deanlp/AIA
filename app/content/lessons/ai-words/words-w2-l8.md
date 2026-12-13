@@ -26,13 +26,13 @@ Step 3: Write down which of this week's words you found, and one thing you chang
 ## Check
 question: Where are you most likely to find memory and model options?
 options:
-  - A) The app's settings
-  - B) Your phone's camera
-  - C) Your contacts list
-correct: A
+  - A) Your phone's camera
+  - B) Your contacts list
+  - C) The app's settings
+correct: C
 why:
-  B: The camera takes photos; it doesn't control the AI.
-  C: Contacts aren't related to AI settings.
+  A: The camera takes photos; it doesn't control the AI.
+  B: Contacts aren't related to AI settings.
 
 ## Try it
 Do it now: explore settings, try a photo, note what you found.

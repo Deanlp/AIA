@@ -19,8 +19,8 @@ Always read it aloud in your head. If it doesn't sound like you, follow up: “M
 
 ```quiz
 ? The AI's draft starts with “Dear Thabo, I hope this message finds you well.” For WhatsApp, what should you ask?
-- “Make it more formal.”
 + “Make it casual, under 40 words, start with ‘Hey Thabo’.”
+- “Make it more formal.”
 - Send it as is
 > **Answer:** “Make it casual, under 40 words, start with ‘Hey Thabo’.” *“Make it more formal.”*: It's already too formal for WhatsApp. *Send it as is*: Your cousin will wonder who's writing. Match how you usually talk.
 ```

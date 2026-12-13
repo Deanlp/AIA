@@ -46,9 +46,9 @@ Exam stress is normal. Too much stress, for too long, isn't something to fix wit
 
 ```quiz
 ? AI makes you a study plan with 8 hours a day, but you work full-time. What's the best next step?
-- Try to follow it anyway
-+ Tell AI your real hours and ask for a realistic plan, then adjust it yourself
-- Give up on making a plan
++ Tell AI your real hours and ask for a plan that fits
+- Follow it on weekends and skip the weekdays
+- Use a friend's study plan instead
 > **Answer:** ask for a realistic plan based on your real life. A plan you can actually follow beats a perfect one you can't.
 ```
 

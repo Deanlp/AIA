@@ -62,9 +62,9 @@ Ask it to find faults, not to agree. Don't go from app to app until one says yes
 
 ```quiz
 ? You ask "Are you sure?" and the AI says "You're right, I apologise, the opposite is true." It gives no new reason. What does that tell you?
-+ Its answers on this aren't reliable. Check with another source.
-- The second answer is definitely right
-- The first answer is definitely right
+- The second answer is right, because it corrected itself
++ This answer isn't reliable. Check another source.
+- The first answer is right, because it came first
 > **Answer:** neither answer is reliable. It flipped because you pushed, not because of new facts. Check with a trusted source or person. A second AI can help you spot what's wrong, but it isn't proof.
 ```
 

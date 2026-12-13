@@ -20,8 +20,8 @@ Need more detail? Ask: “Expand point 2 with an example.” Grow just the part 
 ```quiz
 ? Which instruction gives you the most control over length?
 - “Keep it short.”
-+ “Under 40 words.”
 - “Not too long please.”
++ “Under 40 words.”
 > **Answer:** “Under 40 words.” *“Keep it short.”*: “Short” could mean 20 words or 200. A number is clearer. *“Not too long please.”*: This is vague, so the AI will guess.
 ```
 

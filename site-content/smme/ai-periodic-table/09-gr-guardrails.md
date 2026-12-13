@@ -19,8 +19,8 @@ They sit in the validation family: they don't create answers, they check them.
 
 ```quiz
 ? What family do guardrails belong to?
-+ Validation
 - Models
++ Validation
 - Retrieval
 > **Answer:** validation. *Models*: Guardrails check answers; they aren't the model. *Retrieval*: They don't find information; they check it.
 ```

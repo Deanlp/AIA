@@ -28,11 +28,11 @@ question: Which of these is an everyday example of AI?
 options:
   - A) A calculator adding numbers
   - B) Your bank flagging an unusual card payment
-  - C) A light switch
+  - C) Your alarm clock ringing at 6am
 correct: B
 why:
   A: A calculator follows fixed rules. It doesn't learn patterns from data.
-  C: A switch just turns on and off. No pattern-finding involved.
+  C: It just follows a time you set. No pattern-finding involved.
 
 ## Try it
 Name two places AI already shows up in your day, like your phone's keyboard or your bank app.

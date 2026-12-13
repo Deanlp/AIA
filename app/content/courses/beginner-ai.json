@@ -114,13 +114,13 @@
       "q": "The AI's answer is good but too long. What should you do?",
       "options": [
        "Close the app and start a new chat",
-       "Reply “Make it shorter, under 50 words”",
-       "Copy it and cut it down yourself every time"
+       "Copy it and cut it down yourself every time",
+       "Reply “Make it shorter, under 50 words”"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "A new chat loses the context. A quick follow-up in the same chat is faster.",
-       "2": "You can, but asking for the length you want saves time and teaches you a skill."
+       "1": "You can, but asking for the length you want saves time and teaches you a skill."
       }
      },
      "try": "Go back to your last AI chat and send one follow-up: shorter, simpler, or “give me two more options”.",
@@ -140,14 +140,14 @@
      "check": {
       "q": "You're in a loud taxi rank and need help writing a message. What's the better choice?",
       "options": [
-       "Typing",
        "Voice",
-       "Wait until you get home"
+       "Wait until you get home",
+       "Typing"
       ],
-      "correct": 0,
+      "correct": 2,
       "why": {
-       "1": "Background noise can garble your words, and people nearby can hear you.",
-       "2": "No need to wait: typing works fine here."
+       "0": "Background noise can garble your words, and people nearby can hear you.",
+       "1": "No need to wait: typing works fine here."
       }
      },
      "try": "When you're somewhere quiet, try one voice request: “Give me three ideas for a quick, cheap lunch.”",
@@ -167,13 +167,13 @@
      "check": {
       "q": "You want AI to help write a complaint to your bank. What should you include?",
       "options": [
-       "Your account number so it's accurate",
        "What happened, with “[account number]” as a placeholder",
+       "Your account number so it's accurate",
        "Your online banking password so it can check"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "The AI doesn't need your real account number to write a good letter. Add it yourself afterwards.",
+       "1": "The AI doesn't need your real account number to write a good letter. Add it yourself afterwards.",
        "2": "Never share a password with any tool or person. No real service will ask for it."
       }
      },
@@ -195,13 +195,13 @@
       "q": "AI tells you the closing time for your local Home Affairs office. What should you do?",
       "options": [
        "Trust it, it sounds confident",
-       "Check the official website or call before you go",
-       "Ask the AI again until it agrees"
+       "Ask the AI again until it agrees",
+       "Check the official website or call before you go"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "Confidence isn't accuracy. Opening times change and AI may be out of date or wrong.",
-       "2": "Asking again doesn't make it right. Check a real source."
+       "1": "Asking again doesn't make it right. Check a real source."
       }
      },
      "try": "Ask your AI tool one factual question you know the answer to. Did it get it right?",
@@ -316,13 +316,13 @@
       "q": "You need a name for your baking side-hustle. What's the best prompt?",
       "options": [
        "“Name my business.”",
-       "“Give me 5 name options for a home baking business in Soweto, warm and easy to say.”",
-       "“What's the best business name?”"
+       "“What's the best business name?”",
+       "“Give me 5 name options for a home baking business in Soweto, warm and easy to say.”"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "You'll get one generic name with no choice.",
-       "2": "There's no single best name. Asking for options lets you choose."
+       "1": "There's no single best name. Asking for options lets you choose."
       }
      },
      "try": "Ask for 3 options for something small today: a message opening, a dinner idea, or a caption.",
@@ -342,14 +342,14 @@
      "check": {
       "q": "Your message to your child's school principal came out too chatty. What's the best follow-up?",
       "options": [
-       "“Fix it.”",
        "“Make it respectful and formal, this is for the principal.”",
-       "“Add more emojis.”"
+       "“Fix it, it doesn't sound right.”",
+       "“Make it shorter.”"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "“Fix it” doesn't say what's wrong, so the AI has to guess.",
-       "2": "That would make it more casual, not less."
+       "1": "“Fix it” doesn't say what's wrong, so the AI has to guess.",
+       "2": "Shorter doesn't fix the tone."
       }
      },
      "try": "Take any AI answer and ask for it in two tones: “warmer” and “more formal”. Compare them.",
@@ -370,13 +370,13 @@
       "q": "Which instruction gives you the most control over length?",
       "options": [
        "“Keep it short.”",
-       "“Under 40 words.”",
-       "“Not too long please.”"
+       "“Not too long please.”",
+       "“Under 40 words.”"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "“Short” could mean 20 words or 200. A number is clearer.",
-       "2": "This is vague, so the AI will guess."
+       "1": "This is vague, so the AI will guess."
       }
      },
      "try": "Ask your AI tool to explain something you've wondered about in “3 bullet points, everyday words”.",
@@ -396,14 +396,14 @@
      "check": {
       "q": "You want help with a CV but don't know where to start. What's the best prompt?",
       "options": [
-       "“Write my CV.”",
        "“Help me write a CV for a retail job. Ask me questions first.”",
-       "“What's a CV?”"
+       "“Write me a good CV for any job.”",
+       "“Give me a CV template.”"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "It doesn't know anything about you, so it will invent details.",
-       "2": "That explains CVs, but doesn't help you write yours."
+       "1": "It doesn't know anything about you, so it will invent details.",
+       "2": "A template helps, but it can't fill in your experience."
       }
      },
      "try": "Pick a task you've been putting off and add “Ask me questions first” to your prompt.",
@@ -451,13 +451,13 @@
      "check": {
       "q": "Why use a new chat for the strong prompt?",
       "options": [
-       "So the first answer doesn't influence the second",
        "Because AI can only answer once per chat",
+       "So the first answer doesn't influence the second",
        "It's faster"
       ],
-      "correct": 0,
+      "correct": 1,
       "why": {
-       "1": "You can keep chatting in the same chat. A new one just keeps the comparison fair.",
+       "0": "You can keep chatting in the same chat. A new one just keeps the comparison fair.",
        "2": "It's not faster, it's a fairer test."
       }
      },
@@ -490,13 +490,13 @@
      "check": {
       "q": "The AI's draft starts with “Dear Thabo, I hope this message finds you well.” For WhatsApp, what should you ask?",
       "options": [
-       "“Make it more formal.”",
        "“Make it casual, under 40 words, start with ‘Hey Thabo’.”",
+       "“Make it more formal.”",
        "Send it as is"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "It's already too formal for WhatsApp.",
+       "1": "It's already too formal for WhatsApp.",
        "2": "Your cousin will wonder who's writing. Match how you usually talk."
       }
      },
@@ -598,14 +598,14 @@
      "check": {
       "q": "How can you quickly check an AI translation if you don't speak the language well?",
       "options": [
-       "Trust it, AI is always right",
+       "Trust it, AI translates well",
        "Ask it to translate the result back into English",
-       "Make the text longer"
+       "Ask it if the translation is correct"
       ],
       "correct": 1,
       "why": {
        "0": "AI makes mistakes, especially in languages with less online text.",
-       "2": "Longer text is harder to translate well. Shorter is safer."
+       "2": "It may say yes and still be wrong. A back-translation shows you."
       }
      },
      "try": "Translate a simple greeting into a language you know a bit, then translate it back to check.",
@@ -626,13 +626,13 @@
       "q": "The AI's bullet says you “managed a team of 10”. You trained one helper. What do you do?",
       "options": [
        "Keep it, it sounds impressive",
-       "Change it to what's true: “Trained a new staff member”",
-       "Make it a team of 20"
+       "Change it to “Supervised staff”",
+       "Change it to what's true: “Trained a new staff member”"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "Employers check references. Untrue claims can cost you the job.",
-       "2": "That's worse: honesty matters on a CV."
+       "1": "That's still not true. Say what you really did."
       }
      },
      "try": "Describe one job or role you've had in plain words, and ask for 3 honest CV bullet points.",
@@ -682,12 +682,12 @@
       "options": [
        "Ask the AI if it's ready",
        "Read it yourself and check names, dates and amounts",
-       "Make it longer"
+       "Add a polite closing line"
       ],
       "correct": 1,
       "why": {
        "0": "The AI can't know if the details are right. You can.",
-       "2": "Longer isn't better. Correct is."
+       "2": "Nice, but a wrong date is the bigger risk."
       }
      },
      "try": "Do it now: draft it, make it yours, check it, send it.",
@@ -719,14 +719,14 @@
      "check": {
       "q": "The AI's budget says you have R1 900 left over. What should you do first?",
       "options": [
-       "Spend it",
-       "Add the numbers yourself with a calculator",
-       "Ask the AI to invest it"
+       "Plan how to spend it",
+       "Ask the AI where to save it",
+       "Add the numbers yourself with a calculator"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "First check it's actually right. AI can make adding mistakes.",
-       "2": "AI isn't a financial adviser. Speak to a qualified person about investing."
+       "1": "First check the money is really there. AI can make adding mistakes."
       }
      },
      "try": "Write rough notes of last month's money in and out (no account numbers) and ask for a budget table.",
@@ -747,13 +747,13 @@
       "q": "Quote A is R600 cheaper but doesn't mention a call-out fee. What should you do?",
       "options": [
        "Choose A, it's cheaper",
-       "Ask supplier A whether there's a call-out fee",
-       "Ask the AI to guess the fee"
+       "Ask the AI to guess the fee",
+       "Ask supplier A whether there's a call-out fee"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "A hidden fee could make it more expensive. Find out first.",
-       "2": "The AI can't know. Only the supplier can tell you."
+       "1": "The AI can't know. Only the supplier can tell you."
       }
      },
      "try": "Next time you get two quotes, ask AI for a side-by-side table and a list of questions to ask.",
@@ -773,14 +773,14 @@
      "check": {
       "q": "What's the best way to use an AI summary of a lease before you sign?",
       "options": [
-       "Sign based on the summary alone",
        "Use it to list questions to ask the landlord or an adviser",
-       "Ask the AI to sign for you"
+       "Sign based on the summary alone",
+       "Ask the AI if the lease is fair"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "Summaries can miss things. Use it to understand, not instead of reading the important parts.",
-       "2": "AI can't sign anything, and you need to understand what you agree to."
+       "1": "Summaries can miss things. Use it to understand, not instead of reading the important parts.",
+       "2": "It can't know your full situation. Take your questions to a person."
       }
      },
      "try": "Take the terms of an account or service you use (without personal details) and ask for “what I must do, fees, how to cancel”.",
@@ -800,14 +800,14 @@
      "check": {
       "q": "Which detail will most improve your meal plan?",
       "options": [
-       "“Make it nice.”",
        "What's already in your cupboard and your budget",
-       "Your favourite restaurant"
+       "“Make it nice.”",
+       "A request for healthy meals"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "Too vague to change the plan.",
-       "2": "That won't help plan home cooking on a budget."
+       "1": "Too vague to change the plan.",
+       "2": "Useful, but your cupboard and budget change the plan most."
       }
      },
      "try": "Ask for 3 suppers using what's in your cupboard right now, plus a short shopping list.",
@@ -882,13 +882,13 @@
       "q": "After AI sorts your list, how do you make sure you don't forget the deadlines?",
       "options": [
        "Trust the AI to remind you",
-       "Add them to your phone's calendar or reminders",
-       "Memorise them"
+       "Keep the chat open on your phone",
+       "Add them to your phone's calendar or reminders"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "Most AI chats won't remind you later.",
-       "2": "That's what we're trying to avoid."
+       "1": "Chats get lost. A reminder will alert you."
       }
      },
      "try": "Brain-dump your to-dos into your AI app and ask for a list sorted by urgency.",
@@ -948,13 +948,13 @@
      "check": {
       "q": "When is AI most likely to make something up?",
       "options": [
-       "When explaining a general idea",
        "When giving specific facts like phone numbers and dates",
+       "When explaining a general idea",
        "When you ask it to be friendly"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "General explanations are usually more reliable, though still worth a sense-check.",
+       "1": "General explanations are usually more reliable, though still worth a sense-check.",
        "2": "Tone doesn't affect accuracy."
       }
      },
@@ -1002,13 +1002,13 @@
      "check": {
       "q": "Your “son” calls, panicked, asking for R3 000 by e-wallet right now. What do you do?",
       "options": [
-       "Send it quickly, it's an emergency",
        "Hang up and call him back on his usual number",
+       "Send it quickly, it's an emergency",
        "Ask the caller to send a voice note to prove it's him"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "Urgency is the scammer's main tool. A call-back takes one minute.",
+       "1": "Urgency is the scammer's main tool. A call-back takes one minute.",
        "2": "Voices can be cloned, so a voice note proves nothing."
       }
      },
@@ -1057,13 +1057,13 @@
       "q": "A company keeps sending you marketing SMSs you never agreed to. What can you do?",
       "options": [
        "Nothing, that's normal",
-       "Ask them to stop, and complain to the Information Regulator if they don't",
-       "Reply with your ID number to unsubscribe"
+       "Reply with your ID number to unsubscribe",
+       "Ask them to stop, and complain to the Information Regulator if they don't"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "Under POPIA you can object to direct marketing.",
-       "2": "Never send your ID number to unsubscribe."
+       "1": "Never send your ID number to unsubscribe."
       }
      },
      "try": "Open your AI app's settings and look for privacy or data controls. Turn off training on your chats if the option exists.",
@@ -1084,13 +1084,13 @@
       "q": "Your child asks AI to write their whole essay. What's a better way to use it?",
       "options": [
        "Let it, everyone does it",
-       "Ask AI to explain the topic and quiz them, then they write it",
-       "Ban all technology"
+       "Ban all technology",
+       "Ask AI to explain the topic and quiz them, then they write it"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "They won't learn, and schools are getting good at spotting AI work.",
-       "2": "AI is part of their world. Teaching good habits works better than a ban."
+       "1": "AI is part of their world. Teaching good habits works better than a ban."
       }
      },
      "try": "Ask your child (or a young relative) to show you how they use AI, and agree on one family rule.",
@@ -1110,13 +1110,13 @@
      "check": {
       "q": "You have chest pain. What's the right first step?",
       "options": [
-       "Ask AI what it might be",
        "Get medical help straight away",
+       "Ask AI what it might be",
        "Wait and see"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "Chest pain can be an emergency. Get medical help first.",
+       "1": "Chest pain can be an emergency. Get medical help first.",
        "2": "Don't wait with chest pain. Get help."
       }
      },
@@ -1177,13 +1177,13 @@
      "check": {
       "q": "You want help with a letter that shows your ID number. What do you do first?",
       "options": [
-       "Upload it as is",
        "Cover or crop out the ID number",
+       "Upload it as is",
        "Post it on your status first"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "Never share ID numbers with an AI tool.",
+       "1": "Never share ID numbers with an AI tool.",
        "2": "Never post personal documents publicly."
       }
      },
@@ -1205,13 +1205,13 @@
       "q": "Which question will get the most useful answer from a long policy document?",
       "options": [
        "“Summarise this.”",
-       "“What are the fees and how do I cancel? Quote the sections.”",
-       "“Is this good?”"
+       "“Is this good?”",
+       "“What are the fees and how do I cancel? Quote the sections.”"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "You'll get a general summary that may skip what you need.",
-       "2": "Too vague. Ask about what matters to you."
+       "1": "Too vague. Ask about what matters to you."
       }
      },
      "try": "Take a long document you've been avoiding and ask for the deadlines and what you need to do.",
@@ -1259,13 +1259,13 @@
       "q": "What's the usual sign that an app has an AI feature?",
       "options": [
        "A sparkle icon or “Help me write”",
-       "A red notification",
-       "A paywall"
+       "A red dot on the app icon",
+       "A lock symbol next to a feature"
       ],
       "correct": 0,
       "why": {
-       "1": "Notifications can be anything.",
-       "2": "Many AI features are free."
+       "1": "A red dot means notifications.",
+       "2": "A lock usually means a paid feature."
       }
      },
      "try": "Open two apps you use daily and look for a sparkle icon or “Help me write”.",
@@ -1286,13 +1286,13 @@
       "q": "What makes a prompt library useful in a queue?",
       "options": [
        "Hundreds of prompts copied from the internet",
-       "A short list of your own tested prompts with [gaps]",
-       "Prompts saved in a hundred different chats"
+       "Prompts saved in a hundred different chats",
+       "A short list of your own tested prompts with [gaps]"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "Too many to scan. Your own tested prompts are faster.",
-       "2": "Scattered prompts are hard to find. One note is quicker."
+       "1": "Scattered prompts are hard to find. One note is quicker."
       }
      },
      "try": "Create your “My AI prompts” note now and add at least 3 prompts from this course.",
@@ -1313,13 +1313,13 @@
       "q": "What's the best way to make an AI habit stick?",
       "options": [
        "Use AI for everything, all day",
-       "Tie one small task to a moment you already have each week",
-       "Wait until you have lots of free time"
+       "Wait until you have lots of free time",
+       "Tie one small task to a moment you already have each week"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "Too much at once usually fades fast. Start small.",
-       "2": "Free time rarely shows up. Use the moments you already have."
+       "1": "Free time rarely shows up. Use the moments you already have."
       }
      },
      "try": "Choose your habit and the moment for it. Set a weekly phone reminder.",
@@ -1339,13 +1339,13 @@
      "check": {
       "q": "What's one of the best ways to remember what you've learned?",
       "options": [
-       "Never use it again",
        "Teach someone else",
+       "Save the lessons to read later",
        "Read the lessons once more and stop"
       ],
-      "correct": 1,
+      "correct": 0,
       "why": {
-       "0": "Skills fade without use.",
+       "1": "Saving them helps a bit, but skills fade without use.",
        "2": "Reading helps a bit, but teaching and doing help more."
       }
      },
@@ -1368,13 +1368,13 @@
       "q": "Before sharing a prompt with friends, what should you remove?",
       "options": [
        "The [gaps]",
-       "Any real names, numbers or private details",
-       "The tip"
+       "The tip",
+       "Any real names, numbers or private details"
       ],
-      "correct": 1,
+      "correct": 2,
       "why": {
        "0": "The [gaps] are what make it reusable. Keep them.",
-       "2": "The tip helps them use it well. Keep it."
+       "1": "The tip helps them use it well. Keep it."
       }
      },
      "try": "Do it now: 5 tested prompts, one shared with someone who'd find it useful.",

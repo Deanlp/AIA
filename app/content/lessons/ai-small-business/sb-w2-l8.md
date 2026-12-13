@@ -28,11 +28,11 @@ question: What's the last step before a quote goes to a customer?
 options:
   - A) Checking every number and detail yourself
   - B) Asking AI if it's correct
-  - C) Making it longer
+  - C) Adding a discount to win the job
 correct: A
 why:
   B: AI can't confirm your prices or the job details.
-  C: Clear beats long.
+  C: That's a business choice, not a check.
 
 ## Try it
 Do it now: voice, quote, check.

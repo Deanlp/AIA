@@ -19,10 +19,10 @@ Answer briefly. You can say “skip that one” for questions that don't matter.
 
 ```quiz
 ? You want help with a CV but don't know where to start. What's the best prompt?
-- “Write my CV.”
 + “Help me write a CV for a retail job. Ask me questions first.”
-- “What's a CV?”
-> **Answer:** “Help me write a CV for a retail job. Ask me questions first.” *“Write my CV.”*: It doesn't know anything about you, so it will invent details. *“What's a CV?”*: That explains CVs, but doesn't help you write yours.
+- “Write me a good CV for any job.”
+- “Give me a CV template.”
+> **Answer:** “Help me write a CV for a retail job. Ask me questions first.” *“Write me a good CV for any job.”*: It doesn't know anything about you, so it will invent details. *“Give me a CV template.”*: A template helps, but it can't fill in your experience.
 ```
 
 ## Try it now

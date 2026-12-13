@@ -27,13 +27,13 @@ It's the “memory shelf” many AI products search before answering.
 ## Check
 question: What does a vector database find?
 options:
-  - A) Items closest in meaning to your question
-  - B) Only exact word matches
-  - C) Your phone's photos
-correct: A
+  - A) Only exact word matches
+  - B) The newest items first
+  - C) Items closest in meaning to your question
+correct: C
 why:
-  B: That's a normal keyword search.
-  C: It searches whatever data it was given, not your phone.
+  A: That's a normal keyword search.
+  B: It ranks by meaning, not by date.
 
 ## Try it
 On a shopping site, search using a description instead of a product name. Did it understand?

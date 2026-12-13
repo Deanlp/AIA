@@ -50,9 +50,9 @@ On a shared or public computer:
 
 ```quiz
 ? Which task is most likely to be easier on a computer?
-- Asking how long to cook rice
++ Organising several notes and formatting a CV
+- Asking how long to cook rice for six people
 - Checking whether an SMS looks like a scam
-+ Organising several notes into a second brain and formatting a CV
 > **Answer:** the notes and CV. Organising several documents and formatting them is much easier on a bigger screen with a keyboard.
 ```
 

@@ -27,11 +27,11 @@ Rule of thumb: fine-tune for how to answer, use RAG for what to answer.
 ## Check
 question: A company's prices change monthly. Fine-tuning or RAG?
 options:
-  - A) RAG
-  - B) Fine-tuning
-correct: A
+  - A) Fine-tuning
+  - B) RAG
+correct: B
 why:
-  B: You'd have to retrain monthly. RAG just reads the latest price list.
+  A: You'd have to retrain monthly. RAG just reads the latest price list.
 
 ## Try it
 Think of your own business or job. What would you fine-tune for (style) and what would you RAG (facts)?

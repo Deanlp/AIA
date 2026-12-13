@@ -48,9 +48,9 @@ I run a small business on WhatsApp. List every sign that this message could be a
 
 ```quiz
 ? A message says "Meta Verified: pay R299 today or your business account will be deleted." What do you do?
-+ Don't pay or click. Check your account in the app's own settings.
 - Pay quickly so you don't lose your account
-- Send them your 6-digit code to confirm
+- Reply asking for proof before you pay
++ Don't pay or click. Check your account in the app's own settings.
 > **Answer:** don't pay or click. Threats and urgency are scam signs, and real account information is in the app's own settings.
 ```
 

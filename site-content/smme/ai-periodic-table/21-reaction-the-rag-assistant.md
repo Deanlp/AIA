@@ -19,10 +19,10 @@ Predicted failure: questions outside the documents get made-up answers. Fix: a r
 
 ```quiz
 ? A RAG assistant answers from last year's price list. What's the fix?
-+ Keep the document store up to date
 - Use a bigger model
-- Add more colours
-> **Answer:** keep the document store up to date. *Use a bigger model*: A bigger model still reads the old list. *Add more colours*: Design won't fix data.
++ Keep the document store up to date
+- Tell the model to be more careful
+> **Answer:** keep the document store up to date. *Use a bigger model*: A bigger model still reads the old list. *Tell the model to be more careful*: Care won't fix an old document.
 ```
 
 ## Try it now

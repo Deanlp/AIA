@@ -27,13 +27,13 @@ If a business launches an AI chatbot without red teaming, customers become the t
 ## Check
 question: Why red team an AI before launch?
 options:
-  - A) To find weaknesses before real users do
-  - B) To make it slower
-  - C) To choose its colours
-correct: A
+  - A) To make it answer faster
+  - B) To train it on more data
+  - C) To find weaknesses before real users do
+correct: C
 why:
-  B: The goal is safety, not speed.
-  C: Design isn't the focus.
+  A: The goal is safety, not speed.
+  B: Red teaming tests it. It doesn't train it.
 
 ## Try it
 If you ever launch a chatbot, list five tricky questions a customer might ask to trip it up.

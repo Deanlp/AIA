@@ -3,7 +3,7 @@ title: "Optional weekend project: build and publish your own website"
 track: "personal"
 stage: "bonus"
 order: 8
-reading_time: "11 min"
+reading_time: "12 min"
 summary: "A fun, optional weekend challenge: plan a small personal website with AI, build it without learning to code, and publish it for free with GitHub and Cloudflare."
 ---
 
@@ -222,19 +222,23 @@ On GitHub, open the file (e.g. `public/about.html`) → **pencil** icon → make
 ```quiz
 ? Where does `wrangler.jsonc` go?
 - Inside the `public` folder.
+- In a separate folder outside `my-website`.
 + In the top `my-website` folder, next to `public`.
 
 ? Which of these should you not put on a public website?
-- Your work samples.
+- Your work samples and prices.
+- A contact form.
 + Your home address and your children's school.
 
 ? What happens after you commit a change on GitHub?
-- Nothing until you phone Cloudflare.
-+ Cloudflare publishes the new version automatically, usually within a minute or two.
++ Cloudflare publishes the new version, usually in a minute or two.
+- Nothing until you upload the files again.
+- Nothing until you restart Cloudflare by hand.
 
 ? Your domain does not work two hours after you changed the nameservers. What now?
+- Change the nameservers back.
 + Wait (it can take up to 24 hours) and check both nameservers.
-- Buy a new domain.
+- Delete the site and set it up again.
 ```
 
 ## Key takeaways

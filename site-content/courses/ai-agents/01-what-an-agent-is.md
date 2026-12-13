@@ -49,9 +49,9 @@ Check the app's own plan page before you pay for anything. If you're not sure it
 
 ```quiz
 ? What's the main difference between a chat and an agent?
-- An agent is always free
 + An agent takes steps for you, like opening websites and filling in a table
-- An agent can't make mistakes
+- An agent is cleverer, so it makes fewer mistakes
+- An agent answers the same questions, just in more detail
 > **Answer:** an agent acts. It does steps you'd normally do yourself, which is useful, and is also why it needs clear limits.
 ```
 

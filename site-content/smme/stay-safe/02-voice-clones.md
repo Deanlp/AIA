@@ -19,10 +19,10 @@ Protect yourself: hang up and call the person back on the number you already hav
 
 ```quiz
 ? A familiar voice begs for urgent money. What's your first move?
-- Send it quickly
 + Hang up and call them back on their usual number
+- Send a small amount first to check
 - Ask them to send a voice note
-> **Answer:** hang up and call them back on their usual number. *Send it quickly*: Urgency is the scammer's main tool. *Ask them to send a voice note*: A voice note can be cloned too.
+> **Answer:** hang up and call them back on their usual number. *Send a small amount first to check*: Any amount helps the scammer. Check first. *Ask them to send a voice note*: A voice note can be cloned too.
 ```
 
 ## Try it now

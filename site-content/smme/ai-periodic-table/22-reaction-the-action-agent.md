@@ -19,10 +19,10 @@ Predicted failure: a tricky message tricks it into ignoring rules. Fix: red team
 
 ```quiz
 ? What's the best protection against an agent making a costly mistake?
+- A smarter, more expensive model
+- Giving it more tools to check with
 + Human approval before payments or sending
-- A faster model
-- More tools
-> **Answer:** human approval before payments or sending. *A faster model*: Speed doesn't prevent mistakes. *More tools*: More tools can mean more ways to go wrong.
+> **Answer:** human approval before payments or sending. *A smarter, more expensive model*: Smarter models still make mistakes. *Giving it more tools to check with*: More tools can mean more ways to go wrong.
 ```
 
 ## Try it now

@@ -27,12 +27,12 @@ Check every number yourself. AI can add wrong. Then copy it into your invoicing 
 question: The AI's quote total looks a bit high. What do you do?
 options:
   - A) Send it, AI is good at maths
-  - B) Add up the line items yourself
-  - C) Round it up anyway
-correct: B
+  - B) Round it up anyway
+  - C) Add up the line items yourself
+correct: C
 why:
   A: AI can make adding mistakes. Always check totals.
-  C: Rounding without checking could lose you the job or money.
+  B: Rounding without checking could lose you the job or money.
 
 ## Try it
 Take notes from a recent job and ask AI to format them as a quote. Check the total.

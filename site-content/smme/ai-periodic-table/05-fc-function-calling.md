@@ -19,8 +19,8 @@ This is how AI goes from “talking” to “doing”, and it's a key ingredient
 
 ```quiz
 ? An AI tells you today's real exchange rate. What probably happened?
-- It guessed
 + It called a tool that fetched the current rate
+- It guessed
 - It remembered from training
 > **Answer:** it called a tool that fetched the current rate. *It guessed*: A good system fetches live data instead of guessing. *It remembered from training*: Training data is out of date for live rates.
 ```

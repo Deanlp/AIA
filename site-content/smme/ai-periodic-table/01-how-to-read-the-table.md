@@ -19,10 +19,10 @@ Families (columns) show the job each piece does: reacting to input, finding info
 
 ```quiz
 ? What does a row in the table tell you?
+- How much the element costs to use
+- Which company first made the element
 + How mature or advanced the element is
-- Its price
-- Which company made it
-> **Answer:** how mature or advanced the element is. *Its price*: The table isn't about cost. *Which company made it*: Elements are ideas, not company products.
+> **Answer:** how mature or advanced the element is. *How much the element costs to use*: The table isn't about cost. *Which company first made the element*: Elements are ideas, not company products.
 ```
 
 ## Try it now

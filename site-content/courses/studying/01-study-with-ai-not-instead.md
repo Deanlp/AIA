@@ -44,8 +44,8 @@ Save your notes, outlines and earlier drafts. If anyone questions your work, the
 
 ```quiz
 ? Which use of AI is most likely to help Zanele pass her exam?
-- Asking AI to write her assignment
-+ Asking AI to explain depreciation in simpler words, then doing the assignment herself
+- Asking AI to write her assignment, then reading it
++ Asking AI to explain depreciation simply, then doing it herself
 - Asking AI for the answers to last year's test
 > **Answer:** explaining, then doing it herself. In the exam, only what she understands counts.
 ```

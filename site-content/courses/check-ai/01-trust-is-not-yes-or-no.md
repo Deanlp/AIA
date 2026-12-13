@@ -45,8 +45,8 @@ The more you check AI in an area, the more you learn where it's reliable for you
 ```quiz
 ? AI tells you the deadline for a government grant application. What should you do?
 - Trust it. It sounded very sure.
-+ Check it on the official government website before you rely on it
-- Ignore it completely
++ Check it on the official government website first
+- Ask the AI again to confirm the date
 > **Answer:** check the official website. Missing a grant deadline could cost you real money, and it's quick to check.
 ```
 

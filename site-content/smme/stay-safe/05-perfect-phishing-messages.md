@@ -19,10 +19,10 @@ If in doubt, don't click. Open your bank's app yourself, or call the number on t
 
 ```quiz
 ? An SMS says your account is blocked and gives a link to unblock it. What do you do?
-- Click the link quickly
 + Ignore the link and open your bank's app yourself
+- Click the link to check if it's real
 - Reply with your OTP
-> **Answer:** ignore the link and open your bank's app yourself. *Click the link quickly*: That's exactly what the scammer wants. *Reply with your OTP*: Never share an OTP with anyone.
+> **Answer:** ignore the link and open your bank's app yourself. *Click the link to check if it's real*: That's exactly what the scammer wants. *Reply with your OTP*: Never share an OTP with anyone.
 ```
 
 ## Try it now

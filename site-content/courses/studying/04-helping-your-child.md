@@ -51,9 +51,9 @@ Cover these in a few minutes, and repeat them now and then:
 
 ```quiz
 ? Your child asks AI to write their whole English essay. What's the best response?
-- Let them. Everyone does it.
-+ Help them use AI to plan and get feedback, but write the essay themselves
-- Ban all technology
++ Help them use AI to plan and get feedback, but write it themselves
+- Let them, as long as they read it before handing in
+- Ban AI at home until they finish school
 > **Answer:** use AI to help, not do. They learn more, and they stay within the school's rules.
 ```
 

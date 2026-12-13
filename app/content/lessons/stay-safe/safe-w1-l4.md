@@ -26,12 +26,12 @@ Watch for “I overpaid, please refund the difference”. That's a classic scam.
 ## Check
 question: When should you hand over goods you sold online?
 options:
-  - A) When you get a payment screenshot
-  - B) When the money shows as cleared in your own bank
+  - A) When the money shows as cleared in your own bank
+  - B) When you get a payment screenshot
   - C) When the buyer seems friendly
-correct: B
+correct: A
 why:
-  A: Screenshots are easy to fake.
+  B: Screenshots are easy to fake.
   C: Friendliness proves nothing.
 
 ## Try it

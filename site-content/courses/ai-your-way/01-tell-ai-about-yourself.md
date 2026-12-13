@@ -57,8 +57,8 @@ Your instructions are saved with your account. Leave out anything you'd mind a s
 
 ```quiz
 ? Which line is the best one to add to your saved instructions?
-- "Here is my ID number, in case you need it."
 + "I live in South Africa. Use rands and South African rules."
+- "Here is my ID number, in case you need it."
 - "Always agree with me so I feel good."
 > **Answer:** the South Africa line. It improves almost every answer and reveals nothing private. Never save ID numbers, and asking AI to always agree makes its answers less useful.
 ```

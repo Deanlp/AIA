@@ -40,9 +40,9 @@ Many of these sellers make their money from selling the course, not from the met
 
 ```quiz
 ? An advert says "Earn R1,000 a day with AI, no skills needed. Pay R999 to start." What's the best response?
-+ Treat it as a likely scam and don't pay
 - Pay quickly before the price goes up
 - Ask AI whether it's a great opportunity
++ Treat it as a likely scam and don't pay
 > **Answer:** treat it as a likely scam. Big promises, "no skills" and pay-to-start are classic signs.
 ```
 

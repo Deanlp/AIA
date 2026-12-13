@@ -40,9 +40,9 @@ Then ask yourself: Would a real speaker say it this way? Is anything confusing o
 
 ```quiz
 ? Why does AI often work better in English than in isiXhosa?
-- English is a better language
+- English is easier for computers to understand
 + AI learnt from text, and there's much more English text online
-- AI companies don't allow other languages
+- AI companies only test their apps in English
 > **Answer:** there's more English text to learn from. That's about the internet, not about the languages themselves.
 ```
 

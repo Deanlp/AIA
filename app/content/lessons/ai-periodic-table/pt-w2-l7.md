@@ -27,13 +27,13 @@ Good fit: simple, repeated tasks like sorting messages or suggesting replies. Po
 ## Check
 question: Which task suits a small model best?
 options:
-  - A) Sorting incoming messages into categories
-  - B) Writing a detailed legal analysis
-  - C) Planning a complex project
-correct: A
+  - A) Writing a detailed legal analysis
+  - B) Planning a complex project
+  - C) Sorting incoming messages into categories
+correct: C
 why:
-  B: Complex reasoning needs a larger model.
-  C: Complex planning suits a larger model.
+  A: Complex reasoning needs a larger model.
+  B: Complex planning suits a larger model.
 
 ## Try it
 Notice your phone's smart reply suggestions. They're often powered by small models on the device.

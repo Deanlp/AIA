@@ -26,12 +26,12 @@ Check totals against your bank statement. For bigger decisions like loans, speak
 ## Check
 question: What should you remove before pasting financial data into AI?
 options:
-  - A) The amounts
-  - B) Account numbers and personal details
+  - A) Account numbers and personal details
+  - B) The amounts
   - C) The categories
-correct: B
+correct: A
 why:
-  A: You need the amounts for the summary.
+  B: You need the amounts for the summary.
   C: Categories help the summary.
 
 ## Try it

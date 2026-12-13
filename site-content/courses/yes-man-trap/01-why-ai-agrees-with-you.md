@@ -37,9 +37,9 @@ Some apps remember your past chats to "personalise" answers. That can be handy. 
 
 ```quiz
 ? Why do AI chatbots tend to agree with people?
-- They have strong opinions of their own
-+ They predict likely words and were trained on ratings that rewarded agreeable answers
-- They are programmed to lie
+- They have opinions, and they usually share yours
+- They look up what most people think and repeat it
++ They predict likely words, and training rewarded agreeable answers
 > **Answer:** likely words plus training on people's ratings. AI has no opinions, and it isn't lying on purpose. It has learnt that agreeable answers score well.
 ```
 

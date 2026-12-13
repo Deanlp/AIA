@@ -19,10 +19,10 @@ In real products, there's often a hidden “system prompt” too: instructions t
 
 ```quiz
 ? Why are prompts called “reactive”?
+- They make the AI answer faster
+- They can only be used once
 + Small wording changes can change the output a lot
-- They react to the weather
-- They only work once
-> **Answer:** small wording changes can change the output a lot. *They react to the weather*: It's about sensitivity to wording. *They only work once*: Prompts can be reused many times.
+> **Answer:** small wording changes can change the output a lot. *They make the AI answer faster*: It's about sensitivity to wording, not speed. *They can only be used once*: Prompts can be reused many times.
 ```
 
 ## Try it now

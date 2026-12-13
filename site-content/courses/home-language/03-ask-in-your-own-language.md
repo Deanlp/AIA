@@ -42,9 +42,9 @@ Many AI apps let you talk instead of type. This can be easier if writing in your
 
 ```quiz
 ? Can you ask AI a question in a mix of isiZulu and English?
-+ Yes. AI usually understands mixed languages, and you can ask for the answer in whichever language you prefer.
-- No. You must use perfect English.
-- Only if you pay for a special app
+- No. Ask in English only, or it won't understand you.
++ Yes. AI usually understands mixed languages and can answer in either.
+- Only if you change your phone's language setting first
 > **Answer:** yes. Mixing languages is normal, and AI usually copes well with it.
 ```
 

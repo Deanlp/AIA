@@ -54,9 +54,9 @@ Education, not legal or financial advice. Verify the current rules before you ac
 
 ```quiz
 ? An AI tells you a lease clause is "standard and nothing to worry about". What should you do?
-- Sign it. The AI checked.
-+ Treat it as a starting point and check anything important with a qualified person or official source
-- Ask the AI again until you feel sure
++ Use it as a starting point and check what matters with an expert
+- Sign it. The AI has read the whole lease.
+- Ask a second AI app whether it agrees
 > **Answer:** treat it as a starting point. AI can explain, but it can be wrong about South African law, and it tends to reassure you.
 ```
 

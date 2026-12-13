@@ -46,9 +46,9 @@ AI is used to make fake adverts with doctors' or celebrities' faces selling "mir
 
 ```quiz
 ? Which is a safe way to use AI for health?
++ Ask it to explain a diagnosis simply and list questions for the doctor
 - Ask it how many tablets to give your child
 - Ask whether you can stop your medication
-+ Ask it to explain a diagnosis simply and list questions for the doctor
 > **Answer:** explaining and preparing questions. Doses and medication changes must come from a doctor, nurse or pharmacist.
 ```
 

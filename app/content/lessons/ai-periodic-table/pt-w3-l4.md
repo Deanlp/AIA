@@ -27,12 +27,12 @@ Use them for hard problems. For a quick WhatsApp reply, a fast standard model is
 ## Check
 question: When is a thinking model worth the wait?
 options:
-  - A) Planning a complex budget with many rules
-  - B) Saying thank you to a friend
+  - A) Saying thank you to a friend
+  - B) Planning a complex budget with many rules
   - C) Fixing a spelling mistake
-correct: A
+correct: B
 why:
-  B: A fast model handles simple messages well.
+  A: A fast model handles simple messages well.
   C: Simple fixes don't need deep reasoning.
 
 ## Try it

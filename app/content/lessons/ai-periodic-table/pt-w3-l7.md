@@ -26,13 +26,13 @@ Predicted failure: staff paste sensitive data into public AI tools anyway. Fix: 
 ## Check
 question: Why choose a small, local model for sensitive records?
 options:
-  - A) Data stays on the business's own computers
-  - B) It's always smarter
-  - C) It needs no rules
+  - A) Data stays on your own device
+  - B) It gives more detailed answers
+  - C) It never makes mistakes
 correct: A
 why:
   B: Small models are usually less capable.
-  C: It still needs guardrails and a policy.
+  C: It can still be wrong, so it still needs checks.
 
 ## Try it
 Think of the most sensitive information you handle. Would you put it in a public AI chat? What would you need instead?

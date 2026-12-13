@@ -47,8 +47,8 @@ Use AI to **find good questions**. Take those questions to a person when the dec
 ```quiz
 ? Thandeka got a WhatsApp offering a R15,000-a-month job if she pays R500 for "training". How should she use AI?
 - Ask: "This is a real job, isn't it?"
-+ Paste it with her details removed and ask: "List every sign this could be a scam."
-- Ask AI to write her acceptance message
+- Ask AI to write a reply asking for more details
++ Remove her details and ask: "List every sign this could be a scam."
 > **Answer:** ask for every sign of a scam. Asking "It's real, isn't it?" invites a yes. And a real employer doesn't ask you to pay for a job or training.
 ```
 

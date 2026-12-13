@@ -27,12 +27,12 @@ Most useful products combine an LLM with other elements. That's what the rest of
 ## Check
 question: What can a plain LLM NOT do on its own?
 options:
-  - A) Write a paragraph
-  - B) Look up your company's latest documents
+  - A) Look up your company's latest documents
+  - B) Write a paragraph
   - C) Answer a question
-correct: B
+correct: A
 why:
-  A: Writing is exactly what it's good at.
+  B: Writing is exactly what it's good at.
   C: It can answer, though not always correctly.
 
 ## Try it

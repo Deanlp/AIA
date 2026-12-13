@@ -20,8 +20,8 @@ A good prompt is clear and specific. “Write a message” is a weak prompt. “
 ```quiz
 ? Which is a prompt?
 - The AI's answer
-+ What you type or say to the AI
 - The app's settings page
++ What you type or say to the AI
 > **Answer:** what you type or say to the AI. *The AI's answer*: That's the output or response. *The app's settings page*: Settings change how the app works, not what you ask.
 ```
 

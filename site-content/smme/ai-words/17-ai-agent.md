@@ -19,10 +19,10 @@ Agents can make mistakes at each step. Good agents ask before doing anything tha
 
 ```quiz
 ? What makes something an agent rather than a chatbot?
-- It has a name
+- It has a friendly name and voice
+- It gives longer answers
 + It takes actions to complete a task
-- It uses emojis
-> **Answer:** it takes actions to complete a task. *It has a name*: Many chatbots have names. *It uses emojis*: Style doesn't matter. Actions do.
+> **Answer:** it takes actions to complete a task. *It has a friendly name and voice*: Many chatbots have names and voices. *It gives longer answers*: Length doesn't matter. Actions do.
 ```
 
 ## Try it now

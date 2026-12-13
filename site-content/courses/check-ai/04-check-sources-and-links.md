@@ -40,9 +40,9 @@ Give me your sources for this. For each one, give the organisation's name and th
 
 ```quiz
 ? AI gives you a link to an article that supports its answer. What's the most important next step?
-- Trust it. It has a link.
-+ Open it and check that the article really says what the AI claimed
-- Share it with friends
+- Trust it, because a link means it checked
+- Ask the AI to summarise the article again
++ Open it and check the article really says what the AI claimed
 > **Answer:** open it and check. Some links don't exist, and some real pages say something different from the AI's summary.
 ```
 

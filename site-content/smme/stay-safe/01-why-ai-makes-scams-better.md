@@ -20,9 +20,9 @@ The new rule: judge the request, not how real it looks. Urgent money, secrecy an
 ```quiz
 ? Which is now the better clue that something is a scam?
 - Spelling mistakes
+- A message from an unknown number
 + An urgent request for money or secrecy
-- A professional logo
-> **Answer:** an urgent request for money or secrecy. *Spelling mistakes*: AI writes perfect spelling now. *A professional logo*: Logos are easy to copy.
+> **Answer:** an urgent request for money or secrecy. *Spelling mistakes*: AI writes perfect spelling now. *A message from an unknown number*: Many real messages come from new numbers. Judge the request.
 ```
 
 ## Try it now

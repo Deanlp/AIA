@@ -27,12 +27,12 @@ Risk: if synthetic data is unrealistic or biased, the AI learns the wrong lesson
 ## Check
 question: Why use synthetic data?
 options:
-  - A) When real data is scarce or private
-  - B) Because it's always more accurate
+  - A) Because it's always more accurate
+  - B) When real data is scarce or private
   - C) To replace all real data
-correct: A
+correct: B
 why:
-  B: It can be less accurate if not checked.
+  A: It can be less accurate if not checked.
   C: It supplements real data; it shouldn't replace it entirely.
 
 ## Try it

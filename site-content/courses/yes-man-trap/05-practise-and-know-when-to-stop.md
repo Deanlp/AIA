@@ -51,8 +51,8 @@ Close the chat and talk to a person when:
 ```quiz
 ? You've asked an AI the same question five different ways, hoping it will finally say yes. What's the best next step?
 - Keep trying until it agrees
-+ Stop and talk to a person you trust, or a qualified adviser
 - Switch to a different AI app and keep asking until one agrees
++ Stop and talk to a person you trust, or a qualified adviser
 > **Answer:** stop and talk to a person. Asking over and over until AI agrees, in one app or several, is a sign you're looking for permission, not advice. Asking a second AI what's wrong with an answer is fine. Hunting for a yes isn't.
 ```
 

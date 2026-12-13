@@ -26,13 +26,13 @@ Step 3: Share this course or one rule with someone who might need it.
 ## Check
 question: Which of these makes the biggest difference quickly?
 options:
-  - A) Transaction notifications and a family code word
-  - B) A new phone cover
-  - C) Changing your ringtone
-correct: A
+  - A) A new, stronger phone
+  - B) Transaction notifications and a family code word
+  - C) Changing your phone number
+correct: B
 why:
-  B: Nice, but not a safety measure.
-  C: Doesn't affect scams.
+  A: Scams target people, not phones.
+  C: Scammers will find the new number. Habits protect you.
 
 ## Try it
 Do it now: fraud number saved, notifications on, privacy checked, rule shared.

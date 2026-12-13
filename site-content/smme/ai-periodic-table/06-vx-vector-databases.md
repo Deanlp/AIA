@@ -19,10 +19,10 @@ It's the “memory shelf” many AI products search before answering.
 
 ```quiz
 ? What does a vector database find?
-+ Items closest in meaning to your question
 - Only exact word matches
-- Your phone's photos
-> **Answer:** items closest in meaning to your question. *Only exact word matches*: That's a normal keyword search. *Your phone's photos*: It searches whatever data it was given, not your phone.
+- The newest items first
++ Items closest in meaning to your question
+> **Answer:** items closest in meaning to your question. *Only exact word matches*: That's a normal keyword search. *The newest items first*: It ranks by meaning, not by date.
 ```
 
 ## Try it now

@@ -19,8 +19,8 @@ Crop out anything private first: faces, ID numbers, account numbers, addresses. 
 
 ```quiz
 ? You want help with a letter that shows your ID number. What do you do first?
-- Upload it as is
 + Cover or crop out the ID number
+- Upload it as is
 - Post it on your status first
 > **Answer:** cover or crop out the ID number. *Upload it as is*: Never share ID numbers with an AI tool. *Post it on your status first*: Never post personal documents publicly.
 ```

@@ -110,20 +110,24 @@ Look at your week. Which three tasks take time, cause stress, or keep getting pu
 
 ```quiz
 ? Which use needs the most checking?
-- A meal plan.
 + A question about medicine doses.
+- A weekly meal plan.
+- A birthday message for a friend.
 
 ? What should you remove before pasting a municipal letter?
-- The date.
+- The date and the heading.
+- The amount you owe.
 + Your account number and address.
 
 ? What is the best way to use AI for homework?
-- Ask it to write the answer.
 + Ask it to quiz and guide the learner, not give the answer.
+- Ask it to write the answer, then read it together.
+- Let the learner copy the answer to save time.
 
 ? AI calculates your budget total. What should you do?
-- Trust it.
-+ Add it up yourself. AI makes arithmetic mistakes.
+- Trust it. Computers are good at sums.
+- Ask the AI to check its own total.
++ Add it up yourself. AI makes sum mistakes.
 ```
 
 ## Key takeaways

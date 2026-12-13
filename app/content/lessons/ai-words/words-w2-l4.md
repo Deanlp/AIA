@@ -26,13 +26,13 @@ The same privacy rules apply to photos: crop out faces, ID numbers and addresses
 ## Check
 question: Which is a multimodal use of AI?
 options:
-  - A) Asking a typed question
-  - B) Uploading a photo of a label and asking what it says
-  - C) Reading a news article
-correct: B
+  - A) Uploading a photo of a label and asking what it says
+  - B) Asking a typed question
+  - C) Asking it to write a longer answer
+correct: A
 why:
-  A: Text only is one mode.
-  C: That's not using AI at all.
+  B: Text only is one mode.
+  C: That's still text only.
 
 ## Try it
 Photograph something around you (no private details) and ask your AI what it is.

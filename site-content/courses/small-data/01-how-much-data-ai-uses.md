@@ -38,8 +38,8 @@ On most Android phones: **Settings**, then **Network** or **Connections**, then 
 
 ```quiz
 ? Which uses the least data?
-+ Typing a question and reading a short answer
 - A 10-minute voice chat
++ Typing a question and reading a short answer
 - Asking AI to make three pictures
 > **Answer:** typing. Text is tiny compared with sound and pictures.
 ```

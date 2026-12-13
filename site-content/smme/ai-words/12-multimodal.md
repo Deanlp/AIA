@@ -19,10 +19,10 @@ The same privacy rules apply to photos: crop out faces, ID numbers and addresses
 
 ```quiz
 ? Which is a multimodal use of AI?
-- Asking a typed question
 + Uploading a photo of a label and asking what it says
-- Reading a news article
-> **Answer:** uploading a photo of a label and asking what it says. *Asking a typed question*: Text only is one mode. *Reading a news article*: That's not using AI at all.
+- Asking a typed question
+- Asking it to write a longer answer
+> **Answer:** uploading a photo of a label and asking what it says. *Asking a typed question*: Text only is one mode. *Asking it to write a longer answer*: That's still text only.
 ```
 
 ## Try it now

@@ -27,12 +27,12 @@ AI isn't a lawyer. For anything significant, take your list of questions to an a
 question: What's the best way to use AI with a contract?
 options:
   - A) Sign based on its summary
-  - B) Understand it and list questions for a professional
-  - C) Ask it to negotiate for you
-correct: B
+  - B) Ask it to negotiate for you
+  - C) Understand it and list questions for a professional
+correct: C
 why:
   A: Summaries can miss things.
-  C: It can help you prepare, but you or a professional negotiate.
+  B: It can help you prepare, but you or a professional negotiate.
 
 ## Try it
 Take one agreement you've signed and ask AI for the notice period and cancellation terms.

@@ -19,10 +19,10 @@ Teach someone else. Showing a friend or family member how to write a 4-part prom
 
 ```quiz
 ? What's one of the best ways to remember what you've learned?
-- Never use it again
 + Teach someone else
+- Save the lessons to read later
 - Read the lessons once more and stop
-> **Answer:** teach someone else. *Never use it again*: Skills fade without use. *Read the lessons once more and stop*: Reading helps a bit, but teaching and doing help more.
+> **Answer:** teach someone else. *Save the lessons to read later*: Saving them helps a bit, but skills fade without use. *Read the lessons once more and stop*: Reading helps a bit, but teaching and doing help more.
 ```
 
 ## Try it now

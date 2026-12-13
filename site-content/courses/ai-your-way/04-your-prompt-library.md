@@ -59,9 +59,9 @@ Ten prompts you actually use beat a hundred you never open. Every few weeks, del
 
 ```quiz
 ? Why keep your prompt library in a notes app instead of inside one AI app?
-- Notes apps write better prompts
-+ It works with any AI app, and you keep it if you switch apps
-- AI apps don't allow copying
+- Notes apps help you write better prompts
++ It works with any AI app, and you keep it if you switch
+- AI apps delete saved prompts after a month
 > **Answer:** it travels with you. Your prompts aren't tied to one company's app.
 ```
 

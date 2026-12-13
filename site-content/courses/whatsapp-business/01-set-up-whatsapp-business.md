@@ -52,9 +52,9 @@ Write a WhatsApp Business profile description for my [business] in [area]. Who i
 
 ```quiz
 ? What should Ayesha put in her business profile?
-+ Her business name, a clear photo, what she sells, her area and opening hours
-- Her ID number so customers trust her
-- Her full home address and her children's school
++ Her business name, a photo, what she sells, her area and hours
+- Her ID number, so customers know she's real
+- Her home address, so customers can find her
 > **Answer:** the business basics. Customers need to know what you sell, where you work and when. They don't need your private details.
 ```
 

@@ -20,8 +20,8 @@ Step 3: Share your favourite prompt with a friend or family group, with a one-li
 ```quiz
 ? Before sharing a prompt with friends, what should you remove?
 - The [gaps]
-+ Any real names, numbers or private details
 - The tip
++ Any real names, numbers or private details
 > **Answer:** any real names, numbers or private details. *The [gaps]*: The [gaps] are what make it reusable. Keep them. *The tip*: The tip helps them use it well. Keep it.
 ```
 

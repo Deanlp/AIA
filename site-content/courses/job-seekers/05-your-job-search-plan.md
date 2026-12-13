@@ -54,8 +54,8 @@ It's fine to use AI to improve your CV and letters. It's not fine to use it to p
 
 ```quiz
 ? Where should you NOT put your ID number?
-+ On your public online profile
 - On an employment contract after you've accepted a real offer, if the employer needs it
++ On your public online profile
 - On a tax form from a confirmed employer
 > **Answer:** your public profile. Your ID number is for confirmed employers who have a real need for it, not for anyone browsing the internet.
 ```

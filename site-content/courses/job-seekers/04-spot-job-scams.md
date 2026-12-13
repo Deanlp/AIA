@@ -55,11 +55,11 @@ List every sign that this job advert or message could be a scam. Then tell me ho
 
 ```quiz
 ? A "recruiter" on WhatsApp offers you a R12,000 job after a 5-minute chat and asks for R400 for a uniform. What do you do?
-- Pay quickly so you don't lose the job
-+ Don't pay. Real employers don't charge you to work. Check the company yourself.
-- Send your bank details so they can refund it later
-> **Answer:** don't pay. Paying to get a job, an instant offer and WhatsApp-only contact are three classic scam signs.
-```
+- Pay, since R400 is small next to the salary
+- Ask them to take the R400 off your first salary
++ Don't pay. Real employers don't charge you to work.
+
+> **Answer:** don't pay. Paying to get a job, an instant offer and WhatsApp-only contact are three classic scam signs. Check the company yourself through its own website.```
 
 ## Try it now
 

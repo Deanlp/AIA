@@ -21,8 +21,8 @@ Step 3: Do your final pass, check every detail, then send it. Notice how much li
 ? What's the last thing to do before you hit send?
 - Ask the AI if it's ready
 + Read it yourself and check names, dates and amounts
-- Make it longer
-> **Answer:** read it yourself and check names, dates and amounts. *Ask the AI if it's ready*: The AI can't know if the details are right. You can. *Make it longer*: Longer isn't better. Correct is.
+- Add a polite closing line
+> **Answer:** read it yourself and check names, dates and amounts. *Ask the AI if it's ready*: The AI can't know if the details are right. You can. *Add a polite closing line*: Nice, but a wrong date is the bigger risk.
 ```
 
 ## Try it now

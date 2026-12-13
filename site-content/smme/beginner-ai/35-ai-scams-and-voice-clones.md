@@ -19,8 +19,8 @@ Red flags: urgency, secrecy, unusual payment methods (vouchers, crypto, “send 
 
 ```quiz
 ? Your “son” calls, panicked, asking for R3 000 by e-wallet right now. What do you do?
-- Send it quickly, it's an emergency
 + Hang up and call him back on his usual number
+- Send it quickly, it's an emergency
 - Ask the caller to send a voice note to prove it's him
 > **Answer:** hang up and call him back on his usual number. *Send it quickly, it's an emergency*: Urgency is the scammer's main tool. A call-back takes one minute. *Ask the caller to send a voice note to prove it's him*: Voices can be cloned, so a voice note proves nothing.
 ```

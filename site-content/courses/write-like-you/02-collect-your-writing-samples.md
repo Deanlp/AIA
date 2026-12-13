@@ -45,8 +45,8 @@ Make a note on your phone called **"How I write"**. Google Keep, Samsung Notes, 
 
 ```quiz
 ? Which is the best sample to teach AI your style?
-- A long report your manager wrote
 + A short WhatsApp you wrote to a friend, with their name removed
+- A long report your manager wrote
 - A message a friend sent you
 > **Answer:** your own short message, cleaned. AI should learn how you write, not your manager or your friend.
 ```

@@ -28,12 +28,12 @@ Combined with function calling (Fc), a multimodal model can read a photo and the
 question: Which product most needs a multimodal model?
 options:
   - A) Photographing a meter reading to submit it
-  - B) A text-only FAQ
-  - C) A calculator
+  - B) A text-only FAQ page
+  - C) A tool that adds up monthly costs
 correct: A
 why:
   B: Text only needs no vision.
-  C: Calculators don't need AI.
+  C: Adding numbers needs no vision.
 
 ## Try it
 Think of one task in your life where AI reading a photo would save time.

@@ -26,12 +26,12 @@ Step 3: Agree the rule: any urgent money request means the code word plus a call
 ## Check
 question: Where should you share your family code word?
 options:
-  - A) On your Facebook page
-  - B) In person or on a call
+  - A) In person or on a call
+  - B) On your Facebook page
   - C) In a big WhatsApp group
-correct: B
+correct: A
 why:
-  A: Anyone could see it.
+  B: Anyone could see it.
   C: Groups can be large and accounts can be hacked.
 
 ## Try it

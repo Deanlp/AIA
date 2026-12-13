@@ -45,8 +45,8 @@ This doesn't replace checking, but it points you to where to start.
 ```quiz
 ? Which part of an AI answer most needs checking?
 - The friendly opening sentence
-- The general explanation of what a lease is
 + The deposit amount and the date it must be paid back
+- The general explanation of what a lease is
 > **Answer:** the amount and the date. Specific numbers and dates are where AI is most often wrong, and where mistakes cost money.
 ```
 

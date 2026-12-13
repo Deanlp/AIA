@@ -42,11 +42,11 @@ AI can't tell you if people in your area will pay. People can:
 
 ```quiz
 ? Which question will give Ayesha the most useful feedback from AI?
-- "My cake business is a great idea, right?"
 + "What are the biggest risks of selling cakes from home in my area, and how can I test demand cheaply?"
-- "Write me a plan to become a millionaire baker."
-> **Answer:** the question about risks and testing. The others invite praise and fantasy.
-```
+- "My cake business is a great idea, right?"
+- "Write me a business plan for selling cakes from home."
+
+> **Answer:** the question about risks and testing. The others invite praise, or a plan before she knows if anyone will buy.```
 
 ## Try it now
 

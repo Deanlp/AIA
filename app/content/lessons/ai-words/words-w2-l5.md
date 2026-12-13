@@ -27,12 +27,12 @@ It's not great in public queues (people can hear you) or for anything private. T
 question: What's a good use of voice mode?
 options:
   - A) Sharing your banking PIN
-  - B) Practising answers for a job interview
-  - C) Discussing private medical details in a queue
-correct: B
+  - B) Discussing private medical details in a queue
+  - C) Practising answers for a job interview
+correct: C
 why:
   A: Never share a PIN with anyone or anything.
-  C: People around you can hear. Keep it private.
+  B: People around you can hear. Keep it private.
 
 ## Try it
 Somewhere private, try voice mode: “Ask me three interview questions for a receptionist job.”

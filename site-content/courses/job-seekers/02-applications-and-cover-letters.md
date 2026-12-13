@@ -46,8 +46,8 @@ Write a short, polite WhatsApp message applying for the [job title] position I s
 ```quiz
 ? Which cover letter is most likely to get read?
 - A one-page letter full of "passionate, dynamic, results-driven"
-+ A short letter that links two real experiences to the job advert
 - The same letter you send to every job
++ A short letter that links two real experiences to the job advert
 > **Answer:** the short, specific letter. It shows you read the advert and it sounds like a real person.
 ```
 

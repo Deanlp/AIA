@@ -19,10 +19,10 @@ Sometimes guardrails are too cautious. Rephrasing with your real, legitimate rea
 
 ```quiz
 ? Why might an AI add “speak to a doctor” to a health answer?
+- It wasn't trained on health topics
 + A guardrail for safety
-- It's broken
-- It wants payment
-> **Answer:** a guardrail for safety. *It's broken*: It's working as designed. *It wants payment*: It's about safety, not money.
+- The law makes every app say it
+> **Answer:** a guardrail for safety. *It wasn't trained on health topics*: It knows a lot about health. The line is a safety rule. *The law makes every app say it*: It's a rule the company chose, not a law for every app.
 ```
 
 ## Try it now
