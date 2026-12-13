@@ -7,8 +7,8 @@
 // (title, track, stage, order, reading_time, summary — see site-content/README.md).
 //
 // Life AI Academy is free and for individuals. Without an account, anyone can
-// read the first lesson of every course, any lesson marked FREE and every page
-// of a reference set (see isOpenLesson in learn.js). A free account opens the
+// read the first lesson of every course and any lesson marked FREE; reference
+// sets need an account (see isOpenLesson in learn.js). A free account opens the
 // rest and saves progress (lessons done, ticks, quiz scores and second-brain
 // notes).
 //

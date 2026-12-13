@@ -1,6 +1,6 @@
 # Life AI Academy — website
 
-Life AI Academy (LAIA): **free**, practical and safe AI courses for South African individuals. Anyone can read the course pages and the first lesson of every course without an account; a free account opens the other lessons, saves progress and gives a completion record (see **Free lessons and the sign-in wall** below).
+Life AI Academy (LAIA): **free**, practical and safe AI courses for South African individuals. Anyone can read the course pages and the first lesson of every course without an account; a free account opens the other lessons, the Personal Toolbox and the Free Tools guides, saves progress and gives a completion record (see **Free lessons and the sign-in wall** below).
 
 Small-business courses and the agency live on the MAI site. Every page's footer links to them; the addresses are in `src/sister-sites.json`.
 
@@ -69,7 +69,8 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 
 ### Free lessons and the sign-in wall
 
-- Signed out, anyone can open every course page, the **first lesson** of each course, any lesson marked `FREE` in the catalogue, and every page of a reference set (Personal Toolbox, Free Tools List, Quick Guides). The free safety guide (Lesson 4 of AI for Everyday Life, promoted at `/safe-ai`) is marked `FREE`.
+- Signed out, anyone can open every course page, the **first lesson** of each course and any lesson marked `FREE` in the catalogue. The free safety guide (Lesson 4 of AI for Everyday Life, promoted at `/safe-ai`) is marked `FREE`.
+- The reference sets (**Personal Toolbox** and **Free Tools List and Quick Guides**) need a free account for every page. Their overview pages stay open and show what's inside.
 - Any other lesson shows a short "Create a free account to keep going" page with Create account and Log in buttons (Sign in with a tester code in the testing phase). After signing up or in, the learner lands on that lesson.
 - The rule is `isOpenLesson` in `src/learn.js`; the `free` flag is set in `src/content.js`. To open another lesson to everyone, add `FREE` to it in the catalogue.
 - Signed-out readers' ticks and quiz scores were never saved (not even in the browser), so nothing is lost.

@@ -13,11 +13,12 @@ import { SECTIONS, START_HERE, beforeCourse, nextCourses, sectionKey, sectionNam
 // ---------- Access ----------
 
 // Life AI Academy is free. Course pages are open to everyone. Without an
-// account, a visitor can read the first lesson of each course, any lesson
-// marked FREE in content.js (the free safety guide) and every page of a
-// reference set. A free account opens every other lesson and saves progress.
+// account, a visitor can read the first lesson of each course and any lesson
+// marked FREE in content.js (the free safety guide). Reference sets (Personal
+// Toolbox, Free Tools List and Quick Guides) need an account for every page.
+// A free account opens everything and saves progress.
 export function isOpenLesson(course, lesson) {
-  return Boolean(course.reference || lesson.free);
+  return Boolean(!course.reference && lesson.free);
 }
 
 function courseState(progress, slug) {
@@ -362,8 +363,20 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
   const signup = `/account/signup?next=${encodeURIComponent(here)}`;
   const login = `/account/login?next=${encodeURIComponent(here)}`;
   const promo = promoMode(env);
-  const saveBox = u || course.reference
+  const saveBox = u
     ? ""
+    : course.reference && promo
+    ? `<div class="card unlock">
+  <h2 class="h3">Sign in to open these ${pageWord(course, 2)}.</h2>
+  <p>Everything here is free with an account. We're testing the academy: sign in with your email address and tester code to open every ${pageWord(course, 1)}.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="${login}">Sign in with a tester code</a></div>
+</div>`
+    : course.reference
+    ? `<div class="card unlock">
+  <h2 class="h3">Create a free account to open these ${pageWord(course, 2)}.</h2>
+  <p>Everything here is free with an account. It takes a minute, and you'll also be able to read every course and save your progress.</p>
+  <div class="btn-row"><a class="btn btn-primary" href="${signup}">Create a free account</a><a class="btn btn-ghost" href="${login}">Log in</a></div>
+</div>`
     : promo
     ? `<div class="card unlock">
   <h2 class="h3">Lesson 1 is free to try. Sign in to read the rest.</h2>
@@ -534,20 +547,22 @@ export function lessonGate(request, env, course, lesson) {
   const signup = `/account/signup?next=${encodeURIComponent(here)}`;
   const login = `/account/login?next=${encodeURIComponent(here)}`;
   const promo = promoMode(env);
-  const first = course.lessons.find((l) => l.free) || course.lessons[0];
-  const name = `${lesson.label ? `${esc(lesson.label)}: ` : `Lesson ${lesson.index + 1}: `}${esc(lesson.title)}`;
+  const first = course.lessons.find((l) => isOpenLesson(course, l));
+  const name = course.reference ? esc(lesson.title) : `${lesson.label ? `${esc(lesson.label)}: ` : `Lesson ${lesson.index + 1}: `}${esc(lesson.title)}`;
   const buttons = promo
     ? `<a class="btn btn-primary" href="${login}">Sign in with a tester code</a>`
     : `<a class="btn btn-primary" href="${signup}">Create my free account</a><a class="btn btn-ghost" href="${login}">Log in</a>`;
   const body = `<section class="section"><div class="wrap narrow">
 <p class="crumbs"><a href="/">${esc(TRACKS.individual.name)}</a> › <a href="/learn/${course.slug}">${esc(course.short)}</a></p>
 <h1>${promo ? "Sign in to keep going" : "Create a free account to keep going"}</h1>
-<p class="lead">Next up in ${esc(course.title)}: <b>${name}</b>.</p>
+<p class="lead">${course.reference ? `In ${esc(course.title)}` : `Next up in ${esc(course.title)}`}: <b>${name}</b>.</p>
 <p>${promo
-    ? "We're testing the academy. Sign in with your email address and tester code to read this lesson and the rest of the course."
+    ? `We're testing the academy. Sign in with your email address and tester code to read this ${course.reference ? pageWord(course, 1) : "lesson and the rest of the course"}.`
+    : course.reference
+    ? `Everything in ${esc(course.title)} is free with an account. It takes a minute, and you'll also be able to read every course and save your progress.`
     : "The first lesson of every course is free to try. To read the rest, create a free account. It takes a minute, every course stays free, and your ticks, quiz scores and finished lessons are saved."}</p>
 <div class="btn-row">${buttons}</div>
-${first && first.slug !== lesson.slug ? `<p class="small muted">Haven't started yet? <a href="/learn/${course.slug}/${first.slug}">Try ${first.index === 0 ? "the first lesson" : esc(first.title)} free</a>, or <a href="/learn/${course.slug}">see what's in the course</a>.</p>` : ""}
+${first && first.slug !== lesson.slug ? `<p class="small muted">Haven't started yet? <a href="/learn/${course.slug}/${first.slug}">Try ${first.index === 0 ? "the first lesson" : esc(first.title)} free</a>, or <a href="/learn/${course.slug}">see what's in the course</a>.</p>` : `<p class="small muted"><a href="/learn/${course.slug}">See what's in ${esc(course.short)}</a></p>`}
 </div></section>`;
   return html(layout({ title: `${lesson.title} · ${course.short}`, body, scripts: false }), 200, { "X-Robots-Tag": "noindex" });
 }
