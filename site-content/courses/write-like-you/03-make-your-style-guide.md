@@ -28,11 +28,11 @@ Read the description. AI might get some things wrong or overstate them. Fix anyt
 
 Put the final version at the top of your "How I write" note. Keep it short, around 8 to 10 lines. For example:
 
-> [!example] Ayesha's style guide
+> [!example] Sipho's style guide
 > - Short sentences. Gets to the point fast.
 > - Friendly but not gushing. Never "I hope this finds you well."
 > - Casual with friends: "Ag", "man", one emoji at most.
-> - Work: "Hi [name]," then the point, then "Thanks, Ayesha".
+> - Work: "Hi [name]," then the point, then "Thanks, Sipho".
 > - Never uses "delve", "furthermore" or long dashes.
 > - Apologises once, not three times.
 > - Uses South African English spelling.

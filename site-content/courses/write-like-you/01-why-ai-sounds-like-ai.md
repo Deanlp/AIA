@@ -7,11 +7,11 @@ reading_time: "2 min"
 summary: "Learn the tell-tale signs of AI writing, and why a message that sounds like you works better than a polished one that doesn't."
 ---
 
-## Meet Ayesha
+## Meet Sipho
 
-Ayesha asked AI to write a WhatsApp to her book club cancelling Thursday. It wrote: "I hope this message finds you well! Unfortunately, due to unforeseen circumstances, I regret to inform you that Thursday's gathering will need to be rescheduled. I sincerely apologise for any inconvenience."
+Sipho owns two minibus taxis and is treasurer of his stokvel. He asked AI to write a WhatsApp to the stokvel group cancelling Thursday's meeting. It wrote: "I hope this message finds you well! Unfortunately, due to unforeseen circumstances, I regret to inform you that Thursday's gathering will need to be rescheduled. I sincerely apologise for any inconvenience."
 
-Her friend replied: "Who are you and what have you done with Ayesha? 😂"
+A member replied: "Who are you and what have you done with Sipho? 😂"
 
 ## Why AI sounds the same for everyone
 

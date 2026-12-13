@@ -3,13 +3,13 @@ title: "Complaints that get results, and your rights"
 track: "personal"
 stage: "core"
 order: 3
-reading_time: "2 min"
+reading_time: "3 min"
 summary: "Use AI to write clear, firm complaints, and learn the basics of the Consumer Protection Act and the free ombuds who can help."
 ---
 
-## Meet Ayesha
+## Meet Bongani
 
-Ayesha's new fridge stopped cooling after three months. The shop said, "Contact the manufacturer." She used AI to write a short, firm letter. It mentioned when she bought it, what went wrong, what she wanted, and her rights. The shop replaced the fridge.
+Bongani runs a spaza shop from his garage. The new chest freezer he bought for the shop stopped cooling after three months. The store said, "Contact the manufacturer." He used AI to write a short, firm letter. It mentioned when he bought it, what went wrong, what he wanted, and his rights. The store replaced the freezer.
 
 ## Your basic rights
 

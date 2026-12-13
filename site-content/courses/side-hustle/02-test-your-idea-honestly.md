@@ -21,6 +21,12 @@ And the "it went wrong" exercise:
 Imagine it's six months from now and this side hustle failed. What are the most likely reasons?
 ```
 
+Already running a business? Ask about the change instead:
+
+```prompt
+I run a [business] in [area]. I'm thinking of adding [new product, service or price]. Give me the 5 biggest risks, and 3 cheap ways to test it with my current customers first.
+```
+
 ## Work out your costs and price
 
 ```prompt

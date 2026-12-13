@@ -26,7 +26,7 @@ A **broadcast list** sends the same message to many people, but each person rece
 Find it in the **Chats** tab menu (often **New broadcast**, or under **Business tools**). WhatsApp is changing how business broadcasts work in some countries, and some may become paid. Last checked: December 2026.
 
 ```prompt
-Write a short WhatsApp broadcast for my regular customers about my Christmas cake special: [details, price, order deadline]. Friendly, under 50 words, and end with "Reply STOP if you don't want these messages."
+Write a short WhatsApp broadcast for my regular customers about my Christmas hamper special: [details, price, order deadline]. Friendly, under 50 words, and end with "Reply STOP if you don't want these messages."
 ```
 
 ## Respect: don't spam
@@ -48,10 +48,10 @@ The **Protection of Personal Information Act (POPIA)** applies to how you collec
 Education, not legal advice.
 
 ```quiz
-? A customer bought one cake from Ayesha. Can she add them to her 200-person "Cake Lovers" group without asking?
-- Yes, she has their number, so they're a customer now
-+ No. She should ask first, because the group would see their number
-- Yes, as long as she removes them after a month
+? A customer bought bread once from Bongani. Can he add them to his 200-person "Bongani's Specials" group without asking?
+- Yes, he has their number, so they're a customer now
+- Yes, as long as he removes them after a month
++ No. He should ask first, because the group would see their number
 > **Answer:** ask first. Adding people to groups without asking shares their number with strangers and feels like spam.
 ```
 

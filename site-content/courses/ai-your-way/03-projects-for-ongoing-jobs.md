@@ -56,7 +56,7 @@ Notice the line about prices. A project helps AI use **your** facts, but you sti
 4. Add one or two files that you'd otherwise paste every time. Leave out private ID or bank details.
 
 > [!tip] One job per project
-> "Everything about my life" is too broad. "Ayesha's bookkeeping studies" works much better.
+> "Everything about my life" is too broad. "Zanele's bookkeeping studies" works much better.
 
 ```quiz
 ? Which is the best use of a project?

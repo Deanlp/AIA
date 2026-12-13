@@ -11,6 +11,9 @@ summary: "AI can help you start a small side hustle. It can't make you rich over
 
 Ayesha bakes on weekends and wanted to sell cakes. On TikTok she saw an advert: "Make R30,000 a month with AI. No skills needed. Join my course for R1,999." She nearly paid. Instead, she used free AI to help her price her cakes, write a menu and make a simple WhatsApp catalogue. Her first month brought in R1,800. Real money, from a real business.
 
+> [!note] Already running something?
+> This course works for a business you already have too, like a spaza shop, a hair salon, a taxi or a car wash. Lesson 2's questions test a new product or a price change before you spend money. Lesson 3's offer, ready replies and records work for any small business. Bongani, who runs a spaza shop, used them to send his regulars one clear message with his prices and new opening hours.
+
 ## The hype
 
 > [!warning] Red flags in "make money with AI" offers

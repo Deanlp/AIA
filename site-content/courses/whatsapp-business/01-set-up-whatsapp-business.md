@@ -8,11 +8,11 @@ summary: "Install the free WhatsApp Business app, choose a number, and set up a 
 ---
 
 > [!note] Who this is for
-> Anyone selling something on the side: cakes, hair, repairs, clothes, lifts, tutoring. The WhatsApp Business app is free. Features and menus change; last checked December 2026.
+> Anyone selling something, on the side or full-time: a spaza shop, cakes, hair, repairs, clothes, lifts, tutoring. The WhatsApp Business app is free. Features and menus change; last checked December 2026.
 
-## Meet Ayesha
+## Meet Bongani
 
-Ayesha was selling cakes from her personal WhatsApp. Orders got lost between family messages, and customers messaged her at 11pm. WhatsApp Business gave her a separate profile, opening hours, an automatic "we're closed" reply and a catalogue of her cakes. It cost nothing.
+Bongani was taking orders for his spaza shop on his personal WhatsApp. Orders got lost between family messages, and customers messaged him at 11pm. WhatsApp Business gave him a separate profile, opening hours, an automatic "we're closed" reply and a catalogue of his bread, airtime and weekly specials. It cost nothing.
 
 ## Step 1: choose a number
 
@@ -51,10 +51,10 @@ Write a WhatsApp Business profile description for my [business] in [area]. Who i
 > - Don't put your home address in your profile. Agree on collection points or delivery when an order is confirmed.
 
 ```quiz
-? What should Ayesha put in her business profile?
-+ Her business name, a photo, what she sells, her area and hours
-- Her ID number, so customers know she's real
-- Her home address, so customers can find her
+? What should Bongani put in his business profile?
+- His ID number, so customers know he's real
++ His shop's name, a photo, what he sells, his area and hours
+- His home address and his children's school
 > **Answer:** the business basics. Customers need to know what you sell, where you work and when. They don't need your private details.
 ```
 

@@ -21,12 +21,12 @@ So write the job like a note to a helpful person who's never met you.
 4. **Stop and ask me:** the moments it must pause for you.
 5. **Done looks like:** exactly what you want back.
 
-## Ayesha's handoff
+## Zanele's handoff
 
-Ayesha wanted to compare short courses for her next bookkeeping module.
+Zanele wanted to compare short courses for her next bookkeeping module.
 
 ```prompt
-Goal: I want to choose a part-time bookkeeping course to start in February. I work full-time in Cape Town.
+Goal: I want to choose a part-time bookkeeping course to start in February. I work full-time in East London.
 
 Details: Look for courses that give a recognised qualification, can be done online or in the evenings, and cost under R8,000 in total.
 

@@ -333,7 +333,7 @@ export const NEW_COURSES = [
     short: "Side Hustle",
     access: "free",
     device: "phone",
-    tagline: "Tell real opportunity from 'make money with AI' hype, test your idea honestly, get started with AI's help and protect yourself from payment scams.",
+    tagline: "Tell real opportunity from 'make money with AI' hype, test a new idea or a change to a business you already run, get started with AI's help and protect yourself from payment scams.",
     result: "A tested idea, a clear offer, ready customer messages and payment rules",
     time: "About 10 minutes to read, plus the try-it tasks, in 4 short lessons, on any phone",
     modules: [{ title: "", lessons: [

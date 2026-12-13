@@ -10,7 +10,7 @@ summary: "Many AI apps now remember things from your chats. Learn how memory wor
 ## Instructions versus memory
 
 - **Instructions** (Lesson 1) are what **you** write and save.
-- **Memory** is what the **app** picks up from your chats and keeps, like "Ayesha is studying bookkeeping" or "prefers short answers".
+- **Memory** is what the **app** picks up from your chats and keeps, like "Zanele is studying bookkeeping" or "prefers short answers".
 
 Memory can be useful: you don't have to explain your studies again every week. But it can also keep things you didn't mean to share, or get things wrong.
 
@@ -28,7 +28,7 @@ Check your own app's **Settings**, and look for **Memory** or **Personal context
 
 ## Look at what it remembers
 
-Ayesha asked her app what it knew about her. Most of it was right. One line said she worked at a hospital. She works at a medical practice, so she corrected it.
+Zanele asked her app what it knew about her. Most of it was right. One line said she worked at a hospital. She works at a medical practice, so she corrected it.
 
 You can do the same:
 
@@ -64,7 +64,7 @@ Forget what I said about my brother's job. Don't use it again.
 Check the memory settings afterwards. Not every app acts on these requests the same way.
 
 ```quiz
-? Ayesha's AI keeps saying she works at a hospital. She works at a medical practice. What's the best fix?
+? Zanele's AI keeps saying she works at a hospital. She works at a medical practice. What's the best fix?
 + Check the memory settings and fix or delete the wrong item
 - Start a new chat so it forgets the mistake
 - Ask it to stop mentioning where she works

@@ -9,7 +9,7 @@ summary: "Once a month, check your instructions, memory, projects and prompt lib
 
 ## Why tidy?
 
-Life changes. Johan's son moved to high school. Ayesha finished one bookkeeping module and started another. If your AI still "knows" last year's facts, its answers drift. Old memories and forgotten projects can also hold private things you no longer want kept.
+Life changes. Johan's son moved to high school. Zanele finished one bookkeeping module and started another. If your AI still "knows" last year's facts, its answers drift. Old memories and forgotten projects can also hold private things you no longer want kept.
 
 ## The checklist
 

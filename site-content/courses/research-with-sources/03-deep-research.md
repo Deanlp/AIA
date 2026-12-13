@@ -27,16 +27,16 @@ Because free runs are few, save them for questions that really need it. Reports 
 
 - comparing options, like "medical aid plans for a family of four under R4,000 a month";
 - understanding a big topic, like "what to know before buying a used car in South Africa";
-- gathering facts from many places, like "bursaries for adult bookkeeping students in the Western Cape".
+- gathering facts from many places, like "bursaries for adult bookkeeping students in the Eastern Cape".
 
 **Not worth it:** a simple fact, a recipe, or a question you can answer with one search.
 
 ## Write a clear brief
 
-Ayesha's first try was "bookkeeping bursaries". The report was long and mostly about other countries. Her second brief:
+Zanele's first try was "bookkeeping bursaries". The report was long and mostly about other countries. Her second brief:
 
 ```prompt
-I'm a 24-year-old in Cape Town studying bookkeeping part-time while working. Find bursaries, grants or employer-sponsored options I could apply for in 2027.
+I'm a 24-year-old in East London studying bookkeeping part-time while working. Find bursaries, grants or employer-sponsored options I could apply for in 2027.
 
 For each: who offers it, who qualifies, what it covers, the closing date, and the official link.
 

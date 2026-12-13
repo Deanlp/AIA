@@ -11,9 +11,9 @@ summary: "Give AI a spreadsheet or exported statement to sort, total and explain
 
 This lesson works best on a computer, where it's easier to open and check a spreadsheet. A phone works for small lists.
 
-## Ayesha's spending check
+## Rose's spending check
 
-Ayesha wanted to know where her money goes each month. Her banking app let her download three months of transactions as a spreadsheet (a CSV file). Before uploading, she:
+Rose is retired, and her pension is paid into her bank account. She wanted to know where the money goes each month. Her grandson showed her how her banking app downloads three months of transactions as a spreadsheet (a CSV file). Before uploading, she:
 
 1. deleted the columns with her **account number** and **balance**;
 2. checked there were no ID numbers or names of other people she'd paid that she wanted kept private.
@@ -31,7 +31,7 @@ She found two subscriptions she'd forgotten about.
 AI is good at sorting and spotting patterns. It is **not** always reliable at adding up, especially with long lists. So:
 
 ```prompt
-Show how you got each total: list the amounts you added for "eating out" in March.
+Show how you got each total: list the amounts you added for "airtime and data" in March.
 ```
 
 Some apps run real calculations in the background, which is more accurate, but you still need to check.
@@ -52,7 +52,7 @@ Some apps run real calculations in the background, which is more accurate, but y
 > Use AI to understand your numbers, not to decide on loans, investments or debt deals. The [Money and Your Rights](/learn/money-and-rights) course covers that.
 
 ```quiz
-? AI says Ayesha spent R2,340 on eating out in March. What's the best next step?
+? AI says Rose spent R1,340 on airtime and data in March. What's the best next step?
 - Accept it. Computers don't make maths mistakes.
 + Ask it to list the amounts it added, and check them with a calculator
 - Upload the file again and hope for a different number

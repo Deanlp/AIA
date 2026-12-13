@@ -3,7 +3,7 @@ title: "Practise out loud"
 track: "personal"
 stage: "core"
 order: 2
-reading_time: "2 min"
+reading_time: "3 min"
 summary: "Use voice mode to rehearse a job interview, a difficult conversation or a new language, with honest feedback after each try."
 ---
 
@@ -13,13 +13,23 @@ Some things only get easier when you say them out loud: an interview answer, ask
 
 ## Interview practice
 
-Ayesha has an interview for a receptionist job at a bigger practice. She started voice mode and said:
+Nomvula has an interview for a receptionist job at a bigger practice. She started voice mode and said:
 
 ```prompt
 Be an interviewer for a receptionist job at a busy medical practice in Cape Town. Ask me one question at a time and wait for my answer. After five questions, stop and give me honest feedback: what I did well, where I rambled, and one better way to answer each question. Don't be overly nice.
 ```
 
 She did it three times on three evenings. By the third, her answers were shorter and more confident.
+
+## A school oral
+
+Lerato is in Grade 11 and has a two-minute English oral next week. She wrote the speech herself, then said:
+
+```prompt
+I'm in Grade 11 and I have a two-minute oral on [topic]. Listen while I give it. Then tell me where I spoke too fast, where I lost the thread, and one question the teacher might ask me. Don't rewrite my speech.
+```
+
+The words stayed hers. AI was only the practice audience.
 
 ## A difficult conversation
 
