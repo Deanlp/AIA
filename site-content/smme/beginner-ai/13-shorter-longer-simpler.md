@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 13
 reading_time: "1 min"
-summary: "Control the length and reading level of an answer."
+summary: "You'll learn to control the length and reading level of an answer."
 source: "beginner-ai w2-l5"
 ---
 AI loves long answers. You're reading on a phone in a queue. Here's how to get exactly the length you need.
@@ -22,7 +22,7 @@ Need more detail? Ask: “Expand point 2 with an example.” Grow just the part 
 - “Keep it short.”
 + “Under 40 words.”
 - “Not too long please.”
-> *“Keep it short.”*: “Short” could mean 20 words or 200. A number is clearer. *“Not too long please.”*: This is vague, so the AI will guess.
+> **Answer:** “Under 40 words.” *“Keep it short.”*: “Short” could mean 20 words or 200. A number is clearer. *“Not too long please.”*: This is vague, so the AI will guess.
 ```
 
 ## Try it now

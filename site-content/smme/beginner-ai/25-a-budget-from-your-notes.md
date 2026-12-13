@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 25
 reading_time: "1 min"
-summary: "Turn rough money notes into a simple monthly budget."
+summary: "You'll learn to turn rough money notes into a simple monthly budget."
 source: "beginner-ai w4-l1"
 ---
 Budgets feel like hard work. But if you can list what comes in and goes out, AI can organise it in seconds.
@@ -22,7 +22,7 @@ Check the maths with your phone's calculator. AI can add wrong. AI isn't a finan
 - Spend it
 + Add the numbers yourself with a calculator
 - Ask the AI to invest it
-> *Spend it*: First check it's actually right. AI can make adding mistakes. *Ask the AI to invest it*: AI isn't a financial adviser. Speak to a qualified person about investing.
+> **Answer:** add the numbers yourself with a calculator. *Spend it*: First check it's actually right. AI can make adding mistakes. *Ask the AI to invest it*: AI isn't a financial adviser. Speak to a qualified person about investing.
 ```
 
 ## Try it now

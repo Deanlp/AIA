@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 20
 reading_time: "1 min"
-summary: "Explain thinking (reasoning) models."
+summary: "You'll learn to explain thinking (reasoning) models."
 source: "ai-periodic-table pt-w3-l4"
 ---
 Some new models pause to “think” before answering. That changes what they're good at.
@@ -22,7 +22,7 @@ Use them for hard problems. For a quick WhatsApp reply, a fast standard model is
 + Planning a complex budget with many rules
 - Saying thank you to a friend
 - Fixing a spelling mistake
-> *Saying thank you to a friend*: A fast model handles simple messages well. *Fixing a spelling mistake*: Simple fixes don't need deep reasoning.
+> **Answer:** planning a complex budget with many rules. *Saying thank you to a friend*: A fast model handles simple messages well. *Fixing a spelling mistake*: Simple fixes don't need deep reasoning.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 2
 reading_time: "1 min"
-summary: "Explain what a chatbot is and isn't."
+summary: "You'll learn to explain what a chatbot is and isn't."
 source: "ai-words words-w1-l2"
 ---
 You've probably chatted to a bot on a bank or cellphone website. Some are clever, some are frustrating. Here's the difference.
@@ -22,7 +22,7 @@ ChatGPT, Claude, Gemini and Meta AI are AI chatbots. They're powerful, but they 
 - New ones follow a stricter script
 + New ones understand normal language
 - Old ones are always more accurate
-> *New ones follow a stricter script*: It's the other way round: old bots follow scripts. *Old ones are always more accurate*: Scripted bots are predictable, but they can't handle most questions.
+> **Answer:** new ones understand normal language. *New ones follow a stricter script*: It's the other way round: old bots follow scripts. *Old ones are always more accurate*: Scripted bots are predictable, but they can't handle most questions.
 ```
 
 ## Try it now

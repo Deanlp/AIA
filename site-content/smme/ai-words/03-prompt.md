@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 3
 reading_time: "1 min"
-summary: "Use the word “prompt” correctly."
+summary: "You'll learn to use the word “prompt” correctly."
 source: "ai-words words-w1-l3"
 ---
 People say “write a better prompt” as if it's a secret skill. It's simpler than it sounds.
@@ -22,7 +22,7 @@ A good prompt is clear and specific. “Write a message” is a weak prompt. “
 - The AI's answer
 + What you type or say to the AI
 - The app's settings page
-> *The AI's answer*: That's the output or response. *The app's settings page*: Settings change how the app works, not what you ask.
+> **Answer:** what you type or say to the AI. *The AI's answer*: That's the output or response. *The app's settings page*: Settings change how the app works, not what you ask.
 ```
 
 ## Try it now

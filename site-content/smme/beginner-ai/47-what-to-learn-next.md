@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 47
 reading_time: "1 min"
-summary: "Choose a next step for your AI skills."
+summary: "You'll learn to choose a next step for your AI skills."
 source: "beginner-ai w6-l7"
 ---
 You've learned the basics most people never do. Here's where you can go from here.
@@ -22,7 +22,7 @@ Teach someone else. Showing a friend or family member how to write a 4-part prom
 - Never use it again
 + Teach someone else
 - Read the lessons once more and stop
-> *Never use it again*: Skills fade without use. *Read the lessons once more and stop*: Reading helps a bit, but teaching and doing help more.
+> **Answer:** teach someone else. *Never use it again*: Skills fade without use. *Read the lessons once more and stop*: Reading helps a bit, but teaching and doing help more.
 ```
 
 ## Try it now

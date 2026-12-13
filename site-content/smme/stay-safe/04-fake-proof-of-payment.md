@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 4
 reading_time: "1 min"
-summary: "Avoid fake proof-of-payment scams."
+summary: "You'll learn to avoid fake proof-of-payment scams."
 source: "stay-safe safe-w1-l4"
 ---
 Selling online? A buyer sends a payment screenshot and wants to collect now. Wait.
@@ -22,7 +22,7 @@ Watch for “I overpaid, please refund the difference”. That's a classic scam.
 - When you get a payment screenshot
 + When the money shows as cleared in your own bank
 - When the buyer seems friendly
-> *When you get a payment screenshot*: Screenshots are easy to fake. *When the buyer seems friendly*: Friendliness proves nothing.
+> **Answer:** when the money shows as cleared in your own bank. *When you get a payment screenshot*: Screenshots are easy to fake. *When the buyer seems friendly*: Friendliness proves nothing.
 ```
 
 ## Try it now

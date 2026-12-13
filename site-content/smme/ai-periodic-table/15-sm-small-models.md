@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 15
 reading_time: "1 min"
-summary: "Explain when small models beat big ones."
+summary: "You'll learn to explain when small models beat big ones."
 source: "ai-periodic-table pt-w2-l7"
 ---
 Bigger isn't always better. Small models are cheaper, faster and can run on a phone.
@@ -22,7 +22,7 @@ Good fit: simple, repeated tasks like sorting messages or suggesting replies. Po
 + Sorting incoming messages into categories
 - Writing a detailed legal analysis
 - Planning a complex project
-> *Writing a detailed legal analysis*: Complex reasoning needs a larger model. *Planning a complex project*: Complex planning suits a larger model.
+> **Answer:** sorting incoming messages into categories. *Writing a detailed legal analysis*: Complex reasoning needs a larger model. *Planning a complex project*: Complex planning suits a larger model.
 ```
 
 ## Try it now

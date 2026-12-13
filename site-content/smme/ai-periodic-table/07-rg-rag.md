@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 7
 reading_time: "1 min"
-summary: "Explain RAG as a combination of elements."
+summary: "You'll learn to explain RAG as a combination of elements."
 source: "ai-periodic-table pt-w1-l7"
 ---
 RAG is your first “compound”: it mixes elements you've already met.
@@ -22,7 +22,7 @@ Weak spot: if the right document isn't found, the answer can still be wrong. Goo
 + Embeddings, vector database and LLM
 - Prompts and guardrails only
 - Small models and red teaming
-> *Prompts and guardrails only*: Those help, but RAG's core is retrieval plus generation. *Small models and red teaming*: Those are deployment elements, not RAG's core.
+> **Answer:** embeddings, vector database and LLM. *Prompts and guardrails only*: Those help, but RAG's core is retrieval plus generation. *Small models and red teaming*: Those are deployment elements, not RAG's core.
 ```
 
 ## Try it now

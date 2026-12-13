@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 36
 reading_time: "1 min"
-summary: "Be sceptical of screenshots and images used as proof."
+summary: "You'll learn why screenshots and images can't be trusted as proof."
 source: "beginner-ai w5-l4"
 ---
 Proof of payment screenshots, celebrity endorsements and shocking photos can all be faked in seconds now.
@@ -22,7 +22,7 @@ Before you share something shocking, pause. Search for it on a trusted news site
 - Hand it over, there's proof
 + Wait until the money shows in your own banking app
 - Ask for a second screenshot
-> *Hand it over, there's proof*: Screenshots are easy to fake. Only your bank balance is proof. *Ask for a second screenshot*: A second fake screenshot is still fake.
+> **Answer:** wait until the money shows in your own banking app. *Hand it over, there's proof*: Screenshots are easy to fake. Only your bank balance is proof. *Ask for a second screenshot*: A second fake screenshot is still fake.
 ```
 
 ## Try it now

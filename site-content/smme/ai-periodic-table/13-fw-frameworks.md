@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 13
 reading_time: "1 min"
-summary: "Explain what AI frameworks do."
+summary: "You'll learn to explain what AI frameworks do."
 source: "ai-periodic-table pt-w2-l5"
 ---
 Builders don't wire every element by hand. Frameworks are the toolkits that connect them.
@@ -22,7 +22,7 @@ You don't need to use frameworks yourself. Knowing they exist helps you understa
 + Orchestration
 - Validation
 - Models
-> *Validation*: Frameworks coordinate; validation checks. *Models*: Frameworks connect models, they aren't models.
+> **Answer:** orchestration. *Validation*: Frameworks coordinate; validation checks. *Models*: Frameworks connect models, they aren't models.
 ```
 
 ## Try it now

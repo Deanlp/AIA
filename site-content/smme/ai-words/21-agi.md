@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 21
 reading_time: "1 min"
-summary: "Explain what AGI means and why people argue about it."
+summary: "You'll learn to explain what AGI means and why people argue about it."
 source: "ai-words words-w3-l5"
 ---
 Headlines say AGI is coming soon, or never. What are they actually arguing about?
@@ -22,7 +22,7 @@ For everyday use, AGI debates matter less than learning to use today's tools wel
 + AI as capable as humans across most thinking tasks
 - A specific app
 - A type of phone
-> *A specific app*: It's a concept, not a product. *A type of phone*: It's nothing to do with phones.
+> **Answer:** AI as capable as humans across most thinking tasks. *A specific app*: It's a concept, not a product. *A type of phone*: It's nothing to do with phones.
 ```
 
 ## Try it now

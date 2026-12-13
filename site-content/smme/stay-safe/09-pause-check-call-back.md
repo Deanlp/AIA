@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 9
 reading_time: "1 min"
-summary: "Use a simple three-step habit for any money request."
+summary: "You'll learn to use a simple three-step habit for any money request."
 source: "stay-safe safe-w2-l1"
 ---
 One habit stops most scams: pause, check, call back.
@@ -22,7 +22,7 @@ Call back: phone them on a number you already have or found yourself. Then decid
 - From the suspicious message
 + From your own contacts or the official website
 - From the caller
-> *From the suspicious message*: Scammers put their own numbers in messages. *From the caller*: The caller could be the scammer.
+> **Answer:** from your own contacts or the official website. *From the suspicious message*: Scammers put their own numbers in messages. *From the caller*: The caller could be the scammer.
 ```
 
 ## Try it now

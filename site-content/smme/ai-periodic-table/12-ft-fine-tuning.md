@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 12
 reading_time: "1 min"
-summary: "Compare fine-tuning and RAG."
+summary: "You'll learn to compare fine-tuning and RAG."
 source: "ai-periodic-table pt-w2-l4"
 ---
 Should a company teach the model new skills, or give it documents to read? That's fine-tuning versus RAG.
@@ -21,7 +21,7 @@ Rule of thumb: fine-tune for how to answer, use RAG for what to answer.
 ? A company's prices change monthly. Fine-tuning or RAG?
 + RAG
 - Fine-tuning
-> *Fine-tuning*: You'd have to retrain monthly. RAG just reads the latest price list.
+> **Answer:** RAG. *Fine-tuning*: You'd have to retrain monthly. RAG just reads the latest price list.
 ```
 
 ## Try it now

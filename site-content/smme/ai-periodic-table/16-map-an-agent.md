@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 16
 reading_time: "1 min"
-summary: "Design an agent on paper using the table."
+summary: "You'll learn to design an agent on paper using the table."
 source: "ai-periodic-table pt-w2-l8"
 ---
 This week's task: design an AI agent for a real job, element by element.
@@ -22,7 +22,7 @@ Step 3: Write one red-team test: a tricky message that might break it, and how a
 + Guardrails
 - Embeddings
 - Multimodal
-> *Embeddings*: Embeddings help search, not enforce rules. *Multimodal*: Multimodal handles images, not rules.
+> **Answer:** guardrails. *Embeddings*: Embeddings help search, not enforce rules. *Multimodal*: Multimodal handles images, not rules.
 ```
 
 ## Try it now

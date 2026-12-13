@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 43
 reading_time: "1 min"
-summary: "Create a simple image for a poster or post."
+summary: "You'll learn to create a simple image for a poster or post."
 source: "beginner-ai w6-l3"
 ---
 Need a picture for a birthday invite, a church notice or a stall sign? Many AI tools can make one from a description.
@@ -22,7 +22,7 @@ Don't make images of real people without their permission, and never use AI imag
 - Keep asking until it's right
 + Ask for an image with no text, then add the text yourself
 - Use it anyway
-> *Keep asking until it's right*: AI is often bad at text in images. You may waste a lot of tries. *Use it anyway*: Guests might come on the wrong day.
+> **Answer:** ask for an image with no text, then add the text yourself. *Keep asking until it's right*: AI is often bad at text in images. You may waste a lot of tries. *Use it anyway*: Guests might come on the wrong day.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 34
 reading_time: "1 min"
-summary: "Use a simple 2-source check on AI facts."
+summary: "You'll learn to use a simple 2-source check on AI facts."
 source: "beginner-ai w5-l2"
 ---
 You don't need to be an expert to fact-check. You need a habit: two real sources.
@@ -22,7 +22,7 @@ If you can't confirm it, treat it as a guess. Say so if you pass it on: “AI sa
 - A WhatsApp forward that agrees
 + The official government website and one trusted news site
 - Asking the AI if it's sure
-> *A WhatsApp forward that agrees*: Forwards are often wrong and spread fast. Not a reliable source. *Asking the AI if it's sure*: It may say yes and still be wrong.
+> **Answer:** the official government website and one trusted news site. *A WhatsApp forward that agrees*: Forwards are often wrong and spread fast. Not a reliable source. *Asking the AI if it's sure*: It may say yes and still be wrong.
 ```
 
 ## Try it now

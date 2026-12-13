@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 23
 reading_time: "1 min"
-summary: "Make AI drafts sound like you, not a robot."
+summary: "You'll learn to make AI drafts sound like you, not a robot."
 source: "beginner-ai w3-l7"
 ---
 People can often tell when a message was written by AI. Here's how to keep your writing sounding like you.
@@ -22,7 +22,7 @@ Always do a final pass yourself. Change a few words to ones you'd actually use. 
 - “Hey, quick one: are we still on for Saturday?”
 + “I trust this message finds you in good spirits as we delve into Saturday's plans.”
 - “Sharp, see you Saturday.”
-> *“Hey, quick one: are we still on for Saturday?”*: That sounds like a real person: short and direct. *“Sharp, see you Saturday.”*: That's very human and very South African.
+> **Answer:** “I trust this message finds you in good spirits as we delve into Saturday's plans.” *“Hey, quick one: are we still on for Saturday?”*: That sounds like a real person: short and direct. *“Sharp, see you Saturday.”*: That's very human and very South African.
 ```
 
 ## Try it now

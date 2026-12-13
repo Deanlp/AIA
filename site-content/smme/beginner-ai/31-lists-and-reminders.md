@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 31
 reading_time: "1 min"
-summary: "Turn a messy brain-dump into an ordered to-do list."
+summary: "You'll learn to turn a messy brain-dump into an ordered to-do list."
 source: "beginner-ai w4-l7"
 ---
 When your head is full of to-dos, getting them out and in order is half the battle.
@@ -22,7 +22,7 @@ Then put the important dates into your phone's calendar or reminders yourself. A
 - Trust the AI to remind you
 + Add them to your phone's calendar or reminders
 - Memorise them
-> *Trust the AI to remind you*: Most AI chats won't remind you later. *Memorise them*: That's what we're trying to avoid.
+> **Answer:** add them to your phone's calendar or reminders. *Trust the AI to remind you*: Most AI chats won't remind you later. *Memorise them*: That's what we're trying to avoid.
 ```
 
 ## Try it now

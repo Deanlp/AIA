@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 10
 reading_time: "1 min"
-summary: "Explain where multimodal models fit."
+summary: "You'll learn to explain where multimodal models fit."
 source: "ai-periodic-table pt-w2-l2"
 ---
 Models that can see, hear and speak open up whole new products.
@@ -22,7 +22,7 @@ Combined with function calling (Fc), a multimodal model can read a photo and the
 + Photographing a meter reading to submit it
 - A text-only FAQ
 - A calculator
-> *A text-only FAQ*: Text only needs no vision. *A calculator*: Calculators don't need AI.
+> **Answer:** photographing a meter reading to submit it. *A text-only FAQ*: Text only needs no vision. *A calculator*: Calculators don't need AI.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 11
 reading_time: "1 min"
-summary: "Tell the difference between chat context and memory."
+summary: "You'll learn to tell the difference between chat context and memory."
 source: "ai-words words-w2-l3"
 ---
 Some AI tools “remember” you between chats. Others start fresh every time. Here's how to tell.
@@ -22,7 +22,7 @@ Treat memory like a notebook someone else can read: don't let it store private d
 + Its settings
 - Your phone's gallery
 - It can't be checked
-> *Your phone's gallery*: Memories are stored in the AI app, not your photos. *It can't be checked*: Most tools with memory let you view and delete it.
+> **Answer:** its settings. *Your phone's gallery*: Memories are stored in the AI app, not your photos. *It can't be checked*: Most tools with memory let you view and delete it.
 ```
 
 ## Try it now

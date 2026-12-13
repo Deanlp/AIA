@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 8
 reading_time: "1 min"
-summary: "Set up a family code word and call-back rule."
+summary: "You'll learn to set up a family code word and call-back rule."
 source: "stay-safe safe-w1-l8"
 ---
 This week's real task takes five minutes and could save your family thousands.
@@ -22,7 +22,7 @@ Step 3: Agree the rule: any urgent money request means the code word plus a call
 - On your Facebook page
 + In person or on a call
 - In a big WhatsApp group
-> *On your Facebook page*: Anyone could see it. *In a big WhatsApp group*: Groups can be large and accounts can be hacked.
+> **Answer:** in person or on a call. *On your Facebook page*: Anyone could see it. *In a big WhatsApp group*: Groups can be large and accounts can be hacked.
 ```
 
 ## Try it now

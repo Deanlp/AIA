@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 22
 reading_time: "1 min"
-summary: "Predict the risks of an action-taking agent."
+summary: "You'll learn to predict the risks of an action-taking agent."
 source: "ai-periodic-table pt-w3-l6"
 ---
 Second recipe: an agent that takes real actions. More power, more to go wrong.
@@ -22,7 +22,7 @@ Predicted failure: a tricky message tricks it into ignoring rules. Fix: red team
 + Human approval before payments or sending
 - A faster model
 - More tools
-> *A faster model*: Speed doesn't prevent mistakes. *More tools*: More tools can mean more ways to go wrong.
+> **Answer:** human approval before payments or sending. *A faster model*: Speed doesn't prevent mistakes. *More tools*: More tools can mean more ways to go wrong.
 ```
 
 ## Try it now

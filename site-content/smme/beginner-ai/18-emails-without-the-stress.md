@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 18
 reading_time: "1 min"
-summary: "Draft a clear, polite email with a subject line."
+summary: "You'll learn to draft a clear, polite email with a subject line."
 source: "beginner-ai w3-l2"
 ---
 Formal emails make many people freeze. AI is great at structure, so you can focus on what you need to say.
@@ -22,7 +22,7 @@ Check names, dates and amounts before sending. AI sometimes changes details or f
 - The font
 + Names, dates and amounts
 - That it's longer than 200 words
-> *The font*: The font doesn't matter much. Wrong details do. *That it's longer than 200 words*: Shorter is usually better for email.
+> **Answer:** names, dates and amounts. *The font*: The font doesn't matter much. Wrong details do. *That it's longer than 200 words*: Shorter is usually better for email.
 ```
 
 ## Try it now

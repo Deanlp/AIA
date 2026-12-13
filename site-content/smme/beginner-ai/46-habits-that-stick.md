@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 46
 reading_time: "1 min"
-summary: "Choose one AI habit to keep after the course."
+summary: "You'll learn to choose one AI habit to keep after the course."
 source: "beginner-ai w6-l6"
 ---
 Skills fade if you don't use them. One small weekly habit keeps them sharp.
@@ -22,7 +22,7 @@ Notice the wins: time saved, a message finally sent, money noticed. Wins keep ha
 - Use AI for everything, all day
 + Tie one small task to a moment you already have each week
 - Wait until you have lots of free time
-> *Use AI for everything, all day*: Too much at once usually fades fast. Start small. *Wait until you have lots of free time*: Free time rarely shows up. Use the moments you already have.
+> **Answer:** tie one small task to a moment you already have each week. *Use AI for everything, all day*: Too much at once usually fades fast. Start small. *Wait until you have lots of free time*: Free time rarely shows up. Use the moments you already have.
 ```
 
 ## Try it now

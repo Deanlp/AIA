@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 28
 reading_time: "1 min"
-summary: "Plan a week of meals around your budget and what's in the cupboard."
+summary: "You'll learn to plan a week of meals around your budget and what's in the cupboard."
 source: "beginner-ai w4-l4"
 ---
 “What's for supper?” every single night. AI can plan the week and the shopping list in one go.
@@ -22,7 +22,7 @@ Prices change, so treat any costs as rough estimates. Check at your local store.
 - “Make it nice.”
 + What's already in your cupboard and your budget
 - Your favourite restaurant
-> *“Make it nice.”*: Too vague to change the plan. *Your favourite restaurant*: That won't help plan home cooking on a budget.
+> **Answer:** what's already in your cupboard and your budget. *“Make it nice.”*: Too vague to change the plan. *Your favourite restaurant*: That won't help plan home cooking on a budget.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 11
 reading_time: "1 min"
-summary: "Check a link before clicking."
+summary: "You'll learn to check a link before clicking."
 source: "stay-safe safe-w2-l3"
 ---
 One tap on the wrong link can hand over your details. A quick check takes seconds.
@@ -22,7 +22,7 @@ Safest habit: don't click links in messages about money or accounts. Type the we
 - A link in an SMS
 + Typing the address yourself or using the official app
 - A link from a friend's forward
-> *A link in an SMS*: SMS links are a common phishing trick. *A link from a friend's forward*: Forwards can be fake or compromised.
+> **Answer:** typing the address yourself or using the official app. *A link in an SMS*: SMS links are a common phishing trick. *A link from a friend's forward*: Forwards can be fake or compromised.
 ```
 
 ## Try it now

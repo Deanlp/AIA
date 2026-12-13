@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 22
 reading_time: "1 min"
-summary: "Turn your experience into strong CV bullet points."
+summary: "You'll learn to turn your experience into strong CV bullet points."
 source: "beginner-ai w3-l6"
 ---
 Many people undersell themselves on a CV. AI is good at turning “I helped customers” into something that shows your value.
@@ -22,7 +22,7 @@ Never let AI invent experience or qualifications. If a bullet says something you
 - Keep it, it sounds impressive
 + Change it to what's true: “Trained a new staff member”
 - Make it a team of 20
-> *Keep it, it sounds impressive*: Employers check references. Untrue claims can cost you the job. *Make it a team of 20*: That's worse: honesty matters on a CV.
+> **Answer:** change it to what's true: “Trained a new staff member”. *Keep it, it sounds impressive*: Employers check references. Untrue claims can cost you the job. *Make it a team of 20*: That's worse: honesty matters on a CV.
 ```
 
 ## Try it now

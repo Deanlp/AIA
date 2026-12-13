@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 6
 reading_time: "1 min"
-summary: "Explain what training data is and why it matters."
+summary: "You'll learn to explain what training data is and why it matters."
 source: "ai-words words-w1-l6"
 ---
 AI learns from examples. What it learns from shapes what it knows, and what it gets wrong.
@@ -22,7 +22,7 @@ Training data has a cut-off date. Unless the tool can search the web, it may not
 - It's being rude
 + Its training data stopped before then
 - News isn't allowed
-> *It's being rude*: It has no attitude. It just wasn't trained on it. *News isn't allowed*: News is fine. It's about when the training data was collected.
+> **Answer:** its training data stopped before then. *It's being rude*: It has no attitude. It just wasn't trained on it. *News isn't allowed*: News is fine. It's about when the training data was collected.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 6
 reading_time: "1 min"
-summary: "Explain what a vector database stores."
+summary: "You'll learn to explain what a vector database stores."
 source: "ai-periodic-table pt-w1-l6"
 ---
 If embeddings turn meaning into numbers, you need somewhere to store and search millions of them.
@@ -22,7 +22,7 @@ It's the “memory shelf” many AI products search before answering.
 + Items closest in meaning to your question
 - Only exact word matches
 - Your phone's photos
-> *Only exact word matches*: That's a normal keyword search. *Your phone's photos*: It searches whatever data it was given, not your phone.
+> **Answer:** items closest in meaning to your question. *Only exact word matches*: That's a normal keyword search. *Your phone's photos*: It searches whatever data it was given, not your phone.
 ```
 
 ## Try it now

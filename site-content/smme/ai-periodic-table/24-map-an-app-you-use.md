@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 24
 reading_time: "1 min"
-summary: "Map a real AI product's elements and predict its weak spots."
+summary: "You'll learn to map a real AI product's elements and predict its weak spots."
 source: "ai-periodic-table pt-w3-l8"
 ---
 Final task: become the AI chemist. Map an AI product you use and predict where it could fail.
@@ -22,7 +22,7 @@ Step 3: Predict one likely failure from a missing or weak element, and the eleme
 + RAG with source links
 - A new logo
 - Synthetic data
-> *A new logo*: Branding doesn't add accuracy. *Synthetic data*: Synthetic data helps training, not showing sources to users.
+> **Answer:** RAG with source links. *A new logo*: Branding doesn't add accuracy. *Synthetic data*: Synthetic data helps training, not showing sources to users.
 ```
 
 ## Try it now

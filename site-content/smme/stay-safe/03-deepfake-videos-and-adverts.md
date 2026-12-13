@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 3
 reading_time: "1 min"
-summary: "Spot deepfake investment and celebrity adverts."
+summary: "You'll learn to spot deepfake investment and celebrity adverts."
 source: "stay-safe safe-w1-l3"
 ---
 A famous South African on video promising you'll double your money. It looks real. It's probably fake.
@@ -22,7 +22,7 @@ Real public figures rarely promote get-rich-quick schemes. Check the person's of
 + A guaranteed high return
 - A nice background
 - A long video
-> *A nice background*: Backgrounds are easy to fake. *A long video*: Length doesn't matter. The promise does.
+> **Answer:** a guaranteed high return. *A nice background*: Backgrounds are easy to fake. *A long video*: Length doesn't matter. The promise does.
 ```
 
 ## Try it now

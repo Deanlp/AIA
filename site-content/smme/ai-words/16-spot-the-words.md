@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 16
 reading_time: "1 min"
-summary: "Find this week's words in a real AI app."
+summary: "You'll learn to find this week's words in a real AI app."
 source: "ai-words words-w2-l8"
 ---
 Time to find these words in the wild, inside the AI app on your phone.
@@ -22,7 +22,7 @@ Step 3: Write down which of this week's words you found, and one thing you chang
 + The app's settings
 - Your phone's camera
 - Your contacts list
-> *Your phone's camera*: The camera takes photos; it doesn't control the AI. *Your contacts list*: Contacts aren't related to AI settings.
+> **Answer:** the app's settings. *Your phone's camera*: The camera takes photos; it doesn't control the AI. *Your contacts list*: Contacts aren't related to AI settings.
 ```
 
 ## Try it now

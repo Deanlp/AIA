@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 7
 reading_time: "1 min"
-summary: "Recognise an AI hallucination."
+summary: "You'll learn to recognise an AI hallucination."
 source: "ai-words words-w1-l7"
 ---
 When AI makes something up and says it confidently, there's a name for it.
@@ -22,7 +22,7 @@ Protect yourself by checking specific facts (numbers, dates, names, laws) agains
 - AI writes a polite email
 + AI quotes a law section that doesn't exist
 - AI refuses to answer
-> *AI writes a polite email*: That's normal, useful output. *AI refuses to answer*: Refusing isn't hallucinating. It's just not answering.
+> **Answer:** AI quotes a law section that doesn't exist. *AI writes a polite email*: That's normal, useful output. *AI refuses to answer*: Refusing isn't hallucinating. It's just not answering.
 ```
 
 ## Try it now

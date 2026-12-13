@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 22
 reading_time: "1 min"
-summary: "Explain how AI can be biased."
+summary: "You'll learn to explain how AI can be biased."
 source: "ai-words words-w3-l6"
 ---
 AI learns from human data, and human data carries human bias.
@@ -22,7 +22,7 @@ Watch for it, especially in hiring, lending and anything about people. Ask for d
 - The AI's personal opinions
 + Patterns in the data it learned from
 - Your phone settings
-> *The AI's personal opinions*: AI has no personal opinions. It reflects its data. *Your phone settings*: Phone settings don't create bias.
+> **Answer:** patterns in the data it learned from. *The AI's personal opinions*: AI has no personal opinions. It reflects its data. *Your phone settings*: Phone settings don't create bias.
 ```
 
 ## Try it now

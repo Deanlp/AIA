@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 1
 reading_time: "1 min"
-summary: "Explain how AI changes scams."
+summary: "You'll learn to explain how AI changes scams."
 source: "stay-safe safe-w1-l1"
 ---
 Scams used to be easy to spot: bad spelling, strange stories. AI has changed that.
@@ -22,7 +22,7 @@ The new rule: judge the request, not how real it looks. Urgent money, secrecy an
 - Spelling mistakes
 + An urgent request for money or secrecy
 - A professional logo
-> *Spelling mistakes*: AI writes perfect spelling now. *A professional logo*: Logos are easy to copy.
+> **Answer:** an urgent request for money or secrecy. *Spelling mistakes*: AI writes perfect spelling now. *A professional logo*: Logos are easy to copy.
 ```
 
 ## Try it now

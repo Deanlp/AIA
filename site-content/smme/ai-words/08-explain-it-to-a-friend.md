@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 8
 reading_time: "1 min"
-summary: "Explain three AI words to someone else."
+summary: "You'll learn to explain three AI words to someone else."
 source: "ai-words words-w1-l8"
 ---
 You only really know a word when you can explain it. This week's task: teach three words to someone.
@@ -22,7 +22,7 @@ Step 3: Ask them to explain one back to you. If they can, you've nailed it.
 - You can spell it
 + You can explain it simply with an example
 - You've heard it many times
-> *You can spell it*: Spelling isn't understanding. *You've heard it many times*: Hearing a word often doesn't mean you can use it.
+> **Answer:** you can explain it simply with an example. *You can spell it*: Spelling isn't understanding. *You've heard it many times*: Hearing a word often doesn't mean you can use it.
 ```
 
 ## Try it now

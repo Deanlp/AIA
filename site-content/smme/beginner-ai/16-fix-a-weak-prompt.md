@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 16
 reading_time: "1 min"
-summary: "Rewrite a weak prompt into a strong one and compare the results."
+summary: "You'll learn to rewrite a weak prompt into a strong one and compare the results."
 source: "beginner-ai w2-l8"
 ---
 This week's real task: see with your own eyes how much better a strong prompt is.
@@ -22,7 +22,7 @@ Step 3: Compare the two answers. Which would you actually use? Save the strong p
 + So the first answer doesn't influence the second
 - Because AI can only answer once per chat
 - It's faster
-> *Because AI can only answer once per chat*: You can keep chatting in the same chat. A new one just keeps the comparison fair. *It's faster*: It's not faster, it's a fairer test.
+> **Answer:** so the first answer doesn't influence the second. *Because AI can only answer once per chat*: You can keep chatting in the same chat. A new one just keeps the comparison fair. *It's faster*: It's not faster, it's a fairer test.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 21
 reading_time: "1 min"
-summary: "Predict how a RAG assistant succeeds and fails."
+summary: "You'll learn to predict how a RAG assistant succeeds and fails."
 source: "ai-periodic-table pt-w3-l5"
 ---
 The power of a periodic table is predicting reactions. First recipe: an assistant that answers from documents, like your medical aid's chatbot.
@@ -22,7 +22,7 @@ Predicted failure: questions outside the documents get made-up answers. Fix: a r
 + Keep the document store up to date
 - Use a bigger model
 - Add more colours
-> *Use a bigger model*: A bigger model still reads the old list. *Add more colours*: Design won't fix data.
+> **Answer:** keep the document store up to date. *Use a bigger model*: A bigger model still reads the old list. *Add more colours*: Design won't fix data.
 ```
 
 ## Try it now

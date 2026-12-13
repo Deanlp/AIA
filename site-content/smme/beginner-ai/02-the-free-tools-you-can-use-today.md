@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 2
 reading_time: "1 min"
-summary: "Pick one free AI chat tool to use for this course."
+summary: "You'll learn to pick one free AI chat tool to use for this course."
 source: "beginner-ai w1-l2"
 ---
 You don't need to pay anything to start. You may already have an AI tool on your phone without knowing it.
@@ -24,7 +24,7 @@ For free tools beyond chat, like invoicing, pictures, video and a password manag
 - Paying for the most expensive one
 - Testing all of them every day
 + Picking one free tool and starting
-> *Paying for the most expensive one*: The free versions are more than enough for everything in this course. *Testing all of them every day*: Switching between tools slows you down. The skills carry over, so one is enough for now.
+> **Answer:** picking one free tool and starting. *Paying for the most expensive one*: The free versions are more than enough for everything in this course. *Testing all of them every day*: Switching between tools slows you down. The skills carry over, so one is enough for now.
 ```
 
 ## Try it now

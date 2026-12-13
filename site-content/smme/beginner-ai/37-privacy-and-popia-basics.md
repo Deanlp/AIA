@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 37
 reading_time: "1 min"
-summary: "Understand your basic rights over your personal information."
+summary: "You'll learn to understand your basic rights over your personal information."
 source: "beginner-ai w5-l5"
 ---
 South Africa has a law protecting your personal information: POPIA. Here's what it means for you, in plain words.
@@ -22,7 +22,7 @@ In AI chats: check the app's settings for an option to stop your chats being use
 - Nothing, that's normal
 + Ask them to stop, and complain to the Information Regulator if they don't
 - Reply with your ID number to unsubscribe
-> *Nothing, that's normal*: Under POPIA you can object to direct marketing. *Reply with your ID number to unsubscribe*: Never send your ID number to unsubscribe.
+> **Answer:** ask them to stop, and complain to the Information Regulator if they don't. *Nothing, that's normal*: Under POPIA you can object to direct marketing. *Reply with your ID number to unsubscribe*: Never send your ID number to unsubscribe.
 ```
 
 ## Try it now

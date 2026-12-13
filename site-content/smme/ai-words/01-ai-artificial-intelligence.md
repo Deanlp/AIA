@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 1
 reading_time: "1 min"
-summary: "Explain what people mean by AI."
+summary: "You'll learn to explain what people mean by AI."
 source: "ai-words words-w1-l1"
 ---
 “AI” is on every advert and news report. But what does it actually mean when people say it today?
@@ -22,7 +22,7 @@ AI doesn't think or feel like a person. It finds patterns in huge amounts of dat
 - A calculator adding numbers
 + Your bank flagging an unusual card payment
 - A light switch
-> *A calculator adding numbers*: A calculator follows fixed rules. It doesn't learn patterns from data. *A light switch*: A switch just turns on and off. No pattern-finding involved.
+> **Answer:** your bank flagging an unusual card payment. *A calculator adding numbers*: A calculator follows fixed rules. It doesn't learn patterns from data. *A light switch*: A switch just turns on and off. No pattern-finding involved.
 ```
 
 ## Try it now

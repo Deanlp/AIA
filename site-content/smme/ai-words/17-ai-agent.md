@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 17
 reading_time: "1 min"
-summary: "Explain the difference between a chatbot and an agent."
+summary: "You'll learn to explain the difference between a chatbot and an agent."
 source: "ai-words words-w3-l1"
 ---
 “Agents” are the big buzzword. The idea is simple: AI that doesn't just answer, but does things.
@@ -22,7 +22,7 @@ Agents can make mistakes at each step. Good agents ask before doing anything tha
 - It has a name
 + It takes actions to complete a task
 - It uses emojis
-> *It has a name*: Many chatbots have names. *It uses emojis*: Style doesn't matter. Actions do.
+> **Answer:** it takes actions to complete a task. *It has a name*: Many chatbots have names. *It uses emojis*: Style doesn't matter. Actions do.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 4
 reading_time: "1 min"
-summary: "Place LLMs in the table and explain their role."
+summary: "You'll learn to place LLMs in the table and explain their role."
 source: "ai-periodic-table pt-w1-l4"
 ---
 The LLM is the engine most AI products run on. But on its own, it's just one element.
@@ -22,7 +22,7 @@ Most useful products combine an LLM with other elements. That's what the rest of
 - Write a paragraph
 + Look up your company's latest documents
 - Answer a question
-> *Write a paragraph*: Writing is exactly what it's good at. *Answer a question*: It can answer, though not always correctly.
+> **Answer:** look up your company's latest documents. *Write a paragraph*: Writing is exactly what it's good at. *Answer a question*: It can answer, though not always correctly.
 ```
 
 ## Try it now

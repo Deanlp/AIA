@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 15
 reading_time: "1 min"
-summary: "Explain what a deepfake is and why it matters."
+summary: "You'll learn to explain what a deepfake is and why it matters."
 source: "ai-words words-w2-l7"
 ---
 A video of a famous person saying something they never said. That's a deepfake, and they're getting easier to make.
@@ -22,7 +22,7 @@ Rule: be suspicious of any video or voice asking for money or urgent action. Ver
 - A great opportunity
 + A deepfake scam
 - A normal advert
-> *A great opportunity*: Guaranteed doubling is a classic scam promise. *A normal advert*: Real public figures rarely promote get-rich-quick schemes.
+> **Answer:** a deepfake scam. *A great opportunity*: Guaranteed doubling is a classic scam promise. *A normal advert*: Real public figures rarely promote get-rich-quick schemes.
 ```
 
 ## Try it now

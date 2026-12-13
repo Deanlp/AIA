@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 7
 reading_time: "1 min"
-summary: "Spot the signs that an AI answer needs checking."
+summary: "You'll learn to spot the signs that an AI answer needs checking."
 source: "beginner-ai w1-l7"
 ---
 AI can be wrong while sounding completely sure of itself. Knowing when to double-check is the most important AI skill there is.
@@ -22,7 +22,7 @@ Writing help is low risk: you can see if a message sounds right. Facts are highe
 - Trust it, it sounds confident
 + Check the official website or call before you go
 - Ask the AI again until it agrees
-> *Trust it, it sounds confident*: Confidence isn't accuracy. Opening times change and AI may be out of date or wrong. *Ask the AI again until it agrees*: Asking again doesn't make it right. Check a real source.
+> **Answer:** check the official website or call before you go. *Trust it, it sounds confident*: Confidence isn't accuracy. Opening times change and AI may be out of date or wrong. *Ask the AI again until it agrees*: Asking again doesn't make it right. Check a real source.
 ```
 
 ## Try it now

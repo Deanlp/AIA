@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 41
 reading_time: "1 min"
-summary: "Use a photo to get help with what's written on it."
+summary: "You'll learn to use a photo to get help with what's written on it."
 source: "beginner-ai w6-l1"
 ---
 Many AI apps can read photos. Snap a notice, a label or a handwritten list, and ask about it.
@@ -22,7 +22,7 @@ Crop out anything private first: faces, ID numbers, account numbers, addresses. 
 - Upload it as is
 + Cover or crop out the ID number
 - Post it on your status first
-> *Upload it as is*: Never share ID numbers with an AI tool. *Post it on your status first*: Never post personal documents publicly.
+> **Answer:** cover or crop out the ID number. *Upload it as is*: Never share ID numbers with an AI tool. *Post it on your status first*: Never post personal documents publicly.
 ```
 
 ## Try it now

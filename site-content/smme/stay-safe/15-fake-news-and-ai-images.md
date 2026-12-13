@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 15
 reading_time: "1 min"
-summary: "Check shocking news before sharing."
+summary: "You'll learn to check shocking news before sharing."
 source: "stay-safe safe-w2-l7"
 ---
 A shocking photo spreads through every WhatsApp group by lunchtime. Many are AI-made or old images.
@@ -22,7 +22,7 @@ If you can't confirm it, don't forward it. Forwarding fake news can cause panic 
 - Forward it to warn people
 + Don't forward until it's confirmed
 - Add your own comment and forward
-> *Forward it to warn people*: You may spread fake news. *Add your own comment and forward*: That still spreads it.
+> **Answer:** don't forward until it's confirmed. *Forward it to warn people*: You may spread fake news. *Add your own comment and forward*: That still spreads it.
 ```
 
 ## Try it now

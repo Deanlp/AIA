@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 15
 reading_time: "1 min"
-summary: "Keep good prompts so you can reuse them."
+summary: "You'll learn to keep good prompts so you can reuse them."
 source: "beginner-ai w2-l7"
 ---
 When a prompt works well, don't lose it. Good prompts are like good recipes: write them down.
@@ -22,7 +22,7 @@ Over time you'll build a personal prompt kit: messages, budgets, meal plans, sum
 - Real names and amounts left in
 + Gaps like [name] and [amount] you fill in each time
 - Making it as long as possible
-> *Real names and amounts left in*: You'd have to edit them every time, and it risks sharing old private details. *Making it as long as possible*: Length doesn't help. Clear gaps do.
+> **Answer:** gaps like [name] and [amount] you fill in each time. *Real names and amounts left in*: You'd have to edit them every time, and it risks sharing old private details. *Making it as long as possible*: Length doesn't help. Clear gaps do.
 ```
 
 ## Try it now

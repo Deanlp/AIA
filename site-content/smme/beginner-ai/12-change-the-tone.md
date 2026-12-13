@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 12
 reading_time: "1 min"
-summary: "Adjust the tone of an answer to suit who will read it."
+summary: "You'll learn to adjust the tone of an answer to suit who will read it."
 source: "beginner-ai w2-l4"
 ---
 The same message can sound rude, cold or kind. Tone decides how people react to it.
@@ -22,7 +22,7 @@ If the tone is off, say what's wrong: “Too pushy, soften it” or “Too casua
 - “Fix it.”
 + “Make it respectful and formal, this is for the principal.”
 - “Add more emojis.”
-> *“Fix it.”*: “Fix it” doesn't say what's wrong, so the AI has to guess. *“Add more emojis.”*: That would make it more casual, not less.
+> **Answer:** “Make it respectful and formal, this is for the principal.” *“Fix it.”*: “Fix it” doesn't say what's wrong, so the AI has to guess. *“Add more emojis.”*: That would make it more casual, not less.
 ```
 
 ## Try it now

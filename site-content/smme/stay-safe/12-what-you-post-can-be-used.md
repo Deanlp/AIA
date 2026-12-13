@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 12
 reading_time: "1 min"
-summary: "Reduce what scammers can copy from your social media."
+summary: "You'll learn to reduce what scammers can copy from your social media."
 source: "stay-safe safe-w2-l4"
 ---
 Your voice notes, videos and family photos online can be raw material for scammers.
@@ -22,7 +22,7 @@ This isn't about fear. It's about making yourself a harder target than the next 
 + Your children's school and daily routine
 - A photo of a sunset
 - Your favourite recipe
-> *A photo of a sunset*: A sunset reveals little. *Your favourite recipe*: Recipes don't help scammers much.
+> **Answer:** your children's school and daily routine. *A photo of a sunset*: A sunset reveals little. *Your favourite recipe*: Recipes don't help scammers much.
 ```
 
 ## Try it now

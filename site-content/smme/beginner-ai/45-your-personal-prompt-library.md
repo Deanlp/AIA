@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 45
 reading_time: "1 min"
-summary: "Organise your saved prompts into a reusable library."
+summary: "You'll learn to organise your saved prompts into a reusable library."
 source: "beginner-ai w6-l5"
 ---
 Remember saving good prompts in week 2? Now you'll turn them into a library you can reach for in any queue.
@@ -22,7 +22,7 @@ Add a new prompt whenever something works well. Delete ones you never use. A sho
 - Hundreds of prompts copied from the internet
 + A short list of your own tested prompts with [gaps]
 - Prompts saved in a hundred different chats
-> *Hundreds of prompts copied from the internet*: Too many to scan. Your own tested prompts are faster. *Prompts saved in a hundred different chats*: Scattered prompts are hard to find. One note is quicker.
+> **Answer:** a short list of your own tested prompts with [gaps]. *Hundreds of prompts copied from the internet*: Too many to scan. Your own tested prompts are faster. *Prompts saved in a hundred different chats*: Scattered prompts are hard to find. One note is quicker.
 ```
 
 ## Try it now

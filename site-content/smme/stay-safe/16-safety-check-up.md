@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 16
 reading_time: "1 min"
-summary: "Complete a personal and family safety check-up."
+summary: "You'll learn to complete a personal and family safety check-up."
 source: "stay-safe safe-w2-l8"
 ---
 Final task: a 10-minute check-up that makes you and your family much harder targets.
@@ -22,7 +22,7 @@ Step 3: Share this course or one rule with someone who might need it.
 + Transaction notifications and a family code word
 - A new phone cover
 - Changing your ringtone
-> *A new phone cover*: Nice, but not a safety measure. *Changing your ringtone*: Doesn't affect scams.
+> **Answer:** transaction notifications and a family code word. *A new phone cover*: Nice, but not a safety measure. *Changing your ringtone*: Doesn't affect scams.
 ```
 
 ## Try it now

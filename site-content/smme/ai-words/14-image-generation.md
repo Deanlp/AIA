@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 14
 reading_time: "1 min"
-summary: "Explain how AI makes images from words."
+summary: "You'll learn to explain how AI makes images from words."
 source: "ai-words words-w2-l6"
 ---
 Type “a sunset over Table Mountain in watercolour” and get a picture. Here's what's going on.
@@ -22,7 +22,7 @@ AI images often struggle with text, hands and exact logos. Add your own text aft
 - Colours
 + Text and hands
 - Skies
-> *Colours*: Colour is usually handled well. *Skies*: Landscapes and skies are usually strong.
+> **Answer:** text and hands. *Colours*: Colour is usually handled well. *Skies*: Landscapes and skies are usually strong.
 ```
 
 ## Try it now

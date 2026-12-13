@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 1
 reading_time: "1 min"
-summary: "Explain the rows and families of the AI periodic table."
+summary: "You'll learn to explain the rows and families of the AI periodic table."
 source: "ai-periodic-table pt-w1-l1"
 ---
 AI is full of jargon: agents, RAG, embeddings. A “periodic table” for AI puts the pieces in order, so you can see how products are built.
@@ -22,7 +22,7 @@ Families (columns) show the job each piece does: reacting to input, finding info
 + How mature or advanced the element is
 - Its price
 - Which company made it
-> *Its price*: The table isn't about cost. *Which company made it*: Elements are ideas, not company products.
+> **Answer:** how mature or advanced the element is. *Its price*: The table isn't about cost. *Which company made it*: Elements are ideas, not company products.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 26
 reading_time: "1 min"
-summary: "Use AI to compare two quotes side by side."
+summary: "You'll learn to use AI to compare two quotes side by side."
 source: "beginner-ai w4-l2"
 ---
 Two quotes for the same job rarely list things the same way. AI can line them up so you compare like with like.
@@ -22,7 +22,7 @@ The cheapest quote isn't always best. Look at what's missing: call-out fees, par
 - Choose A, it's cheaper
 + Ask supplier A whether there's a call-out fee
 - Ask the AI to guess the fee
-> *Choose A, it's cheaper*: A hidden fee could make it more expensive. Find out first. *Ask the AI to guess the fee*: The AI can't know. Only the supplier can tell you.
+> **Answer:** ask supplier A whether there's a call-out fee. *Choose A, it's cheaper*: A hidden fee could make it more expensive. Find out first. *Ask the AI to guess the fee*: The AI can't know. Only the supplier can tell you.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 9
 reading_time: "1 min"
-summary: "Explain what a token is."
+summary: "You'll learn to explain what a token is."
 source: "ai-words words-w2-l1"
 ---
 AI companies talk about “tokens” and charge by them. A token is smaller than you think.
@@ -22,7 +22,7 @@ Tokens matter because AI tools limit and charge by them. Long chats and document
 - About 10
 + About 75
 - About 1 000
-> *About 10*: Tokens are usually a word or part of one, so far more than 10. *About 1 000*: That's far too many. Tokens are smaller than sentences.
+> **Answer:** about 75. *About 10*: Tokens are usually a word or part of one, so far more than 10. *About 1 000*: That's far too many. Tokens are smaller than sentences.
 ```
 
 ## Try it now

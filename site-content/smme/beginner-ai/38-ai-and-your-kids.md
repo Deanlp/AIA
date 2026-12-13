@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 38
 reading_time: "1 min"
-summary: "Set simple, sensible rules for children using AI."
+summary: "You'll learn to set simple, sensible rules for children using AI."
 source: "beginner-ai w5-l6"
 ---
 Kids pick up new tech faster than adults. A few simple family rules help them use AI well and safely.
@@ -22,7 +22,7 @@ Talk about it: ask your child to show you how they use AI. Try it together. They
 - Let it, everyone does it
 + Ask AI to explain the topic and quiz them, then they write it
 - Ban all technology
-> *Let it, everyone does it*: They won't learn, and schools are getting good at spotting AI work. *Ban all technology*: AI is part of their world. Teaching good habits works better than a ban.
+> **Answer:** ask AI to explain the topic and quiz them, then they write it. *Let it, everyone does it*: They won't learn, and schools are getting good at spotting AI work. *Ban all technology*: AI is part of their world. Teaching good habits works better than a ban.
 ```
 
 ## Try it now

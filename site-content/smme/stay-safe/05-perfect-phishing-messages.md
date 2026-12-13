@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 5
 reading_time: "1 min"
-summary: "Recognise AI-written phishing SMSs and emails."
+summary: "You'll learn to recognise AI-written phishing SMSs and emails."
 source: "stay-safe safe-w1-l5"
 ---
 “Your account has been suspended. Click here to verify.” Perfect grammar, real-looking logo, fake link.
@@ -22,7 +22,7 @@ If in doubt, don't click. Open your bank's app yourself, or call the number on t
 - Click the link quickly
 + Ignore the link and open your bank's app yourself
 - Reply with your OTP
-> *Click the link quickly*: That's exactly what the scammer wants. *Reply with your OTP*: Never share an OTP with anyone.
+> **Answer:** ignore the link and open your bank's app yourself. *Click the link quickly*: That's exactly what the scammer wants. *Reply with your OTP*: Never share an OTP with anyone.
 ```
 
 ## Try it now

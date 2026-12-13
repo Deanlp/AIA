@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 32
 reading_time: "1 min"
-summary: "Turn a confusing letter or policy into a 5-point summary."
+summary: "You'll learn to turn a confusing letter or policy into a 5-point summary."
 source: "beginner-ai w4-l8"
 ---
 There's probably a letter, policy or bill you don't fully understand. Today you'll make it clear.
@@ -22,7 +22,7 @@ Step 3: Check the summary against the original for dates and amounts. Note one q
 + Check the date in the original letter
 - Assume 30 days from today
 - Ignore it
-> *Assume 30 days from today*: The 30 days may count from the letter's date, not today. Check the original. *Ignore it*: Deadlines in official letters matter.
+> **Answer:** check the date in the original letter. *Assume 30 days from today*: The 30 days may count from the letter's date, not today. Check the original. *Ignore it*: Deadlines in official letters matter.
 ```
 
 ## Try it now

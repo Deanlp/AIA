@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 12
 reading_time: "1 min"
-summary: "Explain what “multimodal” means."
+summary: "You'll learn to explain what “multimodal” means."
 source: "ai-words words-w2-l4"
 ---
 AI used to be text only. Now many tools can see photos, hear voice notes and make pictures.
@@ -22,7 +22,7 @@ The same privacy rules apply to photos: crop out faces, ID numbers and addresses
 - Asking a typed question
 + Uploading a photo of a label and asking what it says
 - Reading a news article
-> *Asking a typed question*: Text only is one mode. *Reading a news article*: That's not using AI at all.
+> **Answer:** uploading a photo of a label and asking what it says. *Asking a typed question*: Text only is one mode. *Reading a news article*: That's not using AI at all.
 ```
 
 ## Try it now

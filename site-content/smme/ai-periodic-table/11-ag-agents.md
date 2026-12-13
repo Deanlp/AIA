@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 11
 reading_time: "1 min"
-summary: "Explain agents as a deployment of several elements."
+summary: "You'll learn to explain agents as a deployment of several elements."
 source: "ai-periodic-table pt-w2-l3"
 ---
 Agents are the most talked-about element. They're really a combination put to work.
@@ -22,7 +22,7 @@ Agents need strong guardrails (Gr), because a mistake isn't just a wrong answer:
 + They take actions, so mistakes have real effects
 - They use more colours
 - They're slower
-> *They use more colours*: Design doesn't create risk. *They're slower*: Speed isn't the main risk.
+> **Answer:** they take actions, so mistakes have real effects. *They use more colours*: Design doesn't create risk. *They're slower*: Speed isn't the main risk.
 ```
 
 ## Try it now

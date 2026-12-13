@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 13
 reading_time: "1 min"
-summary: "Know what to do immediately after a scam."
+summary: "You'll learn what to do immediately after a scam."
 source: "stay-safe safe-w2-l5"
 ---
 If it happens, speed matters. Shame doesn't help; acting fast does.
@@ -24,7 +24,7 @@ If your ID number or ID document was used or stolen, apply for free protective r
 - A helpful service
 + Probably another scam
 - A bank service
-> *A helpful service*: Recovery-fee offers are a common second scam. *A bank service*: Banks don't charge you to investigate fraud.
+> **Answer:** probably another scam. *A helpful service*: Recovery-fee offers are a common second scam. *A bank service*: Banks don't charge you to investigate fraud.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 21
 reading_time: "1 min"
-summary: "Translate a message and check it makes sense."
+summary: "You'll learn to translate a message and check it makes sense."
 source: "beginner-ai w3-l5"
 ---
 AI can translate between English, Afrikaans, isiZulu, isiXhosa and more. It's useful, but not perfect.
@@ -22,7 +22,7 @@ Check important translations with a fluent speaker. Or ask the AI to translate i
 - Trust it, AI is always right
 + Ask it to translate the result back into English
 - Make the text longer
-> *Trust it, AI is always right*: AI makes mistakes, especially in languages with less online text. *Make the text longer*: Longer text is harder to translate well. Shorter is safer.
+> **Answer:** ask it to translate the result back into English. *Trust it, AI is always right*: AI makes mistakes, especially in languages with less online text. *Make the text longer*: Longer text is harder to translate well. Shorter is safer.
 ```
 
 ## Try it now

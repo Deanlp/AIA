@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 5
 reading_time: "1 min"
-summary: "Choose between voice and typing for a task."
+summary: "You'll learn to choose between voice and typing for a task."
 source: "beginner-ai w1-l5"
 ---
 Typing on a small screen in a queue is slow. Most AI apps let you just talk, like sending a voice note.
@@ -22,7 +22,7 @@ Speak like you'd explain to a friend: what you need and the details. Don't worry
 + Typing
 - Voice
 - Wait until you get home
-> *Voice*: Background noise can garble your words, and people nearby can hear you. *Wait until you get home*: No need to wait: typing works fine here.
+> **Answer:** typing. *Voice*: Background noise can garble your words, and people nearby can hear you. *Wait until you get home*: No need to wait: typing works fine here.
 ```
 
 ## Try it now

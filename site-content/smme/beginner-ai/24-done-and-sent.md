@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 24
 reading_time: "1 min"
-summary: "Draft and send one real message you've been putting off."
+summary: "You'll learn to draft and send one real message you've been putting off."
 source: "beginner-ai w3-l8"
 ---
 Everyone has a message they keep avoiding. Today you'll get it done, with AI doing the hard first draft.
@@ -22,7 +22,7 @@ Step 3: Do your final pass, check every detail, then send it. Notice how much li
 - Ask the AI if it's ready
 + Read it yourself and check names, dates and amounts
 - Make it longer
-> *Ask the AI if it's ready*: The AI can't know if the details are right. You can. *Make it longer*: Longer isn't better. Correct is.
+> **Answer:** read it yourself and check names, dates and amounts. *Ask the AI if it's ready*: The AI can't know if the details are right. You can. *Make it longer*: Longer isn't better. Correct is.
 ```
 
 ## Try it now

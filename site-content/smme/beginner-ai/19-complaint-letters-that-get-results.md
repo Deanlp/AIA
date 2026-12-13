@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 19
 reading_time: "1 min"
-summary: "Write a firm, fair complaint with a clear request."
+summary: "You'll learn to write a firm, fair complaint with a clear request."
 source: "beginner-ai w3-l3"
 ---
 Angry complaints get ignored. Calm, clear ones get fixed. AI helps you sound firm without losing your cool.
@@ -22,7 +22,7 @@ Prompt: “Write a firm but polite complaint. Facts: [list]. I want: [outcome] b
 - Strong language so they take you seriously
 + A clear request, like a refund by a date
 - Your ID number so they can find you
-> *Strong language so they take you seriously*: Calm and clear works better than angry, and it keeps the record on your side. *Your ID number so they can find you*: Only share your ID number through the company's official channel, never in an AI chat.
+> **Answer:** a clear request, like a refund by a date. *Strong language so they take you seriously*: Calm and clear works better than angry, and it keeps the record on your side. *Your ID number so they can find you*: Only share your ID number through the company's official channel, never in an AI chat.
 ```
 
 ## Try it now

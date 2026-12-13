@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 5
 reading_time: "1 min"
-summary: "Explain how AI uses tools through function calling."
+summary: "You'll learn to explain how AI uses tools through function calling."
 source: "ai-periodic-table pt-w1-l5"
 ---
 How does AI check the weather or a calendar? It calls a tool, a bit like asking a colleague to look something up.
@@ -22,7 +22,7 @@ This is how AI goes from “talking” to “doing”, and it's a key ingredient
 - It guessed
 + It called a tool that fetched the current rate
 - It remembered from training
-> *It guessed*: A good system fetches live data instead of guessing. *It remembered from training*: Training data is out of date for live rates.
+> **Answer:** it called a tool that fetched the current rate. *It guessed*: A good system fetches live data instead of guessing. *It remembered from training*: Training data is out of date for live rates.
 ```
 
 ## Try it now

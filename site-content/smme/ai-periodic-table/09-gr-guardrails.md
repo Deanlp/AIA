@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 9
 reading_time: "1 min"
-summary: "Explain how guardrails make AI systems safer."
+summary: "You'll learn to explain how guardrails make AI systems safer."
 source: "ai-periodic-table pt-w2-l1"
 ---
 Every serious AI product needs brakes. Guardrails are the brakes.
@@ -22,7 +22,7 @@ They sit in the validation family: they don't create answers, they check them.
 + Validation
 - Models
 - Retrieval
-> *Models*: Guardrails check answers; they aren't the model. *Retrieval*: They don't find information; they check it.
+> **Answer:** validation. *Models*: Guardrails check answers; they aren't the model. *Retrieval*: They don't find information; they check it.
 ```
 
 ## Try it now

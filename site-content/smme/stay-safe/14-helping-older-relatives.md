@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 14
 reading_time: "1 min"
-summary: "Help older family members stay safe without scaring them."
+summary: "You'll learn to help older family members stay safe without scaring them."
 source: "stay-safe safe-w2-l6"
 ---
 Older relatives are often targeted. A kind, practical chat helps more than a lecture.
@@ -22,7 +22,7 @@ Make it safe to ask. Say: “There's no silly question. Call me anytime somethin
 - Long lectures about every scam
 + One simple rule and an open invitation to ask
 - Taking their phone away
-> *Long lectures about every scam*: Too much at once is easy to forget. *Taking their phone away*: That removes their independence and connection.
+> **Answer:** one simple rule and an open invitation to ask. *Long lectures about every scam*: Too much at once is easy to forget. *Taking their phone away*: That removes their independence and connection.
 ```
 
 ## Try it now

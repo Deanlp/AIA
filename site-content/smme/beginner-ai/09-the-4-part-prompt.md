@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 9
 reading_time: "1 min"
-summary: "Write a prompt with who, what, context and format."
+summary: "You'll learn to write a prompt with who, what, context and format."
 source: "beginner-ai w2-l1"
 ---
 You asked AI to “write a message to my landlord” and got something stiff and too long. The problem isn't the AI. It's the question.
@@ -22,7 +22,7 @@ After: “You're helping a polite tenant (who). Write a WhatsApp message asking 
 - Format
 + Context
 - What
-> *Format*: Short and friendly is the format, so that's there. *What*: Asking for a refund is the what, so that's there.
+> **Answer:** context. *Format*: Short and friendly is the format, so that's there. *What*: Asking for a refund is the what, so that's there.
 ```
 
 ## Try it now

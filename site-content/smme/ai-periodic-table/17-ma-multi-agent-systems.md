@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 17
 reading_time: "1 min"
-summary: "Explain multi-agent systems."
+summary: "You'll learn to explain multi-agent systems."
 source: "ai-periodic-table pt-w3-l1"
 ---
 One agent is useful. A team of agents, each with a job, can tackle bigger tasks.
@@ -22,7 +22,7 @@ More agents mean more places for errors to creep in. Each hand-off needs checkin
 + Errors can pass between agents
 - They can't use tools
 - They only speak English
-> *They can't use tools*: They usually use many tools. *They only speak English*: Language isn't the issue.
+> **Answer:** errors can pass between agents. *They can't use tools*: They usually use many tools. *They only speak English*: Language isn't the issue.
 ```
 
 ## Try it now

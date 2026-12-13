@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 27
 reading_time: "1 min"
-summary: "Get a plain-language summary of a contract or policy."
+summary: "You'll learn to get a plain-language summary of a contract or policy."
 source: "beginner-ai w4-l3"
 ---
 Contracts and policies are written to be hard to read. AI can explain them in everyday words before you sign.
@@ -22,7 +22,7 @@ AI isn't a lawyer. For anything big, like a lease, a loan or a job contract, use
 - Sign based on the summary alone
 + Use it to list questions to ask the landlord or an adviser
 - Ask the AI to sign for you
-> *Sign based on the summary alone*: Summaries can miss things. Use it to understand, not instead of reading the important parts. *Ask the AI to sign for you*: AI can't sign anything, and you need to understand what you agree to.
+> **Answer:** use it to list questions to ask the landlord or an adviser. *Sign based on the summary alone*: Summaries can miss things. Use it to understand, not instead of reading the important parts. *Ask the AI to sign for you*: AI can't sign anything, and you need to understand what you agree to.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 14
 reading_time: "1 min"
-summary: "Explain why AI systems are attacked on purpose before launch."
+summary: "You'll learn to explain why AI systems are attacked on purpose before launch."
 source: "ai-periodic-table pt-w2-l6"
 ---
 Before launching, good companies pay people to break their AI. That's red teaming.
@@ -22,7 +22,7 @@ If a company launches a chatbot without red teaming, its customers, people like 
 + To find weaknesses before real users do
 - To make it slower
 - To choose its colours
-> *To make it slower*: The goal is safety, not speed. *To choose its colours*: Design isn't the focus.
+> **Answer:** to find weaknesses before real users do. *To make it slower*: The goal is safety, not speed. *To choose its colours*: Design isn't the focus.
 ```
 
 ## Try it now

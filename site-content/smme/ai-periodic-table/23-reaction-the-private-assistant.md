@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 23
 reading_time: "1 min"
-summary: "Design a privacy-friendly AI setup."
+summary: "You'll learn to design a privacy-friendly AI setup."
 source: "ai-periodic-table pt-w3-l7"
 ---
 Third recipe: an assistant for sensitive information, like your family's medical records, where privacy comes first.
@@ -22,7 +22,7 @@ Predicted failure: you get impatient and paste the sensitive document into a pub
 + Data stays on your own device
 - It's always smarter
 - It needs no rules
-> *It's always smarter*: Small models are usually less capable. *It needs no rules*: It still needs guardrails and a policy.
+> **Answer:** data stays on your own device. *It's always smarter*: Small models are usually less capable. *It needs no rules*: It still needs guardrails and a policy.
 ```
 
 ## Try it now

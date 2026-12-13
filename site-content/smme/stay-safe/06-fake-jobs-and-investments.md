@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 6
 reading_time: "1 min"
-summary: "Spot fake job offers and investment schemes."
+summary: "You'll learn to spot fake job offers and investment schemes."
 source: "stay-safe safe-w1-l6"
 ---
 A great job offer on WhatsApp, a fee to start. Or a group where everyone is making money. Too good to be true usually is.
@@ -22,7 +22,7 @@ Check the company is real: an official website, a physical address, and news sea
 - A normal process
 + A scam
 - A great deal
-> *A normal process*: Genuine employers don't charge you to start. *A great deal*: Paying to work is a classic warning sign.
+> **Answer:** a scam. *A normal process*: Genuine employers don't charge you to start. *A great deal*: Paying to work is a classic warning sign.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 14
 reading_time: "1 min"
-summary: "Get the AI to ask for the details it needs."
+summary: "You'll learn to get the AI to ask for the details it needs."
 source: "beginner-ai w2-l6"
 ---
 Not sure what details to give? Flip it around and let the AI interview you.
@@ -22,7 +22,7 @@ Answer briefly. You can say “skip that one” for questions that don't matter.
 - “Write my CV.”
 + “Help me write a CV for a retail job. Ask me questions first.”
 - “What's a CV?”
-> *“Write my CV.”*: It doesn't know anything about you, so it will invent details. *“What's a CV?”*: That explains CVs, but doesn't help you write yours.
+> **Answer:** “Help me write a CV for a retail job. Ask me questions first.” *“Write my CV.”*: It doesn't know anything about you, so it will invent details. *“What's a CV?”*: That explains CVs, but doesn't help you write yours.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 11
 reading_time: "1 min"
-summary: "Ask for several options and pick the best."
+summary: "You'll learn to ask for several options and pick the best."
 source: "beginner-ai w2-l3"
 ---
 One answer is a guess. Three answers give you a choice.
@@ -22,7 +22,7 @@ Options work well for names, slogans, message openings, gift ideas and meal plan
 - “Name my business.”
 + “Give me 5 name options for a home baking business in Soweto, warm and easy to say.”
 - “What's the best business name?”
-> *“Name my business.”*: You'll get one generic name with no choice. *“What's the best business name?”*: There's no single best name. Asking for options lets you choose.
+> **Answer:** “Give me 5 name options for a home baking business in Soweto, warm and easy to say.” *“Name my business.”*: You'll get one generic name with no choice. *“What's the best business name?”*: There's no single best name. Asking for options lets you choose.
 ```
 
 ## Try it now

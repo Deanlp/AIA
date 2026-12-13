@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 8
 reading_time: "1 min"
-summary: "Use AI to plan your week, then fix one thing it got wrong."
+summary: "You'll learn to use AI to plan your week, then fix one thing it got wrong."
 source: "beginner-ai w1-l8"
 ---
 Time to use everything from this week on something real. You'll plan your week with AI and correct it like a boss.
@@ -22,7 +22,7 @@ Step 3: Follow up and fix it: “Move the shopping to Saturday morning, I work l
 - “Start over.”
 + “Move the gym to after work, around 18:00. I'm not a morning person.”
 - Accept it and hope for the best
-> *“Start over.”*: Starting over loses the good parts. Fix just the part that's wrong. *Accept it and hope for the best*: You're the boss. A plan that doesn't fit your life won't get used.
+> **Answer:** “Move the gym to after work, around 18:00. I'm not a morning person.” *“Start over.”*: Starting over loses the good parts. Fix just the part that's wrong. *Accept it and hope for the best*: You're the boss. A plan that doesn't fit your life won't get used.
 ```
 
 ## Try it now

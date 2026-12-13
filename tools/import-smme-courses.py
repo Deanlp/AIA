@@ -54,14 +54,40 @@ def label(s):
     return f"*{one_line(s).rstrip('.')}*"
 
 
+def lower_first(s):
+    # Lower-case the first letter for use mid-sentence, but keep words like "AI" or "WhatsApp" as they are.
+    s = one_line(s)
+    if (len(s) > 1 and s[0].isupper() and s[1].islower()) or s.startswith("A "):
+        return s[0].lower() + s[1:]
+    return s
+
+
+def end_sentence(s):
+    # Add a full stop unless the text already ends with one, a question mark or a closing quote.
+    s = s.rstrip()
+    core = s.rstrip("”\"’")
+    return s if core[-1:] in ".?!" else s + "."
+
+
+def lead_line(outcome):
+    # The outcome reads as a bare command ("Explain how AI changes scams"), so the page's
+    # lead line turns it into a statement about the lesson.
+    s = lower_first(outcome).rstrip(".")
+    if s.startswith("know "):
+        return f"You'll learn {s[5:]}."
+    if s.startswith("be sceptical of "):
+        return f"You'll learn why screenshots and images can't be trusted as proof." if "screenshots" in s else f"You'll learn to {s}."
+    return f"You'll learn to {s}."
+
+
 def lesson_md(course_id, track, week, lesson, order):
     c = lesson["check"]
     opts = c["options"]
     right = c["correct"]
-    # After "Check my answers" the page already highlights the right option, so the
-    # explanation doesn't repeat it: it only says why each other option is wrong.
+    # Same style as the hand-written courses: "**Answer:** <right option>." first, then
+    # why each other option is wrong.
     whys = [f"{label(opts[int(i)])}: {one_line(w)}" for i, w in sorted(c.get("why", {}).items(), key=lambda kv: int(kv[0]))]
-    explain = " ".join(whys)
+    explain = " ".join([f"**Answer:** {end_sentence(lower_first(opts[right]))}"] + whys)
 
     # The lesson page shows the outcome as its lead line (the summary below), so the body
     # starts with the hook rather than repeating the outcome under "You will be able to".
@@ -96,7 +122,7 @@ def lesson_md(course_id, track, week, lesson, order):
         'stage: "smme"',
         f"order: {order}",
         f'reading_time: "{reading}"',
-        f"summary: {json.dumps(one_line(lesson['outcome']) + '.', ensure_ascii=False)}",
+        f"summary: {json.dumps(lead_line(lesson['outcome']), ensure_ascii=False)}",
         f'source: "{course_id} {lesson["id"]}"',
         "---",
         "",

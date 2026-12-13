@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 18
 reading_time: "1 min"
-summary: "Explain RAG with an everyday example."
+summary: "You'll learn to explain RAG with an everyday example."
 source: "ai-words words-w3-l2"
 ---
 RAG is the reason a company's chatbot can answer questions about its own products. Here's the idea.
@@ -22,7 +22,7 @@ RAG reduces made-up answers because the AI uses real documents. It's only as goo
 + Finds relevant information before answering
 - Deletes old chats
 - Translates the answer
-> *Deletes old chats*: Retrieval is about finding information, not deleting. *Translates the answer*: Translation is a different task.
+> **Answer:** finds relevant information before answering. *Deletes old chats*: Retrieval is about finding information, not deleting. *Translates the answer*: Translation is a different task.
 ```
 
 ## Try it now

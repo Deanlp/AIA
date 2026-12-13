@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 10
 reading_time: "1 min"
-summary: "Protect your OTPs and your SIM."
+summary: "You'll learn to protect your OTPs and your SIM."
 source: "stay-safe safe-w2-l2"
 ---
 Your OTP is the last lock on your bank account. Scammers will try anything to get it.
@@ -22,7 +22,7 @@ Ask your network about SIM swap protection, and use your banking app's notificat
 - Give it, they're from the bank
 + Hang up; banks never ask for OTPs
 - Give half of it
-> *Give it, they're from the bank*: Real banks never ask for your OTP. *Give half of it*: Any part of it can help a scammer.
+> **Answer:** hang up; banks never ask for OTPs. *Give it, they're from the bank*: Real banks never ask for your OTP. *Give half of it*: Any part of it can help a scammer.
 ```
 
 ## Try it now

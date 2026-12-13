@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 30
 reading_time: "1 min"
-summary: "Use AI to make a simple system for your paperwork."
+summary: "You'll learn to use AI to make a simple system for your paperwork."
 source: "beginner-ai w4-l6"
 ---
 Lost a slip you needed? AI can help you set up a simple filing system, on paper or on your phone.
@@ -22,7 +22,7 @@ On your phone, make folders in your photos or files app and snap documents as th
 - Uploaded to an AI chat to sort
 + A private folder on your phone
 - Your WhatsApp status
-> *Uploaded to an AI chat to sort*: Never upload ID or bank documents to an AI chat. *Your WhatsApp status*: Never post personal documents anywhere public.
+> **Answer:** a private folder on your phone. *Uploaded to an AI chat to sort*: Never upload ID or bank documents to an AI chat. *Your WhatsApp status*: Never post personal documents anywhere public.
 ```
 
 ## Try it now

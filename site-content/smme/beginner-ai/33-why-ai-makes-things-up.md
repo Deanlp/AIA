@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 33
 reading_time: "1 min"
-summary: "Explain why AI sometimes gives wrong answers."
+summary: "You'll learn to explain why AI sometimes gives wrong answers."
 source: "beginner-ai w5-l1"
 ---
 AI doesn't lie on purpose. But it can produce confident, wrong answers. Knowing why helps you catch them.
@@ -22,7 +22,7 @@ Some tools can search the web and show sources. Even then, open the source and c
 - When explaining a general idea
 + When giving specific facts like phone numbers and dates
 - When you ask it to be friendly
-> *When explaining a general idea*: General explanations are usually more reliable, though still worth a sense-check. *When you ask it to be friendly*: Tone doesn't affect accuracy.
+> **Answer:** when giving specific facts like phone numbers and dates. *When explaining a general idea*: General explanations are usually more reliable, though still worth a sense-check. *When you ask it to be friendly*: Tone doesn't affect accuracy.
 ```
 
 ## Try it now

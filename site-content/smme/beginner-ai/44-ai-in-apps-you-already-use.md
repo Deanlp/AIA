@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 44
 reading_time: "1 min"
-summary: "Find AI features inside the apps on your phone."
+summary: "You'll learn to find AI features inside the apps on your phone."
 source: "beginner-ai w6-l4"
 ---
 AI is quietly showing up in apps you already have. You might not need a new app at all.
@@ -22,7 +22,7 @@ Not sure if an app has AI? Look for a sparkle icon or words like “Help me writ
 + A sparkle icon or “Help me write”
 - A red notification
 - A paywall
-> *A red notification*: Notifications can be anything. *A paywall*: Many AI features are free.
+> **Answer:** a sparkle icon or “Help me write”. *A red notification*: Notifications can be anything. *A paywall*: Many AI features are free.
 ```
 
 ## Try it now

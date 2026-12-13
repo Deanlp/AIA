@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 24
 reading_time: "1 min"
-summary: "Decode an AI news headline using this course's words."
+summary: "You'll learn to decode an AI news headline using this course's words."
 source: "ai-words words-w3-l8"
 ---
 Final task: take a real AI headline and decode it like a pro.
@@ -22,7 +22,7 @@ Step 3: Write one sentence: what is this story really saying, without the buzzwo
 + A new AI that takes actions looks up real documents to make fewer mistakes
 - A new phone was released
 - AI is now always right
-> *A new phone was released*: Nothing in the headline is about phones. *AI is now always right*: Fewer mistakes doesn't mean none.
+> **Answer:** a new AI that takes actions looks up real documents to make fewer mistakes. *A new phone was released*: Nothing in the headline is about phones. *AI is now always right*: Fewer mistakes doesn't mean none.
 ```
 
 ## Try it now

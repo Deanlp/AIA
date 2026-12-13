@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 4
 reading_time: "1 min"
-summary: "Explain what an AI “model” is."
+summary: "You'll learn to explain what an AI “model” is."
 source: "ai-words words-w1-l4"
 ---
 You'll hear “the new model is out” or “which model are you using?” Here's what a model is.
@@ -22,7 +22,7 @@ You don't need to know model names to use AI well. A clear prompt matters more t
 - The app's logo
 + The engine inside the app
 - Your phone
-> *The app's logo*: The logo is branding. The model does the work. *Your phone*: Your phone just runs the app. The model usually runs on the company's computers.
+> **Answer:** the engine inside the app. *The app's logo*: The logo is branding. The model does the work. *Your phone*: Your phone just runs the app. The model usually runs on the company's computers.
 ```
 
 ## Try it now

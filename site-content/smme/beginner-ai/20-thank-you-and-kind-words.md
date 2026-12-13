@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 20
 reading_time: "1 min"
-summary: "Write a warm, personal thank-you or condolence message."
+summary: "You'll learn to write a warm, personal thank-you or condolence message."
 source: "beginner-ai w3-l4"
 ---
 Sometimes the hardest messages are the kind ones. Finding the right words for thanks or sympathy is hard.
@@ -22,7 +22,7 @@ Then make it yours: change a word, add a name, mention a memory. People can tell
 + A specific detail you add
 - Making it very long
 - Lots of exclamation marks
-> *Making it very long*: Long can feel like a template. Short and specific feels real. *Lots of exclamation marks*: That doesn't add warmth. A personal detail does.
+> **Answer:** a specific detail you add. *Making it very long*: Long can feel like a template. Short and specific feels real. *Lots of exclamation marks*: That doesn't add warmth. A personal detail does.
 ```
 
 ## Try it now

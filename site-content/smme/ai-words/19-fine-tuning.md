@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 19
 reading_time: "1 min"
-summary: "Explain what fine-tuning is."
+summary: "You'll learn to explain what fine-tuning is."
 source: "ai-words words-w3-l3"
 ---
 How do companies make a general AI sound like their brand or know their field? One way is fine-tuning.
@@ -22,7 +22,7 @@ Most people never need fine-tuning. Good prompts and examples in your chat get y
 + To make it better at a specific task or style
 - To make the app load faster on your phone
 - To change its logo
-> *To make the app load faster on your phone*: Fine-tuning changes the model's behaviour, not app speed. *To change its logo*: Branding is separate from the model.
+> **Answer:** to make it better at a specific task or style. *To make the app load faster on your phone*: Fine-tuning changes the model's behaviour, not app speed. *To change its logo*: Branding is separate from the model.
 ```
 
 ## Try it now

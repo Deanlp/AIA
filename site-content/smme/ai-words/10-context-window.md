@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 10
 reading_time: "1 min"
-summary: "Explain why long chats can “forget” earlier details."
+summary: "You'll learn to explain why long chats can “forget” earlier details."
 source: "ai-words words-w2-l2"
 ---
 Ever noticed AI forgetting something you said at the start of a long chat? That's the context window.
@@ -22,7 +22,7 @@ Fix: for long tasks, start a fresh chat with a short summary of the key details,
 - It's broken
 + The early message fell outside the context window
 - It disagrees with your budget
-> *It's broken*: It's normal behaviour, not a fault. *It disagrees with your budget*: It has no opinion. It just can't see that part any more.
+> **Answer:** the early message fell outside the context window. *It's broken*: It's normal behaviour, not a fault. *It disagrees with your budget*: It has no opinion. It just can't see that part any more.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 29
 reading_time: "1 min"
-summary: "Use AI to plan a trip and a packing list."
+summary: "You'll learn to use AI to plan a trip and a packing list."
 source: "beginner-ai w4-l5"
 ---
 Visiting family for the holidays or planning a day out? AI can sort the plan, the budget and the packing list.
@@ -22,7 +22,7 @@ AI may suggest places that have closed or prices that are out of date. Use it to
 - Book based on that price
 + Check the current price on the bus company's website
 - Ask the AI again
-> *Book based on that price*: Prices change and AI may be out of date. *Ask the AI again*: Asking again doesn't make it current. Check the source.
+> **Answer:** check the current price on the bus company's website. *Book based on that price*: Prices change and AI may be out of date. *Ask the AI again*: Asking again doesn't make it current. Check the source.
 ```
 
 ## Try it now

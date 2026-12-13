@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 8
 reading_time: "1 min"
-summary: "Map a real chatbot onto the table."
+summary: "You'll learn to map a real chatbot onto the table."
 source: "ai-periodic-table pt-w1-l8"
 ---
 Time to use the table. You'll take apart a chatbot you've used and name its elements.
@@ -22,7 +22,7 @@ Step 3: Note one thing it did badly and which element was probably weak.
 + Retrieval: it didn't find the right document
 - The colour scheme
 - The app icon
-> *The colour scheme*: Design doesn't affect accuracy. *The app icon*: The icon has nothing to do with answers.
+> **Answer:** retrieval: it didn't find the right document. *The colour scheme*: Design doesn't affect accuracy. *The app icon*: The icon has nothing to do with answers.
 ```
 
 ## Try it now

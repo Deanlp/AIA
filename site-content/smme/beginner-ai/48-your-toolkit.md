@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 48
 reading_time: "1 min"
-summary: "Build your own 5-prompt toolkit and share your favourite."
+summary: "You'll learn to build your own 5-prompt toolkit and share your favourite."
 source: "beginner-ai w6-l8"
 ---
 Final task. You'll leave with a toolkit you built yourself and can use any day, anywhere.
@@ -22,7 +22,7 @@ Step 3: Share your favourite prompt with a friend or family group, with a one-li
 - The [gaps]
 + Any real names, numbers or private details
 - The tip
-> *The [gaps]*: The [gaps] are what make it reusable. Keep them. *The tip*: The tip helps them use it well. Keep it.
+> **Answer:** any real names, numbers or private details. *The [gaps]*: The [gaps] are what make it reusable. Keep them. *The tip*: The tip helps them use it well. Keep it.
 ```
 
 ## Try it now

@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 13
 reading_time: "1 min"
-summary: "Know when voice mode is useful."
+summary: "You'll learn when voice mode is useful."
 source: "ai-words words-w2-l5"
 ---
 Some AI apps can hold a spoken conversation, like a phone call. Useful, but not for everything.
@@ -22,7 +22,7 @@ It's not great in public queues (people can hear you) or for anything private. T
 - Sharing your banking PIN
 + Practising answers for a job interview
 - Discussing private medical details in a queue
-> *Sharing your banking PIN*: Never share a PIN with anyone or anything. *Discussing private medical details in a queue*: People around you can hear. Keep it private.
+> **Answer:** practising answers for a job interview. *Sharing your banking PIN*: Never share a PIN with anyone or anything. *Discussing private medical details in a queue*: People around you can hear. Keep it private.
 ```
 
 ## Try it now

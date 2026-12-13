@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 20
 reading_time: "1 min"
-summary: "Explain open and closed AI models."
+summary: "You'll learn to explain open and closed AI models."
 source: "ai-words words-w3-l4"
 ---
 You'll hear “open-source model” in the news. It's about who can download and change the AI.
@@ -22,7 +22,7 @@ Open models give more control and privacy for businesses. Closed models are usua
 - Chat with it
 + Download and run it yourself
 - Ask it questions
-> *Chat with it*: You can chat with both. *Ask it questions*: You can ask questions of both.
+> **Answer:** download and run it yourself. *Chat with it*: You can chat with both. *Ask it questions*: You can ask questions of both.
 ```
 
 ## Try it now

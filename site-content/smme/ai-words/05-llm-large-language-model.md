@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 5
 reading_time: "1 min"
-summary: "Explain what an LLM is in one sentence."
+summary: "You'll learn to explain what an LLM is in one sentence."
 source: "ai-words words-w1-l5"
 ---
 LLM sounds like a qualification. It's actually the type of AI behind most chatbots.
@@ -22,7 +22,7 @@ Because it predicts rather than looks up facts, an LLM can sound sure and still 
 - By looking up each fact in a database
 + By predicting the next word from learned patterns
 - By asking a human
-> *By looking up each fact in a database*: Most LLMs don't look up facts unless they're connected to search. *By asking a human*: No human writes the answers in real time.
+> **Answer:** by predicting the next word from learned patterns. *By looking up each fact in a database*: Most LLMs don't look up facts unless they're connected to search. *By asking a human*: No human writes the answers in real time.
 ```
 
 ## Try it now

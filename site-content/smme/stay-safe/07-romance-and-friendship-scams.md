@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 7
 reading_time: "1 min"
-summary: "Recognise online relationship scams."
+summary: "You'll learn to recognise online relationship scams."
 source: "stay-safe safe-w1-l7"
 ---
 Someone kind and attentive online, but they can never video call, and eventually they need money.
@@ -22,7 +22,7 @@ Never send money to someone you haven't met in person. Talk to a trusted friend:
 - Send a little to help
 + Don't send money; talk to someone you trust
 - Send gift vouchers instead
-> *Send a little to help*: Small amounts often lead to bigger requests. *Send gift vouchers instead*: Vouchers are a favourite scammer payment.
+> **Answer:** don't send money; talk to someone you trust. *Send a little to help*: Small amounts often lead to bigger requests. *Send gift vouchers instead*: Vouchers are a favourite scammer payment.
 ```
 
 ## Try it now

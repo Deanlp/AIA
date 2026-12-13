@@ -4,7 +4,7 @@ track: "personal"
 stage: "smme"
 order: 10
 reading_time: "1 min"
-summary: "Use an example to get the style you want."
+summary: "You'll learn to use an example to get the style you want."
 source: "beginner-ai w2-l2"
 ---
 Describing a style is hard. Showing one is easy. AI copies examples very well.
@@ -22,7 +22,7 @@ Your example can be your own writing, a template you like, or a short sample you
 - Ask for “casual”
 + Paste one of your own messages and say “write like this”
 - Ask it to guess your style
-> *Ask for “casual”*: “Casual” means different things to different people. An example removes the guesswork. *Ask it to guess your style*: It can't know your style unless you show it.
+> **Answer:** paste one of your own messages and say “write like this”. *Ask for “casual”*: “Casual” means different things to different people. An example removes the guesswork. *Ask it to guess your style*: It can't know your style unless you show it.
 ```
 
 ## Try it now
