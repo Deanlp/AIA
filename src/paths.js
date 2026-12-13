@@ -106,6 +106,15 @@ export const PATHS = {
       ["money-and-rights", "Budgets, debt plans and scams aimed at people who need money."],
     ],
   },
+  "ai-at-work": {
+    section: "life",
+    before: "safe-and-unsafe",
+    next: [
+      ["check-ai", "Check facts, numbers and sources before anything goes out in your name."],
+      ["write-like-you", "Make work emails sound like you, not like AI."],
+      ["ai-your-way", "Save your instructions so AI works your way every time."],
+    ],
+  },
   "money-and-rights": {
     section: "life",
     before: "safe-and-unsafe",

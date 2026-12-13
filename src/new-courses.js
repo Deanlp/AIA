@@ -45,6 +45,10 @@ import job_seekers_02 from "../site-content/courses/job-seekers/02-applications-
 import job_seekers_03 from "../site-content/courses/job-seekers/03-interview-practice.md";
 import job_seekers_04 from "../site-content/courses/job-seekers/04-spot-job-scams.md";
 import job_seekers_05 from "../site-content/courses/job-seekers/05-your-job-search-plan.md";
+import ai_at_work_01 from "../site-content/courses/ai-at-work/01-check-the-rules-first.md";
+import ai_at_work_02 from "../site-content/courses/ai-at-work/02-never-type-names.md";
+import ai_at_work_03 from "../site-content/courses/ai-at-work/03-popia-basics.md";
+import ai_at_work_04 from "../site-content/courses/ai-at-work/04-good-uses-and-owning-the-work.md";
 import studying_01 from "../site-content/courses/studying/01-study-with-ai-not-instead.md";
 import studying_02 from "../site-content/courses/studying/02-explain-it-and-quiz-me.md";
 import studying_03 from "../site-content/courses/studying/03-study-plans-and-exam-stress.md";
@@ -66,6 +70,7 @@ import helping_family_01 from "../site-content/courses/helping-family/01-talking
 import helping_family_02 from "../site-content/courses/helping-family/02-set-up-safely-together.md";
 import helping_family_03 from "../site-content/courses/helping-family/03-scam-practice-together.md";
 import helping_family_04 from "../site-content/courses/helping-family/04-a-first-project-together.md";
+import helping_family_05 from "../site-content/courses/helping-family/05-for-you-using-ai-on-your-own.md";
 import side_hustle_01 from "../site-content/courses/side-hustle/01-real-opportunity-or-hype.md";
 import side_hustle_02 from "../site-content/courses/side-hustle/02-test-your-idea-honestly.md";
 import side_hustle_03 from "../site-content/courses/side-hustle/03-first-steps-with-ai.md";
@@ -229,6 +234,25 @@ export const NEW_COURSES = [
     ] }],
   },
   {
+    slug: "ai-at-work",
+    price: "Free",
+    track: "individual",
+    level: "beginner",
+    title: "Using AI Safely at Work",
+    short: "AI at Work",
+    access: "free",
+    device: "phone",
+    tagline: "Check your workplace's rules, keep patient, client and staff details out of AI, the POPIA basics every organisation needs, and good, safe uses for everyday work.",
+    result: "Your workplace's AI rules, safe templates with placeholders and a plan for what to do after a mistake",
+    time: "About 13 minutes to read, plus the try-it tasks, in 4 short lessons, on any phone",
+    modules: [{ title: "", lessons: [
+      ["check-the-rules-first", ai_at_work_01],
+      ["never-type-names", ai_at_work_02],
+      ["popia-basics", ai_at_work_03],
+      ["good-uses-and-owning-the-work", ai_at_work_04],
+    ] }],
+  },
+  {
     slug: "studying",
     price: "Free",
     track: "individual",
@@ -314,14 +338,15 @@ export const NEW_COURSES = [
     short: "Helping Family",
     access: "free",
     device: "phone",
-    tagline: "A short course to do together with an older relative: talk about worries, set up safely, practise the scams that matter and do one useful thing.",
+    tagline: "A short course to do together with an older relative: talk about worries, set up safely, practise the scams that matter and do one useful thing. The last lesson is for them to read on their own, with a note for carers.",
     result: "A safe setup, a family code word and a card of simple AI rules by their phone",
-    time: "About 10 minutes to read together, plus the try-it tasks, in 4 short lessons, side by side on one phone",
+    time: "About 13 minutes to read, plus the try-it tasks, in 5 short lessons: 4 side by side on one phone and 1 for them on their own",
     modules: [{ title: "", lessons: [
       ["talking-about-ai-together", helping_family_01],
       ["set-up-safely-together", helping_family_02],
       ["scam-practice-together", helping_family_03],
       ["a-first-project-together", helping_family_04],
+      ["for-you-using-ai-on-your-own", helping_family_05],
     ] }],
   },
   {

@@ -91,7 +91,7 @@ const CATALOGUE = [
 // listed goes at the end.
 const ORDER = [
   "ai-without-fear", "yes-man-trap", "safe-and-unsafe", "check-ai", "stay-safe",
-  "small-data", "helping-family", "job-seekers", "money-and-rights", "studying",
+  "small-data", "helping-family", "job-seekers", "ai-at-work", "money-and-rights", "studying",
   "home-language", "side-hustle", "free-tools", "whatsapp-business",
   "ai-your-way", "photos-and-files", "voice-mode", "research-with-sources", "ai-agents", "write-like-you",
   "beginner-ai", "personal", "ai-words", "ai-periodic-table", "personal-toolbox",
