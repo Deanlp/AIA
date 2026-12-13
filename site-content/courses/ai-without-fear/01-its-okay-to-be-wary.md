@@ -3,7 +3,7 @@ title: "It's okay to be wary of AI"
 track: "personal"
 stage: "core"
 order: 1
-reading_time: "2 min"
+reading_time: "3 min"
 summary: "Your worries about AI are reasonable. This course turns them into clear rules, so you can decide for yourself what AI is good for."
 ---
 
@@ -39,6 +39,11 @@ This course is **not** trying to sell you AI. You don't have to use it after thi
 
 > [!tip] You decide
 > Plenty of sensible people use AI for one or two small jobs and nothing else. That's a perfectly good outcome.
+
+> [!note] Cost, app and data
+> - **Cost:** the main AI apps all have free versions. You don't need to pay anything for this course.
+> - **Which app:** you don't need one yet. Lesson 6 shows you how to get a real one safely. If you use WhatsApp, Meta AI may already be built in.
+> - **Data:** typing to AI uses very little data. Voice, photos and video use much more.
 
 ```quiz
 ? Pieter is worried that AI makes things up. What's the most useful response?
