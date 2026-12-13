@@ -14,38 +14,30 @@ Every tool here has a plan that costs R0. "Free" usually means a limit: a number
 
 ## Run your business
 
-| Tool | What it's for | What the free plan gives you | Device |
-|---|---|---|---|
-| [Zoho Books](https://www.zoho.com/za/books/pricing/) | Invoices, expenses and simple bookkeeping | Free while your yearly turnover stays under R1 million. [Limits in the guide](/learn/free-tools/invoices-with-zoho). | Computer to set up, phone app for daily use |
-| [Zoho Invoice](https://www.zoho.com/za/invoice/pricing/) | Just invoices and quotes | Completely free. 2 users, 500 invoices a year. | Phone or computer |
-| [WhatsApp Business](https://business.whatsapp.com/) | Talk to customers, catalogue, automatic replies | The app is free. Meta Verified and ads cost money. | Phone |
+- **[Zoho Books](https://www.zoho.com/za/books/pricing/):** invoices, expenses and simple bookkeeping. *Free plan:* Free while your yearly turnover stays under R1 million. [Limits in the guide](/learn/free-tools/invoices-with-zoho). *Use on:* computer to set up, phone app for daily use.
+- **[Zoho Invoice](https://www.zoho.com/za/invoice/pricing/):** just invoices and quotes. *Free plan:* Completely free. 2 users, 500 invoices a year. *Use on:* phone or computer.
+- **[WhatsApp Business](https://business.whatsapp.com/):** talk to customers, catalogue, automatic replies. *Free plan:* The app is free. Meta Verified and ads cost money. *Use on:* phone.
 
 ## Make pictures and videos
 
-| Tool | What it's for | What the free plan gives you | Device |
-|---|---|---|---|
-| [Canva](https://www.canva.com/) | Posters, flyers, social posts, simple videos | Thousands of templates free, plus a small monthly AI allowance | Phone or computer |
-| [Google Gemini](https://gemini.google.com/) | Make and edit pictures from a description | Free image making with limits that refresh during the week. No free video. | Phone or computer |
-| [ChatGPT](https://chatgpt.com/) | Pictures from a description | A small number of images on the free plan | Phone or computer |
-| [Microsoft Copilot / Bing Image Creator](https://www.bing.com/images/create) | Pictures from a description | About 15 fast pictures a day, then slower ones | Phone or computer |
-| [Adobe Firefly](https://firefly.adobe.com/) | Pictures and short video clips | A small number of free pictures or clips | Phone or computer |
-| Meta AI (inside WhatsApp, Facebook and Instagram) | Quick pictures in a chat | Free, in the apps you already have | Phone |
-| [CapCut](https://www.capcut.com/) | Edit videos for TikTok, Reels and Status | Free plan for basic editing | Phone or computer |
-| [Clipchamp](https://clipchamp.com/) | Edit videos (Microsoft) | Free exports without a watermark. Premium stock blocks export until you pay. | Computer |
+- **[Canva](https://www.canva.com/):** posters, flyers, social posts, simple videos. *Free plan:* Thousands of templates free, plus a small monthly AI allowance. *Use on:* phone or computer.
+- **[Google Gemini](https://gemini.google.com/):** make and edit pictures from a description. *Free plan:* Free image making with limits that refresh during the week. No free video. *Use on:* phone or computer.
+- **[ChatGPT](https://chatgpt.com/):** pictures from a description. *Free plan:* a small number of images. *Use on:* phone or computer.
+- **[Microsoft Copilot / Bing Image Creator](https://www.bing.com/images/create):** pictures from a description. *Free plan:* About 15 fast pictures a day, then slower ones. *Use on:* phone or computer.
+- **[Adobe Firefly](https://firefly.adobe.com/):** pictures and short video clips. *Free plan:* A small number of free pictures or clips. *Use on:* phone or computer.
+- **Meta AI (inside WhatsApp, Facebook and Instagram):** quick pictures in a chat. *Free plan:* Free, in the apps you already have. *Use on:* phone.
+- **[CapCut](https://www.capcut.com/):** edit videos for TikTok, Reels and Status. *Free plan:* basic editing. *Use on:* phone or computer.
+- **[Clipchamp](https://clipchamp.com/):** edit videos (Microsoft). *Free plan:* Free exports without a watermark. Premium stock blocks export until you pay. *Use on:* computer.
 
 ## Get found online
 
-| Tool | What it's for | What the free plan gives you | Device |
-|---|---|---|---|
-| [Google Business Profile](https://business.google.com/en-all/business-profile/) | Show up on Google Maps and Search | Free: hours, photos, reviews, posts and services | Phone or computer |
-| [Google Sites](https://sites.google.com/) | A simple free website | Free with a Google account, on a sites.google.com address | Computer |
+- **[Google Business Profile](https://business.google.com/en-all/business-profile/):** show up on Google Maps and Search. *Free plan:* hours, photos, reviews, posts and services. *Use on:* phone or computer.
+- **[Google Sites](https://sites.google.com/):** a simple free website. *Free plan:* Free with a Google account, on a sites.google.com address. *Use on:* computer.
 
 ## Stay safe
 
-| Tool | What it's for | What the free plan gives you | Device |
-|---|---|---|---|
-| [Bitwarden](https://bitwarden.com/) | A password manager | Unlimited passwords on unlimited devices, free | Phone or computer |
-| [SAFPS](https://www.safps.org.za/) | Protect yourself if your ID is stolen or used for fraud | Free protective registration | Phone or computer |
+- **[Bitwarden](https://bitwarden.com/):** a password manager. *Free plan:* Unlimited passwords on unlimited devices, free. *Use on:* phone or computer.
+- **[SAFPS](https://www.safps.org.za/):** protect yourself if your ID is stolen or used for fraud. *Free plan:* Free protective registration. *Use on:* phone or computer.
 
 > [!warning] Free isn't always free
 > - Read what a free plan gives you before you build your business on it.

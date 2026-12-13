@@ -15,7 +15,14 @@ This is an unofficial framework, inspired by one explained by Martin Keen of IBM
 
 Rows show maturity: primitives (the basics), compositions (basics combined), deployment (putting AI to work) and emerging (newer ideas).
 
-Families (columns) show the job each piece does: reacting to input, finding information, coordinating steps, checking safety, or being the model itself.
+Families (columns) show the job each piece does: Reactive (reacting to input), Retrieval (finding information), Orchestration (coordinating steps), Validation (checking safety) and Models (the model itself).
+
+**The whole table, row by row:**
+
+- **Primitives:** Pr Prompts, Em Embeddings, Lg Large language models
+- **Compositions:** Fc Function calling, Vx Vector databases, Rg RAG, Gr Guardrails, Mm Multimodal models
+- **Deployment:** Ag Agents, Ft Fine-tuning, Fw Frameworks, Rt Red teaming, Sm Small models
+- **Emerging:** Ma Multi-agent systems, Sy Synthetic data, In Interpretability, Th Thinking models
 
 ```quiz
 ? What does a row in the table tell you?

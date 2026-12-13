@@ -80,7 +80,20 @@ def lead_line(outcome):
     return f"You'll learn to {s}."
 
 
-def lesson_md(course_id, track, week, lesson, order):
+def element_list(elements):
+    # The whole table as a short list per row, so it reads on a phone without a wide grid.
+    rows = []
+    for el in elements:
+        if el["row"] not in [r for r, _ in rows]:
+            rows.append((el["row"], []))
+        dict(rows)[el["row"]].append(f"{el['symbol']} {el['name']}")
+    out = ["**The whole table, row by row:**", ""]
+    out += [f"- **{r}:** {', '.join(items)}" for r, items in rows]
+    out += [""]
+    return out
+
+
+def lesson_md(course_id, track, week, lesson, order, elements=None):
     c = lesson["check"]
     opts = c["options"]
     right = c["correct"]
@@ -100,6 +113,8 @@ def lesson_md(course_id, track, week, lesson, order):
         parts += ["## The lesson", ""]
         for t in lesson["teach"]:
             parts += [one_line(t), ""]
+        if lesson.get("show_table") and elements:
+            parts += element_list(elements)
     parts += ["```quiz", f"? {one_line(c['q'])}"]
     for i, o in enumerate(opts):
         parts.append(("+ " if i == right else "- ") + one_line(o))
@@ -156,7 +171,7 @@ def main():
                     slug += "-2"
                 used.add(slug)
                 fname = f"{order:02d}-{slug}.md"
-                (folder / fname).write_text(lesson_md(cid, cfg["track"], week, lesson, order), encoding="utf-8")
+                (folder / fname).write_text(lesson_md(cid, cfg["track"], week, lesson, order, course.get("elements")), encoding="utf-8")
                 var = f"smme_{cid.replace('-', '_')}_{order:02d}"
                 imports.append(f'import {var} from "../site-content/smme/{cid}/{fname}";')
                 opts = ", FREE" if first else ""

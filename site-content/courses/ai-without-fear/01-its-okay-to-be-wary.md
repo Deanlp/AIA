@@ -17,14 +17,12 @@ Pieter isn't behind. He is careful. That is a good place to start.
 
 Most people who stay away from AI have good reasons. Here are the most common ones, and what is true about each:
 
-| The worry | What is true |
-|---|---|
-| "It will steal my information." | What you type can be stored and read. That's why you'll learn what never to type. |
-| "Scammers use it." | They do. Fake voice notes and perfect-looking messages are real. You'll learn the habits that stop them. |
-| "It makes things up." | It does, sometimes with total confidence. You'll learn when to check. |
-| "It just agrees with you." | Often, yes. We call this the yes-man trap, and it has its own lessons. |
-| "I'll break something or look stupid." | You can't break it. A bad question just gets a bad answer, and you try again. |
-| "It's taking over the world." | That's mostly hype. AI is a tool made by companies that want you to use it. |
+- **"It will steal my information."** What you type can be stored and read. That's why you'll learn what never to type.
+- **"Scammers use it."** They do. Fake voice notes and perfect-looking messages are real. You'll learn the habits that stop them.
+- **"It makes things up."** It does, sometimes with total confidence. You'll learn when to check.
+- **"It just agrees with you."** Often, yes. We call this the yes-man trap, and it has its own lessons.
+- **"I'll break something or look stupid."** You can't break it. A bad question just gets a bad answer, and you try again.
+- **"It's taking over the world."** That's mostly hype. AI is a tool made by companies that want you to use it.
 
 Notice that most of these worries are **true**. The answer isn't to pretend they're not. The answer is to know the rules, the way you learned the rules of the road before you drove.
 

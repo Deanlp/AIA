@@ -21,7 +21,7 @@ This is an unofficial framework, inspired by one explained by Martin Keen of IBM
 Rows show maturity: primitives (the basics), compositions (basics combined), deployment (putting AI to work) and emerging (newer ideas).
 
 ## Teach
-Families (columns) show the job each piece does: reacting to input, finding information, coordinating steps, checking safety, or being the model itself.
+Families (columns) show the job each piece does: Reactive (reacting to input), Retrieval (finding information), Orchestration (coordinating steps), Validation (checking safety) and Models (the model itself).
 
 ## Check
 question: What does a row in the table tell you?
