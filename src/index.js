@@ -7,6 +7,9 @@
 //                        each course's first lesson are open to all; a free
 //                        account opens the other lessons and saves progress
 //   /share/<course>      public page a "share my finished course" link opens
+//   /invite              public "invite a friend" page (see src/invite.js)
+//   /join                public page an invite link opens; adds one to a
+//                        running total of opens that holds nothing personal
 //   /account/...         sign up, log in, log out, password and password reset,
 //                        emailed sign-in and confirm-email links, data export,
 //                        delete. While PROMO_CODES is set (testing phase),
@@ -43,6 +46,7 @@ import { findCourse, findLesson, COURSE_ALIASES, LESSON_ALIASES, RETIRED_COURSES
 import { isAdmin, adminPage, learnersCsv, formsCsv } from "./admin.js";
 import { json, redirect } from "./views.js";
 import { sharePage } from "./share.js";
+import { invitePage, joinPage } from "./invite.js";
 import SISTER from "./sister-sites.json";
 
 const ALLOWED_INTERESTS = [
@@ -191,6 +195,12 @@ async function route(request, env) {
     const [, , slug, extra] = path.split("/");
     if (!slug || extra) return null;
     return sharePage(request, env, slug, await currentUser(request, env));
+  }
+
+  // Invite a friend (see src/invite.js).
+  if ((path === "/invite" || path === "/join") && (method === "GET" || method === "HEAD")) {
+    const user = await currentUser(request, env);
+    return path === "/invite" ? invitePage(request, user) : joinPage(request, env, user);
   }
 
   const isLearn = path === "/learn" || path.startsWith("/learn/");

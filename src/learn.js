@@ -7,6 +7,7 @@ import { layout, html, json, redirect, progressBar, messagePage, readForm, BRAND
 import { getProgress, putProgress } from "./store.js";
 import { promoMode, safeNext } from "./account.js";
 import { shareBox } from "./share.js";
+import { inviteBox } from "./invite.js";
 import { canSendMail } from "./mail.js";
 import { SECTIONS, START_HERE, beforeCourse, nextCourses, sectionKey, sectionName, startStep } from "./paths.js";
 
@@ -291,6 +292,7 @@ ${welcome}
     <div class="stat"><b>${brainDone}/${tr.pages.length}</b><span>second-brain notes</span></div>
   </div>
 </div>
+${inviteBox(url.origin)}
 ${favSection}
 <h2>All courses</h2>
 ${groups}

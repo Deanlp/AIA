@@ -6,7 +6,8 @@
 
 import { esc } from "./markdown.js";
 import { layout, html } from "./views.js";
-import { listAll, getRaw, getProgress } from "./store.js";
+import { listAll, getRaw, getProgress, readCount } from "./store.js";
+import { INVITE_COUNT } from "./invite.js";
 import { courses } from "./content.js";
 
 export function isAdmin(env, user) {
@@ -62,11 +63,13 @@ export async function adminPage(request, env, auth) {
     await Promise.all(Object.keys(FORM_INTERESTS).map((i) => listAll(env, `${i}:`)))
   ).flat();
   const by = (fn) => learners.filter(fn).length;
+  const invites = await readCount(env, INVITE_COUNT).catch(() => 0);
   const body = `<section class="section"><div class="wrap narrow">
 <span class="eyebrow">Admin</span>
 <h1>Sign-ups</h1>
 <div class="card">
   <h2 class="h3">Learner accounts: ${learners.length}</h2>
+  <p>Invite links opened: ${invites} <span class="small muted">(each time someone opened a friend's invite link; a running total with no names)</span></p>
   <p>Opted in to course emails: ${by((u) => u.consent_marketing)}</p>
   <p><a class="btn btn-primary" href="/account/admin/learners.csv">Download learners (CSV)</a></p>
   <p>Email address confirmed: ${by((u) => u.email_verified === true)}</p>

@@ -128,6 +128,7 @@ def footer():
       <li><a href="/">All courses</a></li>
       <li><a href="/learn">My learning</a></li>
       <li><a href="/safe-ai">Free safety guide</a></li>
+      <li><a href="/invite">Invite a friend</a></li>
     </ul>
     <ul>
       <li><a href="/about">About</a></li>

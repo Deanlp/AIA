@@ -340,3 +340,34 @@ export async function listAll(env, prefix) {
 export async function getRaw(env, key) {
   return getJSON(env, key);
 }
+
+// ---------- Counts ----------
+// Plain running totals that hold nothing about any person, such as how many
+// times invite links were opened. Key "count:<name>". With D1 the add is done
+// in one statement, so two visits at once both count; with KV alone a rare
+// clash can lose one.
+export async function addToCount(env, name) {
+  const key = `count:${name}`;
+  const db = await d1(env);
+  if (db) {
+    await db.prepare(
+      "INSERT INTO kv (k, v, meta, exp) VALUES (?, '1', NULL, NULL) ON CONFLICT(k) DO UPDATE SET v = CAST(CAST(v AS INTEGER) + 1 AS TEXT)"
+    ).bind(key).run();
+    return;
+  }
+  const ns = kv(env);
+  if (!ns) return;
+  const now = parseInt((await ns.get(key)) || "0", 10) || 0;
+  await ns.put(key, String(now + 1));
+}
+
+export async function readCount(env, name) {
+  const key = `count:${name}`;
+  const db = await d1(env);
+  if (db) {
+    const row = await db.prepare("SELECT v FROM kv WHERE k = ?").bind(key).first();
+    return parseInt((row && row.v) || "0", 10) || 0;
+  }
+  const ns = kv(env);
+  return ns ? parseInt((await ns.get(key)) || "0", 10) || 0 : 0;
+}

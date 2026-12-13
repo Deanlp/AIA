@@ -13,8 +13,8 @@ const SITE_URL = "https://aia.dean-lepere.workers.dev"; // keep in step with too
 // Site-wide link preview (the WhatsApp post, made wide by tools/make-og-image.py).
 // Pages with their own preview (course share pages) pass `og` to layout().
 // Keep in step with SHARE_IMAGE and SHARE_ALT in tools/site-chrome.py.
-const SHARE_IMAGE = `${SITE_URL}/img/og-life-ai-academy.jpg`;
-const SHARE_ALT = "Life AI Academy. AI is not magic, it is a tool. Free, plain-language courses: AI without the fear, Spot AI scams, Get more out of AI, WhatsApp Business for a side hustle.";
+export const SHARE_IMAGE = `${SITE_URL}/img/og-life-ai-academy.jpg`;
+export const SHARE_ALT = "Life AI Academy. AI is not magic, it is a tool. Free, plain-language courses: AI without the fear, Spot AI scams, Get more out of AI, WhatsApp Business for a side hustle.";
 
 // Links to the small-business sites, shown in every footer.
 export function sisterLinks() {
@@ -108,6 +108,7 @@ ${body}
       <li><a href="/learn">My learning</a></li>
       <li><a href="/">All courses</a></li>
       <li><a href="/learn/personal-toolbox">Toolbox</a></li>
+      <li><a href="/invite">Invite a friend</a></li>
     </ul>
     <ul>
       <li><a href="/about">About</a></li>
