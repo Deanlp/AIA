@@ -499,6 +499,9 @@ details.faq p { margin: 0; padding: 0 20px 18px; }
 .form textarea { min-height: 110px; }
 .form .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin-top: 14px; }
 .form .check input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
+.form .age-choice { border: 0; padding: 0; margin: 14px 0 0; }
+.form .age-choice legend { font-weight: 600; padding: 0; }
+.form .age-choice .check { margin-top: 8px; }
 .form .small { font-size: .9rem; color: var(--muted); margin-top: 14px; }
 .form button { margin-top: 18px; width: 100%; }
 .hp { position: absolute; left: -5000px; width: 1px; height: 1px; overflow: hidden; }
