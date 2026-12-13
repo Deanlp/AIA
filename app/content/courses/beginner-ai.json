@@ -160,7 +160,7 @@
      "outcome": "Know which details to keep out of AI chats",
      "hook": "AI tools are helpful, but what you type may be stored and used to improve the tool. Some things should never go in.",
      "teach": [
-      "Never share: ID numbers, bank or card details, passwords, PINs, OTPs, or other people's private details. No genuine helper needs these to draft a message or plan a budget.",
+      "Never type these five things: ID or passport numbers, bank card or account numbers, passwords and PINs, one-time PINs (OTPs) from your bank or cellphone network, and other people's private details (health, address, photos) without permission. No genuine helper needs these to draft a message or plan a budget.",
       "Be careful with other people's details too. Use “my colleague”, “my neighbour” or a made-up name instead of real names, phone numbers and addresses. That's respectful, and it's in line with POPIA.",
       "You can still get great help. Swap real details for placeholders: “[account number]”, “[name]”. Fill them in yourself after you copy the answer out."
      ],
@@ -178,7 +178,7 @@
       }
      },
      "try": "Look at your earlier AI chats. If you shared anything on the “never” list, delete that chat in the app's history.",
-     "recap": "Never share ID numbers, bank details, passwords or OTPs; use placeholders instead."
+     "recap": "Never type the five things: ID numbers, bank details, passwords and PINs, OTPs, and other people's private details. Use placeholders instead."
     },
     {
      "id": "w1-l7",
@@ -1103,7 +1103,7 @@
      "outcome": "Know which decisions need a qualified person",
      "hook": "AI is a great helper, but some decisions need a real, qualified person who's responsible for their advice.",
      "teach": [
-      "Ask a person for: health symptoms (a nurse, doctor or pharmacist), legal problems (Legal Aid or a lawyer), big money decisions (a registered financial adviser) and safety emergencies (10111 or your local emergency number).",
+      "Ask a person for: health symptoms (a nurse, doctor or pharmacist), legal problems (Legal Aid or a lawyer), big money decisions (a registered financial adviser) and emergencies (10177 for an ambulance, 10111 for the police, or 112 from a cellphone).",
       "AI can still help you prepare: “What questions should I ask the clinic about this?” You'll get more out of the appointment.",
       "If you're in danger or someone's health is at risk, don't type: call for help."
      ],
