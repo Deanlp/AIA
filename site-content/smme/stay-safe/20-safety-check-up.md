@@ -2,7 +2,7 @@
 title: "Real task: safety check-up"
 track: "personal"
 stage: "smme"
-order: 16
+order: 20
 reading_time: "1 min"
 summary: "You'll learn to complete a personal and family safety check-up."
 source: "stay-safe safe-w2-l8"

@@ -2,7 +2,7 @@
 title: "If you've been scammed"
 track: "personal"
 stage: "smme"
-order: 13
+order: 17
 reading_time: "1 min"
 summary: "You'll learn what to do immediately after a scam."
 source: "stay-safe safe-w2-l5"

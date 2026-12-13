@@ -2,7 +2,7 @@
 title: "OTPs and SIM swaps"
 track: "personal"
 stage: "smme"
-order: 10
+order: 14
 reading_time: "1 min"
 summary: "You'll learn to protect your OTPs and your SIM."
 source: "stay-safe safe-w2-l2"

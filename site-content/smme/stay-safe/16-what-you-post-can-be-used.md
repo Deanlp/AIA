@@ -2,7 +2,7 @@
 title: "What you post can be used"
 track: "personal"
 stage: "smme"
-order: 12
+order: 16
 reading_time: "1 min"
 summary: "You'll learn to reduce what scammers can copy from your social media."
 source: "stay-safe safe-w2-l4"

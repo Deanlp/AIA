@@ -2,7 +2,7 @@
 title: "Checking links safely"
 track: "personal"
 stage: "smme"
-order: 11
+order: 15
 reading_time: "1 min"
 summary: "You'll learn to check a link before clicking."
 source: "stay-safe safe-w2-l3"

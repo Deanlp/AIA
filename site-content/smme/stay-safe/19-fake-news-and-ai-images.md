@@ -2,7 +2,7 @@
 title: "Fake news and AI images"
 track: "personal"
 stage: "smme"
-order: 15
+order: 19
 reading_time: "1 min"
 summary: "You'll learn to check shocking news before sharing."
 source: "stay-safe safe-w2-l7"

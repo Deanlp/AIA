@@ -2,7 +2,7 @@
 title: "Pause, check, call back"
 track: "personal"
 stage: "smme"
-order: 9
+order: 13
 reading_time: "1 min"
 summary: "You'll learn to use a simple three-step habit for any money request."
 source: "stay-safe safe-w2-l1"

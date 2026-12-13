@@ -80,15 +80,19 @@ import smme_stay_safe_04 from "../site-content/smme/stay-safe/04-fake-proof-of-p
 import smme_stay_safe_05 from "../site-content/smme/stay-safe/05-perfect-phishing-messages.md";
 import smme_stay_safe_06 from "../site-content/smme/stay-safe/06-fake-jobs-and-investments.md";
 import smme_stay_safe_07 from "../site-content/smme/stay-safe/07-romance-and-friendship-scams.md";
-import smme_stay_safe_08 from "../site-content/smme/stay-safe/08-family-code-word.md";
-import smme_stay_safe_09 from "../site-content/smme/stay-safe/09-pause-check-call-back.md";
-import smme_stay_safe_10 from "../site-content/smme/stay-safe/10-otps-and-sim-swaps.md";
-import smme_stay_safe_11 from "../site-content/smme/stay-safe/11-checking-links-safely.md";
-import smme_stay_safe_12 from "../site-content/smme/stay-safe/12-what-you-post-can-be-used.md";
-import smme_stay_safe_13 from "../site-content/smme/stay-safe/13-if-youve-been-scammed.md";
-import smme_stay_safe_14 from "../site-content/smme/stay-safe/14-helping-older-relatives.md";
-import smme_stay_safe_15 from "../site-content/smme/stay-safe/15-fake-news-and-ai-images.md";
-import smme_stay_safe_16 from "../site-content/smme/stay-safe/16-safety-check-up.md";
+import smme_stay_safe_08 from "../site-content/smme/stay-safe/08-sassa-grant-scams.md";
+import smme_stay_safe_09 from "../site-content/smme/stay-safe/09-atm-card-swaps.md";
+import smme_stay_safe_10 from "../site-content/smme/stay-safe/10-fake-learnerships.md";
+import smme_stay_safe_11 from "../site-content/smme/stay-safe/11-hi-mom-this-is-my-new-number.md";
+import smme_stay_safe_12 from "../site-content/smme/stay-safe/12-family-code-word.md";
+import smme_stay_safe_13 from "../site-content/smme/stay-safe/13-pause-check-call-back.md";
+import smme_stay_safe_14 from "../site-content/smme/stay-safe/14-otps-and-sim-swaps.md";
+import smme_stay_safe_15 from "../site-content/smme/stay-safe/15-checking-links-safely.md";
+import smme_stay_safe_16 from "../site-content/smme/stay-safe/16-what-you-post-can-be-used.md";
+import smme_stay_safe_17 from "../site-content/smme/stay-safe/17-if-youve-been-scammed.md";
+import smme_stay_safe_18 from "../site-content/smme/stay-safe/18-helping-older-relatives.md";
+import smme_stay_safe_19 from "../site-content/smme/stay-safe/19-fake-news-and-ai-images.md";
+import smme_stay_safe_20 from "../site-content/smme/stay-safe/20-safety-check-up.md";
 import smme_ai_periodic_table_01 from "../site-content/smme/ai-periodic-table/01-how-to-read-the-table.md";
 import smme_ai_periodic_table_02 from "../site-content/smme/ai-periodic-table/02-pr-prompts.md";
 import smme_ai_periodic_table_03 from "../site-content/smme/ai-periodic-table/03-em-embeddings.md";
@@ -163,12 +167,12 @@ export const SMME_COURSES = [
     short: "Stay Safe",
     access: "free",
     tagline: "How scammers use AI, and simple habits that protect you, your money and your family. Short enough to share with a community group.",
-    result: "16 short lessons, a weekly badge task and a check question in every lesson",
+    result: "20 short lessons, a weekly badge task and a check question in every lesson",
     time: "2 weeks of short lessons, a few minutes each, self-paced, on any phone",
     series: "SMME AI Academy",
     modules: [
-      { title: "Week 1: How the scams work", lessons: [["w1-why-ai-makes-scams-better", smme_stay_safe_01, FREE], ["w1-voice-clones", smme_stay_safe_02], ["w1-deepfake-videos-and-adverts", smme_stay_safe_03], ["w1-fake-proof-of-payment", smme_stay_safe_04], ["w1-perfect-phishing-messages", smme_stay_safe_05], ["w1-fake-jobs-and-investments", smme_stay_safe_06], ["w1-romance-and-friendship-scams", smme_stay_safe_07], ["w1-family-code-word", smme_stay_safe_08]] },
-      { title: "Week 2: Protect yourself and others", lessons: [["w2-pause-check-call-back", smme_stay_safe_09], ["w2-otps-and-sim-swaps", smme_stay_safe_10], ["w2-checking-links-safely", smme_stay_safe_11], ["w2-what-you-post-can-be-used", smme_stay_safe_12], ["w2-if-youve-been-scammed", smme_stay_safe_13], ["w2-helping-older-relatives", smme_stay_safe_14], ["w2-fake-news-and-ai-images", smme_stay_safe_15], ["w2-safety-check-up", smme_stay_safe_16]] },
+      { title: "Week 1: How the scams work", lessons: [["w1-why-ai-makes-scams-better", smme_stay_safe_01, FREE], ["w1-voice-clones", smme_stay_safe_02], ["w1-deepfake-videos-and-adverts", smme_stay_safe_03], ["w1-fake-proof-of-payment", smme_stay_safe_04], ["w1-perfect-phishing-messages", smme_stay_safe_05], ["w1-fake-jobs-and-investments", smme_stay_safe_06], ["w1-romance-and-friendship-scams", smme_stay_safe_07], ["w1-sassa-grant-scams", smme_stay_safe_08], ["w1-atm-card-swaps", smme_stay_safe_09], ["w1-fake-learnerships", smme_stay_safe_10], ["w1-hi-mom-this-is-my-new-number", smme_stay_safe_11], ["w1-family-code-word", smme_stay_safe_12]] },
+      { title: "Week 2: Protect yourself and others", lessons: [["w2-pause-check-call-back", smme_stay_safe_13], ["w2-otps-and-sim-swaps", smme_stay_safe_14], ["w2-checking-links-safely", smme_stay_safe_15], ["w2-what-you-post-can-be-used", smme_stay_safe_16], ["w2-if-youve-been-scammed", smme_stay_safe_17], ["w2-helping-older-relatives", smme_stay_safe_18], ["w2-fake-news-and-ai-images", smme_stay_safe_19], ["w2-safety-check-up", smme_stay_safe_20]] },
     ],
   },
   {

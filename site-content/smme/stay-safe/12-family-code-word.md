@@ -2,7 +2,7 @@
 title: "Real task: family code word"
 track: "personal"
 stage: "smme"
-order: 8
+order: 12
 reading_time: "1 min"
 summary: "You'll learn to set up a family code word and call-back rule."
 source: "stay-safe safe-w1-l8"

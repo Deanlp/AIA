@@ -2,7 +2,7 @@
 title: "Helping older relatives"
 track: "personal"
 stage: "smme"
-order: 14
+order: 18
 reading_time: "1 min"
 summary: "You'll learn to help older family members stay safe without scaring them."
 source: "stay-safe safe-w2-l6"
