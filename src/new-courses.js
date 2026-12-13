@@ -117,7 +117,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "For anyone who is wary of AI. What it really is, without the hype; what's safe to use it for and what isn't; the yes-man trap; and one safe first conversation.",
     result: "Clear rules for deciding what AI is good for, and the confidence to try it safely (or not)",
-    time: "About 30 minutes, in 6 short lessons, on any phone",
+    time: "About 15 minutes to read, plus the try-it tasks, in 6 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["its-okay-to-be-wary", ai_without_fear_01],
       ["what-ai-really-is", ai_without_fear_02],
@@ -138,7 +138,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "AI tends to tell you what you want to hear. Learn why, where it can hurt you, how to spot it and the prompts that get honest answers.",
     result: "Six copy-and-paste prompts for honest answers and a saved \"be honest with me\" instruction",
-    time: "About 25 minutes, in 5 short lessons, on any phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 5 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["why-ai-agrees-with-you", yes_man_trap_01],
       ["where-it-can-hurt-you", yes_man_trap_02],
@@ -158,7 +158,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "What happens to what you type, and where the line is for health, money, legal matters, feelings, and other people's photos and information.",
     result: "A clear sense of what to use AI for, what to check and what to keep away from it",
-    time: "About 30 minutes, in 5 short lessons, on any phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 5 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["what-happens-to-what-you-type", safe_and_unsafe_01],
       ["health-questions", safe_and_unsafe_02],
@@ -178,7 +178,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "Trust isn't yes or no. Learn what AI gets wrong most often and quick ways to check facts, sources, numbers, summaries and images.",
     result: "A three-step fact check, a number sense-check and a trust checklist for any AI answer",
-    time: "About 30 minutes, in 6 short lessons, on any phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 6 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["trust-is-not-yes-or-no", check_ai_01],
       ["what-ai-gets-wrong-most", check_ai_02],
@@ -199,7 +199,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "Stop AI sounding like AI. Collect samples of your writing, build a short style guide and use it so messages sound like you, honestly.",
     result: "A personal style guide you can paste into any AI app",
-    time: "About 25 minutes, in 5 short lessons, on any phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 5 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["why-ai-sounds-like-ai", write_like_you_01],
       ["collect-your-writing-samples", write_like_you_02],
@@ -219,7 +219,7 @@ export const NEW_COURSES = [
     device: "mixed",
     tagline: "An honest CV, short applications, interview practice and a plan for your search, plus how to spot the fake jobs aimed at people who need work.",
     result: "A truthful CV, a practised interview and a scam check for every job advert",
-    time: "About 30 minutes, in 5 short lessons. The final CV is easier on a computer.",
+    time: "About 10 minutes to read, plus the try-it tasks, in 5 short lessons. The final CV is easier on a computer.",
     modules: [{ title: "", lessons: [
       ["a-cv-that-stays-true", job_seekers_01, { device: "computer" }],
       ["applications-and-cover-letters", job_seekers_02],
@@ -239,7 +239,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "For adult students and parents: use AI as a patient tutor without breaking the rules, make a realistic study plan and help your child use AI well.",
     result: "Tutor and quiz prompts, a realistic study plan and a family safety talk",
-    time: "About 20 minutes, in 4 short lessons, on any phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 4 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["study-with-ai-not-instead", studying_01],
       ["explain-it-and-quiz-me", studying_02],
@@ -258,7 +258,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "AI works in many South African languages, but not equally well. Ask in your own language, translate and check, and know when you need a person.",
     result: "Safe ways to use AI across languages, and when to get a human translator",
-    time: "About 20 minutes, in 4 short lessons, on any phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 4 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["ai-and-our-languages", home_language_01],
       ["translate-and-check", home_language_02],
@@ -277,7 +277,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "Understand statements and bills, make a budget, complain effectively, spot loan and 'AI trading' scams and prepare for big money decisions.",
     result: "A budget, a complaint letter that works and the checks to make before any loan or investment",
-    time: "About 30 minutes, in 5 short lessons, on any phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 5 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["understand-your-statements", money_and_rights_01],
       ["a-budget-and-a-debt-plan", money_and_rights_02],
@@ -297,7 +297,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "How much data AI really uses, AI in WhatsApp and the fakes to avoid, data-saving habits, and which jobs are best kept for a computer.",
     result: "Cheap, safe ways to use AI on your phone, and a sense of what's better on a computer",
-    time: "About 20 minutes, in 4 short lessons, on any phone",
+    time: "About 5 minutes to read, plus the try-it tasks, in 4 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["how-much-data-ai-uses", small_data_01],
       ["ai-in-whatsapp", small_data_02],
@@ -316,7 +316,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "A short course to do together with an older relative: talk about worries, set up safely, practise the scams that matter and do one useful thing.",
     result: "A safe setup, a family code word and a card of simple AI rules by their phone",
-    time: "About 20 minutes each, in 4 short lessons, side by side on one phone",
+    time: "About 10 minutes to read together, plus the try-it tasks, in 4 short lessons, side by side on one phone",
     modules: [{ title: "", lessons: [
       ["talking-about-ai-together", helping_family_01],
       ["set-up-safely-together", helping_family_02],
@@ -335,7 +335,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "Tell real opportunity from 'make money with AI' hype, test your idea honestly, get started with AI's help and protect yourself from payment scams.",
     result: "A tested idea, a clear offer, ready customer messages and payment rules",
-    time: "About 20 minutes, in 4 short lessons, on any phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 4 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["real-opportunity-or-hype", side_hustle_01],
       ["test-your-idea-honestly", side_hustle_02],
@@ -354,7 +354,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "Set up the free WhatsApp Business app, add a catalogue and automatic replies, respect your customers and avoid the scams aimed at sellers.",
     result: "A business profile, a catalogue, saved replies and safe payment rules",
-    time: "About 20 minutes, in 4 short lessons, on your phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 4 short lessons, on your phone",
     modules: [{ title: "", lessons: [
       ["set-up-whatsapp-business", whatsapp_business_01],
       ["catalogue-and-quick-replies", whatsapp_business_02],
@@ -398,7 +398,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "Stop explaining yourself every time. Save instructions about you, check and clean up what AI remembers, keep ongoing jobs in projects and build your own prompt library.",
     result: "Saved instructions, a tidy memory, one working project and a prompt library you can use in any app",
-    time: "About 25 minutes, in 5 short lessons, on any phone",
+    time: "About 10 minutes to read, plus the try-it tasks, in 5 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["tell-ai-about-yourself", ai_your_way_01],
       ["memory-what-ai-keeps", ai_your_way_02],
@@ -419,7 +419,7 @@ export const NEW_COURSES = [
     device: "mixed",
     tagline: "Show AI a photo instead of typing, get long documents summarised with quotes you can check, sort your spending from a statement, and know what never to upload.",
     result: "Ways to get help from photos and documents, with checks that catch mistakes and keep private details out",
-    time: "About 20 minutes, in 4 short lessons. The spreadsheet lesson is easier on a computer.",
+    time: "About 10 minutes to read, plus the try-it tasks, in 4 short lessons. The spreadsheet lesson is easier on a computer.",
     modules: [{ title: "", lessons: [
       ["show-it-instead-of-typing", photos_and_files_01],
       ["long-documents", photos_and_files_02],
@@ -439,7 +439,7 @@ export const NEW_COURSES = [
     device: "phone",
     tagline: "Have a spoken conversation with AI. When talking beats typing, how to practise an interview or a hard conversation out loud, and how to keep voice chats cheap and private.",
     result: "A practice routine for interviews and hard conversations, and safe voice habits",
-    time: "About 15 minutes, in 3 short lessons, on any phone",
+    time: "About 5 minutes to read, plus the try-it tasks, in 3 short lessons, on any phone",
     modules: [{ title: "", lessons: [
       ["talk-to-ai", voice_mode_01],
       ["practise-out-loud", voice_mode_02],
@@ -458,7 +458,7 @@ export const NEW_COURSES = [
     device: "mixed",
     tagline: "Make AI search when facts change, get sources you can open and trust, brief a deep research report well and check the parts your decision depends on.",
     result: "Search and research prompts that give checkable sources, and a routine for checking a report",
-    time: "About 20 minutes, in 4 short lessons. Long reports are easier on a computer.",
+    time: "About 10 minutes to read, plus the try-it tasks, in 4 short lessons. Long reports are easier on a computer.",
     modules: [{ title: "", lessons: [
       ["memory-or-search", research_with_sources_01],
       ["sources-you-can-open", research_with_sources_02],
@@ -478,7 +478,7 @@ export const NEW_COURSES = [
     device: "computer",
     tagline: "AI agents take steps for you: opening websites, filling in tables, sorting files. Choose safe first jobs, write a clear handoff with limits, and stay in control.",
     result: "A safe-job test, a handoff template with stop points and a checking routine",
-    time: "About 20 minutes, in 4 short lessons, best on a computer",
+    time: "About 10 minutes to read, plus the try-it tasks, in 4 short lessons, best on a computer",
     modules: [{ title: "", lessons: [
       ["what-an-agent-is", ai_agents_01],
       ["good-first-jobs", ai_agents_02],

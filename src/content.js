@@ -52,7 +52,7 @@ const CATALOGUE = [
     access: "free",
     tagline: "The deeper version, best after the Start here courses: use AI safely, honestly and on your own terms. Quick wins first, then the habits that keep you safe, honest answers, and a personal second brain.",
     result: "Practical prompts for your week, safe AI habits and a second brain that grows over time",
-    time: "About 3 hours, self-paced. Most lessons work on a phone; Lesson 6 is easier on a computer. Optional weekend project: 2–3 hours on a computer.",
+    time: "About 3 hours with the try-it tasks (about 45 minutes to read), self-paced. Most lessons work on a phone; Lesson 6 is easier on a computer. Optional weekend project: 2–3 hours on a computer.",
     modules: [
       { title: "Core lessons: do these in order", lessons: [["how-ai-works", personal_01, FREE], ["how-to-ask-well", personal_02], ["ai-in-everyday-life", personal_03], ["stay-safe-and-spot-fakes", personal_04, FREE], ["overcoming-the-yes-man", personal_05], ["your-personal-second-brain", personal_06], ["your-30-day-habit-plan", personal_07]] },
       { title: "Optional weekend project, when you're ready", optional: true, lessons: [["build-a-website", personal_08, { label: "Weekend project" }]] },
