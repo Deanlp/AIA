@@ -8,7 +8,9 @@ summary: "Use AI as a patient tutor that helps you learn, without breaking your 
 ---
 
 > [!note] Who this course is for
-> Adult learners: students at university, TVET college or doing a matric rewrite, and parents helping children with homework. Lesson 4 is for parents. Accounts on this site are for people aged 18 and over.
+> Learners at school, students at university or TVET college, people doing a matric rewrite, and parents helping children with homework. Lesson 4 is for parents. You can read every lesson without an account.
+>
+> AI apps have their own age rules. Many need you to be at least 13, and some need a parent's permission if you're under 18. Check the app's rules before you sign up.
 
 ## Meet Zanele
 

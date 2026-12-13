@@ -237,7 +237,7 @@ export const NEW_COURSES = [
     short: "Studying",
     access: "free",
     device: "phone",
-    tagline: "For adult students and parents: use AI as a patient tutor without breaking the rules, make a realistic study plan and help your child use AI well.",
+    tagline: "For learners, students and parents: use AI as a patient tutor without breaking the rules, make a realistic study plan and help your child use AI well.",
     result: "Tutor and quiz prompts, a realistic study plan and a family safety talk",
     time: "About 10 minutes to read, plus the try-it tasks, in 4 short lessons, on any phone",
     modules: [{ title: "", lessons: [
