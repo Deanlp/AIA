@@ -49,7 +49,7 @@ export function invitePage(request, user = null) {
   const body = `<section class="section"><div class="wrap narrow">
 <span class="eyebrow">Tell a friend</span>
 <h1>Invite a friend</h1>
-<p class="lead">Every course at ${BRAND} is free to read on a phone or computer, with no account needed. If you know someone who'd find it useful, send them the link.</p>
+<p class="lead">Every course at ${BRAND} is free, on a phone or computer. If you know someone who'd find it useful, send them the link.</p>
 ${inviteBox(origin, { id: "invite-box" })}
 </div></section>`;
   return html(layout({
@@ -90,9 +90,9 @@ export async function joinPage(request, env, user = null) {
   const body = `<section class="section share-page"><div class="wrap narrow">
 <p class="eyebrow">You're invited</p>
 <h1>Learn AI in plain language, for free</h1>
-<p class="lead">A friend sent you this link. ${BRAND} has short AI courses made for South Africans, with no jargon and no hype. Every lesson is free and works on your phone.</p>
+<p class="lead">A friend sent you this link. ${BRAND} has short AI courses made for South Africans, with no jargon and no hype. Every course is free and works on your phone.</p>
 <div class="facts">
-  <div><b>Cost</b><span>Free. Every lesson is open, no account needed.</span></div>
+  <div><b>Cost</b><span>Free. Anyone can read the first lesson of each course. A free account opens the rest.</span></div>
   <div><b>Device</b><span>${esc(DEVICES.phone || "Phone or computer")}</span></div>
   ${first ? `<div><b>Start with</b><span>${esc(first.title)}: the best first course if you're new to AI or a bit wary of it.</span></div>` : ""}
 </div>
