@@ -173,10 +173,11 @@ export const PATHS = {
   // ---------- Get more out of AI ----------
   "ai-your-way": {
     section: "more",
+    before: "yes-man-trap",
     next: [
       ["write-like-you", "Build a style guide, then save it with your instructions."],
+      ["research-with-sources", "Make AI search and give you sources you can open."],
       ["photos-and-files", "Show AI a photo or a document instead of typing it all out."],
-      ["voice-mode", "Talk things through out loud."],
     ],
   },
   "photos-and-files": {
