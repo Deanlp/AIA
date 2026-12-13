@@ -1,6 +1,6 @@
 # Life AI Academy — website
 
-Life AI Academy (LAIA): **free**, practical and safe AI courses for South African individuals. Every course and lesson can be read without an account; a free account saves progress and gives a completion record.
+Life AI Academy (LAIA): **free**, practical and safe AI courses for South African individuals. Anyone can read the course pages and the first lesson of every course without an account; a free account opens the other lessons, saves progress and gives a completion record (see **Free lessons and the sign-in wall** below).
 
 Small-business courses and the agency live on the MAI site. Every page's footer links to them; the addresses are in `src/sister-sites.json`.
 
@@ -66,6 +66,14 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 - Sign-up and Forgot password redirect to the sign-in page while the testing phase is on.
 - **Without email set up**, anyone with a tester code and a learner's email address can open that learner's account, so share codes only with testers.
 - **With email set up** (see below), the right code doesn't sign anyone in by itself: it emails a sign-in link to the address typed. So the code decides who may join the test, and the link proves the address is theirs. A new address gets a link to a short "finish your account" form (first name, 18+, privacy).
+
+### Free lessons and the sign-in wall
+
+- Signed out, anyone can open every course page, the **first lesson** of each course, any lesson marked `FREE` in the catalogue, and every page of a reference set (Personal Toolbox, Free Tools List, Quick Guides). The free safety guide (Lesson 4 of AI for Everyday Life, promoted at `/safe-ai`) is marked `FREE`.
+- Any other lesson shows a short "Create a free account to keep going" page with Create account and Log in buttons (Sign in with a tester code in the testing phase). After signing up or in, the learner lands on that lesson.
+- The rule is `isOpenLesson` in `src/learn.js`; the `free` flag is set in `src/content.js`. To open another lesson to everyone, add `FREE` to it in the catalogue.
+- Signed-out readers' ticks and quiz scores were never saved (not even in the browser), so nothing is lost.
+- Sign-up still asks people to confirm they are 18 or older, so under-18s can only read the free lessons until a parent or guardian consent step is added.
 
 ### Favourite courses
 

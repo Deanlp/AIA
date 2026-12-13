@@ -12,8 +12,14 @@ import { SECTIONS, START_HERE, beforeCourse, nextCourses, sectionKey, sectionNam
 
 // ---------- Access ----------
 
-// Life AI Academy is free: every course and lesson is open to everyone, signed
-// in or not. An account only adds saved progress.
+// Life AI Academy is free. Course pages are open to everyone. Without an
+// account, a visitor can read the first lesson of each course, any lesson
+// marked FREE in content.js (the free safety guide) and every page of a
+// reference set. A free account opens every other lesson and saves progress.
+export function isOpenLesson(course, lesson) {
+  return Boolean(course.reference || lesson.free);
+}
+
 function courseState(progress, slug) {
   const c = (progress.courses[slug] ||= {});
   c.lessons ||= {};
@@ -340,7 +346,7 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
         .map((l) => {
           const st = ls[l.slug] || {};
           const mark = !u ? "" : st.done ? `<span class="tick" aria-label="Done">✔</span>` : `<span class="tick todo" aria-hidden="true"></span>`;
-          const meta = [l.minutes ? minutes(l.minutes) : "", course.device !== "computer" && l.device === "computer" ? "best on a computer" : "", l.quizQuestions ? "quiz" : "", l.tasks ? `${l.tasks} ${l.tasks === 1 ? "check" : "checks"}` : ""]
+          const meta = [!u && l.free ? "free to try, no account needed" : "", l.minutes ? minutes(l.minutes) : "", course.device !== "computer" && l.device === "computer" ? "best on a computer" : "", l.quizQuestions ? "quiz" : "", l.tasks ? `${l.tasks} ${l.tasks === 1 ? "check" : "checks"}` : ""]
             .filter(Boolean)
             .join(" · ");
           const name = `${l.label ? `${esc(l.label)}: ` : ""}${esc(l.title)}`;
@@ -360,13 +366,13 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
     ? ""
     : promo
     ? `<div class="card unlock">
-  <h2 class="h3">Free to read. Sign in to save your progress.</h2>
-  <p>Every lesson is open, no account needed. We're testing the academy: sign in with your email address and tester code to save your ticks, quiz scores and finished lessons, star the courses you want to do, and get a completion record at the end.</p>
+  <h2 class="h3">Lesson 1 is free to try. Sign in to read the rest.</h2>
+  <p>Anyone can read the first lesson, no account needed. We're testing the academy: sign in with your email address and tester code to read the rest of the course, save your ticks, quiz scores and finished lessons, star the courses you want to do, and get a completion record at the end.</p>
   <div class="btn-row"><a class="btn btn-primary" href="${login}">Sign in with a tester code</a></div>
 </div>`
     : `<div class="card unlock">
-  <h2 class="h3">Free to read. Sign in to save your progress.</h2>
-  <p>Every lesson is open, no account needed. ${course.reference ? "" : "Self-paced online, on any device. "}Create a free account if you'd like your ticks, quiz scores and finished lessons saved, and a completion record at the end.</p>
+  <h2 class="h3">Lesson 1 is free to try. Create a free account to read the rest.</h2>
+  <p>Anyone can read the first lesson, no account needed. A free account opens every lesson, saves your ticks, quiz scores and finished lessons, and gives you a completion record at the end. Self-paced online, on any device, and every course stays free.</p>
   <div class="btn-row"><a class="btn btn-primary" href="${signup}">Create a free account</a><a class="btn btn-ghost" href="${login}">Log in</a></div>
 </div>`;
   const fav = u
@@ -418,7 +424,8 @@ ${modules}
 // ---------- Lesson page ----------
 
 export async function lessonPage(request, env, auth, course, lesson) {
-  // Signed-out visitors can read every lesson; nothing is saved for them.
+  // Signed-out visitors only reach open lessons (see isOpenLesson); nothing is
+  // saved for them.
   const preview = !auth;
   const u = preview ? null : auth.user;
   const progress = preview ? { courses: {} } : await getProgress(env, u.id);
@@ -451,28 +458,31 @@ export async function lessonPage(request, env, auth, course, lesson) {
 
   const quizNote = st.quiz ? `<p class="small muted">Best quiz score so far: ${st.quiz.score} out of ${st.quiz.total}.</p>` : "";
 
-  const signup = `/account/signup?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
-  const login = `/account/login?next=${encodeURIComponent(`/learn/${course.slug}/${lesson.slug}`)}`;
+  // After signing up from a free lesson, carry on with the next one.
+  const after = `/learn/${course.slug}/${(next || lesson).slug}`;
+  const signup = `/account/signup?next=${encodeURIComponent(after)}`;
+  const login = `/account/login?next=${encodeURIComponent(after)}`;
+  const nextOpen = next && isOpenLesson(course, next);
   const promo = promoMode(env);
   const previewTop = course.reference
     ? ""
     : preview && promo
-    ? `<div class="notice" role="status">You're reading without signing in, so your ticks and quiz score won't be saved. <a href="${login}">Sign in with your email and tester code</a> to save your progress. You don't need to sign in to keep reading.</div>`
+    ? `<div class="notice" role="status">This lesson is free to try without signing in, so your ticks and quiz score won't be saved. <a href="${login}">Sign in with your email and tester code</a> to read the rest of the course and save your progress.</div>`
     : preview
-    ? `<div class="notice" role="status">You're reading without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> or <a href="${login}">log in</a> to save your progress. You don't need one to keep reading.</div>`
+    ? `<div class="notice" role="status">This lesson is free to try without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> or <a href="${login}">log in</a> to read the rest of the course and save your progress.</div>`
     : "";
   const doneBox = course.reference
     ? `<div class="complete-box"><p class="muted small">Keep this page handy and come back whenever you need it.</p>${
         next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next: ${esc(next.title)}</a>` : `<a class="btn btn-ghost" href="/learn/${course.slug}">Back to ${esc(course.title)}</a>`
       }</div>`
     : preview && promo
-    ? `<div class="complete-box"><h2 class="h3 mt0">Want to keep track?</h2>
-  <p>Sign in with your email address and tester code to save the lessons you've finished, your ticks and your quiz scores.</p>
-  <div class="btn-row">${next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next lesson</a>` : ""}<a class="btn ${next ? "btn-ghost" : "btn-primary"}" href="${login}">Sign in</a></div></div>`
+    ? `<div class="complete-box"><h2 class="h3 mt0">${next ? "Want to keep going?" : "Want to keep track?"}</h2>
+  <p>Sign in with your email address and tester code to ${next && !nextOpen ? "read the next lesson and the rest of the course, and " : ""}save the lessons you've finished, your ticks and your quiz scores.</p>
+  <div class="btn-row">${nextOpen ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next lesson</a>` : ""}<a class="btn ${nextOpen ? "btn-ghost" : "btn-primary"}" href="${login}">Sign in${next && !nextOpen ? " to keep going" : ""}</a></div></div>`
     : preview
-    ? `<div class="complete-box"><h2 class="h3 mt0">Want to keep track?</h2>
-  <p>Create a free account to save the lessons you've finished, your ticks and your quiz scores. It takes a minute, and every course stays free.</p>
-  <div class="btn-row">${next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next lesson</a>` : ""}<a class="btn ${next ? "btn-ghost" : "btn-primary"}" href="${signup}">Create my free account</a><a class="btn btn-link" href="${login}">I already have an account</a></div></div>`
+    ? `<div class="complete-box"><h2 class="h3 mt0">${next ? "Want to keep going?" : "Want to keep track?"}</h2>
+  <p>Create a free account to ${next && !nextOpen ? "read the next lesson and the rest of the course, and " : ""}save the lessons you've finished, your ticks and your quiz scores. It takes a minute, and every course stays free.</p>
+  <div class="btn-row">${nextOpen ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next lesson</a>` : ""}<a class="btn ${nextOpen ? "btn-ghost" : "btn-primary"}" href="${signup}">Create my free account</a><a class="btn btn-link" href="${login}">I already have an account</a></div></div>`
     : course.reference
     ? `<div class="complete-box"><p class="muted small">This is a reference page. Come back whenever you need it.</p>${
         next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next: ${esc(next.title)}</a>` : `<a class="btn btn-ghost" href="/learn">Back to My learning</a>`
@@ -513,6 +523,33 @@ export async function lessonPage(request, env, auth, course, lesson) {
 </div>`;
 
   return html(layout({ title: `${lesson.title} · ${course.short}`, user: u, body }));
+}
+
+// ---------- Sign-in wall ----------
+
+// What a signed-out visitor sees on a lesson that needs a free account. Light
+// on purpose (no lesson text, no scripts) so it's quick on mobile data.
+export function lessonGate(request, env, course, lesson) {
+  const here = `/learn/${course.slug}/${lesson.slug}`;
+  const signup = `/account/signup?next=${encodeURIComponent(here)}`;
+  const login = `/account/login?next=${encodeURIComponent(here)}`;
+  const promo = promoMode(env);
+  const first = course.lessons.find((l) => l.free) || course.lessons[0];
+  const name = `${lesson.label ? `${esc(lesson.label)}: ` : `Lesson ${lesson.index + 1}: `}${esc(lesson.title)}`;
+  const buttons = promo
+    ? `<a class="btn btn-primary" href="${login}">Sign in with a tester code</a>`
+    : `<a class="btn btn-primary" href="${signup}">Create my free account</a><a class="btn btn-ghost" href="${login}">Log in</a>`;
+  const body = `<section class="section"><div class="wrap narrow">
+<p class="crumbs"><a href="/">${esc(TRACKS.individual.name)}</a> › <a href="/learn/${course.slug}">${esc(course.short)}</a></p>
+<h1>${promo ? "Sign in to keep going" : "Create a free account to keep going"}</h1>
+<p class="lead">Next up in ${esc(course.title)}: <b>${name}</b>.</p>
+<p>${promo
+    ? "We're testing the academy. Sign in with your email address and tester code to read this lesson and the rest of the course."
+    : "The first lesson of every course is free to try. To read the rest, create a free account. It takes a minute, every course stays free, and your ticks, quiz scores and finished lessons are saved."}</p>
+<div class="btn-row">${buttons}</div>
+${first && first.slug !== lesson.slug ? `<p class="small muted">Haven't started yet? <a href="/learn/${course.slug}/${first.slug}">Try ${first.index === 0 ? "the first lesson" : esc(first.title)} free</a>, or <a href="/learn/${course.slug}">see what's in the course</a>.</p>` : ""}
+</div></section>`;
+  return html(layout({ title: `${lesson.title} · ${course.short}`, body, scripts: false }), 200, { "X-Robots-Tag": "noindex" });
 }
 
 export async function completeLesson(request, env, auth, course, lesson) {

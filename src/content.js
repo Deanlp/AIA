@@ -6,9 +6,11 @@
 // Lesson titles, reading times and summaries come from each file's front matter
 // (title, track, stage, order, reading_time, summary — see site-content/README.md).
 //
-// Life AI Academy is free and for individuals: every course and every lesson
-// can be read without an account. A free account saves progress (lessons done,
-// ticks, quiz scores and second-brain notes).
+// Life AI Academy is free and for individuals. Without an account, anyone can
+// read the first lesson of every course, any lesson marked FREE and every page
+// of a reference set (see isOpenLesson in learn.js). A free account opens the
+// rest and saves progress (lessons done, ticks, quiz scores and second-brain
+// notes).
 //
 // A module with `optional: true` (e.g. the weekend project) doesn't count
 // towards course completion. A course with `reference: true` (the Toolbox and
@@ -38,7 +40,9 @@ import personal_toolbox_01 from "../site-content/personal/toolbox/prompt-cheat-s
 import personal_toolbox_02 from "../site-content/personal/toolbox/second-brain-templates.md";
 import personal_toolbox_03 from "../site-content/personal/toolbox/glossary-and-faq.md";
 
-// Kept so lesson lists can still mark a lesson; every lesson is free to read.
+// Marks a lesson that anyone can read without an account. The first lesson of
+// every course is open anyway; use FREE for another lesson that a public page
+// promises as free (Lesson 4 of AI for Everyday Life is the free safety guide).
 const FREE = { free: true };
 
 const CATALOGUE = [
@@ -179,8 +183,8 @@ function build() {
           module: mi,
           title: meta.title || slug,
           label: opts.label || meta.label || "",
-          // Every lesson is free to read, with or without an account.
-          free: true,
+          // Open without an account: the first lesson, or one marked FREE.
+          free: lessons.length === 0 || Boolean(opts.free),
           device: opts.device || LESSON_DEVICE[`${c.slug}/${slug}`] || (c.device === "computer" || COURSE_DEVICE[c.slug] === "computer" ? "computer" : "phone"),
           optional: Boolean(m.optional),
           minutes: parseInt(meta.reading_time || meta.minutes || "0", 10) || null,

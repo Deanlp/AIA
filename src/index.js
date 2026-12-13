@@ -3,8 +3,9 @@
 // script runs. This script receives everything that doesn't match a file:
 //   /api/register        website forms → KV (no page posts to it any more; kept
 //                        so older links don't break)
-//   /learn/...           the learning area: every course and lesson is free to
-//                        read; a free account saves progress
+//   /learn/...           the learning area: everything is free. Course pages and
+//                        each course's first lesson are open to all; a free
+//                        account opens the other lessons and saves progress
 //   /share/<course>      public page a "share my finished course" link opens
 //   /account/...         sign up, log in, log out, password and password reset,
 //                        emailed sign-in and confirm-email links, data export,
@@ -35,7 +36,7 @@ import {
   handleEmailLink, linkPage, handleLink, handleConfirmEmail,
 } from "./account.js";
 import {
-  dashboard, saveBrainForm, coursePage, lessonPage, completeLesson,
+  dashboard, saveBrainForm, coursePage, lessonPage, lessonGate, isOpenLesson, completeLesson,
   progressApi, brainApi, recordPage, toggleFavourite,
 } from "./learn.js";
 import { findCourse, findLesson, COURSE_ALIASES, LESSON_ALIASES, RETIRED_COURSES } from "./content.js";
@@ -255,11 +256,15 @@ async function route(request, env) {
 
   if (!auth) {
     if (isApi) return json({ ok: false, error: "signed out" }, 401);
-    // Every course page and lesson can be read without an account.
+    // Course pages are open to everyone. Lessons: the first of each course and
+    // any marked FREE can be read without an account; the rest show a short
+    // "create a free account to keep going" page (see isOpenLesson).
     const [, , cSlug, lSlug, extra] = path.split("/");
     const pc = cSlug && !extra ? findCourse(cSlug) : null;
     const pl = pc && lSlug ? findLesson(pc, lSlug) : null;
-    if (pl && method === "GET") return lessonPage(request, env, null, pc, pl);
+    if (pl && method === "GET") {
+      return isOpenLesson(pc, pl) ? lessonPage(request, env, null, pc, pl) : lessonGate(request, env, pc, pl);
+    }
     if (pc && !lSlug && !pc.hidden && method === "GET") return coursePage(request, env, null, pc);
     const next = url.pathname + (url.search || "");
     return redirect(`/account/login?next=${encodeURIComponent(next)}`);

@@ -286,7 +286,7 @@ export function signupPage(request, { error = "", values = {}, status = 200, env
       scripts: false,
       body: authShell(
         "Create your free account",
-        "Every course is free to read. A free account saves the lessons you finish, your ticks and quiz scores, and gives you a completion record for each course.",
+        "Every course is free. A free account opens every lesson, saves the lessons you finish, your ticks and quiz scores, and gives you a completion record for each course.",
         form
       ),
     }),

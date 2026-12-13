@@ -36,7 +36,7 @@ python3 tools/import-smme-courses.py
 python3 tools/build-content.py --check
 ```
 
-That rewrites `site-content/smme/` and `src/smme-courses.js`. Every lesson is free to read.
+That rewrites `site-content/smme/` and `src/smme-courses.js`. The first lesson of each course can be read without an account; the rest needs a free account.
 
 Course order, module headings, free previews and descriptions live in `src/content.js`. To add a lesson: create the file, then add one import line and one entry there.
 

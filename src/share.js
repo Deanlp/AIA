@@ -141,7 +141,7 @@ ${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
   <div><b>You leave with</b><span>${esc(course.result)}</span></div>
   <div><b>Time</b><span>${esc(course.time)}</span></div>
   <div><b>Device</b><span>${esc(DEVICES[course.device] || "")}</span></div>
-  <div><b>Cost</b><span>Free. Every lesson is open, no account needed.</span></div>
+  <div><b>Cost</b><span>Free. Lesson 1 is open to everyone; a free account opens the rest.</span></div>
 </div>
 <div class="btn-row">
   <a class="btn btn-primary" href="${start}">Start this free course</a>

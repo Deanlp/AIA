@@ -86,7 +86,8 @@ import smme_ai_periodic_table_22 from "../site-content/smme/ai-periodic-table/22
 import smme_ai_periodic_table_23 from "../site-content/smme/ai-periodic-table/23-reaction-the-private-assistant.md";
 import smme_ai_periodic_table_24 from "../site-content/smme/ai-periodic-table/24-map-an-app-you-use.md";
 
-// Lesson 1 of every course is the place to start (every lesson is free to read).
+// Lesson 1 of every course is the place to start, and anyone can read it
+// without an account (the rest needs a free account).
 const FREE = { free: true };
 
 export const SMME_COURSES = [
