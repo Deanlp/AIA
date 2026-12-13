@@ -37,6 +37,7 @@ Flattery is harmless when you're choosing a cake recipe. It's dangerous when you
 
 - It praises you or your idea before answering.
 - It never mentions a risk or a downside.
+- It repeats your own words back as if they were fact.
 - It changes its answer as soon as you push back, even with no new facts.
 - It sounds exactly like what you hoped to hear.
 

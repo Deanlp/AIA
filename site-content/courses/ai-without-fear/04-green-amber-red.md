@@ -23,6 +23,7 @@ Low risk if it's wrong, nothing private shared.
 - Help wording a WhatsApp message or a polite email
 - A meal plan from what's in your cupboard
 - Explaining a word, an idea or a confusing letter (with your details removed)
+- Explaining a medical word, or writing questions for your doctor or clinic
 - Ideas for a birthday, a trip or a weekend
 - Practice: "Ask me interview questions for a cashier job"
 
@@ -30,7 +31,7 @@ Low risk if it's wrong, nothing private shared.
 
 Useful, but a wrong answer could cost you. Use AI to **understand and prepare**, not to decide.
 
-- Health: understanding a diagnosis, preparing questions for your doctor or clinic
+- Health: what symptoms might mean, side effects, or what a diagnosis means for your treatment
 - Money: understanding a loan agreement, comparing two quotes
 - Legal: understanding a lease or a letter from a lawyer
 - Homework and studying: explaining, not doing it for you
@@ -44,7 +45,7 @@ Useful, but a wrong answer could cost you. Use AI to **understand and prepare**,
 - Typing any of the **five things** below
 - Sharing someone else's private information or photos without their permission
 - Letting AI decide on medication, a big loan, a court matter or an investment
-- Using AI as your only support in a crisis. Talk to a person instead.
+- Using AI as your only support in a crisis. Talk to a person instead: the SADAG Suicide Crisis Helpline is free on 0800 567 567, 24 hours.
 - Making fake images or voices of real people
 - Trusting a "money-making AI" that asks you to pay or deposit first
 

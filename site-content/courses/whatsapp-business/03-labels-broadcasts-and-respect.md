@@ -31,7 +31,7 @@ Write a short WhatsApp broadcast for my regular customers about my Christmas cak
 
 ## Respect: don't spam
 
-- Only send updates to people who've asked for them or bought from you.
+- Only send updates to people who've agreed to get them, or to customers who bought from you and were told they could say no when you took their number.
 - Make it easy to opt out, and remove people who ask.
 - Don't add customers to big groups without asking. Their numbers become visible to everyone in the group.
 - Not too often. Once or twice a month is plenty for most small businesses.
@@ -41,7 +41,7 @@ Write a short WhatsApp broadcast for my regular customers about my Christmas cak
 The **Protection of Personal Information Act (POPIA)** applies to how you collect and use customers' details. In plain terms:
 
 - only collect what you need (a name, number and delivery area, not their ID number);
-- use it for their orders, and for updates only if they've agreed;
+- use it for their orders, and for updates only on the terms above: they agreed, or they're a customer who was given the chance to say no;
 - keep it private: don't share screenshots of customers' chats or details;
 - delete what you no longer need.
 

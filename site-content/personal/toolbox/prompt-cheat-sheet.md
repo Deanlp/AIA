@@ -9,9 +9,9 @@ summary: "The traffic light, the 4-part prompt, steering phrases, anti-yes-man p
 
 ## 1. Before you type: the traffic light
 
-- 🟢 **Green (share):** public info, general questions, your own drafts with no personal details.
-- 🟠 **Amber (remove details first):** names, addresses, account and file numbers.
-- 🔴 **Red (never):** ID and passport numbers, bank and card numbers, PINs, OTPs, passwords, other people's private details.
+- 🟢 **Green (fine to type):** a recipe, a news article, a general question.
+- 🟠 **Amber (remove details first):** a letter from your bank or school, a medical question, a dispute. Take out names, ID and account numbers and addresses first.
+- 🔴 **Red (never type it in):** ID and passport numbers, bank card and account numbers, passwords and PINs, OTPs, other people's private details.
 
 ## 2. Ask well: the 4-part prompt
 

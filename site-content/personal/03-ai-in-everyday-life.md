@@ -11,12 +11,12 @@ summary: "Use AI for real South African life admin (letters, budgets, study, hea
 
 **Why it matters:** this is where AI starts paying you back in hours. Most people use AI for one or two things; the ones who get the most out of it have a ready prompt for each corner of their week.
 
-Each area has an example, a ready prompt, a safety note and a checking level (🟢 low, 🟠 medium, 🔴 high). Skim them all, then try the two that matter most to you. Lesson 4 shows you exactly how much to check at each level.
+Each area has an example, a ready prompt, a safety note and how much to check the answer: low, medium or high. High means check every fact with the original or a qualified person before you act. Skim them all, then try the two that matter most to you.
 
 > [!warning] One rule before you paste
 > Remove ID numbers, account numbers, addresses and other people's names before you paste a letter or message. Never type passwords, PINs or OTPs. Lesson 4 gives you the full traffic light.
 
-## 1. Letters, forms and admin 🟠
+## 1. Letters, forms and admin (check: medium)
 
 **Example (Johan):** A letter from the municipality about a rates account he does not understand. He used the letter prompt from [Lesson 2](/learn/personal/how-to-ask-well) (Win 3), with his account number and address taken out.
 
@@ -24,7 +24,7 @@ Other uses: complaint letters (to a cellphone network, an insurer, a retailer), 
 
 **Safety note:** Check every date and amount against the original letter.
 
-## 2. Household money 🟠 / 🔴
+## 2. Household money (check: medium to high)
 
 **Example (Johan):** He wants a simple monthly budget.
 
@@ -36,7 +36,7 @@ Other uses: comparing two cellphone contracts, understanding a payslip, explaini
 
 **Safety note:** Never share bank or card numbers. AI is good at *explaining* money concepts and doing a first draft of a budget. It is not a financial adviser. Before you choose an investment, a loan or a medical aid plan, check with the provider and, for big decisions, a qualified financial adviser. Check every sum yourself, AI makes arithmetic mistakes.
 
-## 3. Learning and study 🟢 / 🟠
+## 3. Learning and study (check: low to medium)
 
 **Example (Ayesha):** Studying for a bookkeeping test.
 
@@ -48,7 +48,7 @@ Other uses: explain a difficult concept three different ways; make a study timet
 
 **Safety note:** Follow your institution's rules on AI. Use "think first, then ask" (Lesson 4): let AI teach and test you, not do the work for you.
 
-## 4. Health questions 🔴
+## 4. Health questions (check: high)
 
 **Example (Nomsa):** Preparing for a doctor's visit.
 
@@ -64,7 +64,7 @@ Other uses: understanding a term your doctor used; making a medication schedule 
 
 **Safety note:** AI is not a doctor. Use it to prepare and understand, never to diagnose or to decide on medicine doses. Check with your doctor, nurse or pharmacist. Remember the Yes-Man Trap (Lesson 5): never ask "I don't need to see a doctor, do I?" In an emergency, call for help, do not ask an AI.
 
-## 5. Family and school 🟢 / 🟠
+## 5. Family and school (check: low to medium)
 
 **Example (Johan):** Three school newsletters and a WhatsApp group full of messages.
 
@@ -76,7 +76,7 @@ Other uses: a weekly meal plan on a budget, a chore chart, birthday party ideas,
 
 **Safety note:** Do not paste other parents' or children's personal details. For homework, help your child think. Do not let AI do it for them.
 
-## 6. Hobbies, projects and side-hustles 🟢
+## 6. Hobbies, projects and side-hustles (check: low)
 
 **Example (Ayesha):** Her weekend baking.
 
@@ -88,7 +88,7 @@ Other uses: Nomsa's family history (AI interviews her and organises the stories;
 
 **Safety note:** If your side-hustle grows into a business, there are tax and POPIA rules for businesses. Check them with SARS and a qualified adviser before you grow. [Starting a Side Hustle with AI](/learn/side-hustle) is a good next step.
 
-## 7. Travel and outings 🟠
+## 7. Travel and outings (check: medium)
 
 ```prompt
 Plan a three-day trip from [town] to [place] for [number] people, budget about R[amount] in total, travelling by [car / bus]. Include travel time, two activities per day, and one rainy-day option. Mark anything that I should book or check in advance.
@@ -105,7 +105,7 @@ Look at your week. Which three tasks take time, cause stress, or keep getting pu
 - [ ] Pick one area above that matches a real task this week.
 - [ ] Adapt the prompt with your real (safe) details.
 - [ ] Steer the answer at least once (Lesson 2).
-- [ ] Check it at the right level (Lesson 4).
+- [ ] Check it as much as its area says: low, medium or high.
 - [ ] Use the result: send the letter, stick the budget on the fridge, use the study quiz.
 
 ```quiz

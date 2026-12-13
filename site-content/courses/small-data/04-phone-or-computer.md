@@ -14,7 +14,7 @@ These work well on a phone, even on a small data budget:
 - quick questions and explanations;
 - wording a WhatsApp, SMS or short email;
 - translating a message;
-- practising for an interview by voice;
+- practising for an interview (typed, or by voice on Wi-Fi);
 - taking a photo of a letter and asking what it means (with your details covered);
 - checking whether a message looks like a scam;
 - recipes, plans and lists.

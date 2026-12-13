@@ -27,12 +27,12 @@ After:
 Explain this letter from [who sent it] in simple words. Tell me: 1) what it's about, 2) what I must do, 3) by when, 4) who to contact if I disagree. Here's the letter: [paste or attach]
 ```
 
-## A good template has four parts
+## Build a template from your 4-part prompt
 
-1. **The job:** "Explain this letter", "Plan a week of meals".
-2. **The blanks:** [who], [budget], [how many people].
-3. **The shape of the answer:** numbered points, a table, under 100 words.
-4. **A safety line where it matters:** "Tell me what to check with a real person."
+Start from the **4-part prompt** you already know: who, what, context and format. Then:
+
+1. **Swap the details for blanks:** [who], [budget], [how many people].
+2. **Add a safety line where it matters:** "Tell me what to check with a real person."
 
 ## Starter library
 
