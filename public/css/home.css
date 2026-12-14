@@ -52,3 +52,13 @@
   .home-paths-desktop { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
   .home-habit-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* Beginner activity and accessible disclosure markers. */
+.home-reveal { margin: .8rem 0 1rem; padding: .75rem 1rem; border: 1px solid var(--home-line); border-radius: .75rem; background: #f6f1e7; }
+.home-reveal summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.home-reveal p { margin: .5rem 0 0; }
+.home-path summary::after { content: none; }
+.home-disclosure-indicator { margin-left: auto; color: var(--home-green); font-size: 1.35rem; line-height: 1; }
+.home-path[open] .home-disclosure-indicator { transform: rotate(45deg); }
+.home-category-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.home-category-links a { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .8rem; border: 1px solid #c6d8d0; border-radius: .7rem; background: #e4eee9; color: #153f37; font-weight: 700; }

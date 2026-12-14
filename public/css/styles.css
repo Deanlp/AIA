@@ -142,6 +142,7 @@ main { view-transition-name: page; }
   position: absolute; right: 0; top: calc(100% + 10px);
   background: var(--navy); border: 1px solid var(--navy-line); border-radius: var(--radius);
   padding: 8px; min-width: 240px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .6);
+  max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px); overflow-y: auto; overscroll-behavior: contain;
 }
 .menu[open] .nav ul { flex-direction: column; }
 .menu[open] .nav a.nav-learn { margin: 0 0 6px; text-align: center; }

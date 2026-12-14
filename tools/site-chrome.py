@@ -34,7 +34,7 @@ SISTER = json.loads((PUBLIC.parent / "src" / "sister-sites.json").read_text(enco
 NAV = [
     ("/#courses", "Start here"),
     ("/#get-more", "Get more out of AI"),
-    ("/learn/free-tools", "Free tools"),
+    ("/learn/free-tools", "Free tools <small>(account needed)</small>"),
     ("/safe-ai", "Free safety guide"),
     ("/about", "About"),
 ]
@@ -118,6 +118,8 @@ def sister_block():
 
 
 def footer():
+    # Never publish a non-working placeholder as the academy's contact link.
+    contact_link = f'<li><a href="mailto:{CONTACT}">Contact</a></li>' if CONTACT != "hello@example.com" else ""
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div>
@@ -133,7 +135,7 @@ def footer():
     <ul>
       <li><a href="/about">About</a></li>
       <li><a href="/privacy">Privacy notice</a></li>
-      <li><a href="mailto:{CONTACT}">Contact</a></li>
+      {contact_link}
     </ul>
 {sister_block()}    <p class="fine">{FINE} © 2026 {BRAND}.</p>
   </div>
