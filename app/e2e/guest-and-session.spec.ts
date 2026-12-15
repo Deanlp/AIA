@@ -56,7 +56,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
 
   const again = await context.newPage();
   await again.goto('/');
-  await expect(again.getByRole('heading', { name: 'Your shelf' })).toBeVisible();
+  await expect(again.getByRole('heading', { name: 'BetterGetter' })).toBeVisible();
   await again.getByRole('button', { name: 'Continue' }).click();
   // Lesson 1's review is now due, so a warm-up comes first.
   await expect(again.getByText('Quick review')).toBeVisible();
