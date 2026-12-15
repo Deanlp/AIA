@@ -38,9 +38,9 @@ export async function expectOnePrimary(page: Page, where: string) {
   await expect.poll(() => primaryCount(page), { message: `exactly one primary button on ${where}` }).toBe(1);
 }
 
-export async function onboard(page: Page, opts: { checkPrimaries?: boolean } = {}) {
+export async function onboard(page: Page, opts: { checkPrimaries?: boolean; url?: string } = {}) {
   const check = async (w: string) => opts.checkPrimaries && (await expectOnePrimary(page, w));
-  await page.goto('/');
+  await page.goto(opts.url ?? '/');
   await check('welcome');
   await page.getByRole('radio', { name: 'Everyday life and home' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();

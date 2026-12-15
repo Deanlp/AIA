@@ -27,6 +27,7 @@ npm run lint
 npm run typecheck
 npm test                 # unit: scheduler, progress store, parser/validator, build-fail, resume, metrics
 npm run test:e2e         # Playwright against the production build
+node --test --experimental-strip-types scripts/week-cache.test.ts # standalone cache policy checks
 npm run validate:content # lesson rules only, without a build
 ```
 
@@ -133,7 +134,7 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 
 0. **Courses and prerequisites.** "Needs first" (`prerequisites`) is shown as a soft "Best after …" note and doesn't lock the course, because learners are self-paced and there are no accounts to check. The first onboarding answer picks the starting course: everyday life → AI Basics, then AI for Everyday Life; small business → AI Basics, then AI for Your Small Business (a finished AI Basics hands the next session to that follow-on course); scams → Stay Safe; AI words → AI Words.
 1. **Where the app lives.** The repo already holds the live marketing site and learning area (static HTML + Cloudflare Worker, deployed from `main`). The new app is a different product and stack, so it sits in `app/` and doesn't touch the live site. To host it, give it its own Worker or Pages project (build `npm run build`, output `app/dist`, SPA fallback to `index.html`).
-2. **Lesson delivery.** Light metadata (titles, recaps, check questions) is bundled, so menus, resume and reviews work instantly. Full lesson text ships per week as `/lessons/week-N.json`, which lets weeks be precached (week 1), auto-downloaded on Wi-Fi, or downloaded by hand in Me.
+2. **Lesson delivery.** Light metadata (titles, recaps, check questions) is bundled, so menus, resume and reviews work instantly. Full lesson text ships per week as `/lessons/<course>/week-N.json`. Week 1 is precached. Later weeks are saved when opened or downloaded, and checked against the installed release’s content digest. On app open, worker change or reconnect, only saved later weeks with an outdated digest are refreshed. A failed refresh leaves the last saved copy available offline. A screen already open is not replaced mid-lesson: reopen it to pick up the latest saved version. Progress and badges are stored separately and are not migrated.
 3. **Data-model extensions.** These optional fields were added so the required metrics and rules can be computed locally: `Session.lastActiveAt/endedAt/resumedAt/blocksPlanned`, `ReviewItem.lastReviewedAt`, and Settings flags (`onboarded`, `lengthChoice`, `notificationsDenied`, `lastReminderDay`, `ratingAskedAt`, `rewardsSeenAt`, `downloadAsked`, `signupStubDone`). The guest ID lives in `localStorage`.
 4. **Week badges** come from the course pack and are earned by finishing all 8 lessons of a week. **Quests are badges.** "Set a reminder", "Finish lesson 1" and "Try your first prompt" are stored in the Badge table (`quest-*`), so session 1 can earn a reward. "Try your first prompt" is earned by tapping **I tried it** on a Try-it screen.
 5. **The first session is lesson 1 only.** "Start lesson 1" on the Journey screen runs a one-block session, and its wrap-up offers **About my progress** as the primary action.

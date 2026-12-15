@@ -66,19 +66,20 @@ export function weekUrl(courseId: string, week: number): string {
   return `/lessons/${courseId}/week-${week}.json`;
 }
 
-const weekCache = new Map<string, Promise<WeekFile>>();
+// Share simultaneous loads, but don't keep the response after it settles:
+// a week opened offline may be refreshed by the worker before it is next opened.
+const loadingWeeks = new Map<string, Promise<WeekFile>>();
 export function loadWeek(courseId: string, week: number): Promise<WeekFile> {
-  const k = `${courseId}/${week}`;
-  let p = weekCache.get(k);
-  if (!p) {
-    p = fetch(weekUrl(courseId, week)).then((r) => {
-      if (!r.ok) throw new Error(`Week ${week} is not saved on this phone yet.`);
-      return r.json() as Promise<WeekFile>;
-    });
-    p.catch(() => weekCache.delete(k));
-    weekCache.set(k, p);
+  const url = weekUrl(courseId, week);
+  let pending = loadingWeeks.get(url);
+  if (!pending) {
+    pending = fetch(url, { cache: 'no-cache' }).then((res) => {
+      if (!res.ok) throw new Error(`Week ${week} is not saved on this phone yet.`);
+      return res.json() as Promise<WeekFile>;
+    }).finally(() => loadingWeeks.delete(url));
+    loadingWeeks.set(url, pending);
   }
-  return p;
+  return pending;
 }
 
 export async function loadLesson(id: string): Promise<Lesson> {
