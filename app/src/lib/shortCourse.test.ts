@@ -62,14 +62,14 @@ describe('short and uneven courses', () => {
 
   it('downloads only real weeks and loads the full short-week file offline', async () => {
     const saved = new Map<string, Response>();
-    const fetch = vi.fn(async (_url: string) => new Response(JSON.stringify({
+    const fetch = vi.fn(async () => new Response(JSON.stringify({
       courseId: 'single', week: 1, lessons: [{
         id: 's1', courseId: 'single', week: 1, n: 1, theme: 'Theme 1', title: 'Offline lesson',
         minutes: 4, outcome: 'Done', task: false, element: null, recap: 'Done',
         reviewQuestionIds: [], question: null, screenCount: 2,
         screens: [{ kind: 'hook', body: 'Introduction' }, { kind: 'teach', body: 'First idea' }, { kind: 'teach', body: 'Second idea' }, { kind: 'teach', body: 'Third idea' }], tryIt: null,
       }],
-    })));
+    }), { headers: { 'Content-Type': 'application/json' } }));
     const match = vi.fn(async (url: string, options?: { ignoreSearch?: boolean }) => {
       const entry = [...saved.entries()].find(([key]) =>
         options?.ignoreSearch ? key.split('?')[0] === url.split('?')[0] : key === url,
@@ -94,7 +94,7 @@ describe('short and uneven courses', () => {
     saved.set('/lessons/mixed/week-1.json?__WB_REVISION__=revision', new Response('{}'));
     expect(await isWeekDownloaded('mixed', 1)).toBe(true);
     // Simulate the service worker satisfying a lesson fetch from the saved week.
-    fetch.mockImplementation(async (url: string) => saved.get(url)!.clone());
+    fetch.mockImplementation(async () => saved.get('/lessons/single/week-1.json')!.clone());
     expect((await loadLesson('s1')).title).toBe('Offline lesson');
   });
 });

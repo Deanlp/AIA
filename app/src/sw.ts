@@ -7,7 +7,10 @@ declare const self: ServiceWorkerGlobalScope & {
   __WB_MANIFEST: { url: string; revision: string | null; integrity?: string }[];
 };
 
-const manifest = self.__WB_MANIFEST;
+const injectedManifest = self.__WB_MANIFEST;
+const manifest = injectedManifest.map((entry) => typeof entry === 'string'
+  ? { url: entry, revision: null, integrity: undefined }
+  : entry);
 const laterWeek = /^lessons\/[^/]+\/week-(?!1\.json$)\d+\.json$/;
 const releases = new Map(manifest.flatMap(({ url, integrity }): [string, string][] => (
   laterWeek.test(url) && integrity ? [[new URL(url, self.location.href).href, integrity]] : []
