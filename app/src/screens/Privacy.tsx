@@ -2,13 +2,13 @@ import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { navigate } from '../router.tsx';
 
-/** Plain-language privacy notice (POPIA). Nothing leaves the device unless the learner uses buddy mode. */
+/** Plain-language privacy notice (POPIA). Nothing leaves the device unless the learner signs in or uses buddy mode. */
 export function Privacy() {
   return (
     <Screen actions={<Button full onClick={() => navigate('/me')}>Back to Me</Button>}>
       <article className="stack">
         <p className="overline muted">Privacy notice</p>
-        <h1 className="display-lg">Your data stays on your phone</h1>
+        <h1 className="display-lg">Your data stays on your phone unless you sign in</h1>
         <p className="body-lg">
           This notice explains, in plain language, what the BetterGetter app keeps about you and your rights under the Protection of Personal Information Act (POPIA).
         </p>
@@ -24,10 +24,27 @@ export function Privacy() {
 
         <h2 className="heading">Where it's kept</h2>
         <p className="body-lg">
-          Your learning data is kept in this browser on this device. This version has no accounts or progress sync. The only exception is buddy mode, below. There are no ads, tracking cookies or third-party analytics.
+          Your learning data is kept in this browser on this device. You don't need an account. If you choose to sign in, or to learn with a buddy, some of it is also kept on BetterGetter's server, as explained below. There are no ads, tracking cookies or third-party analytics.
         </p>
         <p className="body-lg">
-          Your progress and badges can be lost if you clear your browser data or lose or change your phone. A downloaded copy of your data cannot be restored in the app.
+          If you don't sign in, your progress and badges can be lost if you clear your browser data or lose or change your phone. A downloaded copy of your data cannot be restored in the app.
+        </p>
+
+        <h2 className="heading">If you sign in</h2>
+        <p className="body-lg">
+          Signing in is optional. It saves your progress to an account, so you can keep it if you change phones and learn on more than one device. When you sign in, BetterGetter keeps these on its server (Cloudflare):
+        </p>
+        <ul className="body-lg">
+          <li>your email address, and your first name if you gave one or your Google account shares it</li>
+          <li>if you use Google, Google's ID for your account (not your Google password)</li>
+          <li>a copy of the learning data listed above (except your theme and reminder settings), combined from every phone you sign in on</li>
+          <li>a sign-in cookie, used only to keep you signed in on that phone</li>
+        </ul>
+        <p className="body-lg">
+          To send a sign-in code by email we use Resend, an email service. If you choose “Continue with Google”, Google tells us your email address and name and that you signed in; Google's own privacy policy applies to your Google account.
+        </p>
+        <p className="body-lg">
+          Sign out in Me → My account. Your progress stays on that phone. Me → Delete everything deletes your account and the progress saved to it, as well as the data on that phone.
         </p>
 
         <h2 className="heading">If you learn with a buddy</h2>
@@ -51,7 +68,7 @@ export function Privacy() {
 
         <h2 className="heading">Your rights</h2>
         <p className="body-lg">
-          You can see everything we keep (Me → Download my data) and delete it all at any time (Me → Delete everything). Clearing your browser data removes it. Removing the app may also remove its data, depending on your device and browser.
+          You can see everything we keep (Me → Download my data) and delete it all at any time (Me → Delete everything), including your account if you signed in. Clearing your browser data removes what's on the phone, but not your account. Removing the app may also remove its data, depending on your device and browser.
         </p>
         <p className="body-lg">
           If you have a concern, you can contact the Information Regulator of South Africa. TODO: add the academy's information officer contact details before launch.

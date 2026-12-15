@@ -13,26 +13,33 @@
  *   POST   /api/buddy/sync          (auth) {days, firstName?} -> {buddy}
  *   POST   /api/buddy/leave         (auth)              -> {buddy: null}
  *   DELETE /api/buddy/me            (auth)              -> {deleted: true}
+ *
+ * Optional sign-in and progress sync (/api/auth/*, /api/account*) are in ./account.ts.
  */
 import { cleanCode, cleanDays, cleanName, INVITE_TTL_MS, parseAuth, parseDays, randomCode, sameHex, toHex } from './logic.ts';
+import { handleAccountApi } from './account.ts';
 
 // Minimal Cloudflare types, so the app needs no extra packages.
-interface D1Result<T> {
+export interface D1Result<T> {
   results: T[];
 }
-interface D1PreparedStatement {
+export interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
   first<T>(): Promise<T | null>;
   all<T>(): Promise<D1Result<T>>;
   run(): Promise<unknown>;
 }
-interface D1Database {
+export interface D1Database {
   prepare(sql: string): D1PreparedStatement;
   batch(statements: D1PreparedStatement[]): Promise<unknown[]>;
 }
-interface Env {
+export interface Env {
   DB: D1Database;
   ASSETS: { fetch(request: Request): Promise<Response> };
+  /** Optional sign-in (worker/account.ts). Each way of signing in is offered only when its settings are there. */
+  GOOGLE_CLIENT_ID?: string;
+  RESEND_API_KEY?: string;
+  EMAIL_FROM?: string;
 }
 
 interface LearnerRow {
@@ -188,7 +195,7 @@ export default {
     const path = new URL(request.url).pathname;
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {
-      return await handleApi(request, env, path);
+      return (await handleAccountApi(request, env, path)) ?? (await handleApi(request, env, path));
     } catch {
       return fail(500, 'server-error');
     }

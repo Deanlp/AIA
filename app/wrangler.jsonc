@@ -1,6 +1,7 @@
 // Cloudflare Worker for the BetterGetter learning app (formerly SMME AI Academy).
 // This is a SEPARATE Worker from the live site ("aia", configured in ../wrangler.jsonc).
-// Static assets, plus a small Worker script for /api/* (buddy mode) with one D1 database. No secrets.
+// Static assets, plus a small Worker script for /api/* (buddy mode and optional sign-in) with one D1 database.
+// Sign-in by email needs one secret, RESEND_API_KEY, added in the Cloudflare dashboard (see README).
 {
   "name": "smme-ai-academy",
   "compatibility_date": "2026-11-01",
@@ -20,7 +21,15 @@
     "run_worker_first": ["/api/*"]
   },
 
-  // Buddy mode: anonymous buddy pairs, first names and learning dates. Schema: worker/schema.sql
+  // Optional sign-in (worker/account.ts). Leave a value empty and that way of signing in isn't offered.
+  //   GOOGLE_CLIENT_ID: the OAuth "Web application" client ID from Google Cloud.
+  //   EMAIL_FROM: the sender for sign-in emails, on a domain verified in Resend, e.g. "BetterGetter <hello@mail.bettergetter.co.za>".
+  "vars": {
+    "GOOGLE_CLIENT_ID": "",
+    "EMAIL_FROM": ""
+  },
+
+  // Buddy mode (anonymous buddy pairs, first names and learning dates) and sign-in accounts. Schema: worker/schema.sql
   "d1_databases": [
     {
       "binding": "DB",

@@ -16,6 +16,7 @@ import { notificationsSupported, permissionState, requestOsPermission } from '..
 import { deleteEverything, downloadMyData } from '../lib/dataControls.ts';
 import { REMINDER_TIMES } from './onboardingData.ts';
 import { config } from '../config.ts';
+import { useAccount, useProgressButtonLabel } from '../lib/account.ts';
 import s from './Me.module.css';
 
 export function Me() {
@@ -28,6 +29,8 @@ export function Me() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [signup, setSignup] = useState(false);
   const [perm, setPerm] = useState(permissionState());
+  const account = useAccount();
+  const progressLabel = useProgressButtonLabel();
 
   useEffect(() => {
     void (async () => {
@@ -66,13 +69,15 @@ export function Me() {
         nav
         actions={
           <Button full icon={Save} onClick={() => setSignup(true)}>
-            About my progress
+            {progressLabel}
           </Button>
         }
       >
         <div className="stack">
           <h1 className="display-lg">{settings?.firstName ?? 'Me'}</h1>
-          <p className="caption">Learning as a guest. Your progress stays in this browser on this device.</p>
+          <p className="caption">
+            {account ? `Signed in as ${account.email}. Your progress is saved to your account.` : 'Learning as a guest. Your progress stays in this browser on this device.'}
+          </p>
         </div>
 
         <section className={`paper ${s.section}`} aria-labelledby="prog-h">
@@ -192,7 +197,8 @@ export function Me() {
             Privacy and data
           </h2>
           <p className="body">
-            Your learning data stays in this browser on this device. <Link href="/privacy">Read the privacy notice</Link>
+            {account ? 'Your learning data is on this phone and saved to your account.' : 'Your learning data stays in this browser on this device.'}{' '}
+            <Link href="/privacy">Read the privacy notice</Link>
           </p>
           <p className="caption">You can download a copy of your data, but you cannot restore it in the app.</p>
           <Button variant="secondary" full icon={FileDown} onClick={() => void downloadMyData(store)}>
@@ -239,7 +245,8 @@ export function Me() {
         >
           <p className={`body ${s.notice}`}>
             <TriangleAlert size={24} aria-hidden="true" />
-            This removes your progress, badges, settings and saved lessons from this phone, and ends buddy mode if you use it. It can't be undone.
+            This removes your progress, badges, settings and saved lessons from this phone, and ends buddy mode if you use it.
+            {account ? ' It also deletes your account and the progress saved to it, on every phone.' : ''} It can't be undone.
           </p>
         </Sheet>
       )}
