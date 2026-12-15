@@ -16,9 +16,8 @@ const routes = [
   '/course/ai-words',
   '/course/ai-small-business',
   '/course/stay-safe',
-  '/course/ai-periodic-table',
 ];
-const COURSES = ['beginner-ai', 'ai-words', 'ai-small-business', 'stay-safe', 'ai-periodic-table'];
+const COURSES = ['beginner-ai', 'ai-words', 'ai-small-business', 'stay-safe'];
 
 async function scan(page: Page, where: string) {
   // Scan the settled screen, not a frame mid-animation.
@@ -78,7 +77,7 @@ test('all tap targets are at least 48x48px', async ({ page }) => {
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
-  for (const r of ['/', '/learn', '/rewards', '/me', '/onboarding?step=2', '/onboarding?step=4', '/journey', '/course/beginner-ai', '/course/ai-periodic-table']) {
+  for (const r of ['/', '/learn', '/rewards', '/me', '/onboarding?step=2', '/onboarding?step=4', '/journey', '/course/beginner-ai']) {
     await page.goto(r);
     await page.waitForLoadState('networkidle');
     const small = await page.evaluate(() =>
@@ -120,7 +119,7 @@ test('first load is under 3 seconds on throttled Fast 3G; a lesson uses less tha
   });
   const start = Date.now();
   await page.goto('/', { waitUntil: 'load' });
-  await expect(page.getByRole('heading', { name: 'What do you want AI to help you with?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What do you want to get better at?' })).toBeVisible();
   const elapsed = Date.now() - start;
   console.log(`First load on Fast 3G: ${elapsed} ms`);
   expect(elapsed).toBeLessThan(3000);

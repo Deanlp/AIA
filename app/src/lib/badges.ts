@@ -1,7 +1,7 @@
-import { courses } from './course.ts';
+import { courses, shortTitle } from './course.ts';
 import type { Progress } from './types.ts';
 
-export type BadgeKind = 'quest' | 'week';
+export type BadgeKind = 'quest' | 'week' | 'course' | 'habit' | 'buddy';
 
 export interface BadgeDef {
   id: string;
@@ -16,8 +16,8 @@ export interface BadgeDef {
 
 export const QUESTS: BadgeDef[] = [
   { id: 'quest-reminder', kind: 'quest', name: 'Time set', line: 'I set a time to learn every day', howToEarn: 'Pick a reminder time' },
-  { id: 'quest-lesson-1', kind: 'quest', name: 'First lesson', line: 'I finished my first AI lesson', howToEarn: 'Finish your first lesson' },
-  { id: 'quest-first-prompt', kind: 'quest', name: 'First try', line: 'I tried AI for real, not just read about it', howToEarn: 'Do a "Try it now" task' },
+  { id: 'quest-lesson-1', kind: 'quest', name: 'First lesson', line: 'I finished my first lesson', howToEarn: 'Finish your first lesson' },
+  { id: 'quest-first-prompt', kind: 'quest', name: 'First try', line: 'I tried it for real, not just read about it', howToEarn: 'Do a "Try it now" task' },
 ];
 
 /** One badge per course week, from the course pack. Earned by finishing all lessons of that week. */
@@ -33,14 +33,75 @@ export const WEEK_BADGES: BadgeDef[] = courses.flatMap((c) =>
   })),
 );
 
-export const BADGES: BadgeDef[] = [...QUESTS, ...WEEK_BADGES];
+/** One badge per course, earned by finishing every lesson in it. */
+export const COURSE_BADGES: BadgeDef[] = courses.map((c) => ({
+  id: `course-${c.id}`,
+  kind: 'course' as const,
+  name: `${shortTitle(c.id)} done`,
+  line: `I finished the whole ${shortTitle(c.id)} course`,
+  howToEarn: `Finish every lesson of ${shortTitle(c.id)}`,
+  courseId: c.id,
+}));
+
+export const STREAK_STEPS = [3, 7, 14, 30] as const;
+export const LESSON_STEPS = [10, 25, 50, 100] as const;
+/** Answers right in a row (lesson checks and quick reviews) for Sharp mind. */
+export const SHARP_MIND_RUN = 5;
+/** Days away before a session counts as a comeback. */
+export const COMEBACK_DAYS = 7;
+/** Days learned on the same day as a buddy, in a row, for Buddy week. */
+export const BUDDY_STREAK_STEP = 7;
+
+const STREAK_NAMES: Record<number, [string, string]> = {
+  3: ['3 days in a row', 'I learned 3 days in a row'],
+  7: ['A week strong', 'I learned every day for a week'],
+  14: ['Two weeks strong', 'I learned every day for two weeks'],
+  30: ['A month strong', 'I learned every day for a month'],
+};
+
+export const HABITS: BadgeDef[] = [
+  ...STREAK_STEPS.map((n) => ({
+    id: `streak-${n}`,
+    kind: 'habit' as const,
+    name: STREAK_NAMES[n]![0],
+    line: STREAK_NAMES[n]![1],
+    howToEarn: `Learn ${n} days in a row (one rest day a week is fine)`,
+  })),
+  ...LESSON_STEPS.map((n) => ({
+    id: `lessons-${n}`,
+    kind: 'habit' as const,
+    name: `${n} lessons`,
+    line: `I finished ${n} AI lessons`,
+    howToEarn: `Finish ${n} lessons`,
+  })),
+  { id: 'explorer', kind: 'habit', name: 'Explorer', line: 'I learned in 3 different courses', howToEarn: 'Finish a lesson in 3 different courses' },
+  { id: 'sharp-mind', kind: 'habit', name: 'Sharp mind', line: `I got ${SHARP_MIND_RUN} answers right in a row`, howToEarn: `Get ${SHARP_MIND_RUN} answers right in a row` },
+  { id: 'comeback', kind: 'habit', name: 'Welcome back', line: 'I came back to learning after a week away', howToEarn: 'Learn again after a week or more away' },
+  { id: 'early-bird', kind: 'habit', name: 'Early bird', line: 'I learned before 8 in the morning', howToEarn: 'Finish a session before 08:00' },
+  { id: 'night-owl', kind: 'habit', name: 'Night owl', line: 'I learned after 8 at night', howToEarn: 'Finish a session after 20:00' },
+  { id: 'proud-of-it', kind: 'habit', name: 'Proud of it', line: 'I shared a win', howToEarn: 'Share one of your badges' },
+];
+
+export const BUDDY_BADGES: BadgeDef[] = [
+  { id: 'buddy-joined', kind: 'buddy', name: 'Study buddy', line: "I'm learning with a buddy", howToEarn: 'Invite a friend who joins you, or join a friend' },
+  {
+    id: 'buddy-streak-7',
+    kind: 'buddy',
+    name: 'Buddy week',
+    line: 'My buddy and I learned on the same days for a week',
+    howToEarn: `Learn on the same day as your buddy, ${BUDDY_STREAK_STEP} days in a row`,
+  },
+];
+
+export const BADGES: BadgeDef[] = [...QUESTS, ...WEEK_BADGES, ...COURSE_BADGES, ...HABITS, ...BUDDY_BADGES];
 
 export function badgeDef(id: string): BadgeDef | undefined {
   return BADGES.find((b) => b.id === id);
 }
 
+/** A course's week badges, then its finisher badge. */
 export function courseBadges(courseId: string): BadgeDef[] {
-  return WEEK_BADGES.filter((b) => b.courseId === courseId);
+  return [...WEEK_BADGES, ...COURSE_BADGES].filter((b) => b.courseId === courseId);
 }
 
 /**

@@ -9,7 +9,7 @@
     {
       "week": 1,
       "theme": "How the scams work",
-      "intro": "Voice clones, deepfakes, fake proof of payment and perfect phishing messages.",
+      "intro": "The one habit that stops most scams, then voice clones, deepfakes, fake proof of payment and phishing.",
       "badge": {
         "id": "safe-aware",
         "name": "Scam spotter",
@@ -25,7 +25,7 @@
           "teach": [
             "Scammers use AI to write perfect messages, copy voices, fake videos and create real-looking documents, quickly and cheaply.",
             "That means old clues like spelling mistakes don't work any more. A message can look and sound completely real.",
-            "Judge the request, not how real it looks. Urgent money, secrecy and changed payment details are warning signs. Verify changed details independently using a trusted number already on file, not one in the request."
+            "Judge the request, not how real it looks. Urgent money, secrecy and new bank details are the warning signs."
           ],
           "check": {
             "q": "Which is now the better clue that something is a scam?",
@@ -44,6 +44,33 @@
           "recap": "AI makes scams look real; judge the request, not the polish."
         },
         {
+          "id": "safe-w2-l1",
+          "title": "Pause, check, call back",
+          "minutes": 3,
+          "outcome": "Use a simple three-step habit for any money request",
+          "hook": "One habit stops most scams. You'll use it in every lesson after this one: pause, check, call back.",
+          "teach": [
+            "Pause: a real emergency can wait one minute. If someone is in danger, call 112 first.",
+            "Check: find the number yourself, not in the message. Use your own contacts, the back of your card or the official website.",
+            "Call back on that number. Only then pay."
+          ],
+          "check": {
+            "q": "Where should you get the number to call back?",
+            "options": [
+              "From the suspicious message",
+              "From your own contacts or the official website",
+              "From the caller"
+            ],
+            "correct": 1,
+            "why": {
+              "0": "Scammers put their own numbers in messages.",
+              "2": "The caller could be the scammer."
+            }
+          },
+          "try": "Write “Pause, check, call back” somewhere you'll see it: your phone wallpaper or fridge.",
+          "recap": "Pause, check, call back on a number you found yourself."
+        },
+        {
           "id": "safe-w1-l2",
           "title": "Voice clones",
           "minutes": 4,
@@ -52,7 +79,7 @@
           "teach": [
             "AI can copy a voice from a few seconds of audio, like a voice note or a video posted online.",
             "Scammers use cloned voices of family members or bosses to ask for urgent money or gift vouchers.",
-            "Hang up and call the person back on a trusted number you already have, or check through another trusted channel. A family code word can help, but it can be stolen or guessed: it is not proof. Always verify independently."
+            "Hang up and call them back on the number you already have. A family code word can help, but the call-back is what counts."
           ],
           "check": {
             "q": "A familiar voice begs for urgent money. What's your first move?",
@@ -67,8 +94,8 @@
               "2": "A voice note can be cloned too."
             }
           },
-          "try": "Agree on a call-back rule with the people you'd help in an emergency. A code word can help, but never replaces independent verification.",
-          "recap": "Voices can be cloned: hang up and verify on a known number. A code word alone proves nothing."
+          "try": "Agree a call-back rule with the people you'd help in an emergency.",
+          "recap": "Voices can be faked. Hang up and call back."
         },
         {
           "id": "safe-w1-l3",
@@ -79,7 +106,7 @@
           "teach": [
             "Deepfake videos use AI to make real people appear to say things they never said. Celebrity investment adverts are a common example.",
             "Warning signs: guaranteed returns, pressure to act fast, links to unknown sites, lips slightly out of sync, a strange voice tone.",
-            "Public figures and genuine investment firms can be impersonated. Independently find the firm's official contact details, call to check the specific offer, and check authorisation with the FSCA where relevant. Don't use contact details or links in the advert."
+            "Real people and real firms get faked. Find the firm's number yourself and ask about the offer. For investments, check the FSCA register, the regulator's list of approved firms."
           ],
           "check": {
             "q": "Which is the biggest red flag in an investment advert?",
@@ -95,7 +122,7 @@
             }
           },
           "try": "Search “deepfake scam advert South Africa” to see real warnings from news sites or banks.",
-          "recap": "Deepfake adverts can impersonate real people or firms; independently verify the offer and check the FSCA where relevant."
+          "recap": "Guaranteed returns mean scam. Check with the firm yourself."
         },
         {
           "id": "safe-w1-l4",
@@ -105,14 +132,14 @@
           "hook": "Selling online? A buyer sends a payment screenshot and wants to collect now. Wait.",
           "teach": [
             "Proof-of-payment screenshots and emails are easy to fake, now even easier with AI.",
-            "Check that payment has cleared in your own banking app, not just a screenshot or pending notice. Even a cleared transaction may later be reversed or disputed; ask your bank about the payment and risks before handing over goods.",
+            "Check your own banking app and wait until the money shows as cleared, not pending. If you're unsure, ask your bank.",
             "Watch for “I overpaid, please refund the difference”. That's a classic scam."
           ],
           "check": {
             "q": "When should you hand over goods you sold online?",
             "options": [
               "When you get a payment screenshot",
-              "After checking the payment in your own bank and considering reversal or dispute risk",
+              "When the money shows as cleared in your own banking app",
               "When the buyer seems friendly"
             ],
             "correct": 1,
@@ -121,19 +148,19 @@
               "2": "Friendliness proves nothing."
             }
           },
-          "try": "If you sell online, write a rule: “Check cleared payment in my own bank and ask the bank about reversal or dispute risks before handing over goods.”",
-          "recap": "Screenshots aren't proof; check your own bank, and remember even cleared payments may be reversed or disputed."
+          "try": "If you sell online, write a rule: “No goods until the money shows as cleared in my own banking app.”",
+          "recap": "Screenshots aren't proof. Check your own banking app."
         },
         {
           "id": "safe-w1-l5",
-          "title": "Perfect phishing messages",
+          "title": "Phishing messages and links",
           "minutes": 3,
-          "outcome": "Recognise AI-written phishing SMSs and emails",
+          "outcome": "Recognise phishing messages and stay away from their links",
           "hook": "“Your account has been suspended. Click here to verify.” Perfect grammar, real-looking logo, fake link.",
           "teach": [
-            "Phishing messages try to get you to click a link and enter passwords, OTPs or card details. AI makes them look professional.",
-            "Sender names and link text can be faked. Don't click, press, preview or reply to a suspicious link or message; never share passwords, PINs or OTPs.",
-            "Open your bank's official app yourself, or call a verified number on the back of your card. If you suspect fraud, contact your bank immediately through that independent channel."
+            "Phishing messages try to get you to click a link and enter passwords, OTPs (the one-time codes your bank sends) or card details. AI makes them look professional.",
+            "Sender names and link text can be faked, and perfect spelling doesn't make a link safe. Never share passwords, PINs or OTPs.",
+            "Don't tap links in messages about money. Open your bank's app yourself, or type its website."
           ],
           "check": {
             "q": "An SMS says your account is blocked and gives a link to unblock it. What do you do?",
@@ -148,8 +175,8 @@
               "2": "Never share an OTP with anyone."
             }
           },
-          "try": "Practise with an imaginary suspicious SMS. Ignore its link and contact your bank through its official app or a verified number if you suspect fraud.",
-          "recap": "Don't interact with suspicious links. Contact your bank immediately through its official app or a verified number if you suspect fraud."
+          "try": "Next time a message about your money has a link, leave the link alone and open your bank's app yourself.",
+          "recap": "Don't tap links in messages about money. Open your bank's app yourself."
         },
         {
           "id": "safe-w1-l6",
@@ -160,7 +187,7 @@
           "teach": [
             "Fake job offers often ask for a fee for training, uniforms or “admin”. Real employers don't charge you to start work.",
             "Fake investment groups use AI-generated “members” and screenshots of profits to build trust, then pressure you to pay in more.",
-            "Genuine firms can be impersonated, so a real company name or address isn't proof. Find its official contact details independently and ask about the specific offer. For investments, check authorisation with the FSCA where relevant; don't rely on contact details or links in the offer."
+            "A real company name isn't proof. Find the company's number yourself and ask. For investments, check the FSCA register."
           ],
           "check": {
             "q": "A job offer asks you to pay R500 for training before you start. What's most likely?",
@@ -175,8 +202,8 @@
               "2": "Paying to work is a classic warning sign."
             }
           },
-          "try": "Plan how you'd check an offer: independently find the firm's official contact details, verify the specific offer, and check the FSCA for investment authorisation where relevant. A search for “scam” alone is not proof.",
-          "recap": "Upfront job fees are a warning sign. Investment proof and genuine firms can be impersonated: independently verify the offer and check the FSCA where relevant."
+          "try": "Think of an offer you've seen and plan how you'd check it: find the company's number yourself, and for investments, check the FSCA register.",
+          "recap": "Paying to start a job is a scam sign. Check any offer yourself."
         },
         {
           "id": "safe-w1-l7",
@@ -203,75 +230,48 @@
             }
           },
           "try": "If someone in your family is dating online, share this lesson with them kindly.",
-          "recap": "No live video plus a money emergency is a red flag; never send money to someone you haven't met."
+          "recap": "No video calls plus a money emergency means scam. Don't send money."
         },
         {
           "id": "safe-w1-l8",
-          "title": "Real task: family code word",
+          "title": "Real task: your call-back rule",
           "minutes": 4,
           "task": true,
-          "outcome": "Set up a family code word and call-back rule",
+          "outcome": "Set up a call-back rule with your family",
           "hook": "This week's real task takes five minutes and could save your family thousands.",
           "teach": [
-            "Step 1: Choose a code word only your close family knows. Not a pet's name or anything on social media.",
-            "Step 2: Share it in person or on a call to a trusted number, not in a group chat that could be hacked.",
-            "Step 3: Agree to independently call back on a trusted number for every urgent money request. A code word can be stolen or guessed, so it is never proof by itself."
+            "Step 1: Save the real numbers of the people who might ask you for money in an emergency: family, your boss, your bank.",
+            "Step 2: If you'd like a family code word too, choose one only close family knows and share it in person, not in a group chat.",
+            "Step 3: Agree that every urgent money request gets a call back first, code word or not."
           ],
           "check": {
             "q": "What should you do even if an urgent caller knows your family code word?",
             "options": [
               "Send money immediately",
-              "Hang up and independently call back on a trusted number",
+              "Hang up and call back on the number you already have",
               "Trust the voice without checking"
             ],
             "correct": 1,
             "why": {
-              "0": "A code word can be stolen or guessed and doesn't prove identity.",
-              "2": "Voices can be cloned; independently verify before paying."
+              "0": "A code word can be stolen or guessed.",
+              "2": "Voices can be cloned. Call back before you pay."
             }
           },
-          "try": "Agree a trusted-number call-back rule with your family. If you choose a code word too, share it in person or on a trusted call; it isn't proof.",
-          "recap": "Use a trusted-number call-back rule; a code word alone is never proof."
+          "try": "Agree your call-back rule with your family today: “If I ever ask for money urgently, hang up and call me back.”",
+          "recap": "Every urgent money request gets a call back first."
         }
       ]
     },
     {
       "week": 2,
       "theme": "Protect yourself and others",
-      "intro": "Habits, settings and what to do if something goes wrong.",
+      "intro": "Habits, settings, supplier scams and what to do if something goes wrong.",
       "badge": {
         "id": "safe-protect",
         "name": "Safety champion",
         "line": "I protect my family from AI scams"
       },
       "lessons": [
-        {
-          "id": "safe-w2-l1",
-          "title": "Pause, check, call back",
-          "minutes": 3,
-          "outcome": "Use a simple three-step habit for any money request",
-          "hook": "One habit stops most scams: pause, check, call back.",
-          "teach": [
-            "Pause before sending money and verify independently. If someone may be in immediate danger, contact emergency services without waiting.",
-            "Check independently: look up official contact details yourself, not from the message. For changed payment details, call the person or supplier on a trusted number already on file before paying.",
-            "Call back: use a trusted number you already have or independently verified. If you suspect fraud, contact your bank immediately via its official app or verified number."
-          ],
-          "check": {
-            "q": "Where should you get the number to call back?",
-            "options": [
-              "From the suspicious message",
-              "From your own contacts or the official website",
-              "From the caller"
-            ],
-            "correct": 1,
-            "why": {
-              "0": "Scammers put their own numbers in messages.",
-              "2": "The caller could be the scammer."
-            }
-          },
-          "try": "Write “Pause, check, call back” somewhere you'll see it: your phone wallpaper or fridge.",
-          "recap": "Pause, check, call back on a number you found yourself."
-        },
         {
           "id": "safe-w2-l2",
           "title": "OTPs and SIM swaps",
@@ -280,7 +280,7 @@
           "hook": "Your OTP is the last lock on your bank account. Scammers will try anything to get it.",
           "teach": [
             "Never share an OTP with anyone, including people claiming to be from your bank. Your bank will never ask for it.",
-            "SIM swap fraud: scammers take over your number to receive your OTPs. If your phone suddenly loses signal for no reason, contact your network and bank immediately through independently verified channels, using another phone if needed.",
+            "SIM swap fraud: scammers take over your number to receive your OTPs. If your phone suddenly loses signal for no reason, it may be a SIM swap. Call your bank and network straight away, from another phone if needed.",
             "Ask your network about SIM swap protection, and use your banking app's notifications so you see every transaction."
           ],
           "check": {
@@ -300,31 +300,32 @@
           "recap": "Never share OTPs; sudden lost signal could be a SIM swap, so act fast."
         },
         {
-          "id": "safe-w2-l3",
-          "title": "Avoiding suspicious links",
-          "minutes": 3,
-          "outcome": "Avoid interacting with suspicious links",
-          "hook": "One tap on a suspicious link can expose your details. You don't need to interact with it to stay safe.",
+          "id": "safe-w2-supplier-bank-details",
+          "title": "A supplier says their bank details changed",
+          "minutes": 4,
+          "outcome": "Check new bank details before you pay a supplier",
+          "hook": "An email from your supplier: same logo, same invoice, same amount. One line says their bank details have changed. That one line is the scam.",
           "teach": [
-            "Don't click, press and hold, preview, copy or open a suspicious link. Ignore it and use an independent route instead.",
-            "Link text and sender names can be faked; correct spelling doesn't prove a link is safe.",
-            "Safest habit: don't click links in messages about money or accounts. Type the website yourself or use the official app."
+            "Scammers hack a supplier's email or WhatsApp, or use a look-alike email address that's one letter off. Then they send a real-looking invoice with new bank details.",
+            "Example: your building supplies invoice for R38 500 arrives. The items, prices and order number all match. Only the account number is new. That's the warning sign.",
+            "Before you pay to new bank details, pause, check, call back: phone the supplier on the number you already have, not the one in the message. Unsure? Ask your bank.",
+            "A small business can lose a whole month's payment this way, and the bank may not get it back."
           ],
           "check": {
-            "q": "Which is the safest way to visit your bank's site?",
+            "q": "Your cement supplier emails: “We've changed banks. Please pay this month's R38 500 invoice into our new account.” What do you do first?",
             "options": [
-              "A link in an SMS",
-              "Typing the address yourself or using the official app",
-              "A link from a friend's forward"
+              "Pay it, the invoice is correct",
+              "Call the supplier on the number you already have",
+              "Reply to the email to confirm"
             ],
             "correct": 1,
             "why": {
-              "0": "SMS links are a common phishing trick.",
-              "2": "Forwards can be fake or compromised."
+              "0": "Scammers copy real invoices. Only the account number is fake.",
+              "2": "If the email is hacked, the scammer answers."
             }
           },
-          "try": "Practise with an imaginary message: leave its link alone and open your bank's official app yourself.",
-          "recap": "Don't interact with suspicious links; use the official app or an independently verified contact."
+          "try": "Write a rule for whoever pays your bills: “New bank details? Call the supplier on our saved number before paying.”",
+          "recap": "New bank details? Call the supplier on the number you already have."
         },
         {
           "id": "safe-w2-l4",
@@ -360,7 +361,7 @@
           "outcome": "Know what to do immediately after a scam",
           "hook": "If it happens, speed matters. Shame doesn't help; acting fast does.",
           "teach": [
-            "Contact your bank immediately through an independently verified fraud number on your card or in its official app. Ask it to stop, reverse or dispute the payment where possible and secure your accounts or card. Recovery isn't guaranteed.",
+            "Call your bank's fraud line now, using the number on your card. Ask them to stop the payment and block your card. Getting money back isn't guaranteed.",
             "Change passwords and PINs, and report the crime at your local police station to get a case number. Keep screenshots of everything.",
             "Tell people you trust. Scammers often target the same person again, offering to “recover” your money for a fee. That's another scam."
           ],
@@ -377,8 +378,8 @@
               "2": "Banks don't charge you to investigate fraud."
             }
           },
-          "try": "Independently find and save your bank's fraud number today, using your card or official app.",
-          "recap": "Contact your bank immediately through an independently verified channel, change passwords, report to police, keep evidence and ignore recovery offers."
+          "try": "Save your bank's fraud number in your phone today, from the back of your card.",
+          "recap": "Call the bank, change passwords, report it, ignore “recovery” offers."
         },
         {
           "id": "safe-w2-l6",
@@ -388,7 +389,7 @@
           "hook": "Older relatives are often targeted. A kind, practical chat helps more than a lecture.",
           "teach": [
             "Share one rule at a time: “If anyone asks for money urgently, call me first.”",
-            "Set up their phone together: independently verify and save important numbers, turn on bank notifications and agree a call-back rule. A code word can help but isn't proof.",
+            "Set up their phone together: save key numbers, turn on bank notifications, agree the call-back rule.",
             "Make it safe to ask. Say: “There's no silly question. Call me anytime something feels off.”"
           ],
           "check": {
@@ -404,8 +405,8 @@
               "2": "That removes their independence and connection."
             }
           },
-          "try": "Call an older relative on a trusted number and share the call-back rule. Explain that a code word alone isn't proof.",
-          "recap": "A trusted-number call-back rule, an open door to ask, and no reliance on a code word alone."
+          "try": "Call an older relative today and share the call-back rule.",
+          "recap": "One rule, and an open door to ask."
         },
         {
           "id": "safe-w2-l7",
@@ -442,14 +443,14 @@
           "outcome": "Complete a personal and family safety check-up",
           "hook": "Final task: a 10-minute check-up that makes you and your family much harder targets.",
           "teach": [
-            "Step 1: Independently find and save your bank's fraud number and turn on transaction notifications. Contact the bank immediately through that verified channel if you suspect fraud.",
-            "Step 2: Check one social media account's privacy settings and agree a trusted-number call-back rule. A code word alone isn't proof.",
+            "Step 1: Save your bank's fraud number from your card and turn on notifications.",
+            "Step 2: Check one social media account's privacy and agree the call-back rule.",
             "Step 3: Share this course or one rule with someone who might need it."
           ],
           "check": {
             "q": "Which of these makes the biggest difference quickly?",
             "options": [
-              "Transaction notifications and an independent call-back rule",
+              "Transaction notifications and a call-back rule",
               "A new phone cover",
               "Changing your ringtone"
             ],

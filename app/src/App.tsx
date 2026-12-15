@@ -10,13 +10,14 @@ import { SessionScreen } from './screens/Session.tsx';
 import { Rewards } from './screens/Rewards.tsx';
 import { Me } from './screens/Me.tsx';
 import { Privacy } from './screens/Privacy.tsx';
+import { SignInLink } from './screens/SignInLink.tsx';
 import { DevComponents } from './screens/DevComponents.tsx';
 import { DevMetrics } from './screens/DevMetrics.tsx';
 import { isResumable, openSession, currentLesson } from './lib/sessionPlan.ts';
 import { now } from './lib/time.ts';
 import { checkReminder } from './lib/notifications.ts';
 import { autoDownload, connectionType } from './lib/offline.ts';
-import { lessonMeta } from './lib/course.ts';
+import { lessonMeta, withKnownLessons } from './lib/course.ts';
 
 export function App() {
   const { path } = useLocation();
@@ -33,14 +34,14 @@ export function App() {
       if (onboarded || progress.length > 0) {
         const sessions = await store.allSessions();
         const open = openSession(sessions);
-        const cur = currentLesson(progress);
+        const cur = currentLesson(withKnownLessons(progress));
         const entry = location.pathname === '/' || location.pathname === '/learn';
         if (entry && open && isResumable(open, now()) && cur) navigate('/session', { replace: true });
         else if (location.pathname === '/' && onboarded) navigate('/learn', { replace: true });
       }
       void checkReminder(store);
       if (connectionType() === 'wifi') {
-        const cur = currentLesson(progress);
+        const cur = currentLesson(withKnownLessons(progress));
         const meta = cur ? lessonMeta(cur.lessonId) : undefined;
         void autoDownload(meta?.courseId ?? settings?.courseId ?? 'beginner-ai', meta?.week ?? 1);
       }
@@ -67,6 +68,8 @@ export function App() {
       return <Me />;
     case '/privacy':
       return <Privacy />;
+    case '/signin':
+      return <SignInLink />;
     case '/dev/components':
       return <DevComponents />;
     case '/dev/metrics':

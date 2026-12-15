@@ -1,0 +1,877 @@
+{
+ "id": "everyday-ai",
+ "title": "AI for Everyday Life",
+ "level": "Beginner",
+ "audience": "People who want AI to help at home and in daily life",
+ "description": "Four weeks of short lessons: everyday writing, life admin and money, checking what AI tells you, and building your own AI toolkit.",
+ "prerequisites": [
+  "beginner-ai"
+ ],
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Everyday writing",
+   "intro": "Messages, emails and letters you've been putting off, drafted in minutes and still in your voice.",
+   "badge": {
+    "id": "done-and-sent",
+    "name": "Done and sent",
+    "line": "I sent the message I'd been putting off"
+   },
+   "lessons": [
+    {
+     "id": "w3-l1",
+     "title": "WhatsApp messages that land",
+     "minutes": 4,
+     "outcome": "Draft a clear WhatsApp message with AI",
+     "hook": "Some messages are hard to write: a reminder, a no, a sorry. AI can give you a first draft in seconds.",
+     "teach": [
+      "Say what you need: “Write a kind but clear message saying I can't lend money this month.”",
+      "Ask for WhatsApp length: “under 50 words, no formal greeting”. Long messages get skimmed or ignored.",
+      "Always read it aloud in your head. If it doesn't sound like you, follow up: “Make it sound more like me: relaxed, a bit of humour.”"
+     ],
+     "check": {
+      "q": "The AI's draft starts with “Dear Thabo, I hope this message finds you well.” For WhatsApp, what should you ask?",
+      "options": [
+       "“Make it more formal.”",
+       "“Make it casual, under 40 words, start with ‘Hey Thabo’.”",
+       "Send it as is"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "It's already too formal for WhatsApp.",
+       "2": "Your cousin will wonder who's writing. Match how you usually talk."
+      }
+     },
+     "try": "Draft a message you need to send this week. Add names yourself before you send.",
+     "recap": "Say what you need, keep it WhatsApp length, make it sound like you."
+    },
+    {
+     "id": "w3-l2",
+     "title": "Emails without the stress",
+     "minutes": 4,
+     "outcome": "Draft a clear, polite email with a subject line",
+     "hook": "Formal emails make many people freeze. AI is great at structure, so you can focus on what you need to say.",
+     "teach": [
+      "Prompt: “Write an email to [who] about [what]. Key points: [1, 2, 3]. Polite and clear. Include a subject line.”",
+      "Ask for one clear request near the start. People skim emails, so the ask shouldn't be buried in paragraph three.",
+      "Check names, dates and amounts before sending. AI sometimes changes details or fills gaps with made-up ones."
+     ],
+     "check": {
+      "q": "Before sending an AI-drafted email, what's the most important check?",
+      "options": [
+       "The font",
+       "Names, dates and amounts",
+       "That it's longer than 200 words"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "The font doesn't matter much. Wrong details do.",
+       "2": "Shorter is usually better for email."
+      }
+     },
+     "try": "Draft an email you need to send, with [gaps] for private details. Check every name, date and amount before you send.",
+     "recap": "Give the key points, put the request up front, and check every detail."
+    },
+    {
+     "id": "w3-l3",
+     "title": "Complaint letters that get results",
+     "minutes": 4,
+     "outcome": "Write a firm, fair complaint with a clear request",
+     "hook": "Angry complaints get ignored. Calm, clear ones get fixed. AI helps you sound firm without losing your cool.",
+     "teach": [
+      "Give the facts in order: what you bought or booked, what went wrong, when, and what you've already tried. Use [gaps] for account numbers.",
+      "Say exactly what you want: a refund, a replacement, a repair by a date. A complaint without a request is just a story.",
+      "Prompt: “Write a firm but polite complaint. Facts: [list]. I want: [outcome] by [date]. Under 150 words.”"
+     ],
+     "check": {
+      "q": "What does every good complaint need?",
+      "options": [
+       "Strong language so they take you seriously",
+       "A clear request, like a refund by a date",
+       "Your ID number so they can find you"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Calm and clear works better than angry, and it keeps the record on your side.",
+       "2": "Only share your ID number through the company's official channel, never in an AI chat."
+      }
+     },
+     "try": "Ask AI to draft a complaint about a real problem you've had. Use [gaps] for account numbers.",
+     "recap": "Facts in order, a clear request, firm but polite."
+    },
+    {
+     "id": "w3-l4",
+     "title": "Thank-you and kind words",
+     "minutes": 3,
+     "outcome": "Write a warm, personal thank-you or condolence message",
+     "hook": "Sometimes the hardest messages are the kind ones. Finding the right words for thanks or sympathy is hard.",
+     "teach": [
+      "Let AI give you the first line of a thank-you, so you're not stuck staring at a blank screen.",
+      "For sensitive messages like condolences, ask for “short, warm and simple, no clichés”. Less is often more.",
+      "Then make it yours: add a name or a memory. One real detail makes it feel genuine."
+     ],
+     "check": {
+      "q": "What makes an AI-drafted thank-you message feel genuine?",
+      "options": [
+       "A specific detail you add",
+       "Making it very long",
+       "Lots of exclamation marks"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Long can feel like a template. Short and specific feels real.",
+       "2": "That doesn't add warmth. A personal detail does."
+      }
+     },
+     "try": "Draft a thank-you for someone who helped you recently. Add one personal detail before you send it.",
+     "recap": "Let AI start; add one personal detail to make it real."
+    },
+    {
+     "id": "w3-l5",
+     "title": "Translating, and checking it",
+     "minutes": 4,
+     "outcome": "Translate a message and check it makes sense",
+     "hook": "AI can translate between English, Afrikaans, isiZulu, isiXhosa and more. It's useful, but not perfect.",
+     "teach": [
+      "Prompt: “Translate this into isiXhosa for a friendly message to my neighbour: [text].” Say who it's for, so the tone fits.",
+      "AI is stronger in some languages than others. For isiZulu or isiXhosa it may sound stiff or use odd words. Short, simple sentences translate better.",
+      "For important translations, ask a fluent speaker to check. Translating it back can catch some mistakes, but it isn't proof."
+     ],
+     "check": {
+      "q": "How should you check an important AI translation?",
+      "options": [
+       "Trust it, AI is always right",
+       "Ask a fluent speaker to check it",
+       "Make the text longer"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "AI can make mistakes, especially in languages with less online text.",
+       "2": "Longer text doesn't guarantee an accurate translation."
+      }
+     },
+     "try": "Translate a simple greeting into a language you know a bit, then translate it back to check.",
+     "recap": "Keep it simple, and ask a fluent speaker to check what matters."
+    },
+    {
+     "id": "w3-l6",
+     "title": "CV bullet points",
+     "minutes": 4,
+     "outcome": "Turn your experience into strong CV bullet points",
+     "hook": "Many people undersell themselves on a CV. AI is good at turning “I helped customers” into something that shows your value.",
+     "teach": [
+      "Describe what you did in plain words: “I worked in a shop, handled cash, ordered stock and trained a new helper.”",
+      "Ask: “Turn this into 3 strong CV bullet points, starting with action words, honest, no exaggeration.”",
+      "Never let AI invent experience or qualifications. If a bullet says something you didn't do, delete it. Employers check."
+     ],
+     "check": {
+      "q": "The AI's bullet says you “managed a team of 10”. You trained one helper. What do you do?",
+      "options": [
+       "Keep it, it sounds impressive",
+       "Change it to what's true: “Trained a new staff member”",
+       "Make it a team of 20"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Employers check references. Untrue claims can cost you the job.",
+       "2": "That's worse: honesty matters on a CV."
+      }
+     },
+     "try": "Write down what you did in one job, then ask for three honest CV bullet points.",
+     "recap": "AI makes your work sound strong. You make sure it's true."
+    },
+    {
+     "id": "w3-l7",
+     "title": "Keep your own voice",
+     "minutes": 3,
+     "outcome": "Make AI drafts sound like you, not a robot",
+     "hook": "People can often tell when a message was written by AI. Here's how to keep your writing sounding like you.",
+     "teach": [
+      "Watch for AI giveaways: “I hope this message finds you well”, “delve”, “I trust that”, and too many dashes or perfect lists. Real people rarely write like that.",
+      "Describe the style you want: “direct, short sentences, a little humour”. Or paste a message you wrote and say “like this”.",
+      "Always do a final pass yourself. Change a few words to ones you'd actually use. Ten seconds makes it yours."
+     ],
+     "check": {
+      "q": "Which line sounds most like an AI wrote it?",
+      "options": [
+       "“Hey, quick one: are we still on for Saturday?”",
+       "“I trust this message finds you in good spirits as we delve into Saturday's plans.”",
+       "“Sharp, see you Saturday.”"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "That sounds like a real person: short and direct.",
+       "2": "That's very human and very South African."
+      }
+     },
+     "try": "Take an AI draft and change three words to ones you'd really use.",
+     "recap": "Cut AI giveaways, tell it how you talk, and do a final pass yourself."
+    },
+    {
+     "id": "w3-l8",
+     "title": "Real task: done and sent",
+     "minutes": 5,
+     "task": true,
+     "outcome": "Draft and send one real message you've been putting off",
+     "hook": "Everyone has a message they keep avoiding. Today you'll get it done, with AI doing the hard first draft.",
+     "teach": [
+      "Step 1: Pick the message you've been putting off: a follow-up, a no, an apology or a request.",
+      "Step 2: Prompt with who, what, context and format. Ask for WhatsApp or email length. Follow up until it sounds right.",
+      "Step 3: Make it yours, check every name, date and amount, then send it."
+     ],
+     "check": {
+      "q": "What's the last thing to do before you hit send?",
+      "options": [
+       "Ask the AI if it's ready",
+       "Read it yourself and check names, dates and amounts",
+       "Make it longer"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "The AI can't know if the details are right. You can.",
+       "2": "Longer isn't better. Correct is."
+      }
+     },
+     "try": "Do it now: draft it, make it yours, check it and send it.",
+     "recap": "You sent the message you'd been putting off."
+    }
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "Life admin and money",
+   "intro": "Budgets, quotes, documents and plans: AI as your patient admin helper. AI isn't a financial adviser or lawyer, so check with a person before you act.",
+   "badge": {
+    "id": "admin-sorted",
+    "name": "Admin sorted",
+    "line": "I turned confusing paperwork into a clear summary"
+   },
+   "lessons": [
+    {
+     "id": "w4-l1",
+     "title": "A budget from your notes",
+     "minutes": 5,
+     "outcome": "Turn rough money notes into a simple monthly budget",
+     "hook": "Budgets feel like hard work. But if you can list what comes in and goes out, AI can organise it in seconds.",
+     "teach": [
+      "Jot down your money notes roughly, like this: “Salary about R12 000. Rent R4 500. Taxi R1 200. Groceries R2 500. School fees R800. Airtime R300.”",
+      "Prompt: “Turn this into a simple monthly budget table. Show what's left over. Suggest 3 realistic places to save.”",
+      "Check the maths with your phone's calculator. AI can add wrong. AI isn't a financial adviser, so big decisions need a real person."
+     ],
+     "check": {
+      "q": "The AI's budget says you have R1 900 left over. What should you do first?",
+      "options": [
+       "Spend it",
+       "Add the numbers yourself with a calculator",
+       "Ask the AI to invest it"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "First check it's actually right. AI can make adding mistakes.",
+       "2": "AI isn't a financial adviser. Speak to a qualified person about investing."
+      }
+     },
+     "try": "Jot down your own rough monthly figures and ask for a budget table. Check the sums with a calculator.",
+     "recap": "Let AI build the budget; check the maths yourself."
+    },
+    {
+     "id": "w4-l2",
+     "title": "Comparing two quotes",
+     "minutes": 4,
+     "outcome": "Use AI to compare two quotes side by side",
+     "hook": "Two quotes for the same job rarely list things the same way. AI can line them up so you compare like with like.",
+     "teach": [
+      "Paste in both quotes: “Quote A: [items and prices]. Quote B: [items and prices].” Leave out names and account numbers.",
+      "Ask: “Put these in a table side by side. What's included in one but not the other? What questions should I ask each supplier?”",
+      "The cheapest quote isn't always best. Look at what's missing: call-out fees, parts, guarantees, delivery. Then ask the supplier, not the AI."
+     ],
+     "check": {
+      "q": "Quote A is R600 cheaper but doesn't mention a call-out fee. What should you do?",
+      "options": [
+       "Choose A, it's cheaper",
+       "Ask supplier A whether there's a call-out fee",
+       "Ask the AI to guess the fee"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "A hidden fee could make it more expensive. Find out first.",
+       "2": "The AI can't know. Only the supplier can tell you."
+      }
+     },
+     "try": "Next time you get two quotes, ask AI to compare them and list questions for each supplier.",
+     "recap": "Line quotes up side by side, spot what's missing, ask the supplier."
+    },
+    {
+     "id": "w4-l3",
+     "title": "Contracts in plain language",
+     "minutes": 5,
+     "outcome": "Get a plain-language summary of a contract or policy",
+     "hook": "Legal language can be hard to read. AI can explain a contract in everyday words, so you know what to ask.",
+     "teach": [
+      "Practise on a public sample, like a standard lease from a rental site. Ask: “Explain this in plain language. List duties, fees and how to cancel.”",
+      "Ask: “What questions should I ask about this?” Compare every answer with the original. AI can miss terms or invent them.",
+      "AI isn't a lawyer. For a real lease, loan or job contract, read the original and get qualified help before you sign."
+     ],
+     "check": {
+      "q": "AI summarised a lease for you. What should you do next?",
+      "options": [
+       "Treat the summary as complete",
+       "Compare it with the lease and list questions to ask",
+       "Ask AI to sign the lease for you"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Summaries can miss important terms. Check the original.",
+       "2": "AI can't sign for you, and you stay responsible for what you agree to."
+      }
+     },
+     "try": "Find a standard lease or terms and conditions online. Ask AI about duties, fees and how to cancel.",
+     "recap": "Get the plain version, check the original, ask a person before you sign."
+    },
+    {
+     "id": "w6-l2",
+     "title": "Reading long documents",
+     "minutes": 4,
+     "outcome": "Get the key points from a long document fast",
+     "hook": "A 20-page document and 10 minutes in a queue? AI can pull out what matters to you.",
+     "teach": [
+      "Paste in a long public document, like a policy or a school notice, and ask about what matters to you.",
+      "Ask targeted questions: “What does this say about cancellation?” “List all the deadlines.” “What do I need to bring?” Specific questions beat “summarise this”.",
+      "Ask where it found the answer: “Quote the section you're using.” Then look at that part yourself to make sure."
+     ],
+     "check": {
+      "q": "Which question will get the most useful answer from a long policy document?",
+      "options": [
+       "“Summarise this.”",
+       "“What are the fees and how do I cancel? Quote the sections.”",
+       "“Is this good?”"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "You'll get a general summary that may skip what you need.",
+       "2": "Too vague. Ask about what matters to you."
+      }
+     },
+     "try": "Paste in a long public document and ask about deadlines and next steps. Check the quoted sections yourself.",
+     "recap": "Ask specific questions, ask for quoted sections, check them yourself."
+    },
+    {
+     "id": "w4-l4",
+     "title": "Meal plans on a budget",
+     "minutes": 4,
+     "outcome": "Plan a week of meals around your budget and what's in the cupboard",
+     "hook": "“What's for supper?” every single night. AI can plan the week and the shopping list in one go.",
+     "teach": [
+      "Prompt: “Plan 5 suppers for a family of 4, total budget R700, using what I have: rice, samp, frozen chicken, onions. No pork. Include a shopping list.”",
+      "Mention what matters: cooking time, kids' tastes, a slow cooker or just two plates on the stove. The more real your details, the more useful the plan.",
+      "Prices change, so treat any costs as rough estimates. Check at your local store."
+     ],
+     "check": {
+      "q": "Which detail will most improve your meal plan?",
+      "options": [
+       "“Make it nice.”",
+       "What's already in your cupboard and your budget",
+       "Your favourite restaurant"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Too vague to change the plan.",
+       "2": "That won't help plan home cooking on a budget."
+      }
+     },
+     "try": "Ask for 3 suppers using what's in your cupboard right now, plus a short shopping list.",
+     "recap": "Give the budget, the cupboard and the rules; treat prices as estimates."
+    },
+    {
+     "id": "w4-l5",
+     "title": "Planning a trip or outing",
+     "minutes": 4,
+     "outcome": "Use AI to plan a trip and a packing list",
+     "hook": "Visiting family for the holidays or planning a day out? AI can sort the plan, the budget and the packing list.",
+     "teach": [
+      "Prompt: “Plan a 3-day visit to my family in East London from Cape Town, by bus, budget R2 500 for 2 people. Include a packing list.”",
+      "Ask for options: “Compare bus, flying and driving: rough cost and time.” Then check real prices and times on the companies' websites.",
+      "AI may suggest places that have closed. Check opening times and prices before you go or book."
+     ],
+     "check": {
+      "q": "AI says the bus costs R650 one way. What should you do before booking?",
+      "options": [
+       "Book based on that price",
+       "Check the current price on the bus company's website",
+       "Ask the AI again"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Prices change and AI may be out of date.",
+       "2": "Asking again doesn't make it current. Check the source."
+      }
+     },
+     "try": "Plan a day outing for this weekend with a budget and a packing list.",
+     "recap": "Let AI plan and compare; confirm prices and times at the source."
+    },
+    {
+     "id": "w4-l6",
+     "title": "Sorting your documents",
+     "minutes": 4,
+     "outcome": "Use AI to make a simple system for your paperwork",
+     "hook": "Lost a slip you needed? AI can help you set up a simple filing system, on paper or on your phone.",
+     "teach": [
+      "Ask: “Suggest a simple way to organise my household documents: ID copies, payslips, school letters, municipal bills, medical aid. Paper and phone folders.”",
+      "Ask what to keep and for how long: “Which documents should a South African household keep, and for roughly how long?” Check anything important with the office that issued it.",
+      "On your phone, make folders in your photos or files app and snap documents as they arrive. Don't upload ID or bank documents to an AI chat."
+     ],
+     "check": {
+      "q": "You want to organise photos of your ID and bank statements. Where should they go?",
+      "options": [
+       "Uploaded to an AI chat to sort",
+       "A private folder on your phone",
+       "Your WhatsApp status"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Never upload ID or bank documents to an AI chat.",
+       "2": "Never post personal documents anywhere public."
+      }
+     },
+     "try": "Ask AI for a simple 5-folder system for your household papers, then make the folders on your phone.",
+     "recap": "Ask AI for the system; keep the documents themselves private."
+    },
+    {
+     "id": "w4-l7",
+     "title": "Lists and reminders",
+     "minutes": 3,
+     "outcome": "Turn a messy brain-dump into an ordered to-do list",
+     "hook": "When your head is full of to-dos, getting them out and in order is half the battle.",
+     "teach": [
+      "Type out everything on your mind: “renew licence, buy cement, call gogo, fix the tap”.",
+      "Prompt: “Sort this into a to-do list by urgency. Group by where I need to be. Suggest what to do this week.”",
+      "Then put the important dates into your phone's calendar or reminders yourself. AI chat tools usually can't set reminders for you."
+     ],
+     "check": {
+      "q": "After AI sorts your list, how do you make sure you don't forget the deadlines?",
+      "options": [
+       "Trust the AI to remind you",
+       "Add them to your phone's calendar or reminders",
+       "Memorise them"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Most AI chats won't remind you later.",
+       "2": "That's what we're trying to avoid."
+      }
+     },
+     "try": "Type out everything on your mind right now and ask AI to sort it by urgency.",
+     "recap": "Let AI sort the list; put the dates in your calendar."
+    },
+    {
+     "id": "w4-l8",
+     "title": "Real task: admin sorted",
+     "minutes": 5,
+     "task": true,
+     "outcome": "Turn a confusing letter or policy into a 5-point summary",
+     "hook": "There's probably a letter, policy or bill you don't fully understand. Today you'll make it clear.",
+     "teach": [
+      "Step 1: Pick a letter or policy you don't understand. Copy in the confusing part, with names, ID and account numbers left out.",
+      "Step 2: Ask: “Summarise this in 5 points in plain language. What do I need to do, by when? What should I watch out for?”",
+      "Step 3: Check the summary against the original for dates and amounts. Note one question to ask the company or a person you trust."
+     ],
+     "check": {
+      "q": "The summary says you must respond “within 30 days”. What do you do?",
+      "options": [
+       "Check the date in the original letter",
+       "Assume 30 days from today",
+       "Ignore it"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The 30 days may count from the letter's date, not today. Check the original.",
+       "2": "Deadlines in official letters matter."
+      }
+     },
+     "try": "Do it now: one real letter, a 5-point summary checked against the original, and one question to ask.",
+     "recap": "You turned confusing paperwork into a clear summary and a next step."
+    }
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Check before you trust",
+   "intro": "AI can be wrong, and scammers use AI too. This week keeps you and your family safe.",
+   "badge": {
+    "id": "sharp-checker",
+    "name": "Sharp checker",
+    "line": "I can spot when AI or a scam is lying to me"
+   },
+   "lessons": [
+    {
+     "id": "w5-l2",
+     "title": "Checking facts and numbers",
+     "minutes": 5,
+     "outcome": "Use a simple 2-source check on AI facts",
+     "hook": "AI doesn't lie on purpose, but it can sound sure and still be wrong. You don't need to be an expert to check. You need a habit: two real sources.",
+     "teach": [
+      "AI predicts what a good answer looks like. When it doesn't know, it can still write something that sounds right. This is called a “hallucination”: a confident answer that's made up.",
+      "The 2-source rule: before relying on an AI fact, find it in two trustworthy places. Think official websites (ending in .gov.za), the company itself, or a known news site.",
+      "Some tools show sources. Open the link and check it says what the AI claims. For numbers, ask the AI to show its working, then check the sums with a calculator.",
+      "If you can't confirm it, treat it as a guess. Say so if you pass it on: “AI says this, but I haven't checked.”"
+     ],
+     "check": {
+      "q": "AI says a new grant amount starts next month. What's the best check?",
+      "options": [
+       "A WhatsApp forward that agrees",
+       "The official government website and one trusted news site",
+       "Asking the AI if it's sure"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Forwards are often wrong and spread fast. Not a reliable source.",
+       "2": "It may say yes and still be wrong."
+      }
+     },
+     "try": "Ask your AI for the customer care number of a company you use. Then check it on the company's own website.",
+     "recap": "Two trustworthy sources before you rely on it; check sums with a calculator."
+    },
+    {
+     "id": "w5-l3",
+     "title": "Scams: one habit that protects you",
+     "minutes": 5,
+     "outcome": "Use one habit to stop an AI-powered scam before money moves",
+     "hook": "Scammers now use AI to copy voices and fake photos and screenshots. The old “bad spelling” clue doesn't work anymore. One simple habit still does.",
+     "teach": [
+      "AI makes fakes easy. A scammer can copy a family member's voice from a short clip, or make a photo or payment screenshot that looks real.",
+      "The habit: before any money moves, pause. Hang up and call back on the number you already have for them. A real emergency can wait one minute.",
+      "A payment screenshot proves nothing. Check your own banking app before you hand anything over.",
+      "A family code word is a handy extra, but it isn't proof. For the full course, see Stay Safe from AI Scams."
+     ],
+     "check": {
+      "q": "Your “son” calls, panicked, asking for R3 000 by e-wallet right now. What do you do?",
+      "options": [
+       "Send it quickly, it's an emergency",
+       "Hang up and call him back on his usual number",
+       "Ask the caller to send a voice note to prove it's him"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Urgency is the scammer's main tool. A call-back takes one minute.",
+       "2": "Voices can be cloned, so a voice note proves nothing."
+      }
+     },
+     "try": "Agree with family that any urgent money request gets a call back first.",
+     "recap": "Pause, hang up and call back before any money moves."
+    },
+    {
+     "id": "w5-l5",
+     "title": "Privacy and POPIA basics",
+     "minutes": 4,
+     "outcome": "Understand your basic rights over your personal information",
+     "hook": "South Africa has a law protecting your personal information: POPIA. Here's what it means for you, in plain words.",
+     "teach": [
+      "POPIA (the Protection of Personal Information Act) is the law on how companies handle your personal information. They should collect only what they need and keep it safe.",
+      "You can ask a company what information they hold about you, ask them to correct it, and object to direct marketing. You can complain to the Information Regulator.",
+      "In your AI app's settings, you can usually turn off training on your chats and delete old ones."
+     ],
+     "check": {
+      "q": "A company keeps sending you marketing SMSs you never agreed to. What can you do?",
+      "options": [
+       "Nothing, that's normal",
+       "Ask them to stop, and complain to the Information Regulator if they don't",
+       "Reply with your ID number to unsubscribe"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Under POPIA you can object to direct marketing.",
+       "2": "Never send your ID number to unsubscribe."
+      }
+     },
+     "try": "Open your AI app's settings and look for privacy or data controls. Turn off training on your chats if the option exists.",
+     "recap": "POPIA lets you ask, correct and object; check your AI app's privacy settings."
+    },
+    {
+     "id": "w5-l6",
+     "title": "AI and your kids",
+     "minutes": 4,
+     "outcome": "Set simple, sensible rules for children using AI",
+     "hook": "Kids pick up new tech faster than adults. A few simple family rules help them use AI well and safely.",
+     "teach": [
+      "Homework: AI can explain and quiz, but copying its answers means they don't learn, and teachers notice. Rule of thumb: “Use it to understand, not to finish.”",
+      "Safety: kids should never share their full name, school, address or photos with any AI or chatbot, just like with strangers online.",
+      "Talk about it: ask your child to show you how they use AI. Try it together. They'll be more open if it's not a secret."
+     ],
+     "check": {
+      "q": "Your child asks AI to write their whole essay. What's a better way to use it?",
+      "options": [
+       "Let it, everyone does it",
+       "Ask AI to explain the topic and quiz them, then they write it",
+       "Ban all technology"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "They won't learn, and schools are getting good at spotting AI work.",
+       "2": "AI is part of their world. Teaching good habits works better than a ban."
+      }
+     },
+     "try": "Ask your child (or a young relative) to show you how they use AI, and agree on one family rule.",
+     "recap": "Use AI to understand, not to finish; keep personal details private; talk openly."
+    },
+    {
+     "id": "w5-l7",
+     "title": "When to ask a person instead",
+     "minutes": 3,
+     "outcome": "Know which decisions need a qualified person",
+     "hook": "AI is a great helper, but some decisions need a real, qualified person who's responsible for their advice.",
+     "teach": [
+      "For health, ask a nurse or doctor; for legal or big money decisions, ask a qualified adviser. In South Africa call 112 from a mobile, 10177 for an ambulance, or 10111 for police.",
+      "AI can still help you prepare: “What questions should I ask the clinic about this?” You'll get more out of the appointment.",
+      "If you're in danger or someone's health is at risk, don't type: call for help."
+     ],
+     "check": {
+      "q": "You have chest pain. What's the right first step?",
+      "options": [
+       "Ask AI what it might be",
+       "Get medical help straight away",
+       "Wait and see"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Chest pain can be an emergency. Get medical help first.",
+       "2": "Don't wait with chest pain. Get help."
+      }
+     },
+     "try": "Save 112 (mobile), 10177 (ambulance), 10111 (police), and your local clinic number in your phone.",
+     "recap": "Emergencies: call 112, 10177 or 10111. Big decisions: ask a qualified person."
+    },
+    {
+     "id": "w5-l8",
+     "title": "Real task: fact-check an answer",
+     "minutes": 5,
+     "task": true,
+     "outcome": "Fact-check one AI answer against two real sources",
+     "hook": "This week's real task turns checking into a habit. You'll catch the AI in the act, or confirm it got it right.",
+     "teach": [
+      "Step 1: Ask your AI a factual question that matters to you: a rule, a price, a date, an opening time.",
+      "Step 2: Find the answer in two trustworthy sources: an official website, the company itself, or a known news site.",
+      "Step 3: Compare. Was the AI right, partly right or wrong? Write down what you found. That's your evidence."
+     ],
+     "check": {
+      "q": "The AI and one official website disagree. Which do you trust?",
+      "options": [
+       "The AI",
+       "The official website",
+       "Whichever is easier"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "The official source is responsible for the information. AI may be out of date.",
+       "2": "Go with the most reliable source, not the most convenient."
+      }
+     },
+     "try": "Do it now: one question, two sources, one verdict.",
+     "recap": "You fact-checked AI against real sources: a habit that keeps you safe."
+    }
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Your AI toolkit",
+   "intro": "Photos, images, apps and habits: put it all together into a toolkit you'll keep using.",
+   "badge": {
+    "id": "toolkit-ready",
+    "name": "Toolkit ready",
+    "line": "I built my own AI toolkit"
+   },
+   "lessons": [
+    {
+     "id": "w6-l1",
+     "title": "Photos to text",
+     "minutes": 4,
+     "outcome": "Use a photo to get help with what's written on it",
+     "hook": "Many AI apps can read photos. Snap a notice, a label or a handwritten list, and ask about it.",
+     "teach": [
+      "If your AI app accepts photos, snap a notice, label or recipe and ask: “What does this say? Give me 3 points.” Good light helps.",
+      "For medicine instructions, ask a pharmacist. Don't rely on the AI summary.",
+      "Don't photograph ID books, bank cards or letters with your details."
+     ],
+     "check": {
+      "q": "You want help with a letter that shows your ID number. What is safest?",
+      "options": [
+       "Upload a photo of it as is",
+       "Type out only the confusing part, without the ID number",
+       "Post it on your status first"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Don't upload your ID number to an AI tool.",
+       "2": "Never post personal documents publicly."
+      }
+     },
+     "try": "Photograph a recipe, label or notice and ask for a 3-point summary.",
+     "recap": "Snap it, ask for 3 points, keep ID and bank details out of shot."
+    },
+    {
+     "id": "w6-l3",
+     "title": "Making simple images",
+     "minutes": 4,
+     "outcome": "Create a simple image for a poster or post",
+     "hook": "Need a picture for a kids party invite, a church notice or a stall sign? Many AI tools can make one from a description.",
+     "teach": [
+      "Describe what you want clearly: “A cheerful poster background with balloons, bright colours, space at the top for text.” Add style words like “cartoon”, “photo” or “simple flat illustration”.",
+      "AI images often get text wrong. Ask for the picture only, then add your words in a free design app or on your phone.",
+      "Don't make images of real people without their permission, and never use AI images to trick anyone."
+     ],
+     "check": {
+      "q": "The AI image has the party date spelled wrong. What's the best fix?",
+      "options": [
+       "Keep asking until it's right",
+       "Ask for an image with no text, then add the text yourself",
+       "Use it anyway"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "AI is often bad at text in images. You may waste a lot of tries.",
+       "2": "Guests might come on the wrong day."
+      }
+     },
+     "try": "Ask for a simple background image for an invite or notice, with no text.",
+     "recap": "Describe the picture clearly, add text yourself, and never use AI to fake real people."
+    },
+    {
+     "id": "w6-l4",
+     "title": "AI in apps you already use",
+     "minutes": 3,
+     "outcome": "Find AI features inside the apps on your phone",
+     "hook": "AI is quietly showing up in apps you already have. You might not need a new app at all.",
+     "teach": [
+      "Look for AI features in: WhatsApp (Meta AI), your phone's keyboard (writing suggestions), Gmail or Outlook (help me write), and your photos app (search by what's in the picture).",
+      "They're handy for quick jobs without switching apps. The same rules apply: clear prompts, no private details, check the facts.",
+      "Not sure if an app has AI? Look for a sparkle icon or words like “Help me write” or “Ask AI”."
+     ],
+     "check": {
+      "q": "What's the usual sign that an app has an AI feature?",
+      "options": [
+       "A sparkle icon or “Help me write”",
+       "A red notification",
+       "A paywall"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Notifications can be anything.",
+       "2": "Many AI features are free."
+      }
+     },
+     "try": "Open two apps you use daily and look for a sparkle icon or “Help me write”.",
+     "recap": "Look for the sparkle: AI is already inside many of your apps."
+    },
+    {
+     "id": "w6-l5",
+     "title": "Your personal prompt library",
+     "minutes": 4,
+     "outcome": "Organise your saved prompts into a reusable library",
+     "hook": "Remember saving good prompts in AI Basics? Now you'll turn them into a library you can reach for in any queue.",
+     "teach": [
+      "Create one note called “My AI prompts”. Group them: Messages, Money, Home, Family, Work.",
+      "Each prompt gets a name, the prompt text with [gaps], and a tip: “Late payment reminder: ask for under 50 words.”",
+      "Add a new prompt whenever something works well. Delete ones you never use. A short library you use beats a long one you don't."
+     ],
+     "check": {
+      "q": "What makes a prompt library useful in a queue?",
+      "options": [
+       "Hundreds of prompts copied from the internet",
+       "A short list of your own tested prompts with [gaps]",
+       "Prompts saved in a hundred different chats"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Too many to scan. Your own tested prompts are faster.",
+       "2": "Scattered prompts are hard to find. One note is quicker."
+      }
+     },
+     "try": "Create your “My AI prompts” note now and add at least 3 prompts you've saved.",
+     "recap": "One note, a few groups, your own tested prompts with [gaps]."
+    },
+    {
+     "id": "w6-l6",
+     "title": "Habits that stick",
+     "minutes": 3,
+     "outcome": "Choose one AI habit to keep after the course",
+     "hook": "Skills fade if you don't use them. One small weekly habit keeps them sharp.",
+     "teach": [
+      "Pick one regular moment: Sunday meal plan, Monday to-do sort, end-of-month budget check. Tie it to something you already do.",
+      "Start tiny: one prompt, five minutes. Queues, taxi rides and waiting rooms are perfect for it.",
+      "Notice the wins: time saved, a message finally sent, money noticed. Wins keep habits going."
+     ],
+     "check": {
+      "q": "What's the best way to make an AI habit stick?",
+      "options": [
+       "Use AI for everything, all day",
+       "Tie one small task to a moment you already have each week",
+       "Wait until you have lots of free time"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Too much at once usually fades fast. Start small.",
+       "2": "Free time rarely shows up. Use the moments you already have."
+      }
+     },
+     "try": "Choose your habit and the moment for it. Set a weekly phone reminder.",
+     "recap": "One small task, tied to a moment you already have, every week."
+    },
+    {
+     "id": "w6-l7",
+     "title": "What to learn next",
+     "minutes": 3,
+     "outcome": "Choose a next step for your AI skills",
+     "hook": "You've learned the basics most people never do. Here's where you can go from here.",
+     "teach": [
+      "Go deeper on what helped most: writing, money, documents or images. Practise one area each week.",
+      "Run a business? Try AI for Your Small Business, then WhatsApp Business for Small Sellers. Got an idea that isn't a business yet? Try Test a Side Hustle with AI.",
+      "For everyone: Stay Safe from AI Scams protects your family, and AI Words in Plain English explains the terms in the news. Using AI in your job? Try AI at Work: Start Safely.",
+      "Teach someone else. Showing a friend or family member how to write a 4-part prompt is the best way to lock in what you know."
+     ],
+     "check": {
+      "q": "What's one of the best ways to remember what you've learned?",
+      "options": [
+       "Never use it again",
+       "Teach someone else",
+       "Read the lessons once more and stop"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Skills fade without use.",
+       "2": "Reading helps a bit, but teaching and doing help more."
+      }
+     },
+     "try": "Show one person how to write a 4-part prompt this week.",
+     "recap": "Go deeper on what helped, and teach someone else."
+    },
+    {
+     "id": "w6-l8",
+     "title": "Real task: your toolkit",
+     "minutes": 5,
+     "task": true,
+     "outcome": "Build your own 5-prompt toolkit and share your favourite",
+     "hook": "Final task. You'll leave with a toolkit you built yourself and can use any day, anywhere.",
+     "teach": [
+      "Step 1: Open your “My AI prompts” note. Make sure you have 5 prompts you've tested, one for each group you use most.",
+      "Step 2: Test each prompt on something real this week. Fix any that need it.",
+      "Step 3: Share your favourite prompt with a friend or family group, with a one-line tip on how to use it."
+     ],
+     "check": {
+      "q": "Before sharing a prompt with friends, what should you remove?",
+      "options": [
+       "The [gaps]",
+       "Any real names, numbers or private details",
+       "The tip"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "The [gaps] are what make it reusable. Keep them.",
+       "2": "The tip helps them use it well. Keep it."
+      }
+     },
+     "try": "Do it now: 5 tested prompts, one shared with someone who'd find it useful.",
+     "recap": "You built a 5-prompt toolkit and shared it: you've finished the course."
+    }
+   ]
+  }
+ ]
+}

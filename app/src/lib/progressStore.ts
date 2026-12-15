@@ -1,5 +1,6 @@
 import { AcademyDB } from './db.ts';
 import type { Badge, Progress, ReviewItem, Session, Settings } from './types.ts';
+import { SYNCED_SETTINGS, type SyncSnapshot } from './syncMerge.ts';
 
 export interface ExportedData {
   exportedAt: string;
@@ -37,6 +38,8 @@ export interface ProgressStore {
   addBadge(badgeId: string, at: number): Promise<boolean>;
 
   exportAll(): Promise<ExportedData>;
+  /** Writes a merged account snapshot into this phone's data (sign-in sync). Rows are replaced; nothing is removed. */
+  importSnapshot(snap: SyncSnapshot): Promise<void>;
   deleteAll(): Promise<void>;
 }
 
@@ -129,6 +132,24 @@ export class DexieProgressStore implements ProgressStore {
       sessions: await this.allSessions(),
       badges: await this.allBadges(),
     };
+  }
+
+  async importSnapshot(snap: SyncSnapshot) {
+    const learnerId = this.learnerId;
+    const db = this.db;
+    await db.transaction('rw', [db.progress, db.reviews, db.sessions, db.badges, db.settings], async () => {
+      await db.progress.bulkPut(snap.progress.map((p) => ({ ...p, learnerId })));
+      await db.reviews.bulkPut(snap.reviews.map((r) => ({ ...r, learnerId })));
+      await db.sessions.bulkPut(snap.sessions.map((s) => ({ ...s, learnerId })));
+      await db.badges.bulkPut(snap.badges.map((b) => ({ ...b, learnerId })));
+      const current = (await db.settings.get(learnerId)) ?? { ...DEFAULT_SETTINGS, learnerId };
+      const next: Settings = { ...current, learnerId };
+      for (const k of SYNCED_SETTINGS) {
+        const v = snap.settings[k];
+        if (v !== undefined) (next as unknown as Record<string, unknown>)[k] = v;
+      }
+      await db.settings.put(next);
+    });
   }
 
   /** Deletes the whole local database. The store must not be used afterwards (reload the app). */

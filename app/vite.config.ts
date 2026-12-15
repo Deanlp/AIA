@@ -17,9 +17,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: false,
       manifest: {
-        name: 'SMME AI Academy',
-        short_name: 'AI Academy',
-        description: 'Learn AI in 10-minute sessions, wherever you wait.',
+        name: 'BetterGetter',
+        short_name: 'BetterGetter',
+        description: 'Short lessons for work, money and life, in 10 minutes wherever you wait.',
         lang: 'en-ZA',
         start_url: '/',
         display: 'standalone',
@@ -28,7 +28,7 @@ export default defineConfig({
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       injectManifest: {
@@ -54,6 +54,6 @@ export default defineConfig({
   ],
   test: {
     environment: 'node',
-    include: ['src/**/*.test.ts', 'content-pipeline/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'content-pipeline/**/*.test.ts', 'worker/**/*.test.ts'],
   },
 });

@@ -5,11 +5,12 @@ import { Button } from '../components/Button.tsx';
 import { Cover } from '../components/Cover.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
-import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE } from '../lib/course.ts';
+import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE, withKnownLessons } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
 import { currentLesson } from '../lib/sessionPlan.ts';
-import { visibleStreak } from '../lib/streak.ts';
-import { QUESTS } from '../lib/badges.ts';
+import { learnedDays, streakFromDays } from '../lib/streak.ts';
+import { QUESTS, badgeDef } from '../lib/badges.ts';
+import { BuddyCard } from '../components/BuddyCard.tsx';
 import { DAY_MS, now } from '../lib/time.ts';
 import { connectionType, autoDownload } from '../lib/offline.ts';
 import { config } from '../config.ts';
@@ -21,7 +22,7 @@ const SPINE: Record<string, [string, string]> = {
   'ai-words': ['#1c1c1c', 'var(--words-ink)'],
   'ai-small-business': ['var(--business-ink)', 'var(--business-bg)'],
   'stay-safe': ['#4d1726', 'var(--safe-ink)'],
-  'ai-periodic-table': ['var(--table-ink)', 'var(--table-bg)'],
+  'everyday-ai': ['#3d1f14', '#f2b8a2'],
 };
 
 /** Home: the dark gallery. Each course is a book on the shelf. */
@@ -57,7 +58,7 @@ export function Learn() {
   }, [progress]);
 
   // Rating: only after a week's badge, never mid-lesson, at most once per 30 days.
-  const weekBadge = badges.some((b) => !b.badgeId.startsWith('quest-'));
+  const weekBadge = badges.some((b) => badgeDef(b.badgeId)?.kind === 'week');
   const canAskRating = weekBadge && (!settings?.ratingAskedAt || now() - settings.ratingAskedAt > 30 * DAY_MS);
   useEffect(() => {
     if (canAskRating && !rateShown) {
@@ -69,10 +70,12 @@ export function Learn() {
   if (!progress) return <Screen nav>{null}</Screen>;
 
   const done = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
-  const cur = currentLesson(progress);
+  const cur = currentLesson(withKnownLessons(progress));
   const curMeta = cur ? lessonMeta(cur.lessonId) : undefined;
   const myCourse = course(settings?.courseId) ?? course(DEFAULT_COURSE)!;
-  const streak = visibleStreak(sessions, now());
+  const streakInfo = streakFromDays(learnedDays(sessions), now());
+  // Streaks only show from 2 days: lead with badges, not things to lose.
+  const streak = streakInfo.days >= 2 ? streakInfo.days : null;
   const earnedIds = new Set(badges.map((b) => b.badgeId));
   const askDownload = connectionType() === 'unknown' && !settings?.downloadAsked;
   const nextWeek = courseLessons(myCourse.id).find((l) => !done.has(l.id))?.week ?? 1;
@@ -93,15 +96,18 @@ export function Learn() {
       }
     >
       <div className="stack">
-        <p className="caption">{settings?.firstName ? `Hi ${settings.firstName}` : 'SMME AI Academy'}</p>
-        <h1 className="display-xl">Your shelf</h1>
-        <p className="subtitle muted">Practical AI skills, one small win at a time.</p>
+        {settings?.firstName && <p className="caption">{`Hi ${settings.firstName}`}</p>}
+        <h1 className={s.brand}><img src="/brand/bettergetter-logo.svg" alt="BetterGetter" width={280} height={83} /></h1>
+        <p className="subtitle muted">Useful skills for work and life, one small win at a time.</p>
         {streak && (
           <p className={`body-strong ${s.streak}`}>
             <Flame size={24} aria-hidden="true" /> {streak}-day streak
+            {streakInfo.restUsed && <span className="caption"> · rest day used this week</span>}
           </p>
         )}
       </div>
+
+      <BuddyCard place="learn" />
 
       {curMeta && (
         <section className={`paper ${s.continue}`} aria-labelledby="continue-h" data-room={curMeta.courseId} style={{ background: 'var(--paper)' }}>

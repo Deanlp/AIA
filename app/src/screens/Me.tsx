@@ -8,14 +8,16 @@ import { Sheet } from '../components/Sheet.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link } from '../router.tsx';
-import { courses, lessons, shortTitle } from '../lib/course.ts';
+import { courses, lessons, shortTitle, withKnownLessons } from '../lib/course.ts';
 import { computeMetrics } from '../lib/metrics.ts';
+import { badgeDef } from '../lib/badges.ts';
 import { now } from '../lib/time.ts';
 import { downloadWeek, isWeekDownloaded } from '../lib/offline.ts';
 import { notificationsSupported, permissionState, requestOsPermission } from '../lib/notifications.ts';
 import { deleteEverything, downloadMyData } from '../lib/dataControls.ts';
 import { REMINDER_TIMES } from './onboardingData.ts';
 import { config } from '../config.ts';
+import { useAccount, useProgressButtonLabel } from '../lib/account.ts';
 import s from './Me.module.css';
 
 export function Me() {
@@ -28,12 +30,14 @@ export function Me() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [signup, setSignup] = useState(false);
   const [perm, setPerm] = useState(permissionState());
+  const account = useAccount();
+  const progressLabel = useProgressButtonLabel();
 
   useEffect(() => {
     void (async () => {
       const [p, ss, r, b] = await Promise.all([store.allProgress(), store.allSessions(), store.allReviews(), store.allBadges()]);
       const m = computeMetrics(ss, r, now());
-      setStats({ done: p.filter((x) => x.status === 'done').length, minutes: m.minutesThisWeek, badges: b.length });
+      setStats({ done: withKnownLessons(p).filter((x) => x.status === 'done').length, minutes: m.minutesThisWeek, badges: b.filter((x) => badgeDef(x.badgeId)).length });
       const d: Record<string, boolean> = {};
       for (const c of courses) for (const w of c.weeks) d[`${c.id}/${w.week}`] = await isWeekDownloaded(c.id, w.week);
       setDownloaded(d);
@@ -66,13 +70,15 @@ export function Me() {
         nav
         actions={
           <Button full icon={Save} onClick={() => setSignup(true)}>
-            About my progress
+            {progressLabel}
           </Button>
         }
       >
         <div className="stack">
           <h1 className="display-lg">{settings?.firstName ?? 'Me'}</h1>
-          <p className="caption">Learning as a guest. Your progress stays in this browser on this device.</p>
+          <p className="caption">
+            {account ? `Signed in as ${account.email}. Your progress is saved to your account.` : 'Learning as a guest. Your progress stays in this browser on this device.'}
+          </p>
         </div>
 
         <section className={`paper ${s.section}`} aria-labelledby="prog-h">
@@ -192,7 +198,8 @@ export function Me() {
             Privacy and data
           </h2>
           <p className="body">
-            Your learning data stays in this browser on this device. <Link href="/privacy">Read the privacy notice</Link>
+            {account ? 'Your learning data is on this phone and saved to your account.' : 'Your learning data stays in this browser on this device.'}{' '}
+            <Link href="/privacy">Read the privacy notice</Link>
           </p>
           <p className="caption">You can download a copy of your data, but you cannot restore it in the app.</p>
           <Button variant="secondary" full icon={FileDown} onClick={() => void downloadMyData(store)}>
@@ -239,7 +246,8 @@ export function Me() {
         >
           <p className={`body ${s.notice}`}>
             <TriangleAlert size={24} aria-hidden="true" />
-            This removes your progress, badges, settings and saved lessons from this phone. It can't be undone.
+            This removes your progress, badges, settings and saved lessons from this phone, and ends buddy mode if you use it.
+            {account ? ' It also deletes your account and the progress saved to it, on every phone.' : ''} It can't be undone.
           </p>
         </Sheet>
       )}

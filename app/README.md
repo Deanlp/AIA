@@ -1,6 +1,8 @@
-# SMME AI Academy: learning app (v1)
+# BetterGetter: learning app (v1)
 
-A mobile-first Progressive Web App (PWA) for the SMME AI Academy courses: 5 courses, 136 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
+BetterGetter was called SMME AI Academy until December 2026.
+
+A mobile-first Progressive Web App (PWA) for the BetterGetter courses (the SMME AI Academy course pack): 8 courses, 122 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
 
 This folder is **separate from the live Life AI Academy website** (`../public`, `../src`, `../wrangler.jsonc`). Nothing here changes or deploys the live site.
 
@@ -37,7 +39,7 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 | Path | What it is |
 |---|---|
-| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (5 courses, 136 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
+| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (8 courses, 122 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
 | `content-pipeline/` | Loader, validator and the Vite plugin that turns the pack into `virtual:course-index` + `/lessons/<course>/week-N.json` |
 | `src/components/` | Button, ProgressBar, WeeklyThemeBanner, LessonCard, QuizOption, AchievementCard, CelebrationToast, PermissionPrompt (+ Sheet, Screen, BottomNav) |
 | `src/screens/` | Welcome, Onboarding, Journey, Learn, Session, Rewards, Me, Privacy, dev pages |
@@ -47,7 +49,9 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 ## Design
 
-The design follows the **SMME AI Academy design system**: a shelf of books in a dark gallery.
+The design follows the **BetterGetter design system** (formerly the SMME AI Academy design system): a shelf of books in a dark gallery.
+
+- **Logo.** The name is spelled on a shelf of twelve books, one letter per spine, in the cover colours and Newsreader (`public/brand/bettergetter-logo.svg`). The app and browser-tab icon is the navy B and red G books on an apricot tile (`public/icons/`). The maskable and Apple touch icons are full-bleed versions with the books inside the safe zone.
 
 - **Home is "Your shelf".** It has an aubergine-black background, and each course is a book with its own original geometric cover and a spine. The books turn slightly as you scroll (a scroll-driven CSS animation that stays still under reduced motion), and a tick rail on the left shows which book is in view.
 - **Course rooms.** Each course opens into a full-height room in its cover colours: apricot and navy, charcoal and off-white, olive gold and dark olive, burgundy and pink, terracotta and navy.
@@ -73,6 +77,36 @@ There is no dark mode: each room has fixed colours, and the theme setting was re
 4. Lesson 8 of a week (`task: true`) labels its teach screens "Real task · Step n of 3".
 5. Finishing all 8 lessons of a week earns that week's badge from the pack.
 
+## Rewards, streaks and buddy mode
+
+- **Streak** (`src/lib/streak.ts`): days in a row with a finished session, ending today or yesterday. One missed day in any 7 is a rest day: it keeps the streak but doesn't add to it. Shown on Learn from 2 days.
+- **Badges** (`src/lib/badges.ts`): quests, week badges from the pack, a finisher badge per course, habit badges (3/7/14/30-day streaks, 10/25/50/100 lessons, Explorer, Sharp mind, Welcome back, Early bird, Night owl, Proud of it) and buddy badges (Study buddy, Buddy week). `src/lib/rewards.ts` works the history-based ones out from what's stored, so existing learners get the ones they've already earned the next time they open the app. Nothing new is stored except two optional Settings fields (`answerRun` and the `buddy*` fields), so saved progress stays compatible.
+- **Sharing a badge** (Rewards → tap a badge → Share my win): a preview of the image in three sizes (Status 1080×1920, Square 1080×1080, Wide 1200×627), with the learner's first name if they want it. Share image opens the phone's share sheet with the picture (WhatsApp, Facebook, LinkedIn…); Send on WhatsApp opens a WhatsApp message with a link; Save image and Copy message cover everything else. Images are drawn on the phone; nothing is uploaded.
+- **Buddy mode** (`src/lib/buddy.ts`, `src/components/BuddyCard.tsx`, `worker/`): a learner taps Invite a buddy in Rewards and shares a `/?buddy=CODE` link. When the friend opens it and taps Learn together, they're paired: each sees on Learn whether the other learned today and a shared buddy streak. The Worker (`worker/index.ts`) runs only for `/api/*` and stores, in the D1 database `bettergetter-buddies` (`worker/schema.sql`), a random id, a hash of the phone's secret, the first name and the last 60 learning dates. Nothing is sent until a learner invites or joins. Stop learning together (Rewards) unpairs; Delete everything also deletes the server row. Invites last 14 days and one learner has one buddy at a time. `npm run dev` has no `/api`, so test buddy mode with `npx wrangler dev` after a build.
+
+## Optional sign-in (Google or email)
+
+Nobody has to sign in: guests keep everything on the phone, as before. A learner who wants to keep their progress if they change phones, or learn on two devices, taps **Save my progress** (Me, or the first session's wrap-up) or **I already have an account** on the welcome screen, and signs in with Google or a 6-digit code emailed to them. The email also has a sign-in link (`/signin?token=…`), for when it's opened on the same phone.
+
+- **Code:** `worker/account.ts` (API), `worker/accountLogic.ts` (checks), `src/lib/account.ts` (app side), `src/lib/syncMerge.ts` (what is saved and how two phones are combined), `src/components/SignInSheet.tsx`, `src/components/SignupStubSheet.tsx` ("About my progress" / "My account"), `src/screens/SignInLink.tsx`.
+- **Data:** same D1 database as buddy mode (`bettergetter-buddies`). The Worker creates its tables (`accounts`, `account_sessions`, `sign_in_codes`, `account_progress`, see `worker/schema.sql`) the first time someone signs in. Sessions are an HttpOnly cookie; only its hash is stored. Codes and links last 20 minutes; a code allows 5 tries; at most 5 emails an hour per address and 90 a day in all.
+- **Sync:** on sign-in, on opening the app and when it goes to the background, the phone sends its progress and gets back the account's merged copy. Merging keeps every phone's sessions, each lesson's furthest status, each badge's first date and the newest review. Theme and reminder settings stay per phone. Signing out keeps the progress on that phone; Delete everything also deletes the account.
+- **Off until set up:** with no settings, `/api/auth/config` reports both ways off and the app shows no sign-in at all.
+
+### Switch on Google sign-in (free)
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project (e.g. BetterGetter).
+2. **Google Auth Platform → Branding:** app name BetterGetter, support email, logo (optional), the app's home page and privacy notice (`/privacy`) links, and the authorised domain. Audience: **External**. Data access: the default `openid`, `email` and `profile` scopes only.
+3. **Clients → Create client → Web application.** Under **Authorised JavaScript origins** add the app's address, e.g. `https://smme-ai-academy.dean-lepere.workers.dev` (and your own domain later).
+4. Copy the client ID into `GOOGLE_CLIENT_ID` in `wrangler.jsonc` (it isn't a secret) and push, or set it as a variable in the Cloudflare dashboard.
+
+### Switch on email sign-in (Resend free plan: 100 emails a day)
+
+1. Email needs a domain you own (a `workers.dev` address can't send). Create a free account at resend.com, then **Domains → Add domain** (a subdomain like `mail.bettergetter.co.za`), add the DNS records it shows and wait for **Verified**.
+2. **API Keys → Create** (sending access only). In Cloudflare → `smme-ai-academy` → Settings → Variables and Secrets, add a **Secret** `RESEND_API_KEY`.
+3. Set `EMAIL_FROM` in `wrangler.jsonc`, e.g. `BetterGetter <hello@mail.bettergetter.co.za>`, and push.
+4. Try it: Me → Save my progress → your email.
+
 ## Deploy to Cloudflare (separate Worker)
 
 The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is separate from the live site's `aia` Worker.
@@ -89,16 +123,16 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 
 ## What's stubbed in v1
 
-- **Accounts and sync:** there is no backend. Everything goes through the `ProgressStore` interface (`src/lib/progressStore.ts`), so a server-backed store can replace `DexieProgressStore` later. The progress information sheet explains that learning data stays in the current browser on this device and may be lost; it collects no phone number. Downloading data provides a copy, not a restore.
+- **Accounts and sync:** optional, see **Optional sign-in** above. Progress still lives on the phone (`DexieProgressStore`); signed-in learners also get a merged copy saved to their account. Downloading data provides a copy, not a restore.
 - **Push reminders:** reliable push needs a backend (Web Push + VAPID keys + a scheduler), which is out of scope for v1. In v1, when the app is opened it checks whether today's reminder time has passed with no session yet and, if so, the service worker shows one notification (at most one a day). While the app stays open, a timer covers later today. **Learners who don't open the app won't get a reminder.**
-- **Referral:** "Give a friend week 1" shares `/?gift=week1`. Nothing honours the code yet, and it needs accounts.
+- **Referral:** "Give a friend week 1" shares `/?gift=week1`. Nothing honours the code yet.
 - **Rating:** links to `config.ratingUrl` (placeholder until the app is listed).
 - **WhatsApp community:** `config.whatsappCommunityUrl` is a placeholder.
 - **Privacy notice:** the information officer contact is a TODO.
 
 ## Decisions the brief left open
 
-0. **Courses and prerequisites.** "Needs first" (`prerequisites`) is shown as a soft "Best after …" note and doesn't lock the course, because learners are self-paced and there are no accounts to check. The first onboarding answer picks the starting course: everyday life → AI for Beginners; small business → AI for Beginners, then AI for Your Small Business; scams → Stay Safe; AI words → AI Words.
+0. **Courses and prerequisites.** "Needs first" (`prerequisites`) is shown as a soft "Best after …" note and doesn't lock the course, because learners are self-paced and there are no accounts to check. The first onboarding answer picks the starting course: everyday life → AI Basics, then AI for Everyday Life; small business → AI Basics, then AI for Your Small Business (a finished AI Basics hands the next session to that follow-on course); scams → Stay Safe; AI words → AI Words.
 1. **Where the app lives.** The repo already holds the live marketing site and learning area (static HTML + Cloudflare Worker, deployed from `main`). The new app is a different product and stack, so it sits in `app/` and doesn't touch the live site. To host it, give it its own Worker or Pages project (build `npm run build`, output `app/dist`, SPA fallback to `index.html`).
 2. **Lesson delivery.** Light metadata (titles, recaps, check questions) is bundled, so menus, resume and reviews work instantly. Full lesson text ships per week as `/lessons/<course>/week-N.json`. Week 1 is precached. Later weeks are saved when opened or downloaded, and checked against the installed release’s content digest. On app open, worker change or reconnect, only saved later weeks with an outdated digest are refreshed. A failed refresh leaves the last saved copy available offline. A screen already open is not replaced mid-lesson: reopen it to pick up the latest saved version. Progress and badges are stored separately and are not migrated.
 3. **Data-model extensions.** These optional fields were added so the required metrics and rules can be computed locally: `Session.lastActiveAt/endedAt/resumedAt/blocksPlanned`, `ReviewItem.lastReviewedAt`, and Settings flags (`onboarded`, `lengthChoice`, `notificationsDenied`, `lastReminderDay`, `ratingAskedAt`, `rewardsSeenAt`, `downloadAsked`, `signupStubDone`). The guest ID lives in `localStorage`.
@@ -115,5 +149,5 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 
 - First load on throttled Fast 3G: about 2.1 s (budget 3 s).
 - A course week is about 11–14 KB, so a lesson is about 1.7 KB (budget 1 MB). There are no images in lessons. Covers are inline SVG.
-- axe (WCAG 2.2 AA, including contrast and target size) passes on every screen, in all five course rooms and on the home gallery.
+- axe (WCAG 2.2 AA, including contrast and target size) passes on every screen, in the four main course rooms and on the home gallery.
 - Not built from the design system's Patterns: the paywall and pricing (no payments in v1), the AI coach (needs a backend), and "hours saved" stats.

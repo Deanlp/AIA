@@ -50,7 +50,7 @@ test('no streak shows below 2 days, and no rating prompt before a week badge', a
   await finishCurrentLesson(page);
   await page.getByRole('button', { name: 'Not now' }).click();
   await page.goto('/learn');
-  await expect(page.getByRole('heading', { name: 'Your shelf' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'BetterGetter' })).toBeVisible();
   await expect(page.getByText(/day streak/)).toHaveCount(0);
   await expect(page.getByText('Enjoying the course?')).toHaveCount(0);
 });
@@ -74,7 +74,7 @@ test('rating prompt appears after a week badge, outside lessons, at most once pe
       await keep.click();
     }
     await page.getByRole('button', { name: 'Done for now' }).click();
-    await expect(page.getByRole('heading', { name: 'AI for Beginners', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
   }
   await page.goto('/learn');
   await expect(page.getByText('Enjoying the course?')).toBeVisible();

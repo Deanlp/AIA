@@ -1,25 +1,69 @@
 import type { Session } from './types.ts';
 import { DAY_MS, dayKey } from './time.ts';
 
-/** Consecutive days (ending today or yesterday) with a finished session. */
-export function streakDays(sessions: Session[], at: number): number {
-  const days = new Set(
+/** A rest day keeps a streak alive. One is allowed in any 7 days in a row. */
+export const REST_DAY_EVERY = 7;
+
+/** Local dates (YYYY-MM-DD) with a finished session. */
+export function learnedDays(sessions: Session[]): Set<string> {
+  return new Set(
     sessions
       .filter((s) => s.ended === 'finished' || s.ended === 'stopped_at_boundary')
       .map((s) => dayKey(s.endedAt ?? s.startedAt)),
   );
+}
+
+export interface StreakInfo {
+  /** Days learned in the streak. Rest days don't count. */
+  days: number;
+  /** True when a rest day inside the last 7 days is keeping the streak alive. */
+  restUsed: boolean;
+}
+
+/**
+ * Days in a row with learning, ending today or yesterday (today may still come).
+ * One missed day in any 7 is a rest day: it doesn't add to the streak and doesn't break it.
+ * Two misses in a row, or two inside 7 days, end the streak.
+ */
+export function streakFromDays(days: Set<string>, at: number): StreakInfo {
   let cursor = at;
   if (!days.has(dayKey(cursor))) cursor -= DAY_MS;
   let n = 0;
-  while (days.has(dayKey(cursor))) {
-    n++;
+  let step = 0;
+  let lastRest = -Infinity;
+  let restUsed = false;
+  // A run can't be longer than the learned days plus their rest days.
+  const limit = days.size * 2 + 2;
+  while (step < limit) {
+    if (days.has(dayKey(cursor))) {
+      n++;
+    } else {
+      if (step - lastRest < REST_DAY_EVERY) break;
+      // It's only a rest day if there was learning the day before it.
+      if (!days.has(dayKey(cursor - DAY_MS))) break;
+      lastRest = step;
+      if (step < REST_DAY_EVERY) restUsed = true;
+    }
     cursor -= DAY_MS;
+    step++;
   }
-  return n;
+  return { days: n, restUsed: n > 0 && restUsed };
+}
+
+/** Consecutive days (ending today or yesterday) with a finished session, allowing a weekly rest day. */
+export function streakDays(sessions: Session[], at: number): number {
+  return streakFromDays(learnedDays(sessions), at).days;
 }
 
 /** Streaks only show from 2 days: lead with badges, not things to lose. */
 export function visibleStreak(sessions: Session[], at: number): number | null {
   const n = streakDays(sessions, at);
   return n >= 2 ? n : null;
+}
+
+/** Days both buddies learned, as a streak with the same rest-day rule. */
+export function sharedStreak(mine: Iterable<string>, theirs: Iterable<string>, at: number): number {
+  const a = new Set(mine);
+  const both = new Set([...theirs].filter((d) => a.has(d)));
+  return streakFromDays(both, at).days;
 }

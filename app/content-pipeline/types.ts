@@ -21,13 +21,6 @@ export interface TextScreen {
   body: string;
 }
 
-export interface Element {
-  symbol: string;
-  name: string;
-  row: string;
-  family: string;
-}
-
 export interface WeekInfo {
   week: number;
   theme: string;
@@ -45,8 +38,6 @@ export interface CourseMeta {
   weekCount: number;
   lessonCount: number;
   weeks: WeekInfo[];
-  credit?: string;
-  elements?: Element[];
 }
 
 /** Light metadata bundled into the app so menus, resume and reviews work without fetching a week. */
@@ -63,7 +54,6 @@ export interface LessonMeta {
   outcome: string;
   /** A real task; teach screens show as steps. */
   task: boolean;
-  element: string | null;
   recap: string;
   reviewQuestionIds: string[];
   question: LessonQuestion | null;

@@ -3,7 +3,9 @@ import { getStore, type ProgressStore } from './lib/progressStore.ts';
 import type { Settings } from './lib/types.ts';
 import { badgeDef, type BadgeDef } from './lib/badges.ts';
 import { now } from './lib/time.ts';
+import { habitBadges } from './lib/rewards.ts';
 import { useToast } from './components/CelebrationToast.tsx';
+import { currentAccount, syncAccount } from './lib/account.ts';
 
 interface AppApi {
   store: ProgressStore;
@@ -34,8 +36,32 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, [store]);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    void (async () => {
+      // Learners from before the habit badges get the ones their history already earns (shown as new in Rewards).
+      try {
+        const [sessions, progress] = await Promise.all([store.allSessions(), store.allProgress()]);
+        const at = now();
+        for (const id of habitBadges(sessions, progress, at)) await store.addBadge(id, at);
+      } catch {
+        /* never block start-up */
+      }
+      await refresh();
+      // Signed-in learners: bring in progress from their other phones (in the background, offline is fine).
+      if (currentAccount() && location.pathname !== '/signin' && (await syncAccount(store))) await refresh();
+    })();
+  }, [refresh, store]);
+
+  // Signed-in learners: save progress to the account when the app goes to the background (at most once a minute).
+  useEffect(() => {
+    let last = 0;
+    const onHide = () => {
+      if (document.visibilityState !== 'hidden' || !currentAccount() || Date.now() - last < 60_000) return;
+      last = Date.now();
+      void syncAccount(store);
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => document.removeEventListener('visibilitychange', onHide);
+  }, [store]);
 
   const saveSettings = useCallback(
     async (patch: Partial<Omit<Settings, 'learnerId'>>) => {

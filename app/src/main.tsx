@@ -5,7 +5,11 @@ import './styles/base.css';
 import { App } from './App.tsx';
 import { AppStateProvider } from './AppState.tsx';
 import { ToastProvider } from './components/CelebrationToast.tsx';
+import { captureInviteFromUrl } from './lib/buddy.ts';
 import { REFRESH_SAVED_WEEKS } from './lib/week-cache.ts';
+
+// Keep a buddy invite (?buddy=CODE) before the app moves to another screen.
+captureInviteFromUrl();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

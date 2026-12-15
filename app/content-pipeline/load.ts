@@ -52,8 +52,6 @@ export function loadCourses(dir: string): CourseBuild {
       weekCount: (raw.weeks ?? []).length,
       lessonCount: count,
       weeks: (raw.weeks ?? []).map(weekInfo),
-      ...(raw.credit ? { credit: raw.credit } : {}),
-      ...(raw.elements ? { elements: raw.elements } : {}),
     });
   }
   return { courses, lessons, errors };

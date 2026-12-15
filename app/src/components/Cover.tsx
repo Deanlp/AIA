@@ -1,8 +1,9 @@
 /**
  * Original geometric cover art, one per course (never copy another publisher's covers or marks).
- * Beginners: a growing queue. AI Words: a type specimen. Small Business: a paid quote.
- * Stay Safe: nested shields. Periodic Table: an element grid (our own drawing).
+ * AI Basics: a growing queue. AI Words: a type specimen. Small Business: a paid quote.
+ * Stay Safe: nested shields.
  * Short courses: a checked document, a small growing idea and a message catalogue.
+ * Everyday Life: a home under a rising sun.
  */
 interface Props {
   courseId: string;
@@ -87,30 +88,6 @@ function Safe() {
   );
 }
 
-function Table() {
-  const cells = ['Pr', 'Em', 'Lg', 'Fc', 'Rg', 'Gr', 'Ag', 'Ft', 'Sm'];
-  return (
-    <>
-      <rect width={W} height={H} fill="var(--table-bg)" />
-      {cells.map((s, i) => {
-        const x = 30 + (i % 3) * 84;
-        const y = 70 + Math.floor(i / 3) * 84;
-        const filled = i === 0 || i === 4 || i === 8;
-        return (
-          <g key={s}>
-            <rect x={x} y={y} width={72} height={72} rx={10} fill={filled ? 'var(--table-ink)' : 'none'} stroke="var(--table-ink)" strokeWidth={4} />
-            <text x={x + 36} y={y + 47} textAnchor="middle" fontFamily="Newsreader, Georgia, serif" fontWeight={600} fontSize={30} fill={filled ? 'var(--table-bg)' : 'var(--table-ink)'}>
-              {s}
-            </text>
-          </g>
-        );
-      })}
-      <line x1={30} y1={340} x2={270} y2={340} stroke="var(--cover-blue)" strokeWidth={4} />
-      <line x1={30} y1={352} x2={200} y2={352} stroke="var(--cover-blue)" strokeWidth={4} />
-    </>
-  );
-}
-
 function Work() {
   return (
     <>
@@ -145,15 +122,30 @@ function WhatsAppBusiness() {
   );
 }
 
+function Everyday() {
+  return (
+    <>
+      <rect width={W} height={H} fill="#f2b8a2" />
+      <circle cx={210} cy={110} r={44} fill="var(--cover-red)" />
+      <path d="M58 200 L150 122 L242 200" fill="none" stroke="#3d1f14" strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+      <rect x={82} y={196} width={136} height={128} rx={6} fill="#fbe7de" stroke="#3d1f14" strokeWidth={8} />
+      <rect x={134} y={256} width={34} height={68} rx={4} fill="#3d1f14" />
+      <rect x={100} y={220} width={26} height={26} rx={3} fill="#3d1f14" />
+      <rect x={176} y={220} width={26} height={26} rx={3} fill="#3d1f14" />
+      <path d="M40 336 H260" stroke="#3d1f14" strokeWidth={8} strokeLinecap="round" />
+    </>
+  );
+}
+
 const ART: Record<string, () => React.JSX.Element> = {
   'beginner-ai': Beginner,
   'ai-words': Words,
   'ai-small-business': Business,
   'stay-safe': Safe,
-  'ai-periodic-table': Table,
   'ai-at-work': Work,
   'side-hustle': SideHustle,
   'whatsapp-business': WhatsAppBusiness,
+  'everyday-ai': Everyday,
 };
 
 export function Cover({ courseId, width = 150, className }: Props) {

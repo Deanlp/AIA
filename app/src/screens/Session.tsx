@@ -7,15 +7,19 @@ import { LessonCard } from '../components/LessonCard.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { Markdown } from '../components/Markdown.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
+import { useProgressButtonLabel } from '../lib/account.ts';
 import { useApp } from '../AppState.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { navigate, useLocation } from '../router.tsx';
-import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
+import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
 import { BLOCKS, currentLesson, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
-import { badgeDef, badgesForLesson, type BadgeDef } from '../lib/badges.ts';
+import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
+import { habitBadges } from '../lib/rewards.ts';
+import { syncBuddy } from '../lib/buddy.ts';
 import { newId } from '../lib/progressStore.ts';
+import { followOnCourse } from './onboardingData.ts';
 import { now } from '../lib/time.ts';
 import { shareGift } from '../lib/share.ts';
 import type { LengthChoice, ReviewItem, Session as SessionRow } from '../lib/types.ts';
@@ -39,7 +43,7 @@ interface Answer {
 }
 
 export function SessionScreen() {
-  const { store, settings } = useApp();
+  const { store, settings, award } = useApp();
   const toast = useToast();
   const { search } = useLocation();
   const qid = useId();
@@ -56,6 +60,7 @@ export function SessionScreen() {
   const [earned, setEarned] = useState<BadgeDef[]>([]);
   const [showTip, setShowTip] = useState(true);
   const [signup, setSignup] = useState(false);
+  const progressLabel = useProgressButtonLabel();
   const [isFirstSession, setFirstSession] = useState(false);
   const [courseId, setCourseId] = useState<string>(DEFAULT_COURSE);
   const started = useRef(false);
@@ -72,13 +77,19 @@ export function SessionScreen() {
         const first = search.get('first') === '1';
         const open = openSession(sessions);
         const asked = search.get('course');
-        const inProgress = currentLesson(progress);
-        const cid =
+        const inProgress = currentLesson(withKnownLessons(progress));
+        let cid =
           (asked && course(asked)?.id) ??
-          (open && isResumable(open, at) ? open.courseId : undefined) ??
+          (open && isResumable(open, at) ? course(open.courseId)?.id : undefined) ??
           (inProgress ? lessonMeta(inProgress.lessonId)?.courseId : undefined) ??
           course(settings?.courseId)?.id ??
           DEFAULT_COURSE;
+        if (!asked && !(open && isResumable(open, at))) {
+          // A finished course hands over to its follow-on (AI Basics -> Everyday Life or Small Business).
+          const doneSet = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
+          const next = followOnCourse(cid, settings?.goal);
+          if (next && !nextUnfinishedLesson(cid, doneSet) && nextUnfinishedLesson(next, doneSet)) cid = next;
+        }
         setCourseId(cid);
         const readyIds = courseLessons(cid).map((l) => l.id);
         const courseProgress = progress.filter((p) => readyIds.includes(p.lessonId));
@@ -130,7 +141,7 @@ export function SessionScreen() {
         // Warm-up: never in the very first session, never when nothing is due, and not when
         // we're reopening the exact screen of an interrupted lesson.
         const priorSessions = sessions.filter((x) => x.id !== row.id).length;
-        const items = !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews, at, weekKeyOfQuestion) : [];
+        const items = !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews.filter((r) => questionById(r.questionId)), at, weekKeyOfQuestion) : [];
         const l = await loadLesson(firstLesson);
         setLesson(l);
         if (items.length > 0) {
@@ -173,6 +184,10 @@ export function SessionScreen() {
   const recordAnswer = async (q: LessonQuestion, correct: boolean) => {
     const existing = await store.getReview(q.id);
     await store.saveReview(scheduleAnswer(existing, store.learnerId, q.id, correct ? 'correct' : 'wrong', now()));
+    // Sharp mind: answers right in a row, across lesson checks and quick reviews.
+    const run = correct ? ((await store.getSettings())?.answerRun ?? 0) + 1 : 0;
+    await store.saveSettings({ answerRun: run });
+    if (run >= SHARP_MIND_RUN) await award(['sharp-mind'], true);
   };
 
   const endSession = useCallback(
@@ -180,9 +195,19 @@ export function SessionScreen() {
       if (!session) return;
       const at = now();
       await store.updateSession(session.id, { ended: how, endedAt: at, lastActiveAt: at });
+      // Streaks, lesson counts, course finishes and other habits, worked out from the history.
+      const [sessions, progress] = await Promise.all([store.allSessions(), store.allProgress()]);
+      const all = [...fresh];
+      for (const id of habitBadges(sessions, progress, at)) {
+        const def = badgeDef(id);
+        if (def && (await store.addBadge(id, at))) all.push(def);
+      }
+      setEarned(all);
       setPhase({ k: 'wrapup' });
       // At most one reward on the wrap-up; the rest go to the global queue, one at a time.
-      for (const b of fresh.slice(1)) toast.celebrate({ title: `You also earned “${b.name}”`, body: b.line });
+      for (const b of all.slice(1)) toast.celebrate({ title: `You also earned “${b.name}”`, body: b.line });
+      // Let a buddy see today's learning. Works offline too: it simply tries again next time.
+      void syncBuddy(store);
     },
     [session, store, toast],
   );
@@ -560,7 +585,7 @@ export function SessionScreen() {
           showProgressInfo ? (
             <>
               <Button full icon={Save} onClick={() => setSignup(true)}>
-                About my progress
+                {progressLabel}
               </Button>
               <Button variant="quiet" full onClick={() => navigate(`/course/${courseId}`)}>
                 Not now

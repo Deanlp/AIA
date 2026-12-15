@@ -27,6 +27,11 @@ export function lessonMeta(id: string): LessonMeta | undefined {
   return byId.get(id);
 }
 
+/** Drops saved rows for lessons that are no longer in the course pack (for example a removed course). */
+export function withKnownLessons<T extends { lessonId: string }>(rows: T[]): T[] {
+  return rows.filter((r) => byId.has(r.lessonId));
+}
+
 const questions = new Map<string, LessonQuestion>();
 for (const l of allLessons) if (l.question) questions.set(l.question.id, l.question);
 export function questionById(id: string): LessonQuestion | undefined {
