@@ -7,7 +7,7 @@ export async function downloadMyData(store: ProgressStore): Promise<void> {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `smme-ai-academy-my-data-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `bettergetter-my-data-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();

@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: false,
       manifest: {
-        name: 'SMME AI Academy',
-        short_name: 'AI Academy',
+        name: 'BetterGetter',
+        short_name: 'BetterGetter',
         description: 'Learn AI in 10-minute sessions, wherever you wait.',
         lang: 'en-ZA',
         start_url: '/',
@@ -26,7 +26,7 @@ export default defineConfig({
         icons: [
           { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       injectManifest: {

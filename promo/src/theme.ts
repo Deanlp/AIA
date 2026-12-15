@@ -1,4 +1,4 @@
-// From app/src/styles/tokens.css (the SMME AI Academy design system). Keep in sync.
+// From app/src/styles/tokens.css (the BetterGetter design system). Keep in sync.
 export const paper = { bg: '#fbf8f3', ink: '#1d1b1a', muted: '#5b5652', line: '#ddd6cc' };
 export const highlight = { bg: '#6b4226', ink: '#ffffff' };
 export const fonts = {
