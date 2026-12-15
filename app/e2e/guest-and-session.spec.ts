@@ -13,7 +13,7 @@ test('a guest finishes lesson 1 with no account, cookies or consent wall; one pr
   const progress = await readTable<{ lessonId: string; status: string }>(page, 'progress');
   expect(progress.find((p) => p.lessonId === 'w1-l1')?.status).toBe('done');
 
-  for (const path of ['/learn', '/rewards', '/me', '/privacy', '/course/beginner-ai', '/course/stay-safe', '/course/ai-periodic-table']) {
+  for (const path of ['/learn', '/rewards', '/me', '/privacy', '/course/beginner-ai', '/course/stay-safe']) {
     await page.goto(path);
     await expectOnePrimary(page, path);
   }
@@ -56,7 +56,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
 
   const again = await context.newPage();
   await again.goto('/');
-  await expect(again.getByRole('heading', { name: 'Your shelf' })).toBeVisible();
+  await expect(again.getByRole('heading', { name: 'BetterGetter' })).toBeVisible();
   await again.getByRole('button', { name: 'Continue' }).click();
   // Lesson 1's review is now due, so a warm-up comes first.
   await expect(again.getByText('Quick review')).toBeVisible();

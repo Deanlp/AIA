@@ -1,4 +1,4 @@
-import type { CourseMeta, Lesson, LessonQuestion, WeekInfo } from './types.ts';
+import type { Lesson, LessonQuestion, WeekInfo } from './types.ts';
 
 export const HOOK_MAX_WORDS = 40;
 export const SCREEN_MAX_WORDS = 60;
@@ -28,7 +28,6 @@ export interface RawLesson {
   try?: string | null;
   recap: string;
   task?: boolean;
-  element?: string | null;
 }
 export interface RawWeek {
   week: number;
@@ -45,8 +44,6 @@ export interface RawCourse {
   description: string;
   prerequisites: string[];
   weeks: RawWeek[];
-  credit?: string;
-  elements?: CourseMeta['elements'];
 }
 
 const LETTERS = 'ABCD';
@@ -78,7 +75,6 @@ export function toLesson(courseId: string, week: RawWeek, raw: RawLesson, n: num
     minutes: raw.minutes,
     outcome: raw.outcome,
     task: Boolean(raw.task),
-    element: raw.element ?? null,
     recap: raw.recap ?? '',
     reviewQuestionIds: question ? [qid] : [],
     question,

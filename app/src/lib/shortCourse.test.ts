@@ -7,7 +7,7 @@ vi.mock('virtual:course-index', () => {
   const week = (n: number, id: string) => ({ week: n, theme: `Theme ${n}`, intro: 'Intro', badge: badge(id) });
   const meta = (id: string, courseId: string, week: number, n: number) => ({
     id, courseId, week, n, theme: `Theme ${week}`, title: id, minutes: 4, outcome: 'Done', task: false,
-    element: null, recap: 'Done', reviewQuestionIds: [], question: null, screenCount: 4,
+    recap: 'Done', reviewQuestionIds: [], question: null, screenCount: 4,
   });
   return {
     courses: [
@@ -65,7 +65,7 @@ describe('short and uneven courses', () => {
     const fetch = vi.fn(async (_url: string) => new Response(JSON.stringify({
       courseId: 'single', week: 1, lessons: [{
         id: 's1', courseId: 'single', week: 1, n: 1, theme: 'Theme 1', title: 'Offline lesson',
-        minutes: 4, outcome: 'Done', task: false, element: null, recap: 'Done',
+        minutes: 4, outcome: 'Done', task: false, recap: 'Done',
         reviewQuestionIds: [], question: null, screenCount: 2,
         screens: [{ kind: 'hook', body: 'Introduction' }, { kind: 'teach', body: 'First idea' }, { kind: 'teach', body: 'Second idea' }, { kind: 'teach', body: 'Third idea' }], tryIt: null,
       }],

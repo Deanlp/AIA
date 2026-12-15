@@ -11,7 +11,7 @@ import { useProgressButtonLabel } from '../lib/account.ts';
 import { useApp } from '../AppState.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { navigate, useLocation } from '../router.tsx';
-import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
+import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
 import { BLOCKS, currentLesson, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
@@ -76,10 +76,10 @@ export function SessionScreen() {
         const first = search.get('first') === '1';
         const open = openSession(sessions);
         const asked = search.get('course');
-        const inProgress = currentLesson(progress);
+        const inProgress = currentLesson(withKnownLessons(progress));
         const cid =
           (asked && course(asked)?.id) ??
-          (open && isResumable(open, at) ? open.courseId : undefined) ??
+          (open && isResumable(open, at) ? course(open.courseId)?.id : undefined) ??
           (inProgress ? lessonMeta(inProgress.lessonId)?.courseId : undefined) ??
           course(settings?.courseId)?.id ??
           DEFAULT_COURSE;
@@ -134,7 +134,7 @@ export function SessionScreen() {
         // Warm-up: never in the very first session, never when nothing is due, and not when
         // we're reopening the exact screen of an interrupted lesson.
         const priorSessions = sessions.filter((x) => x.id !== row.id).length;
-        const items = !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews, at, weekKeyOfQuestion) : [];
+        const items = !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews.filter((r) => questionById(r.questionId)), at, weekKeyOfQuestion) : [];
         const l = await loadLesson(firstLesson);
         setLesson(l);
         if (items.length > 0) {

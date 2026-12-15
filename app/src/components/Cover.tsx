@@ -1,7 +1,7 @@
 /**
  * Original geometric cover art, one per course (never copy another publisher's covers or marks).
  * Beginners: a growing queue. AI Words: a type specimen. Small Business: a paid quote.
- * Stay Safe: nested shields. Periodic Table: an element grid (our own drawing).
+ * Stay Safe: nested shields.
  * Short courses: a checked document, a small growing idea and a message catalogue.
  */
 interface Props {
@@ -87,30 +87,6 @@ function Safe() {
   );
 }
 
-function Table() {
-  const cells = ['Pr', 'Em', 'Lg', 'Fc', 'Rg', 'Gr', 'Ag', 'Ft', 'Sm'];
-  return (
-    <>
-      <rect width={W} height={H} fill="var(--table-bg)" />
-      {cells.map((s, i) => {
-        const x = 30 + (i % 3) * 84;
-        const y = 70 + Math.floor(i / 3) * 84;
-        const filled = i === 0 || i === 4 || i === 8;
-        return (
-          <g key={s}>
-            <rect x={x} y={y} width={72} height={72} rx={10} fill={filled ? 'var(--table-ink)' : 'none'} stroke="var(--table-ink)" strokeWidth={4} />
-            <text x={x + 36} y={y + 47} textAnchor="middle" fontFamily="Newsreader, Georgia, serif" fontWeight={600} fontSize={30} fill={filled ? 'var(--table-bg)' : 'var(--table-ink)'}>
-              {s}
-            </text>
-          </g>
-        );
-      })}
-      <line x1={30} y1={340} x2={270} y2={340} stroke="var(--cover-blue)" strokeWidth={4} />
-      <line x1={30} y1={352} x2={200} y2={352} stroke="var(--cover-blue)" strokeWidth={4} />
-    </>
-  );
-}
-
 function Work() {
   return (
     <>
@@ -150,7 +126,6 @@ const ART: Record<string, () => React.JSX.Element> = {
   'ai-words': Words,
   'ai-small-business': Business,
   'stay-safe': Safe,
-  'ai-periodic-table': Table,
   'ai-at-work': Work,
   'side-hustle': SideHustle,
   'whatsapp-business': WhatsAppBusiness,

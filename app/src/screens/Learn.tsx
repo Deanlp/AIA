@@ -5,7 +5,7 @@ import { Button } from '../components/Button.tsx';
 import { Cover } from '../components/Cover.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
-import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE } from '../lib/course.ts';
+import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE, withKnownLessons } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
 import { currentLesson } from '../lib/sessionPlan.ts';
 import { learnedDays, streakFromDays } from '../lib/streak.ts';
@@ -22,7 +22,6 @@ const SPINE: Record<string, [string, string]> = {
   'ai-words': ['#1c1c1c', 'var(--words-ink)'],
   'ai-small-business': ['var(--business-ink)', 'var(--business-bg)'],
   'stay-safe': ['#4d1726', 'var(--safe-ink)'],
-  'ai-periodic-table': ['var(--table-ink)', 'var(--table-bg)'],
 };
 
 /** Home: the dark gallery. Each course is a book on the shelf. */
@@ -70,7 +69,7 @@ export function Learn() {
   if (!progress) return <Screen nav>{null}</Screen>;
 
   const done = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
-  const cur = currentLesson(progress);
+  const cur = currentLesson(withKnownLessons(progress));
   const curMeta = cur ? lessonMeta(cur.lessonId) : undefined;
   const myCourse = course(settings?.courseId) ?? course(DEFAULT_COURSE)!;
   const streakInfo = streakFromDays(learnedDays(sessions), now());
@@ -96,8 +95,8 @@ export function Learn() {
       }
     >
       <div className="stack">
-        <p className="caption">{settings?.firstName ? `Hi ${settings.firstName}` : 'BetterGetter'}</p>
-        <h1 className="display-xl">Your shelf</h1>
+        {settings?.firstName && <p className="caption">{`Hi ${settings.firstName}`}</p>}
+        <h1 className={s.brand}><img src="/brand/bettergetter-logo.svg" alt="BetterGetter" width={280} height={83} /></h1>
         <p className="subtitle muted">Practical AI skills, one small win at a time.</p>
         {streak && (
           <p className={`body-strong ${s.streak}`}>

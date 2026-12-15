@@ -4,7 +4,7 @@ vi.mock('virtual:course-index', () => {
   const badge = (id: string) => ({ id, name: id, line: 'I did it' });
   const meta = (id: string, courseId: string) => ({
     id, courseId, week: 1, n: 1, theme: 'Theme', title: id, minutes: 4, outcome: 'Done', task: false,
-    element: null, recap: 'Done', reviewQuestionIds: [], question: null, screenCount: 4,
+    recap: 'Done', reviewQuestionIds: [], question: null, screenCount: 4,
   });
   const c = (id: string) => ({ id, title: id, level: 'Beginner', audience: 'All', description: '', prerequisites: [], weekCount: 1, lessonCount: 2, weeks: [{ week: 1, theme: 'T', intro: '', badge: badge(`${id}-w1`) }] });
   return {

@@ -167,28 +167,6 @@ export function CourseRoom({ id }: { id: string }) {
           })}
         </ol>
       </section>
-
-      {c.elements && (
-        <section className="stack" aria-labelledby="table-h">
-          <h2 className="title" id="table-h">
-            The elements
-          </h2>
-          <div className={s.table}>
-            {[...new Set(c.elements.map((e) => e.row))].flatMap((row) => [
-              <p key={`r-${row}`} className={`overline ${s.rowLabel}`}>
-                {row}
-              </p>,
-              ...c.elements!.filter((e) => e.row === row).map((e) => (
-                <div key={e.symbol} className={s.el} title={`${e.name} (${e.family})`}>
-                  <span className={s.elSym}>{e.symbol}</span>
-                  <span className={s.elName}>{e.name}</span>
-                </div>
-              )),
-            ])}
-          </div>
-          {c.credit && <p className="caption">{c.credit}</p>}
-        </section>
-      )}
     </Screen>
   );
 }
