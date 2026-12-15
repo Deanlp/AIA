@@ -51,15 +51,15 @@ export function Welcome() {
       >
         <div className={s.hero}>
           <div className={s.covers} aria-hidden="true">
-            {['beginner-ai', 'ai-words', 'ai-small-business', 'stay-safe'].map((c) => (
+            {['beginner-ai', 'ai-small-business', 'stay-safe', 'everyday-ai'].map((c) => (
               <Cover key={c} courseId={c} width={60} />
             ))}
           </div>
           <img className={s.logo} src="/brand/bettergetter-logo.svg" alt="BetterGetter" width={234} height={69} />
           <h1 className="display-xl" id={id}>
-            What do you want AI to help you with?
+            What do you want to get better at?
           </h1>
-          <p className="subtitle muted">Practical AI skills, one small win at a time.</p>
+          <p className="subtitle muted">Useful skills for work and life, one small win at a time.</p>
         </div>
         <QuizOptionGroup
           labelledBy={id}

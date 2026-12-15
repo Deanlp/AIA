@@ -9,7 +9,7 @@ for (const { courseComplete, blocksPlanned } of [
   test(`resumed wrap-up: courseComplete=${courseComplete}, blocksPlanned=${blocksPlanned}`, async ({ page }) => {
     await onboard(page);
     const lessons = await page.evaluate(async () => {
-      const weeks = await Promise.all(Array.from({ length: 6 }, async (_, i) => {
+      const weeks = await Promise.all(Array.from({ length: 2 }, async (_, i) => {
         const res = await fetch(`/lessons/beginner-ai/week-${i + 1}.json`);
         if (!res.ok) throw new Error(`Could not load week ${i + 1}`);
         return res.json() as Promise<{ lessons: { id: string; title: string }[] }>;

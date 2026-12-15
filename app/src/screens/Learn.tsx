@@ -22,6 +22,7 @@ const SPINE: Record<string, [string, string]> = {
   'ai-words': ['#1c1c1c', 'var(--words-ink)'],
   'ai-small-business': ['var(--business-ink)', 'var(--business-bg)'],
   'stay-safe': ['#4d1726', 'var(--safe-ink)'],
+  'everyday-ai': ['#3d1f14', '#f2b8a2'],
 };
 
 /** Home: the dark gallery. Each course is a book on the shelf. */
@@ -97,7 +98,7 @@ export function Learn() {
       <div className="stack">
         {settings?.firstName && <p className="caption">{`Hi ${settings.firstName}`}</p>}
         <h1 className={s.brand}><img src="/brand/bettergetter-logo.svg" alt="BetterGetter" width={280} height={83} /></h1>
-        <p className="subtitle muted">Practical AI skills, one small win at a time.</p>
+        <p className="subtitle muted">Useful skills for work and life, one small win at a time.</p>
         {streak && (
           <p className={`body-strong ${s.streak}`}>
             <Flame size={24} aria-hidden="true" /> {streak}-day streak

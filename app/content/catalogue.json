@@ -4,38 +4,38 @@
  "courses": [
   {
    "id": "beginner-ai",
-   "title": "AI for Beginners",
+   "title": "AI Basics",
    "level": "Beginner",
-   "audience": "Private individuals new to AI",
-   "description": "Six weeks of short lessons: what AI is, asking well, everyday writing, life admin and money, staying safe, and building your own AI toolkit.",
+   "audience": "Everyone new to AI: start here",
+   "description": "Two weeks of short lessons: what AI is, which free tools to use, what never to share, and how to ask so you get useful answers.",
    "prerequisites": [],
-   "weeks": 6,
-   "lessons": 48,
+   "weeks": 2,
+   "lessons": 16,
    "file": "courses/beginner-ai.json"
-  },
-  {
-   "id": "ai-words",
-   "title": "AI Words in Plain English",
-   "level": "Beginner",
-   "audience": "Anyone who hears AI words on the news or at work and wants to know what they mean",
-   "description": "24 AI terms, one per lesson, each explained in plain words with a South African example. Good as a free taster or a companion to the beginner course.",
-   "prerequisites": [],
-   "weeks": 3,
-   "lessons": 24,
-   "file": "courses/ai-words.json"
   },
   {
    "id": "ai-small-business",
    "title": "AI for Your Small Business",
    "level": "Beginner to intermediate",
    "audience": "South African small-business owners, side-hustlers and their staff",
-   "description": "Use AI to answer customers faster, write quotes, get paid, keep admin under control and market your business, without losing your voice. AI isn't a lawyer, accountant or tax adviser: check money, tax and legal matters with a qualified person.",
+   "description": "Use AI to answer customers, write quotes and market your business, in your own voice. AI drafts; you check the money, tax and legal parts.",
    "prerequisites": [
     "beginner-ai"
    ],
    "weeks": 3,
    "lessons": 24,
    "file": "courses/ai-small-business.json"
+  },
+  {
+   "id": "whatsapp-business",
+   "title": "WhatsApp Business for Small Sellers",
+   "level": "Beginner",
+   "audience": "South African small-business owners, side-hustlers and their staff",
+   "description": "Set up WhatsApp Business, show your products, organise orders and spot seller scams. Not legal or financial advice.",
+   "prerequisites": [],
+   "weeks": 1,
+   "lessons": 4,
+   "file": "courses/whatsapp-business.json"
   },
   {
    "id": "stay-safe",
@@ -53,7 +53,7 @@
    "title": "AI at Work: Start Safely",
    "level": "Beginner",
    "audience": "Small-business staff and managers who are starting to use AI at work",
-   "description": "Learn to check workplace rules, protect personal information, understand POPIA basics and take responsibility for AI-assisted work.",
+   "description": "Check your workplace's AI rules, keep people's details out of AI, learn POPIA basics and check AI's work before you share it.",
    "prerequisites": [],
    "weeks": 1,
    "lessons": 4,
@@ -64,22 +64,35 @@
    "title": "Test a Side Hustle with AI",
    "level": "Beginner",
    "audience": "South Africans exploring a side hustle or testing a new offer in an existing small business",
-   "description": "Use AI to question an idea, test demand on a small budget and take safer first steps. AI cannot guarantee income or replace financial, tax or legal advice.",
+   "description": "Use AI to question an idea, test it cheaply and take safer first steps. AI can't promise income, and this isn't financial, tax or legal advice.",
    "prerequisites": [],
    "weeks": 1,
    "lessons": 4,
    "file": "courses/side-hustle.json"
   },
   {
-   "id": "whatsapp-business",
-   "title": "WhatsApp Business for Small Sellers",
+   "id": "ai-words",
+   "title": "AI Words in Plain English",
    "level": "Beginner",
-   "audience": "South African small-business owners, side-hustlers and their staff",
-   "description": "Set up WhatsApp Business, show products, organise orders and communicate respectfully while spotting common seller scams. This course is educational, not legal or financial advice.",
+   "audience": "Anyone who hears AI words on the news or at work and wants to know what they mean",
+   "description": "24 AI terms, one per lesson, each explained in plain words with a South African example. Good as a free taster or a companion to AI Basics.",
    "prerequisites": [],
-   "weeks": 1,
-   "lessons": 4,
-   "file": "courses/whatsapp-business.json"
+   "weeks": 3,
+   "lessons": 24,
+   "file": "courses/ai-words.json"
+  },
+  {
+   "id": "everyday-ai",
+   "title": "AI for Everyday Life",
+   "level": "Beginner",
+   "audience": "People who want AI to help at home and in daily life",
+   "description": "Four weeks of short lessons: everyday writing, life admin and money, checking what AI tells you, and building your own AI toolkit.",
+   "prerequisites": [
+    "beginner-ai"
+   ],
+   "weeks": 4,
+   "lessons": 30,
+   "file": "courses/everyday-ai.json"
   }
  ]
 }

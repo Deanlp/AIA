@@ -16,8 +16,8 @@ export interface BadgeDef {
 
 export const QUESTS: BadgeDef[] = [
   { id: 'quest-reminder', kind: 'quest', name: 'Time set', line: 'I set a time to learn every day', howToEarn: 'Pick a reminder time' },
-  { id: 'quest-lesson-1', kind: 'quest', name: 'First lesson', line: 'I finished my first AI lesson', howToEarn: 'Finish your first lesson' },
-  { id: 'quest-first-prompt', kind: 'quest', name: 'First try', line: 'I tried AI for real, not just read about it', howToEarn: 'Do a "Try it now" task' },
+  { id: 'quest-lesson-1', kind: 'quest', name: 'First lesson', line: 'I finished my first lesson', howToEarn: 'Finish your first lesson' },
+  { id: 'quest-first-prompt', kind: 'quest', name: 'First try', line: 'I tried it for real, not just read about it', howToEarn: 'Do a "Try it now" task' },
 ];
 
 /** One badge per course week, from the course pack. Earned by finishing all lessons of that week. */

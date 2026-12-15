@@ -63,6 +63,7 @@
 [data-room="ai-at-work"]        { --room-bg: #c5d8e8; --room-ink: #142c3b; --room-muted: #142c3b; --paper-brand: #142c3b; --on-paper-brand: #ffffff; }
 [data-room="side-hustle"]       { --room-bg: #f3d396; --room-ink: #3b2810; --room-muted: #3b2810; --paper-brand: #3b2810; --on-paper-brand: #ffffff; }
 [data-room="whatsapp-business"] { --room-bg: #b8dac6; --room-ink: #123a2a; --room-muted: #123a2a; --paper-brand: #123a2a; --on-paper-brand: #ffffff; }
+[data-room="everyday-ai"]       { --room-bg: #f2b8a2; --room-ink: #3d1f14; --room-muted: #3d1f14; --paper-brand: #3d1f14; --on-paper-brand: #ffffff; }
 
 /* Warm paper on any room: lesson cards, quiz options, sheets, toasts, forms. */
 .paper {

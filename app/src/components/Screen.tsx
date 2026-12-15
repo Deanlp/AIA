@@ -21,6 +21,7 @@ const ROOM_COLOURS: Record<string, string> = {
   'ai-at-work': '#c5d8e8',
   'side-hustle': '#f3d396',
   'whatsapp-business': '#b8dac6',
+  'everyday-ai': '#f2b8a2',
 };
 
 export function Screen({ children, actions, nav = false, room = 'home', className }: Props) {

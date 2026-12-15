@@ -46,7 +46,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
   await page.getByRole('button', { name: 'Not now' }).click();
-  await expect(page.getByRole('heading', { name: 'AI for Beginners', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Start · 15 min' }).click();
   await page.getByRole('button', { name: "Let's go" }).click();
   await page.getByRole('button', { name: 'Next' }).click();

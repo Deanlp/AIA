@@ -324,7 +324,7 @@ export async function shareAchievement(badge: BadgeDef, dateText: string, format
 /** Referral framed as a gift. */
 export async function shareGift(): Promise<'shared' | 'copied' | 'cancelled'> {
   const url = `${location.origin}${config.referralPath}`;
-  const text = `I'm learning AI in 10-minute sessions. Here's free access to week 1 for you:`;
+  const text = `I'm learning with BetterGetter in 10-minute sessions. Here's free access to week 1 for you:`;
   if (navigator.share) {
     try {
       await navigator.share({ text, url });

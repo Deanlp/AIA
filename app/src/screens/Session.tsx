@@ -19,6 +19,7 @@ import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib
 import { habitBadges } from '../lib/rewards.ts';
 import { syncBuddy } from '../lib/buddy.ts';
 import { newId } from '../lib/progressStore.ts';
+import { followOnCourse } from './onboardingData.ts';
 import { now } from '../lib/time.ts';
 import { shareGift } from '../lib/share.ts';
 import type { LengthChoice, ReviewItem, Session as SessionRow } from '../lib/types.ts';
@@ -77,12 +78,18 @@ export function SessionScreen() {
         const open = openSession(sessions);
         const asked = search.get('course');
         const inProgress = currentLesson(withKnownLessons(progress));
-        const cid =
+        let cid =
           (asked && course(asked)?.id) ??
           (open && isResumable(open, at) ? course(open.courseId)?.id : undefined) ??
           (inProgress ? lessonMeta(inProgress.lessonId)?.courseId : undefined) ??
           course(settings?.courseId)?.id ??
           DEFAULT_COURSE;
+        if (!asked && !(open && isResumable(open, at))) {
+          // A finished course hands over to its follow-on (AI Basics -> Everyday Life or Small Business).
+          const doneSet = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
+          const next = followOnCourse(cid, settings?.goal);
+          if (next && !nextUnfinishedLesson(cid, doneSet) && nextUnfinishedLesson(next, doneSet)) cid = next;
+        }
         setCourseId(cid);
         const readyIds = courseLessons(cid).map((l) => l.id);
         const courseProgress = progress.filter((p) => readyIds.includes(p.lessonId));
