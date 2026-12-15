@@ -83,6 +83,29 @@ There is no dark mode: each room has fixed colours, and the theme setting was re
 - **Sharing a badge** (Rewards → tap a badge → Share my win): a preview of the image in three sizes (Status 1080×1920, Square 1080×1080, Wide 1200×627), with the learner's first name if they want it. Share image opens the phone's share sheet with the picture (WhatsApp, Facebook, LinkedIn…); Send on WhatsApp opens a WhatsApp message with a link; Save image and Copy message cover everything else. Images are drawn on the phone; nothing is uploaded.
 - **Buddy mode** (`src/lib/buddy.ts`, `src/components/BuddyCard.tsx`, `worker/`): a learner taps Invite a buddy in Rewards and shares a `/?buddy=CODE` link. When the friend opens it and taps Learn together, they're paired: each sees on Learn whether the other learned today and a shared buddy streak. The Worker (`worker/index.ts`) runs only for `/api/*` and stores, in the D1 database `bettergetter-buddies` (`worker/schema.sql`), a random id, a hash of the phone's secret, the first name and the last 60 learning dates. Nothing is sent until a learner invites or joins. Stop learning together (Rewards) unpairs; Delete everything also deletes the server row. Invites last 14 days and one learner has one buddy at a time. `npm run dev` has no `/api`, so test buddy mode with `npx wrangler dev` after a build.
 
+## Optional sign-in (Google or email)
+
+Nobody has to sign in: guests keep everything on the phone, as before. A learner who wants to keep their progress if they change phones, or learn on two devices, taps **Save my progress** (Me, or the first session's wrap-up) or **I already have an account** on the welcome screen, and signs in with Google or a 6-digit code emailed to them. The email also has a sign-in link (`/signin?token=…`), for when it's opened on the same phone.
+
+- **Code:** `worker/account.ts` (API), `worker/accountLogic.ts` (checks), `src/lib/account.ts` (app side), `src/lib/syncMerge.ts` (what is saved and how two phones are combined), `src/components/SignInSheet.tsx`, `src/components/SignupStubSheet.tsx` ("About my progress" / "My account"), `src/screens/SignInLink.tsx`.
+- **Data:** same D1 database as buddy mode (`bettergetter-buddies`). The Worker creates its tables (`accounts`, `account_sessions`, `sign_in_codes`, `account_progress`, see `worker/schema.sql`) the first time someone signs in. Sessions are an HttpOnly cookie; only its hash is stored. Codes and links last 20 minutes; a code allows 5 tries; at most 5 emails an hour per address and 90 a day in all.
+- **Sync:** on sign-in, on opening the app and when it goes to the background, the phone sends its progress and gets back the account's merged copy. Merging keeps every phone's sessions, each lesson's furthest status, each badge's first date and the newest review. Theme and reminder settings stay per phone. Signing out keeps the progress on that phone; Delete everything also deletes the account.
+- **Off until set up:** with no settings, `/api/auth/config` reports both ways off and the app shows no sign-in at all.
+
+### Switch on Google sign-in (free)
+
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project (e.g. BetterGetter).
+2. **Google Auth Platform → Branding:** app name BetterGetter, support email, logo (optional), the app's home page and privacy notice (`/privacy`) links, and the authorised domain. Audience: **External**. Data access: the default `openid`, `email` and `profile` scopes only.
+3. **Clients → Create client → Web application.** Under **Authorised JavaScript origins** add the app's address, e.g. `https://smme-ai-academy.dean-lepere.workers.dev` (and your own domain later).
+4. Copy the client ID into `GOOGLE_CLIENT_ID` in `wrangler.jsonc` (it isn't a secret) and push, or set it as a variable in the Cloudflare dashboard.
+
+### Switch on email sign-in (Resend free plan: 100 emails a day)
+
+1. Email needs a domain you own (a `workers.dev` address can't send). Create a free account at resend.com, then **Domains → Add domain** (a subdomain like `mail.bettergetter.co.za`), add the DNS records it shows and wait for **Verified**.
+2. **API Keys → Create** (sending access only). In Cloudflare → `smme-ai-academy` → Settings → Variables and Secrets, add a **Secret** `RESEND_API_KEY`.
+3. Set `EMAIL_FROM` in `wrangler.jsonc`, e.g. `BetterGetter <hello@mail.bettergetter.co.za>`, and push.
+4. Try it: Me → Save my progress → your email.
+
 ## Deploy to Cloudflare (separate Worker)
 
 The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is separate from the live site's `aia` Worker.
@@ -99,9 +122,9 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 
 ## What's stubbed in v1
 
-- **Accounts and sync:** there is no backend for progress. Everything goes through the `ProgressStore` interface (`src/lib/progressStore.ts`), so a server-backed store can replace `DexieProgressStore` later. The progress information sheet explains that learning data stays in the current browser on this device and may be lost; it collects no phone number. Downloading data provides a copy, not a restore.
+- **Accounts and sync:** optional, see **Optional sign-in** above. Progress still lives on the phone (`DexieProgressStore`); signed-in learners also get a merged copy saved to their account. Downloading data provides a copy, not a restore.
 - **Push reminders:** reliable push needs a backend (Web Push + VAPID keys + a scheduler), which is out of scope for v1. In v1, when the app is opened it checks whether today's reminder time has passed with no session yet and, if so, the service worker shows one notification (at most one a day). While the app stays open, a timer covers later today. **Learners who don't open the app won't get a reminder.**
-- **Referral:** "Give a friend week 1" shares `/?gift=week1`. Nothing honours the code yet, and it needs accounts. (Buddy mode is the one feature with a server; it isn't an account and doesn't sync progress.)
+- **Referral:** "Give a friend week 1" shares `/?gift=week1`. Nothing honours the code yet.
 - **Rating:** links to `config.ratingUrl` (placeholder until the app is listed).
 - **WhatsApp community:** `config.whatsappCommunityUrl` is a placeholder.
 - **Privacy notice:** the information officer contact is a TODO.

@@ -10,6 +10,7 @@ import { SessionScreen } from './screens/Session.tsx';
 import { Rewards } from './screens/Rewards.tsx';
 import { Me } from './screens/Me.tsx';
 import { Privacy } from './screens/Privacy.tsx';
+import { SignInLink } from './screens/SignInLink.tsx';
 import { DevComponents } from './screens/DevComponents.tsx';
 import { DevMetrics } from './screens/DevMetrics.tsx';
 import { isResumable, openSession, currentLesson } from './lib/sessionPlan.ts';
@@ -67,6 +68,8 @@ export function App() {
       return <Me />;
     case '/privacy':
       return <Privacy />;
+    case '/signin':
+      return <SignInLink />;
     case '/dev/components':
       return <DevComponents />;
     case '/dev/metrics':

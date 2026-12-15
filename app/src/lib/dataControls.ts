@@ -1,5 +1,6 @@
 import type { ProgressStore } from './progressStore.ts';
 import { deleteBuddyData } from './buddy.ts';
+import { deleteAccount } from './account.ts';
 
 /** POPIA: give the learner a copy of everything stored about them, as JSON. */
 export async function downloadMyData(store: ProgressStore): Promise<void> {
@@ -15,8 +16,14 @@ export async function downloadMyData(store: ProgressStore): Promise<void> {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-/** Removes the learner's buddy data on the server, then all local data: IndexedDB, localStorage, sessionStorage and caches (incl. saved lessons). */
+/** Removes the learner's account and buddy data on the server, then all local data: IndexedDB, localStorage, sessionStorage and caches (incl. saved lessons). */
 export async function deleteEverything(store: ProgressStore): Promise<void> {
+  // Signed in: delete the account and the progress saved to it.
+  try {
+    await deleteAccount();
+  } catch {
+    /* continue */
+  }
   // Buddy mode is the only data kept off the phone: remove it from the server first.
   try {
     await deleteBuddyData((await store.getSettings())?.buddyAuth);

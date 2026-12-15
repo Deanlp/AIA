@@ -7,6 +7,7 @@ import { LessonCard } from '../components/LessonCard.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { Markdown } from '../components/Markdown.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
+import { useProgressButtonLabel } from '../lib/account.ts';
 import { useApp } from '../AppState.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { navigate, useLocation } from '../router.tsx';
@@ -58,6 +59,7 @@ export function SessionScreen() {
   const [earned, setEarned] = useState<BadgeDef[]>([]);
   const [showTip, setShowTip] = useState(true);
   const [signup, setSignup] = useState(false);
+  const progressLabel = useProgressButtonLabel();
   const [isFirstSession, setFirstSession] = useState(false);
   const [courseId, setCourseId] = useState<string>(DEFAULT_COURSE);
   const started = useRef(false);
@@ -576,7 +578,7 @@ export function SessionScreen() {
           showProgressInfo ? (
             <>
               <Button full icon={Save} onClick={() => setSignup(true)}>
-                About my progress
+                {progressLabel}
               </Button>
               <Button variant="quiet" full onClick={() => navigate(`/course/${courseId}`)}>
                 Not now
