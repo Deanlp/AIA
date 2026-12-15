@@ -68,4 +68,12 @@ export interface Settings {
   signupStubDone?: boolean;
   /** The course the learner is on now. */
   courseId?: string;
+  /** Answers right in a row, for the Sharp mind badge. */
+  answerRun?: number;
+  /** Buddy mode: "<id>.<secret>" for the buddy server. Only set once the learner invites or joins someone. */
+  buddyAuth?: string;
+  /** Buddy mode: the buddy's first name and learning days, as last seen (shown offline). */
+  buddyName?: string;
+  buddyDays?: string[];
+  buddyCheckedAt?: number;
 }

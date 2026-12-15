@@ -14,7 +14,9 @@ import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPo
 import { countLabel } from '../lib/format.ts';
 import { BLOCKS, currentLesson, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
-import { badgeDef, badgesForLesson, type BadgeDef } from '../lib/badges.ts';
+import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
+import { habitBadges } from '../lib/rewards.ts';
+import { syncBuddy } from '../lib/buddy.ts';
 import { newId } from '../lib/progressStore.ts';
 import { now } from '../lib/time.ts';
 import { shareGift } from '../lib/share.ts';
@@ -39,7 +41,7 @@ interface Answer {
 }
 
 export function SessionScreen() {
-  const { store, settings } = useApp();
+  const { store, settings, award } = useApp();
   const toast = useToast();
   const { search } = useLocation();
   const qid = useId();
@@ -173,6 +175,10 @@ export function SessionScreen() {
   const recordAnswer = async (q: LessonQuestion, correct: boolean) => {
     const existing = await store.getReview(q.id);
     await store.saveReview(scheduleAnswer(existing, store.learnerId, q.id, correct ? 'correct' : 'wrong', now()));
+    // Sharp mind: answers right in a row, across lesson checks and quick reviews.
+    const run = correct ? ((await store.getSettings())?.answerRun ?? 0) + 1 : 0;
+    await store.saveSettings({ answerRun: run });
+    if (run >= SHARP_MIND_RUN) await award(['sharp-mind'], true);
   };
 
   const endSession = useCallback(
@@ -180,9 +186,19 @@ export function SessionScreen() {
       if (!session) return;
       const at = now();
       await store.updateSession(session.id, { ended: how, endedAt: at, lastActiveAt: at });
+      // Streaks, lesson counts, course finishes and other habits, worked out from the history.
+      const [sessions, progress] = await Promise.all([store.allSessions(), store.allProgress()]);
+      const all = [...fresh];
+      for (const id of habitBadges(sessions, progress, at)) {
+        const def = badgeDef(id);
+        if (def && (await store.addBadge(id, at))) all.push(def);
+      }
+      setEarned(all);
       setPhase({ k: 'wrapup' });
       // At most one reward on the wrap-up; the rest go to the global queue, one at a time.
-      for (const b of fresh.slice(1)) toast.celebrate({ title: `You also earned “${b.name}”`, body: b.line });
+      for (const b of all.slice(1)) toast.celebrate({ title: `You also earned “${b.name}”`, body: b.line });
+      // Let a buddy see today's learning. Works offline too: it simply tries again next time.
+      void syncBuddy(store);
     },
     [session, store, toast],
   );

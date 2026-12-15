@@ -1,4 +1,4 @@
-import { Award, BookOpenCheck, Clock, Lock, MessageSquareText, PencilLine, Send, ShieldCheck, Sparkles, Wrench, FileCheck, Share2, RotateCcw, type LucideIcon } from 'lucide-react';
+import { Award, BookOpenCheck, Clock, Lock, MessageSquareText, PencilLine, Send, ShieldCheck, Sparkles, Wrench, FileCheck, Share2, RotateCcw, Flame, Library, GraduationCap, Compass, Brain, Undo2, Sunrise, Moon, Megaphone, Users, HeartHandshake, type LucideIcon } from 'lucide-react';
 import type { BadgeDef } from '../lib/badges.ts';
 import { Button } from './Button.tsx';
 import s from './AchievementCard.module.css';
@@ -13,7 +13,24 @@ const ICONS: Record<string, LucideIcon> = {
   'week-4': FileCheck,
   'week-5': ShieldCheck,
   'week-6': Wrench,
+  explorer: Compass,
+  'sharp-mind': Brain,
+  comeback: Undo2,
+  'early-bird': Sunrise,
+  'night-owl': Moon,
+  'proud-of-it': Megaphone,
+  'buddy-joined': Users,
+  'buddy-streak-7': HeartHandshake,
 };
+
+function iconFor(badge: BadgeDef): LucideIcon {
+  const fixed = ICONS[badge.id];
+  if (fixed) return fixed;
+  if (badge.id.startsWith('streak-')) return Flame;
+  if (badge.id.startsWith('lessons-')) return Library;
+  if (badge.kind === 'course') return GraduationCap;
+  return badge.week ? WEEK_ICONS[(badge.week - 1) % WEEK_ICONS.length]! : Award;
+}
 
 const WEEK_ICONS: LucideIcon[] = [MessageSquareText, PencilLine, Send, FileCheck, ShieldCheck, Wrench];
 
@@ -34,7 +51,7 @@ interface Props {
 
 /** 220x300 flip card. Front: earned or locked. Back: first-person line, date, stat, share. */
 export function AchievementCard({ badge, earned, flipped = false, isNew, onFlip, onShare }: Props) {
-  const Icon = ICONS[badge.id] ?? (badge.week ? WEEK_ICONS[(badge.week - 1) % WEEK_ICONS.length]! : Award);
+  const Icon = iconFor(badge);
   if (!earned) {
     return (
       <div className={s.scene} data-testid={`badge-${badge.id}`} data-locked="true">

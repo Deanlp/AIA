@@ -5,6 +5,10 @@ import './styles/base.css';
 import { App } from './App.tsx';
 import { AppStateProvider } from './AppState.tsx';
 import { ToastProvider } from './components/CelebrationToast.tsx';
+import { captureInviteFromUrl } from './lib/buddy.ts';
+
+// Keep a buddy invite (?buddy=CODE) before the app moves to another screen.
+captureInviteFromUrl();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
