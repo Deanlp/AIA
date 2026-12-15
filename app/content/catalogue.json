@@ -61,6 +61,39 @@
    "weeks": 3,
    "lessons": 24,
    "file": "courses/ai-periodic-table.json"
+  },
+  {
+   "id": "ai-at-work",
+   "title": "AI at Work: Start Safely",
+   "level": "Beginner",
+   "audience": "Small-business staff and managers who are starting to use AI at work",
+   "description": "Learn to check workplace rules, protect personal information, understand POPIA basics and take responsibility for AI-assisted work.",
+   "prerequisites": [],
+   "weeks": 1,
+   "lessons": 4,
+   "file": "courses/ai-at-work.json"
+  },
+  {
+   "id": "side-hustle",
+   "title": "Test a Side Hustle with AI",
+   "level": "Beginner",
+   "audience": "South Africans exploring a side hustle or testing a new offer in an existing small business",
+   "description": "Use AI to question an idea, test demand on a small budget and take safer first steps. AI cannot guarantee income or replace financial, tax or legal advice.",
+   "prerequisites": [],
+   "weeks": 1,
+   "lessons": 4,
+   "file": "courses/side-hustle.json"
+  },
+  {
+   "id": "whatsapp-business",
+   "title": "WhatsApp Business for Small Sellers",
+   "level": "Beginner",
+   "audience": "South African small-business owners, side-hustlers and their staff",
+   "description": "Set up WhatsApp Business, show products, organise orders and communicate respectfully while spotting common seller scams. This course is educational, not legal or financial advice.",
+   "prerequisites": [],
+   "weeks": 1,
+   "lessons": 4,
+   "file": "courses/whatsapp-business.json"
   }
  ]
 }

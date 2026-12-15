@@ -10,7 +10,8 @@ import { SignupStubSheet } from '../components/SignupStubSheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { navigate, useLocation } from '../router.tsx';
-import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
+import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
+import { countLabel } from '../lib/format.ts';
 import { BLOCKS, currentLesson, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
 import { badgeDef, badgesForLesson, type BadgeDef } from '../lib/badges.ts';
@@ -52,6 +53,7 @@ export function SessionScreen() {
   const [warmup, setWarmup] = useState<ReviewItem[]>([]);
   const [answer, setAnswer] = useState<Answer>({ selected: null, checked: false });
   const [doneIds, setDoneIds] = useState<string[]>([]);
+  const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
   const [earned, setEarned] = useState<BadgeDef[]>([]);
   const [showTip, setShowTip] = useState(true);
   const [signup, setSignup] = useState(false);
@@ -81,6 +83,7 @@ export function SessionScreen() {
         setCourseId(cid);
         const readyIds = courseLessons(cid).map((l) => l.id);
         const courseProgress = progress.filter((p) => readyIds.includes(p.lessonId));
+        setCompletedIds(new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId)));
         let row: SessionRow;
         let resuming = false;
 
@@ -206,6 +209,7 @@ export function SessionScreen() {
     setSession(nextSession);
     await store.updateSession(session.id, { blocksDone, lastActiveAt: at });
     setDoneIds((d) => [...d, lesson.id]);
+    setCompletedIds((d) => new Set([...d, lesson.id]));
     resetAnswer();
     const nextIdx = blockIdx + 1;
     if (nextIdx < plan.length) {
@@ -359,10 +363,12 @@ export function SessionScreen() {
     );
   }
 
-  if (!lesson) return null;
-  const caption = `${lesson.minutes} min · Lesson ${lesson.n} of 8 · ${shortTitle(lesson.courseId)}`;
+  // A resumed session can already have completed all its planned blocks.
+  // Its wrap-up still works without inventing a last lesson or week.
+  if (!lesson && phase.k !== 'wrapup') return null;
+  const caption = lesson ? `${lesson.minutes} min · ${lessonPosition(lesson)} · ${shortTitle(lesson.courseId)}` : '';
 
-  if (phase.k === 'recap') {
+  if (phase.k === 'recap' && lesson) {
     return (
       <Screen room={courseId}>
         <div className={s.wrap}>
@@ -389,7 +395,7 @@ export function SessionScreen() {
     );
   }
 
-  if (phase.k === 'lesson') {
+  if (phase.k === 'lesson' && lesson) {
     const textCount = lesson.screens.length;
     const screen = phase.screen;
     const sessionValue = (doneUnitsBefore + screen) / totalUnits;
@@ -504,7 +510,7 @@ export function SessionScreen() {
     );
   }
 
-  if (phase.k === 'boundary') {
+  if (phase.k === 'boundary' && lesson) {
     const nextId = plan[blockIdx + 1];
     const nextMeta = nextId ? lessonMeta(nextId) : undefined;
     return (
@@ -543,10 +549,9 @@ export function SessionScreen() {
 
   // ---------- wrap-up ----------
   const recaps = doneIds.slice(-2).map((id) => lessonMeta(id)?.recap).filter(Boolean) as string[];
-  const nextUp = courseLessons(courseId).find((l) => !doneIds.includes(l.id) && !plan.slice(0, blockIdx + 1).includes(l.id));
+  const nextUp = nextUnfinishedLesson(courseId, completedIds);
   const reward = earned[0];
   const weekDone = earned.find((b) => b.kind === 'week');
-  const week = lesson.week;
   const showSignup = config.features.signupStub && isFirstSession && !settings?.signupStubDone;
   return (
     <>
@@ -581,7 +586,7 @@ export function SessionScreen() {
               ))}
             </div>
           )}
-          <WeekProgress courseId={lesson.courseId} week={week} />
+          {lesson && <WeekProgress courseId={lesson.courseId} week={lesson.week} />}
           {reward && (
             <div className={s.reward} role="status">
               <p className="overline">Earned</p>
@@ -623,5 +628,5 @@ function WeekProgress({ courseId, week }: { courseId: string; week: number }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [store, courseId, week]);
   const theme = weekInfo(courseId, week)?.theme ?? '';
-  return <ProgressBar value={done / Math.max(ids.length, 1)} caption={`Week ${week}, ${theme}: ${done} of ${ids.length} lessons`} label="Week progress" />;
+  return <ProgressBar value={done / Math.max(ids.length, 1)} caption={`Week ${week}, ${theme}: ${done} of ${countLabel(ids.length, 'lesson')}`} label="Week progress" />;
 }

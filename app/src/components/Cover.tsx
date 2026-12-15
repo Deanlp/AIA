@@ -2,6 +2,7 @@
  * Original geometric cover art, one per course (never copy another publisher's covers or marks).
  * Beginners: a growing queue. AI Words: a type specimen. Small Business: a paid quote.
  * Stay Safe: nested shields. Periodic Table: an element grid (our own drawing).
+ * Short courses: a checked document, a small growing idea and a message catalogue.
  */
 interface Props {
   courseId: string;
@@ -110,12 +111,49 @@ function Table() {
   );
 }
 
+function Work() {
+  return (
+    <>
+      <rect width={W} height={H} fill="#c5d8e8" />
+      <rect x={54} y={52} width={192} height={270} rx={14} fill="#f8faf9" stroke="#142c3b" strokeWidth={6} />
+      {[108, 145, 182, 219].map((y) => <rect key={y} x={80} y={y} width={110} height={7} rx={3.5} fill="#142c3b" />)}
+      <circle cx={212} cy={296} r={52} fill="#142c3b" />
+      <path d="M185 296 l18 18 l36 -40" fill="none" stroke="#c5d8e8" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+}
+
+function SideHustle() {
+  return (
+    <>
+      <rect width={W} height={H} fill="#f3d396" />
+      <circle cx={150} cy={158} r={74} fill="none" stroke="#3b2810" strokeWidth={8} />
+      <path d="M150 211 v86 M150 257 C115 257 97 238 90 215 C123 214 144 227 150 250 M150 275 C183 275 205 257 212 231 C178 230 157 245 150 269" fill="none" stroke="#3b2810" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M106 320 H194" stroke="#3b2810" strokeWidth={8} strokeLinecap="round" />
+    </>
+  );
+}
+
+function WhatsAppBusiness() {
+  return (
+    <>
+      <rect width={W} height={H} fill="#b8dac6" />
+      <path d="M50 75 h200 v168 a24 24 0 0 1 -24 24 H125 l-48 38 v-38 h-3 a24 24 0 0 1 -24 -24 Z" fill="#f8faf9" stroke="#123a2a" strokeWidth={7} strokeLinejoin="round" />
+      <rect x={78} y={108} width={56} height={56} rx={6} fill="#123a2a" />
+      <path d="M153 120 h68 M153 146 h50 M78 195 h143 M78 220 h110" stroke="#123a2a" strokeWidth={8} strokeLinecap="round" />
+    </>
+  );
+}
+
 const ART: Record<string, () => React.JSX.Element> = {
   'beginner-ai': Beginner,
   'ai-words': Words,
   'ai-small-business': Business,
   'stay-safe': Safe,
   'ai-periodic-table': Table,
+  'ai-at-work': Work,
+  'side-hustle': SideHustle,
+  'whatsapp-business': WhatsAppBusiness,
 };
 
 export function Cover({ courseId, width = 150, className }: Props) {
