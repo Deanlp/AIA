@@ -7,8 +7,4 @@ export const config = {
   ratingUrl: 'https://play.google.com/store/search?q=SMME%20AI%20Academy',
   /** Referral link: a friend gets week 1 free. Accounts/backend will honour the code later. */
   referralPath: '/?gift=week1',
-  features: {
-    /** "Save my progress" sign-up is a stub in v1: it shows a fake success and stores nothing. */
-    signupStub: true,
-  },
 } as const;

@@ -24,11 +24,10 @@ export function Privacy() {
 
         <h2 className="heading">Where it's kept</h2>
         <p className="body-lg">
-          On this phone only, in the browser's storage. This version of the app has no accounts and no server. Nothing you do in the app is sent to us or anyone else. There are no ads, no
-          tracking cookies and no third-party analytics.
+          Your learning data is kept in this browser on this device. This version has no accounts or progress sync. There are no ads, tracking cookies or third-party analytics.
         </p>
         <p className="body-lg">
-          If you type a phone number into “Save my progress”, it is not stored or sent. Accounts are coming later, and we'll update this notice and ask you first.
+          Your progress and badges can be lost if you clear your browser data or lose or change your phone. A downloaded copy of your data cannot be restored in the app.
         </p>
 
         <h2 className="heading">What you type into AI apps</h2>
@@ -39,7 +38,7 @@ export function Privacy() {
 
         <h2 className="heading">Your rights</h2>
         <p className="body-lg">
-          You can see everything we keep (Me → Download my data) and delete it all at any time (Me → Delete everything). Uninstalling the app or clearing your browser data also removes it.
+          You can see everything we keep (Me → Download my data) and delete it all at any time (Me → Delete everything). Clearing your browser data removes it. Removing the app may also remove its data, depending on your device and browser.
         </p>
         <p className="body-lg">
           If you have a concern, you can contact the Information Regulator of South Africa. TODO: add the academy's information officer contact details before launch.
