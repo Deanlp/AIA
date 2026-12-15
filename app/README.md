@@ -76,6 +76,13 @@ There is no dark mode: each room has fixed colours, and the theme setting was re
 4. Lesson 8 of a week (`task: true`) labels its teach screens "Real task · Step n of 3".
 5. Finishing all 8 lessons of a week earns that week's badge from the pack.
 
+## Rewards, streaks and buddy mode
+
+- **Streak** (`src/lib/streak.ts`): days in a row with a finished session, ending today or yesterday. One missed day in any 7 is a rest day: it keeps the streak but doesn't add to it. Shown on Learn from 2 days.
+- **Badges** (`src/lib/badges.ts`): quests, week badges from the pack, a finisher badge per course, habit badges (3/7/14/30-day streaks, 10/25/50/100 lessons, Explorer, Sharp mind, Welcome back, Early bird, Night owl, Proud of it) and buddy badges (Study buddy, Buddy week). `src/lib/rewards.ts` works the history-based ones out from what's stored, so existing learners get the ones they've already earned the next time they open the app. Nothing new is stored except two optional Settings fields (`answerRun` and the `buddy*` fields), so saved progress stays compatible.
+- **Sharing a badge** (Rewards → tap a badge → Share my win): a preview of the image in three sizes (Status 1080×1920, Square 1080×1080, Wide 1200×627), with the learner's first name if they want it. Share image opens the phone's share sheet with the picture (WhatsApp, Facebook, LinkedIn…); Send on WhatsApp opens a WhatsApp message with a link; Save image and Copy message cover everything else. Images are drawn on the phone; nothing is uploaded.
+- **Buddy mode** (`src/lib/buddy.ts`, `src/components/BuddyCard.tsx`, `worker/`): a learner taps Invite a buddy in Rewards and shares a `/?buddy=CODE` link. When the friend opens it and taps Learn together, they're paired: each sees on Learn whether the other learned today and a shared buddy streak. The Worker (`worker/index.ts`) runs only for `/api/*` and stores, in the D1 database `bettergetter-buddies` (`worker/schema.sql`), a random id, a hash of the phone's secret, the first name and the last 60 learning dates. Nothing is sent until a learner invites or joins. Stop learning together (Rewards) unpairs; Delete everything also deletes the server row. Invites last 14 days and one learner has one buddy at a time. `npm run dev` has no `/api`, so test buddy mode with `npx wrangler dev` after a build.
+
 ## Deploy to Cloudflare (separate Worker)
 
 The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is separate from the live site's `aia` Worker.
@@ -92,9 +99,9 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 
 ## What's stubbed in v1
 
-- **Accounts and sync:** there is no backend. Everything goes through the `ProgressStore` interface (`src/lib/progressStore.ts`), so a server-backed store can replace `DexieProgressStore` later. The progress information sheet explains that learning data stays in the current browser on this device and may be lost; it collects no phone number. Downloading data provides a copy, not a restore.
+- **Accounts and sync:** there is no backend for progress. Everything goes through the `ProgressStore` interface (`src/lib/progressStore.ts`), so a server-backed store can replace `DexieProgressStore` later. The progress information sheet explains that learning data stays in the current browser on this device and may be lost; it collects no phone number. Downloading data provides a copy, not a restore.
 - **Push reminders:** reliable push needs a backend (Web Push + VAPID keys + a scheduler), which is out of scope for v1. In v1, when the app is opened it checks whether today's reminder time has passed with no session yet and, if so, the service worker shows one notification (at most one a day). While the app stays open, a timer covers later today. **Learners who don't open the app won't get a reminder.**
-- **Referral:** "Give a friend week 1" shares `/?gift=week1`. Nothing honours the code yet, and it needs accounts.
+- **Referral:** "Give a friend week 1" shares `/?gift=week1`. Nothing honours the code yet, and it needs accounts. (Buddy mode is the one feature with a server; it isn't an account and doesn't sync progress.)
 - **Rating:** links to `config.ratingUrl` (placeholder until the app is listed).
 - **WhatsApp community:** `config.whatsappCommunityUrl` is a placeholder.
 - **Privacy notice:** the information officer contact is a TODO.

@@ -239,7 +239,7 @@ export function Me() {
         >
           <p className={`body ${s.notice}`}>
             <TriangleAlert size={24} aria-hidden="true" />
-            This removes your progress, badges, settings and saved lessons from this phone. It can't be undone.
+            This removes your progress, badges, settings and saved lessons from this phone, and ends buddy mode if you use it. It can't be undone.
           </p>
         </Sheet>
       )}

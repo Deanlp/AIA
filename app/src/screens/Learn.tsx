@@ -8,8 +8,9 @@ import { Link, navigate } from '../router.tsx';
 import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
 import { currentLesson } from '../lib/sessionPlan.ts';
-import { visibleStreak } from '../lib/streak.ts';
-import { QUESTS } from '../lib/badges.ts';
+import { learnedDays, streakFromDays } from '../lib/streak.ts';
+import { QUESTS, badgeDef } from '../lib/badges.ts';
+import { BuddyCard } from '../components/BuddyCard.tsx';
 import { DAY_MS, now } from '../lib/time.ts';
 import { connectionType, autoDownload } from '../lib/offline.ts';
 import { config } from '../config.ts';
@@ -57,7 +58,7 @@ export function Learn() {
   }, [progress]);
 
   // Rating: only after a week's badge, never mid-lesson, at most once per 30 days.
-  const weekBadge = badges.some((b) => !b.badgeId.startsWith('quest-'));
+  const weekBadge = badges.some((b) => badgeDef(b.badgeId)?.kind === 'week');
   const canAskRating = weekBadge && (!settings?.ratingAskedAt || now() - settings.ratingAskedAt > 30 * DAY_MS);
   useEffect(() => {
     if (canAskRating && !rateShown) {
@@ -72,7 +73,9 @@ export function Learn() {
   const cur = currentLesson(progress);
   const curMeta = cur ? lessonMeta(cur.lessonId) : undefined;
   const myCourse = course(settings?.courseId) ?? course(DEFAULT_COURSE)!;
-  const streak = visibleStreak(sessions, now());
+  const streakInfo = streakFromDays(learnedDays(sessions), now());
+  // Streaks only show from 2 days: lead with badges, not things to lose.
+  const streak = streakInfo.days >= 2 ? streakInfo.days : null;
   const earnedIds = new Set(badges.map((b) => b.badgeId));
   const askDownload = connectionType() === 'unknown' && !settings?.downloadAsked;
   const nextWeek = courseLessons(myCourse.id).find((l) => !done.has(l.id))?.week ?? 1;
@@ -99,9 +102,12 @@ export function Learn() {
         {streak && (
           <p className={`body-strong ${s.streak}`}>
             <Flame size={24} aria-hidden="true" /> {streak}-day streak
+            {streakInfo.restUsed && <span className="caption"> · rest day used this week</span>}
           </p>
         )}
       </div>
+
+      <BuddyCard place="learn" />
 
       {curMeta && (
         <section className={`paper ${s.continue}`} aria-labelledby="continue-h" data-room={curMeta.courseId} style={{ background: 'var(--paper)' }}>

@@ -112,8 +112,8 @@ export function DevComponents() {
           />
           <AchievementCard badge={locked} />
         </div>
-        <Button variant="secondary" onClick={() => void shareAchievement(badge, '1 December 2026', 'linkedin')}>
-          LinkedIn PNG
+        <Button variant="secondary" onClick={() => void shareAchievement(badge, '1 December 2026', 'wide')}>
+          Wide PNG
         </Button>
       </section>
 

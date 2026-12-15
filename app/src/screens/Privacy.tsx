@@ -2,7 +2,7 @@ import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { navigate } from '../router.tsx';
 
-/** Plain-language privacy notice (POPIA). v1: nothing leaves the device. */
+/** Plain-language privacy notice (POPIA). Nothing leaves the device unless the learner uses buddy mode. */
 export function Privacy() {
   return (
     <Screen actions={<Button full onClick={() => navigate('/me')}>Back to Me</Button>}>
@@ -24,10 +24,23 @@ export function Privacy() {
 
         <h2 className="heading">Where it's kept</h2>
         <p className="body-lg">
-          Your learning data is kept in this browser on this device. This version has no accounts or progress sync. There are no ads, tracking cookies or third-party analytics.
+          Your learning data is kept in this browser on this device. This version has no accounts or progress sync. The only exception is buddy mode, below. There are no ads, tracking cookies or third-party analytics.
         </p>
         <p className="body-lg">
           Your progress and badges can be lost if you clear your browser data or lose or change your phone. A downloaded copy of your data cannot be restored in the app.
+        </p>
+
+        <h2 className="heading">If you learn with a buddy</h2>
+        <p className="body-lg">
+          Buddy mode is optional. Only when you invite a friend or accept an invite, BetterGetter keeps these on its server (Cloudflare), so the two of you can see each other's days:
+        </p>
+        <ul className="body-lg">
+          <li>the first name you give</li>
+          <li>the dates you finished a session, for the last 60 days</li>
+          <li>a random code that links your phone to your buddy (not your phone number or email)</li>
+        </ul>
+        <p className="body-lg">
+          Your buddy sees your first name and whether you learned on each day. They don't see your lessons, answers, badges or anything else. Tap “Stop learning together” in Rewards to end it, or Me → Delete everything to remove your buddy data from the server too.
         </p>
 
         <h2 className="heading">What you type into AI apps</h2>

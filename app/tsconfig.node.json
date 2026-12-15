@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "scripts", "e2e", "content-pipeline"]
+  "include": ["vite.config.ts", "playwright.config.ts", "scripts", "e2e", "content-pipeline", "worker"]
 }
