@@ -5,7 +5,8 @@ import { AchievementCard } from '../components/AchievementCard.tsx';
 import { Cover } from '../components/Cover.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
-import { course, courseLessons, DEFAULT_COURSE, shortTitle } from '../lib/course.ts';
+import { course, courseLessons, DEFAULT_COURSE, lessonPosition, shortTitle } from '../lib/course.ts';
+import { countLabel } from '../lib/format.ts';
 import { courseBadges } from '../lib/badges.ts';
 import { goalFeedback } from './onboardingData.ts';
 import s from './Journey.module.css';
@@ -34,7 +35,7 @@ export function Journey() {
         <div className={s.head}>
           <div>
             <p className="overline">Your plan</p>
-            <h1 className="display-xl">{name ? `${name}, in ${c.weekCount} weeks` : `You in ${c.weekCount} weeks`}</h1>
+            <h1 className="display-xl">{name ? `${name}, in ${countLabel(c.weekCount, 'week')}` : `You in ${countLabel(c.weekCount, 'week')}`}</h1>
           </div>
           <Cover courseId={c.id} width={84} />
         </div>
@@ -82,7 +83,7 @@ export function Journey() {
           <h2 className="title" id="tonight-h">
             {first.title}
           </h2>
-          <p className="caption">{first.minutes} min · Lesson 1 of 8 · no account needed</p>
+          <p className="caption">{first.minutes} min · {lessonPosition(first)} · no account needed</p>
         </section>
       )}
     </Screen>

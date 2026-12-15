@@ -9,6 +9,7 @@ import { SignupStubSheet } from '../components/SignupStubSheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
 import { courses, lessons, shortTitle } from '../lib/course.ts';
+import { countLabel } from '../lib/format.ts';
 import { computeMetrics } from '../lib/metrics.ts';
 import { now } from '../lib/time.ts';
 import { downloadWeek, isWeekDownloaded } from '../lib/offline.ts';
@@ -152,7 +153,7 @@ export function Me() {
           <h2 className="heading" id="off-h">
             Offline lessons
           </h2>
-          <p className="body">Courses you save here work with no data, even in airplane mode. Week 1 of every course is already saved.</p>
+          <p className="body">Saved lessons can be read without data. An external AI tool may still need a connection. After a course update, check this list and save any weeks you want offline again.</p>
           <ul className={s.weeks}>
             {courses.map((c) => {
               const saved = c.weeks.filter((w) => downloaded[`${c.id}/${w.week}`]).length;
@@ -162,7 +163,7 @@ export function Me() {
                   <span className="body">
                     {shortTitle(c.id)}
                     <br />
-                    <span className="caption">{all ? `All ${c.weekCount} weeks saved` : `${saved} of ${c.weekCount} weeks saved`}</span>
+                    <span className="caption">{all ? `${c.weekCount === 1 ? '' : 'All '}${countLabel(c.weekCount, 'week')} saved` : `${saved} of ${countLabel(c.weekCount, 'week')} saved`}</span>
                   </span>
                   {all ? (
                     <span className={`body ${s.saved}`}>

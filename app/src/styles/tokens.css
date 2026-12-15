@@ -41,6 +41,12 @@
 
 /* A room sets its background and its ink. Everything on the room uses the ink. */
 [data-room] {
+  /* A readable neutral room for any course without its own palette. */
+  --room-bg: #f2e9da;
+  --room-ink: #273f38;
+  --room-muted: var(--room-ink);
+  --paper-brand: #273f38;
+  --on-paper-brand: #ffffff;
   --surface-100: var(--room-bg);
   --ink: var(--room-ink);
   --ink-muted: var(--room-muted, var(--room-ink));
@@ -62,6 +68,9 @@
 [data-room="ai-small-business"] { --room-bg: var(--business-bg); --room-ink: var(--business-ink); --paper-brand: var(--business-ink); --on-paper-brand: #f1ecd0; }
 [data-room="stay-safe"]         { --room-bg: var(--safe-bg); --room-ink: var(--safe-ink); --paper-brand: var(--safe-bg); --on-paper-brand: var(--safe-ink); }
 [data-room="ai-periodic-table"] { --room-bg: var(--table-bg); --room-ink: var(--table-ink); --paper-brand: var(--table-ink); --on-paper-brand: #f3e4d6; }
+[data-room="ai-at-work"]        { --room-bg: #c5d8e8; --room-ink: #142c3b; --room-muted: #142c3b; --paper-brand: #142c3b; --on-paper-brand: #ffffff; }
+[data-room="side-hustle"]       { --room-bg: #f3d396; --room-ink: #3b2810; --room-muted: #3b2810; --paper-brand: #3b2810; --on-paper-brand: #ffffff; }
+[data-room="whatsapp-business"] { --room-bg: #b8dac6; --room-ink: #123a2a; --room-muted: #123a2a; --paper-brand: #123a2a; --on-paper-brand: #ffffff; }
 
 /* Warm paper on any room: lesson cards, quiz options, sheets, toasts, forms. */
 .paper {

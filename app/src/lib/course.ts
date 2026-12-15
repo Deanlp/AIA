@@ -17,6 +17,11 @@ export function courseLessons(courseId: string): LessonMeta[] {
   return allLessons.filter((l) => l.courseId === courseId);
 }
 
+/** Find what remains after a session without suggesting previously completed lessons. */
+export function nextUnfinishedLesson(courseId: string, doneIds: Set<string>): LessonMeta | undefined {
+  return courseLessons(courseId).find((l) => !doneIds.has(l.id));
+}
+
 const byId = new Map(allLessons.map((l) => [l.id, l]));
 export function lessonMeta(id: string): LessonMeta | undefined {
   return byId.get(id);
@@ -40,6 +45,16 @@ export function weekInfo(courseId: string, week: number): WeekInfo | undefined {
 
 export function weekLessons(courseId: string, week: number): LessonMeta[] {
   return allLessons.filter((l) => l.courseId === courseId && l.week === week);
+}
+
+/** Count the actual lessons in a week; weeks need not have the same length. */
+export function weekProgress(courseId: string, week: number, doneIds: Set<string>): { done: number; total: number } {
+  const items = weekLessons(courseId, week);
+  return { done: items.filter((l) => doneIds.has(l.id)).length, total: items.length };
+}
+
+export function lessonPosition(lesson: Pick<LessonMeta, 'courseId' | 'week' | 'n'>): string {
+  return `Lesson ${lesson.n} of ${weekLessons(lesson.courseId, lesson.week).length}`;
 }
 
 export function weekUrl(courseId: string, week: number): string {

@@ -1,0 +1,133 @@
+{
+  "id": "side-hustle",
+  "title": "Test a Side Hustle with AI",
+  "level": "Beginner",
+  "audience": "South Africans exploring a side hustle or testing a new offer in an existing small business",
+  "description": "Use AI to question an idea, test demand on a small budget and take safer first steps. AI cannot guarantee income or replace financial, tax or legal advice.",
+  "prerequisites": [],
+  "weeks": [
+    {
+      "week": 1,
+      "theme": "From idea to safer first steps",
+      "intro": "Separate AI hype from useful help, test an idea with real people and prepare to trade safely.",
+      "badge": {
+        "id": "side-hustle-idea-tester",
+        "name": "Idea tester",
+        "line": "I can question an idea and plan a small, safer test"
+      },
+      "lessons": [
+        {
+          "id": "side-hustle-w1-l1",
+          "title": "Real opportunity or AI hype?",
+          "minutes": 3,
+          "outcome": "Recognise a risky money-making claim and describe a realistic use for AI",
+          "hook": "Ayesha sees an advert promising easy AI income if she pays for a starter pack. Could AI really do the work for her?",
+          "teach": [
+            "Watch for big income promises, no skills or effort needed, unverifiable earnings screenshots, pressure to pay quickly, costly starter packs and rewards for recruiting others. These are warning signs, not proof of an opportunity.",
+            "AI can suggest ideas, identify risks, help check costs and draft an offer. It cannot do your work, know local demand or guarantee customers or income. You still need skills, time and evidence from people.",
+            "Pause before paying for a course or tool. Check claims independently and consider a free tool first. An existing business can use the same questions to test a new product or price."
+          ],
+          "check": {
+            "q": "An advert promises R1,000 a day with no skills and asks for R999 upfront. What is the safest response?",
+            "options": [
+              "Pay before the offer expires",
+              "Treat it as a likely scam and do not pay",
+              "Ask AI to approve it and pay if it agrees"
+            ],
+            "correct": 1,
+            "why": {
+              "0": "Pressure and an upfront fee alongside an income promise are warning signs.",
+              "2": "AI cannot verify the seller or guarantee the claim; check independently instead."
+            }
+          },
+          "try": "Imagine Ayesha can bake cakes. Name one way AI could help her and two warning signs in the advert above. No purchase or personal details needed.",
+          "recap": "AI can help you think and draft, but it cannot guarantee income. Pause and check money-making claims independently."
+        },
+        {
+          "id": "side-hustle-w1-l2",
+          "title": "Test the idea honestly",
+          "minutes": 5,
+          "outcome": "Plan a low-cost demand test and check the basic cost of an offer",
+          "hook": "Friends say Ayesha's cakes are brilliant. That feels good, but would anyone actually pay for them?",
+          "teach": [
+            "AI can be a yes-person. Ask: ‘For a fictional weekend cake offer, give five reasons it might fail and three cheap tests before buying stock.’ You can ask the same about a new product or price in an existing business.",
+            "Estimate the cost per cake: ingredients, packaging, transport, data and your time. Ask AI to show its working, then check each sum with a calculator. Compare local prices, but remember others may have different costs.",
+            "Describe the offer and proposed price to about ten relevant people. Ask how often they might buy and what would improve it. Polite praise is weaker evidence than a few genuine paid orders; avoid buying lots of stock or equipment first.",
+            "Choose a small test you can afford and decide in advance what evidence would justify continuing, changing or stopping. AI is not a financial adviser; check money decisions with a qualified financial professional."
+          ],
+          "check": {
+            "q": "Which gives the strongest early evidence that people will pay for a cake at the proposed price?",
+            "options": [
+              "AI calls the idea brilliant",
+              "Friends politely say they like it",
+              "A few relevant customers place genuine paid orders"
+            ],
+            "correct": 2,
+            "why": {
+              "0": "AI's praise does not measure local demand.",
+              "1": "Friendly encouragement may not translate into a purchase."
+            }
+          },
+          "try": "For a fictional cake, ask AI for risks and cheap tests. Estimate ingredients at R35 and packaging at R5, then add any other costs you choose and check the total with a calculator. Do not paste private information.",
+          "recap": "Ask for risks, check all costs and test the stated offer and price with real people before spending heavily."
+        },
+        {
+          "id": "side-hustle-w1-l3",
+          "title": "Make a clear first offer",
+          "minutes": 4,
+          "outcome": "Draft an honest offer and plan basic records without sharing private information",
+          "hook": "Ayesha has a small test in mind. A clear offer tells people what they can actually order, without exaggerated claims.",
+          "teach": [
+            "Give AI fictional facts and ask for a short, friendly offer: what is included, who it is for, the price and how to order. It can also draft a simple customer reply; edit it to sound like you.",
+            "Check the final words and every detail yourself, including price and contact method. Remove claims you cannot prove, such as ‘the best’ or ‘guaranteed results’. AI may invent details.",
+            "Keep a simple notebook or spreadsheet of money earned and spent from day one. Side-hustle income is generally taxable. AI is not a tax or legal adviser: consult SARS guidance or a registered tax practitioner, and a qualified legal professional when needed.",
+            "Keep customer names and contact details private and use them only for their orders, in line with POPIA. Never paste customer details, ID numbers, banking details or OTPs into AI."
+          ],
+          "check": {
+            "q": "AI writes ‘The best cakes in Cape Town, guaranteed!’ What should Ayesha do?",
+            "options": [
+              "Keep it because adverts can exaggerate",
+              "Replace it with a specific claim she can support",
+              "Change ‘guaranteed’ to ‘probably’ and keep the rest"
+            ],
+            "correct": 1,
+            "why": {
+              "0": "An unsupported claim can mislead customers and damage trust.",
+              "2": "The ‘best’ claim still needs evidence, even with softer wording."
+            }
+          },
+          "try": "Ask AI to draft an offer for a fictional cake at R80, collected on Saturdays. Edit out any invented or unsupported claims; use no real contact or customer details.",
+          "recap": "Use AI to draft an accurate offer in your voice, keep basic records and protect customer information."
+        },
+        {
+          "id": "side-hustle-w1-l4",
+          "title": "Trade and grow more safely",
+          "minutes": 4,
+          "outcome": "Apply simple checks for payment, supplier and impersonation scams",
+          "hook": "A customer sends Ayesha a payment screenshot and asks for the cake immediately. A screenshot alone does not prove she has been paid.",
+          "teach": [
+            "Before handing over goods, check your own bank account; never rely on a screenshot or PDF. Even cleared payments can sometimes be disputed or reversed. If unsure, ask your bank about the payment method.",
+            "An overpayment request may use a fake or reversible payment. Do not refund just because funds appear: contact your bank using verified contact details and follow its guidance before refunding. Do not send money to a new account on the buyer's request.",
+            "A very cheap supplier demanding upfront payment may disappear. Verify the supplier independently and start with a small order if you decide to proceed. If a familiar customer makes an unusual request, call them on a number you already trust.",
+            "As you grow, use AI for planning or drafts, not final decisions. Check facts and figures, ask about risks and keep customer data private. For more operational practice, explore AI for Your Small Business and Stay Safe from AI Scams."
+          ],
+          "check": {
+            "q": "A buyer sends a proof-of-payment screenshot and asks for immediate delivery. What should Ayesha do first?",
+            "options": [
+              "Deliver because the screenshot looks convincing",
+              "Ask AI to authenticate the screenshot",
+              "Check with her bank using trusted contact details before deciding"
+            ],
+            "correct": 2,
+            "why": {
+              "0": "A convincing screenshot can be fake and does not prove cleared payment.",
+              "1": "AI cannot verify that money has cleared in her account."
+            }
+          },
+          "try": "For a fictional cake order, write two rules: how you will check payment and how you will verify an unusual request. Do not enter any banking or customer details into AI.",
+          "recap": "Check with your bank when unsure, ask about overpayments, verify suppliers and keep checking AI’s advice."
+        }
+      ]
+    }
+  ]
+}

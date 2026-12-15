@@ -7,8 +7,10 @@ import { ProgressBar } from '../components/ProgressBar.tsx';
 import { WeeklyThemeBanner } from '../components/WeeklyThemeBanner.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
-import { course, courseLessons, shortTitle, weekLessons } from '../lib/course.ts';
+import { course, courseLessons, courses, lessons as allLessons, shortTitle, weekLessons, weekProgress } from '../lib/course.ts';
+import { recommendedCourses } from '../lib/recommendations.ts';
 import { currentLesson, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } from '../lib/sessionPlan.ts';
+import { countLabel } from '../lib/format.ts';
 import type { LengthChoice, Progress } from '../lib/types.ts';
 import s from './CourseRoom.module.css';
 
@@ -37,7 +39,8 @@ export function CourseRoom({ id }: { id: string }) {
   const cur = currentLesson(progress.filter((p) => lessons.some((l) => l.id === p.lessonId)));
   const next = lessons.find((l) => l.id === cur?.lessonId) ?? lessons.find((l) => !done.has(l.id));
   const week = c.weeks.find((w) => w.week === (next?.week ?? c.weekCount));
-  const weekDone = next ? weekLessons(c.id, next.week).filter((l) => done.has(l.id)).length : 8;
+  const weekStats = week ? weekProgress(c.id, week.week, done) : { done: 0, total: 0 };
+  const recommendations = recommendedCourses(c.id, courses, allLessons, done);
   const preferred: LengthChoice = settings?.lengthChoice ?? 'standard';
   const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => done.has(l.id)));
   const start = (k?: LengthChoice) => {
@@ -75,7 +78,7 @@ export function CourseRoom({ id }: { id: string }) {
         <div className={s.head}>
           <div>
             <p className="overline">
-              {c.level} · {c.weekCount} weeks · {c.lessonCount} lessons
+              {c.level} · {countLabel(c.weekCount, 'week')} · {countLabel(c.lessonCount, 'lesson')}
             </p>
             <h1 className="display-xl">{shortTitle(c.id)}</h1>
           </div>
@@ -95,7 +98,7 @@ export function CourseRoom({ id }: { id: string }) {
       {next && week && (
         <WeeklyThemeBanner title={week.theme} overline={`This week · week ${week.week}`}>
           <p className="body">{week.intro}</p>
-          <ProgressBar value={weekDone / 8} caption={`${weekDone} of 8 lessons · ${doneHere} of ${c.lessonCount} in the course`} started={weekDone > 0} label="Week progress" />
+          <ProgressBar value={weekStats.done / Math.max(weekStats.total, 1)} caption={`${weekStats.done} of ${countLabel(weekStats.total, 'lesson')} · ${doneHere} of ${c.lessonCount} in the course`} started={weekStats.done > 0} label="Week progress" />
         </WeeklyThemeBanner>
       )}
 
@@ -112,7 +115,7 @@ export function CourseRoom({ id }: { id: string }) {
               .filter((k) => cur || k !== preferred)
               .map((k) => (
                 <Button key={k} full variant="secondary" onClick={() => start(k)}>
-                  {`${LENGTH_LABEL[k]} · ${LENGTH_MINUTES[k]} min · ${BLOCKS[k]} lessons`}
+                  {`${LENGTH_LABEL[k]} · ${LENGTH_MINUTES[k]} min · up to ${BLOCKS[k]} lessons`}
                 </Button>
               ))}
           </div>
@@ -140,7 +143,7 @@ export function CourseRoom({ id }: { id: string }) {
                   <p className="caption">Badge: {w.badge.name}</p>
                   <details>
                     <summary className="caption" style={{ minHeight: 48, display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-                      {`${ls.length} lessons`}
+                      {countLabel(ls.length, 'lesson')}
                     </summary>
                     <ul className={s.lessons}>
                       {ls.map((l) => (
@@ -166,6 +169,20 @@ export function CourseRoom({ id }: { id: string }) {
           })}
         </ol>
       </section>
+
+      {recommendations.length > 0 && (
+        <section className="stack" aria-labelledby="recommendations-h">
+          <h2 className="title" id="recommendations-h">You might enjoy next</h2>
+          <p className="body">Course complete! These are suggestions, not requirements.</p>
+          <ul>
+            {recommendations.map((recommendation) => (
+              <li key={recommendation.id}>
+                <Link className="body" href={`/course/${recommendation.id}`}>{recommendation.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {c.elements && (
         <section className="stack" aria-labelledby="table-h">

@@ -19,12 +19,15 @@ const ROOM_COLOURS: Record<string, string> = {
   'ai-small-business': '#b8ad6b',
   'stay-safe': '#6f2338',
   'ai-periodic-table': '#c9966f',
+  'ai-at-work': '#c5d8e8',
+  'side-hustle': '#f3d396',
+  'whatsapp-business': '#b8dac6',
 };
 
 export function Screen({ children, actions, nav = false, room = 'home', className }: Props) {
   // Paint the page and the browser bar in the room's colour too.
   useEffect(() => {
-    const c = ROOM_COLOURS[room] ?? ROOM_COLOURS.home!;
+    const c = ROOM_COLOURS[room] ?? '#f2e9da';
     document.body.style.background = c;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
   }, [room]);

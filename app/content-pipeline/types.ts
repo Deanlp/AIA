@@ -55,13 +55,13 @@ export interface LessonMeta {
   id: string;
   courseId: string;
   week: number;
-  /** Position inside the week, 1..8 */
+  /** Position inside the week, starting at 1 */
   n: number;
   theme: string;
   title: string;
   minutes: number;
   outcome: string;
-  /** Lesson 8: a real task; teach screens show as steps. */
+  /** A real task; teach screens show as steps. */
   task: boolean;
   element: string | null;
   recap: string;

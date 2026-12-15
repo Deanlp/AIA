@@ -24,7 +24,7 @@
      "hook": "Everyone's talking about AI, but nobody explains it simply. Here's the short version, in plain words, before your number is called.",
      "teach": [
       "An AI chat tool is a program that has read a huge amount of text. When you type a question, it predicts a helpful answer, word by word. Think of it as a very well-read assistant who writes fast.",
-      "It's good at writing, explaining, summarising and suggesting ideas. Ask it to draft a message, explain a letter or plan a menu, and it will give you a solid first version in seconds.",
+      "It's good at writing, explaining and suggesting ideas. For practice, use fictional examples and placeholders. Never enter real ID or banking details, passwords, medical records or other people's private information.",
       "It is not a search engine, a calculator you can trust blindly, or a person. It can sound confident and still be wrong. You stay the boss: it drafts, you decide."
      ],
      "check": {
@@ -36,8 +36,8 @@
       ],
       "correct": 1,
       "why": {
-       "0": "It predicts answers from what it has read, so it can be wrong. It doesn't look things up like a search engine unless the tool says so.",
-       "2": "It only knows what you tell it in the chat. It has no memory of your life unless you give it details."
+       "0": "It predicts answers, so it can be wrong. Some tools can also search.",
+       "2": "It isn't a person. It may use details from chats or saved memory, depending on the tool."
       }
      },
      "try": "If you have an AI app, ask it: “Explain what you are in two sentences, as if I'm 12.” Notice how it answers.",
@@ -94,7 +94,7 @@
        "2": "Being polite is fine, but without details you'll get a generic list."
       }
      },
-     "try": "Ask your AI tool for help with one real thing this week. Include who it's for and one limit, like a budget or time.",
+     "try": "Ask for help with a fictional task. Include who it's for and one limit, like a budget or time. Use placeholders, not real private details.",
      "recap": "A prompt is a plain request: say what you want, then add the details that matter."
     },
     {
@@ -104,7 +104,7 @@
      "outcome": "Use follow-up messages to improve an answer",
      "hook": "Most people read the first answer, shrug and close the app. The real magic happens in the second and third message.",
      "teach": [
-      "An AI chat is a conversation. It remembers what you said earlier in the same chat, so you can build on it instead of starting again.",
+      "An AI chat can use earlier messages in the same chat, though long chats may lose context. Some tools can also use saved memory in new chats.",
       "Useful follow-ups: “Make it shorter.” “Use simpler words.” “Give me two more options.” “Change the budget to R500.” Each one nudges the answer closer to what you need.",
       "If an answer is way off, say what's wrong: “That's too formal, I'm writing to my neighbour.” Telling it why helps more than just saying “try again”."
      ],
@@ -117,7 +117,7 @@
       ],
       "correct": 1,
       "why": {
-       "0": "A new chat loses the context. A quick follow-up in the same chat is faster.",
+       "0": "A new chat may lack earlier context, though saved memory can carry over. A follow-up is quicker.",
        "2": "You can, but asking for the length you want saves time and teaches you a skill."
       }
      },
@@ -132,7 +132,7 @@
      "hook": "Typing on a small screen in a queue is slow. Most AI apps let you just talk, like sending a voice note.",
      "teach": [
       "Look for the microphone icon in your AI app. Tap it and speak your request. The app turns your speech into text, then answers. Some apps can even talk back.",
-      "Voice is great for long requests, brainstorming or when your hands are full. Typing is better in a noisy queue, for private details, or when you want to edit your words first.",
+      "Voice is handy for long requests. Typing reduces the chance of people nearby overhearing, but the provider can still receive what you type. Keep sensitive details out of both.",
       "Speak like you'd explain to a friend: what you need and the details. Don't worry about “um” and pauses. The AI is good at working out what you meant."
      ],
      "check": {
@@ -149,7 +149,7 @@
       }
      },
      "try": "When you're somewhere quiet, try one voice request: “Give me three ideas for a quick, cheap lunch.”",
-     "recap": "Talk for long or messy requests; type when it's noisy or private."
+     "recap": "Voice is handy; typing reduces overhearing, not what the provider receives. Keep sensitive details out."
     },
     {
      "id": "w1-l6",
@@ -159,7 +159,7 @@
      "hook": "AI tools are helpful, but what you type may be stored and used to improve the tool. Some things should never go in.",
      "teach": [
       "Never share: ID numbers, bank or card details, passwords, PINs, OTPs, or medical records. No genuine helper needs these to draft a message or plan a budget.",
-      "Be careful with other people's details too. Use “my client”, “my neighbour” or a made-up name instead of real names, phone numbers and addresses. That's respectful, and it's in line with POPIA.",
+      "Protect other people's details too: use fictional examples and placeholders rather than names, phone numbers or addresses. Removing names alone may not make someone unidentifiable. Check POPIA obligations when handling personal information.",
       "You can still get great help. Swap real details for placeholders: “[account number]”, “[client name]”. Fill them in yourself after you copy the answer out."
      ],
      "check": {
@@ -175,7 +175,7 @@
        "2": "Never share a password with any tool or person. No real service will ask for it."
       }
      },
-     "try": "Look at your earlier AI chats. If you shared anything on the “never” list, delete that chat in the app's history.",
+     "try": "If you shared sensitive information, delete the chat and any saved memory using the app's controls. Deletion may not remove every copy. For exposed passwords or bank details, contact the provider or bank promptly.",
      "recap": "Never share ID numbers, bank details, passwords or OTPs; use placeholders instead."
     },
     {
@@ -279,25 +279,25 @@
      "outcome": "Use an example to get the style you want",
      "hook": "Describing a style is hard. Showing one is easy. AI copies examples very well.",
      "teach": [
-      "If you want something in a particular style, paste an example and say “write it like this”. The AI picks up the length, tone and layout from what you show it.",
-      "Example: “Here's a message I sent last month: [paste]. Write a similar one reminding the school WhatsApp group about Friday's cake sale.”",
-      "Your example can be your own writing, a template you like, or a short sample you type. Remove any private details before you paste it."
+      "Use a fictional example and say “write it like this”. The AI can pick up its length, tone and layout.",
+      "Example: ‘Here is a fictional message: [made-up example]. Write a similar reminder about Friday's cake sale.’",
+      "Use a fictional sample or a public template. Don't paste private messages or identifying details, including other people's information."
      ],
      "check": {
       "q": "You want AI to write in your usual casual WhatsApp style. What works best?",
       "options": [
        "Ask for “casual”",
-       "Paste one of your own messages and say “write like this”",
+       "Use a fictional sample in your style and say “write like this”",
        "Ask it to guess your style"
       ],
       "correct": 1,
       "why": {
        "0": "“Casual” means different things to different people. An example removes the guesswork.",
-       "2": "It can't know your style unless you show it."
+       "2": "Guessing may miss your style; a fictional sample gives useful guidance."
       }
      },
-     "try": "Paste one of your own messages (no private details) and ask the AI to write a new one in the same style.",
-     "recap": "Show, don't describe: paste an example and say “like this”."
+     "try": "Make up a short, fictional message and ask the AI to write a new one in the same style. Don't paste private messages.",
+     "recap": "Show a fictional example and say “like this”."
     },
     {
      "id": "w2-l3",
@@ -388,8 +388,8 @@
      "hook": "Not sure what details to give? Flip it around and let the AI interview you.",
      "teach": [
       "End your prompt with: “Before you answer, ask me any questions you need.” The AI will list what it needs to know, then you reply.",
-      "This works brilliantly for bigger tasks: a CV, a budget, a party plan, a business idea. You won't forget important details because it asks for them.",
-      "Answer briefly. You can say “skip that one” for questions that don't matter. Then let it write the full answer."
+      "This can help with bigger tasks, like a CV or a budget. Practise with a fictional example; the AI may still miss important questions.",
+      "Answer with fictional details or placeholders. Skip sensitive questions, including those about other people. Check the answer yourself."
      ],
      "check": {
       "q": "You want help with a CV but don't know where to start. What's the best prompt?",
@@ -400,11 +400,11 @@
       ],
       "correct": 1,
       "why": {
-       "0": "It doesn't know anything about you, so it will invent details.",
-       "2": "That explains CVs, but doesn't help you write yours."
+       "0": "The AI may lack context or use saved memory; it can fill gaps with inventions.",
+       "2": "That explains CVs, but doesn't help you write one."
       }
      },
-     "try": "Pick a task you've been putting off and add “Ask me questions first” to your prompt.",
+     "try": "Pick a fictional task and add ‘Ask me questions first’. Reply with made-up details, not private information.",
      "recap": "Stuck on details? Ask the AI to ask you questions first."
     },
     {
@@ -415,7 +415,7 @@
      "hook": "When a prompt works well, don't lose it. Good prompts are like good recipes: write them down.",
      "teach": [
       "Copy prompts that worked into your phone's notes app, or send them to yourself on WhatsApp. Give each a short name, like “Late payment reminder”.",
-      "Leave gaps you can fill in next time: “Write a friendly reminder to [name] that [amount] was due on [date].”",
+      "Leave placeholders for details: ‘Write a friendly reminder about [amount] due on [date].’ Don't put real private details into the AI chat.",
       "Over time you'll build a personal prompt kit: messages, budgets, meal plans, summaries. In week 6 you'll turn it into your own toolkit."
      ],
      "check": {
@@ -442,21 +442,21 @@
      "outcome": "Rewrite a weak prompt into a strong one and compare the results",
      "hook": "This week's real task: see with your own eyes how much better a strong prompt is.",
      "teach": [
-      "Step 1: Send a weak prompt for something you need, like “write a message to my landlord” or “plan dinner”.",
-      "Step 2: In a new chat, send a strong version using who, what, context and format. Add an example or ask for options if it helps.",
+      "Step 1: Send a weak prompt for a fictional task, like ‘plan dinner’ or ‘write a message to a landlord’. Use no real private details.",
+      "Step 2: In a new chat, send a strong version using who, what, context and format. Saved memory may still influence the answer; check your settings.",
       "Step 3: Compare the two answers. Which would you actually use? Save the strong prompt to your notes."
      ],
      "check": {
       "q": "Why use a new chat for the strong prompt?",
       "options": [
-       "So the first answer doesn't influence the second",
+       "To reduce the influence of the first answer, though memory may still carry over",
        "Because AI can only answer once per chat",
        "It's faster"
       ],
       "correct": 0,
       "why": {
-       "1": "You can keep chatting in the same chat. A new one just keeps the comparison fair.",
-       "2": "It's not faster, it's a fairer test."
+       "1": "You can keep chatting in one chat. A new one can make the comparison fairer, but memory may still affect it.",
+       "2": "It may be a fairer test, but saved memory can still affect the result."
       }
      },
      "try": "Do it now: weak prompt, strong prompt, compare, and save the winner.",
@@ -481,7 +481,7 @@
      "outcome": "Draft a clear WhatsApp message with AI",
      "hook": "Some messages are hard to write: a reminder, a no, a sorry. AI can give you a first draft in seconds.",
      "teach": [
-      "Tell the AI who it's to, what you need to say and how you feel: “A message to my cousin saying I can't lend money this month, kind but clear.”",
+      "Use a fictional example: ‘Write a kind but clear message saying I can't lend money this month.’ Leave out names and private details.",
       "Ask for WhatsApp length: “under 50 words, no formal greeting”. Long messages get skimmed or ignored.",
       "Always read it aloud in your head. If it doesn't sound like you, follow up: “Make it sound more like me: relaxed, a bit of humour.”"
      ],
@@ -498,7 +498,7 @@
        "2": "Your cousin will wonder who's writing. Match how you usually talk."
       }
      },
-     "try": "Draft one WhatsApp message you've been putting off. Don't send it yet unless you're happy.",
+     "try": "Draft a fictional WhatsApp message. Add any real personal details yourself later, outside the AI app.",
      "recap": "Say who, what and how you feel; ask for WhatsApp length; make it sound like you."
     },
     {
@@ -525,7 +525,7 @@
        "2": "Shorter is usually better for email."
       }
      },
-     "try": "Draft an email you need to send soon. Check every name, date and amount before it goes.",
+     "try": "Draft an email using fictional details and placeholders. Add real details outside the AI app; check every name, date and amount before sending.",
      "recap": "Give the key points, put the request up front, and check every detail."
     },
     {
@@ -552,7 +552,7 @@
        "2": "Only share your ID number through the company's official channel, never in an AI chat."
       }
      },
-     "try": "Think of one thing that went wrong recently. Ask AI to draft a fair complaint with a clear request.",
+     "try": "Ask AI to draft a complaint about a fictional problem. Use placeholders for any private details.",
      "recap": "Facts in order, a clear request, firm but polite."
     },
     {
@@ -562,9 +562,9 @@
      "outcome": "Write a warm, personal thank-you or condolence message",
      "hook": "Sometimes the hardest messages are the kind ones. Finding the right words for thanks or sympathy is hard.",
      "teach": [
-      "AI can help you start, but the personal detail is what makes it real. Tell it one specific thing: “She fetched my kids for a week when I was sick.”",
+      "AI can help you start a thank-you. Try a fictional detail, then add your real personal detail yourself outside the AI app.",
       "For sensitive messages like condolences, ask for “short, warm and simple, no clichés”. Less is often more.",
-      "Then make it yours: change a word, add a name, mention a memory. People can tell when a message has a human touch."
+      "Outside the AI app, make it yours: change a word, add a name or mention a memory."
      ],
      "check": {
       "q": "What makes an AI-drafted thank-you message feel genuine?",
@@ -579,7 +579,7 @@
        "2": "That doesn't add warmth. A personal detail does."
       }
      },
-     "try": "Write a short thank-you to someone who helped you this year. Add one specific detail.",
+     "try": "Practise a fictional thank-you. Add a genuine personal detail yourself outside the AI app if you decide to send one.",
      "recap": "Let AI start; add one personal detail to make it real."
     },
     {
@@ -591,23 +591,23 @@
      "teach": [
       "Prompt: “Translate this into isiXhosa for a friendly message to my neighbour: [text].” Say who it's for, so the tone fits.",
       "AI is stronger in some languages than others. For isiZulu or isiXhosa it may sound stiff or use odd words. Short, simple sentences translate better.",
-      "Check important translations with a fluent speaker. Or ask the AI to translate it back into English, to see if the meaning survived."
+      "For important translations, ask a fluent speaker to check. Translating back can spot some mistakes, but can also miss errors; it isn't proof the translation is correct."
      ],
      "check": {
-      "q": "How can you quickly check an AI translation if you don't speak the language well?",
+      "q": "How should you check an important AI translation?",
       "options": [
        "Trust it, AI is always right",
-       "Ask it to translate the result back into English",
+       "Ask a fluent speaker to check it",
        "Make the text longer"
       ],
       "correct": 1,
       "why": {
-       "0": "AI makes mistakes, especially in languages with less online text.",
-       "2": "Longer text is harder to translate well. Shorter is safer."
+       "0": "AI can make mistakes, especially in languages with less online text.",
+       "2": "Longer text doesn't guarantee an accurate translation."
       }
      },
      "try": "Translate a simple greeting into a language you know a bit, then translate it back to check.",
-     "recap": "Keep it simple, say who it's for, and check by translating back or asking a speaker."
+     "recap": "Keep it simple; back-translation may spot errors, but ask a fluent speaker to check important translations."
     },
     {
      "id": "w3-l6",
@@ -616,7 +616,7 @@
      "outcome": "Turn your experience into strong CV bullet points",
      "hook": "Many people undersell themselves on a CV. AI is good at turning “I helped customers” into something that shows your value.",
      "teach": [
-      "Tell it what you actually did, in plain words: “I worked at a spaza shop for 3 years, handled cash, ordered stock and trained a new helper.”",
+      "Practise with a fictional example: “A shop worker handled cash, ordered stock and trained a new helper.” Leave real names and private details out.",
       "Ask: “Turn this into 3 strong CV bullet points, starting with action words, honest, no exaggeration.”",
       "Never let AI invent experience or qualifications. If a bullet says something you didn't do, delete it. Employers check."
      ],
@@ -633,8 +633,8 @@
        "2": "That's worse: honesty matters on a CV."
       }
      },
-     "try": "Describe one job or role you've had in plain words, and ask for 3 honest CV bullet points.",
-     "recap": "Describe what you really did; ask for action-word bullets; delete anything untrue."
+     "try": "Use a fictional job example to practise three honest CV bullet points. Add your real experience yourself outside the AI app.",
+     "recap": "Practise with a made-up job, then make sure your own CV is truthful."
     },
     {
      "id": "w3-l7",
@@ -644,7 +644,7 @@
      "hook": "People can often tell when a message was written by AI. Here's how to keep your writing sounding like you.",
      "teach": [
       "Watch for AI giveaways: “I hope this message finds you well”, “delve”, “I trust that”, and too many dashes or perfect lists. Real people rarely write like that.",
-      "Tell the AI how you talk: “I'm direct, I use short sentences, I sometimes write ‘shame’ and ‘sharp’.” Or paste a message you wrote.",
+      "Describe the style you want: ‘direct, short sentences, a little humour’. Or use a fictional sample; don't paste private messages.",
       "Always do a final pass yourself. Change a few words to ones you'd actually use. Ten seconds makes it yours."
      ],
      "check": {
@@ -671,9 +671,9 @@
      "outcome": "Draft and send one real message you've been putting off",
      "hook": "Everyone has a message they keep avoiding. Today you'll get it done, with AI doing the hard first draft.",
      "teach": [
-      "Step 1: Pick the message: a follow-up, a no, an apology, a request. Choose something real, not a test.",
+      "Step 1: Pick a fictional message: a follow-up, a no, an apology or a request. Use placeholders, not private details.",
       "Step 2: Prompt with who, what, context and format. Ask for WhatsApp or email length. Follow up until it sounds right.",
-      "Step 3: Do your final pass, check every detail, then send it. Notice how much lighter you feel."
+      "Step 3: Make it yours outside the AI app, check every detail, then send it only if you're happy with it."
      ],
      "check": {
       "q": "What's the last thing to do before you hit send?",
@@ -688,8 +688,8 @@
        "2": "Longer isn't better. Correct is."
       }
      },
-     "try": "Do it now: draft it, make it yours, check it, send it.",
-     "recap": "You sent a message you'd been avoiding, with AI's help."
+     "try": "Draft a fictional message, make it yours outside the app and check it. Send a real version only if you're happy.",
+     "recap": "You practised drafting and checking a message while keeping personal details private."
     }
    ]
   },
@@ -710,7 +710,7 @@
      "outcome": "Turn rough money notes into a simple monthly budget",
      "hook": "Budgets feel like hard work. But if you can list what comes in and goes out, AI can organise it in seconds.",
      "teach": [
-      "Write rough notes, no account numbers: “Salary about R12 000. Rent R4 500. Taxi R1 200. Groceries around R2 500. School fees R800. Airtime R300.”",
+      "Use these fictional notes, not your real financial details: “Salary about R12 000. Rent R4 500. Taxi R1 200. Groceries R2 500. School fees R800. Airtime R300.”",
       "Prompt: “Turn this into a simple monthly budget table. Show what's left over. Suggest 3 realistic places to save.”",
       "Check the maths with your phone's calculator. AI can add wrong. AI isn't a financial adviser, so big decisions need a real person."
      ],
@@ -727,8 +727,8 @@
        "2": "AI isn't a financial adviser. Speak to a qualified person about investing."
       }
      },
-     "try": "Write rough notes of last month's money in and out (no account numbers) and ask for a budget table.",
-     "recap": "Rough notes in, budget table out, then check the maths yourself."
+     "try": "Use the fictional figures above to make a budget table, then check the arithmetic with a calculator.",
+     "recap": "Practise with fictional figures, then check the maths yourself."
     },
     {
      "id": "w4-l2",
@@ -737,7 +737,7 @@
      "outcome": "Use AI to compare two quotes side by side",
      "hook": "Two quotes for the same job rarely list things the same way. AI can line them up so you compare like with like.",
      "teach": [
-      "Paste or type both quotes, without the companies' private details if you prefer: “Quote A: [items and prices]. Quote B: [items and prices].”",
+      "Use fictional quotes or public prices: ‘Quote A: [items and prices]. Quote B: [items and prices].’ Don't upload confidential quotes or identifying details.",
       "Ask: “Put these in a table side by side. What's included in one but not the other? What questions should I ask each supplier?”",
       "The cheapest quote isn't always best. Look at what's missing: call-out fees, parts, guarantees, delivery. Then ask the supplier, not the AI."
      ],
@@ -754,7 +754,7 @@
        "2": "The AI can't know. Only the supplier can tell you."
       }
      },
-     "try": "Next time you get two quotes, ask AI for a side-by-side table and a list of questions to ask.",
+     "try": "Practise with two fictional quotes. Ask for a comparison and questions for the suppliers.",
      "recap": "Line quotes up side by side, spot what's missing, ask the supplier."
     },
     {
@@ -762,27 +762,27 @@
      "title": "Contracts in plain language",
      "minutes": 5,
      "outcome": "Get a plain-language summary of a contract or policy",
-     "hook": "Contracts and policies are written to be hard to read. AI can explain them in everyday words before you sign.",
+     "hook": "Legal language can be hard to read. Practise asking AI to explain a fictional or public sample in everyday words.",
      "teach": [
-      "Copy the text (remove your name, ID and account numbers) and ask: “Explain this in plain language. List what I must do, what they must do, fees, and how to cancel.”",
-      "Ask: “What should I be careful about in this?” AI is good at spotting long notice periods, cancellation fees and automatic renewals.",
-      "AI isn't a lawyer. For anything big, like a lease, a loan or a job contract, use the summary to prepare questions for a real person."
+      "Practise with a fictional contract or public sample. Ask: ‘Explain this in plain language. List duties, fees and how to cancel.’ Don't upload a private contract or identifying details.",
+      "Ask: “What questions should I ask about this sample?” Compare every answer with the sample. AI can miss terms or invent them.",
+      "AI isn’t a lawyer. For a real lease, loan or employment contract, read the original and get qualified help before you sign or act."
      ],
      "check": {
-      "q": "What's the best way to use an AI summary of a lease before you sign?",
+      "q": "How should you use an AI summary when practising with a fictional lease?",
       "options": [
-       "Sign based on the summary alone",
-       "Use it to list questions to ask the landlord or an adviser",
-       "Ask the AI to sign for you"
+       "Treat the summary as complete without checking",
+       "Compare it with the sample and list questions for an adviser",
+       "Ask AI to sign a real lease for you"
       ],
       "correct": 1,
       "why": {
-       "0": "Summaries can miss things. Use it to understand, not instead of reading the important parts.",
-       "2": "AI can't sign anything, and you need to understand what you agree to."
+       "0": "Summaries can miss important terms. Check the original sample.",
+       "2": "You remain responsible for real agreements; get qualified help when needed."
       }
      },
-     "try": "Take the terms of an account or service you use (without personal details) and ask for “what I must do, fees, how to cancel”.",
-     "recap": "Get a plain summary and a watch-out list, then ask a person about anything big."
+     "try": "Use a fictional contract or public sample to ask about duties, fees and cancellation. Check the original and ask an adviser about important decisions.",
+     "recap": "Practise on a fictional or public sample, check the original and seek qualified help for real agreements."
     },
     {
      "id": "w4-l4",
@@ -872,7 +872,7 @@
      "outcome": "Turn a messy brain-dump into an ordered to-do list",
      "hook": "When your head is full of to-dos, getting them out and in order is half the battle.",
      "teach": [
-      "Brain-dump everything, in any order: “renew licence, pay school fees, buy cement, call gogo, fix the tap, medical aid forms...”",
+      "Practise with a fictional list: “renew licence, buy cement, call gogo, fix the tap...” Keep private details out.",
       "Prompt: “Sort this into a to-do list by urgency. Group by where I need to be. Suggest what to do this week.”",
       "Then put the important dates into your phone's calendar or reminders yourself. AI chat tools usually can't set reminders for you."
      ],
@@ -889,8 +889,8 @@
        "2": "That's what we're trying to avoid."
       }
      },
-     "try": "Brain-dump your to-dos into your AI app and ask for a list sorted by urgency.",
-     "recap": "Dump it all out, let AI sort it, then add the dates to your calendar."
+     "try": "Ask AI to sort a fictional to-do list by urgency. Keep real private details out of the chat.",
+     "recap": "Practise sorting a fictional list, then add your real dates to your own calendar."
     },
     {
      "id": "w4-l8",
@@ -900,7 +900,7 @@
      "outcome": "Turn a confusing letter or policy into a 5-point summary",
      "hook": "There's probably a letter, policy or bill you don't fully understand. Today you'll make it clear.",
      "teach": [
-      "Step 1: Pick one: a municipal letter, an insurance policy, a cellphone contract, a school notice. Remove names, ID and account numbers.",
+      "Step 1: Choose a fictional notice or public sample policy. Don't upload private documents; even without names they may identify someone.",
       "Step 2: Ask: “Summarise this in 5 points in plain language. What do I need to do, by when? What should I watch out for?”",
       "Step 3: Check the summary against the original for dates and amounts. Note one question to ask the company or a person you trust."
      ],
@@ -917,7 +917,7 @@
        "2": "Deadlines in official letters matter."
       }
      },
-     "try": "Do it now: one confusing document, a 5-point summary, one question to follow up.",
+     "try": "Use a fictional or public sample document for a 5-point summary. Check it against the original and note a follow-up question.",
      "recap": "You turned confusing paperwork into a clear summary and a next step."
     }
    ]
@@ -994,8 +994,8 @@
      "hook": "Scammers now use AI to copy voices and write perfect messages. The old “bad spelling” clue doesn't work anymore.",
      "teach": [
       "Voice cloning: a scammer copies a family member's voice from a short clip and calls you in a panic asking for money. It can sound exactly like them.",
-      "Protect your family: agree on a secret family code word. If someone calls asking for urgent money, ask for the word. Then hang up and call them back on their usual number.",
-      "Red flags: urgency, secrecy, unusual payment methods (vouchers, crypto, “send to this new account”), and requests for OTPs. Slow down. Real emergencies survive a call-back."
+      "Agree on a secret family code word, but don't rely on it alone. Hang up and call back on a known number. If someone may be in immediate danger, contact emergency services too.",
+      "Red flags include urgency, secrecy, unusual payment methods and requests for OTPs. Verify independently; don't delay emergency help while doing so."
      ],
      "check": {
       "q": "Your “son” calls, panicked, asking for R3 000 by e-wallet right now. What do you do?",
@@ -1020,25 +1020,25 @@
      "outcome": "Be sceptical of screenshots and images used as proof",
      "hook": "Proof of payment screenshots, celebrity endorsements and shocking photos can all be faked in seconds now.",
      "teach": [
-      "A proof-of-payment screenshot proves nothing. Only trust money when it reflects in your own banking app. This catches many marketplace scams.",
+      "A payment screenshot can be faked. Check the transaction directly with your bank before handing over goods. Even a reflected payment may be disputed or reversed; ask your bank about the risks.",
       "AI images can look real. Warning signs include odd hands, blurry text, strange backgrounds, or a celebrity “endorsing” a get-rich scheme.",
       "Before you share something shocking, pause. Search for it on a trusted news site. If only WhatsApp groups are saying it, it's probably false."
      ],
      "check": {
       "q": "A buyer sends a payment screenshot and wants to collect your fridge now. What do you do?",
       "options": [
-       "Hand it over, there's proof",
-       "Wait until the money shows in your own banking app",
+       "Hand it over, the screenshot is proof",
+       "Check directly with your bank, including reversal risks",
        "Ask for a second screenshot"
       ],
       "correct": 1,
       "why": {
-       "0": "Screenshots are easy to fake. Only your bank balance is proof.",
-       "2": "A second fake screenshot is still fake."
+       "0": "Screenshots can be faked, and payments may still be disputed or reversed.",
+       "2": "A second screenshot can also be fake. Check directly with your bank."
       }
      },
      "try": "Next time a shocking image comes through on WhatsApp, search for it on a news site before forwarding.",
-     "recap": "Screenshots aren't proof; check your own bank, and verify before forwarding."
+     "recap": "Check payment directly with your bank; even reflected payments may be disputed or reversed. Verify images before sharing."
     },
     {
      "id": "w5-l5",
@@ -1047,9 +1047,9 @@
      "outcome": "Understand your basic rights over your personal information",
      "hook": "South Africa has a law protecting your personal information: POPIA. Here's what it means for you, in plain words.",
      "teach": [
-      "POPIA (the Protection of Personal Information Act) says organisations must collect only what they need, keep it safe and use it for the reason they gave you.",
+      "POPIA (the Protection of Personal Information Act) sets rules for handling personal information, including collecting only what is necessary and taking appropriate security measures.",
       "You can ask a company what information they hold about you, ask them to correct it, and object to direct marketing. You can complain to the Information Regulator.",
-      "In AI chats: check the app's settings for an option to stop your chats being used for training, and delete chats you no longer need."
+      "Check your app's privacy and memory controls. You can delete chats and saved memories where offered, but deletion may not remove every copy. Check the provider's policy."
      ],
      "check": {
       "q": "A company keeps sending you marketing SMSs you never agreed to. What can you do?",
@@ -1101,7 +1101,7 @@
      "outcome": "Know which decisions need a qualified person",
      "hook": "AI is a great helper, but some decisions need a real, qualified person who's responsible for their advice.",
      "teach": [
-      "Ask a person for: health symptoms (a nurse, doctor or pharmacist), legal problems (Legal Aid or a lawyer), big money decisions (a registered financial adviser) and safety emergencies (10111 or your local emergency number).",
+      "For health, ask a nurse or doctor; for legal or big money decisions, ask a qualified adviser. In South Africa call 112 from a mobile, 10177 for an ambulance, or 10111 for police.",
       "AI can still help you prepare: “What questions should I ask the clinic about this?” You'll get more out of the appointment.",
       "If you're in danger or someone's health is at risk, don't type: call for help."
      ],
@@ -1118,8 +1118,8 @@
        "2": "Don't wait with chest pain. Get help."
       }
      },
-     "try": "Save your local clinic and emergency numbers in your phone today.",
-     "recap": "Health, legal, big money and emergencies need a person; AI can help you prepare."
+     "try": "Save 112 (mobile), 10177 (ambulance), 10111 (police), and your local clinic number in your phone.",
+     "recap": "In an emergency: 112 from a mobile, 10177 for ambulance, 10111 for police. For other serious decisions, ask a professional."
     },
     {
      "id": "w5-l8",
@@ -1168,25 +1168,25 @@
      "outcome": "Use a photo to get help with what's written on it",
      "hook": "Many AI apps can read photos. Snap a notice, a label or a handwritten list, and ask about it.",
      "teach": [
-      "Look for the camera or paperclip icon in your AI app. Take a photo and ask: “What does this say? Summarise it in 3 points.”",
-      "Useful for: school notices, medicine instructions (then confirm with the pharmacist), recipes, appliance labels, handwritten lists to tidy up.",
-      "Crop out anything private first: faces, ID numbers, account numbers, addresses. Good light and a straight angle get better results."
+      "Use a fictional notice or public sample. If your AI app accepts images, photograph it and ask: ‘What does this say? Summarise it in 3 points.’",
+      "Practise with a public recipe or label. For real medicine instructions, ask a pharmacist; don't rely on the AI summary.",
+      "Don't upload private documents or photos. Cropping may miss identifying details; use a fictional or public sample instead. Good light and a straight angle help."
      ],
      "check": {
-      "q": "You want help with a letter that shows your ID number. What do you do first?",
+      "q": "You want to practise summarising a letter that contains your ID number. What is safest?",
       "options": [
        "Upload it as is",
-       "Cover or crop out the ID number",
+       "Use a fictional or public sample instead",
        "Post it on your status first"
       ],
       "correct": 1,
       "why": {
-       "0": "Never share ID numbers with an AI tool.",
+       "0": "Don't upload your ID number or private document to an AI tool.",
        "2": "Never post personal documents publicly."
       }
      },
-     "try": "Photograph a school notice, label or recipe and ask for a 3-point summary.",
-     "recap": "Snap it, crop private details, ask for a summary."
+     "try": "Photograph a public recipe or fictional notice with no identifying details and ask for a 3-point summary.",
+     "recap": "Use a fictional or public sample, keep private images out, and check the summary."
     },
     {
      "id": "w6-l2",
@@ -1195,7 +1195,7 @@
      "outcome": "Get the key points from a long document fast",
      "hook": "A 20-page document and 10 minutes in a queue? AI can pull out what matters to you.",
      "teach": [
-      "Upload the document (many apps accept PDFs) or paste the text. Remove personal details first.",
+      "Practise with a fictional document or public sample. Don't upload confidential documents; removing a name may not remove every identifying detail.",
       "Ask targeted questions: “What does this say about cancellation?” “List all the deadlines.” “What do I need to bring?” Specific questions beat “summarise this”.",
       "Ask where it found the answer: “Quote the section you're using.” Then look at that part yourself to make sure."
      ],
@@ -1212,7 +1212,7 @@
        "2": "Too vague. Ask about what matters to you."
       }
      },
-     "try": "Take a long document you've been avoiding and ask for the deadlines and what you need to do.",
+     "try": "Use a fictional or public sample document to ask about deadlines and next steps. Check its quoted sections yourself.",
      "recap": "Ask specific questions, ask for quoted sections, check them yourself."
     },
     {
@@ -1359,7 +1359,7 @@
      "hook": "Final task. You'll leave with a toolkit you built yourself and can use any day, anywhere.",
      "teach": [
       "Step 1: Open your “My AI prompts” note. Make sure you have 5 prompts you've tested, one for each group you use most.",
-      "Step 2: Run each one once with real details to check it still works. Fix any that need it.",
+      "Step 2: Test each prompt with fictional details or placeholders. Fix any that need it; keep real private details out.",
       "Step 3: Share your favourite prompt with a friend or family group, with a one-line tip on how to use it."
      ],
      "check": {

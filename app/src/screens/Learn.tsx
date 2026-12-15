@@ -6,6 +6,7 @@ import { Cover } from '../components/Cover.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
 import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE } from '../lib/course.ts';
+import { countLabel } from '../lib/format.ts';
 import { currentLesson } from '../lib/sessionPlan.ts';
 import { visibleStreak } from '../lib/streak.ts';
 import { QUESTS } from '../lib/badges.ts';
@@ -132,7 +133,7 @@ export function Learn() {
                   books.current[i] = el;
                 }}
               >
-                <Link href={`/course/${c.id}`} className={s.book} aria-label={`${c.title}. ${c.level}, ${c.weekCount} weeks. ${n} of ${total} lessons done.`}>
+                <Link href={`/course/${c.id}`} className={s.book} aria-label={`${c.title}. ${c.level}, ${countLabel(c.weekCount, 'week')}. ${n} of ${countLabel(total, 'lesson')} done.`}>
                   <span className={s.object}>
                     <span className={s.spine} style={{ background: spineBg, color: spineInk }}>
                       {shortTitle(c.id)}
@@ -146,7 +147,7 @@ export function Learn() {
                     </span>
                     <hr className="rule" />
                     <span className={s.meta}>
-                      {c.level} · {c.weekCount} weeks · {n > 0 ? `${n} of ${total} done` : `${total} lessons`}
+                      {c.level} · {countLabel(c.weekCount, 'week')} · {n > 0 ? `${n} of ${total} done` : countLabel(total, 'lesson')}
                     </span>
                     {needs.length > 0 && <span className={s.meta}>Best after: {needs.map(shortTitle).join(', ')}</span>}
                   </span>
