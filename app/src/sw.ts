@@ -1,19 +1,28 @@
 /// <reference lib="webworker" />
 import { precacheAndRoute, cleanupOutdatedCaches, createHandlerBoundToURL } from 'workbox-precaching';
 import { registerRoute, NavigationRoute } from 'workbox-routing';
-import { CacheFirst } from 'workbox-strategies';
+import { createWeekCache, REFRESH_SAVED_WEEKS } from './lib/week-cache.ts';
 
-declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: (string | { url: string; revision: string | null })[] };
+declare const self: ServiceWorkerGlobalScope & {
+  __WB_MANIFEST: { url: string; revision: string | null; integrity?: string }[];
+};
 
-// App shell, fonts and week 1 are precached at install.
-precacheAndRoute(self.__WB_MANIFEST);
+const manifest = self.__WB_MANIFEST;
+const laterWeek = /^lessons\/[^/]+\/week-(?!1\.json$)\d+\.json$/;
+const releases = new Map(manifest.flatMap(({ url, integrity }): [string, string][] => (
+  laterWeek.test(url) && integrity ? [[new URL(url, self.location.href).href, integrity]] : []
+)));
+const weekCache = createWeekCache(self.caches, self.fetch.bind(self), releases);
+
+// The shell, fonts and first week remain available on a fresh offline install.
+precacheAndRoute(manifest.filter(({ url }) => !laterWeek.test(url)));
 cleanupOutdatedCaches();
-
-// Every route serves the app shell, offline too.
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')));
 
-// Other weeks: cached when downloaded (Me, Wi-Fi auto-download) or first opened.
-registerRoute(({ url }) => url.pathname.startsWith('/lessons/'), new CacheFirst({ cacheName: 'lessons-v2' }));
+registerRoute(({ url }) => releases.has(url.href), ({ url }) => weekCache.read(url.href));
+self.addEventListener('message', (event) => {
+  if (event.data === REFRESH_SAVED_WEEKS) event.waitUntil(weekCache.refreshSaved());
+});
 
 self.addEventListener('install', () => void self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));

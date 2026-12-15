@@ -5,6 +5,7 @@ import './styles/base.css';
 import { App } from './App.tsx';
 import { AppStateProvider } from './AppState.tsx';
 import { ToastProvider } from './components/CelebrationToast.tsx';
+import { REFRESH_SAVED_WEEKS } from './lib/week-cache.ts';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -19,7 +20,17 @@ createRoot(document.getElementById('root')!).render(
 );
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  const worker = navigator.serviceWorker;
+  const refreshSaved = () => worker.controller?.postMessage(REFRESH_SAVED_WEEKS);
+  const reconnect = () => {
+    // A failed update is normal when offline; keep the controlling app usable.
+    void worker.getRegistration().then((registration) => registration?.update()).catch(() => undefined);
+    refreshSaved();
+  };
+  worker.addEventListener('controllerchange', refreshSaved);
+  window.addEventListener('online', reconnect);
   window.addEventListener('load', () => {
-    void navigator.serviceWorker.register('/sw.js', { scope: '/' });
+    void worker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => undefined);
+    refreshSaved();
   });
 }

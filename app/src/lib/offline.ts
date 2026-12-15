@@ -1,7 +1,5 @@
 import { course, weekUrl } from './course.ts';
-
-/** Must match the runtime cache name in sw.ts. */
-export const LESSON_CACHE = 'lessons-v2';
+import { LESSON_CACHE } from './week-cache.ts';
 
 export async function isWeekDownloaded(courseId: string, week: number): Promise<boolean> {
   if (!('caches' in globalThis)) return false;
@@ -11,11 +9,18 @@ export async function isWeekDownloaded(courseId: string, week: number): Promise<
 }
 
 export async function downloadWeek(courseId: string, week: number): Promise<void> {
-  const res = await fetch(weekUrl(courseId, week), { cache: 'reload' });
+  const url = weekUrl(courseId, week);
+  const controlled = Boolean(navigator.serviceWorker?.controller);
+  const res = await fetch(url, { cache: 'reload' });
   if (!res.ok) throw new Error('Download failed. Try again on Wi-Fi.');
-  if ('caches' in globalThis) {
+  // The worker owns writes once it controls the page. A stale fallback must
+  // never overwrite a newer copy, and a failed cache write must be reported.
+  if (controlled || navigator.serviceWorker?.controller) {
+    if (!await isWeekDownloaded(courseId, week)) throw new Error('Download failed. Try again on Wi-Fi.');
+  } else if ('caches' in globalThis) {
+    if (!res.headers.get('Content-Type')?.includes('application/json')) throw new Error('Download failed. Try again on Wi-Fi.');
     const cache = await caches.open(LESSON_CACHE);
-    await cache.put(weekUrl(courseId, week), res);
+    await cache.put(url, res);
   }
 }
 

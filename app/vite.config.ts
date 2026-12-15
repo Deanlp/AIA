@@ -1,8 +1,10 @@
 /// <reference types="vitest/config" />
+import { createHash } from 'node:crypto';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { coursePlugin } from './content-pipeline/vitePlugin.ts';
+import { loadCourses, weekFileName, weekFiles } from './content-pipeline/load.ts';
 
 export default defineConfig({
   plugins: [
@@ -30,8 +32,22 @@ export default defineConfig({
         ],
       },
       injectManifest: {
-        // App shell, fonts and week 1 of every course are precached. Other weeks are cached on download.
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}', 'lessons/*/week-1.json'],
+        // Include all week revisions in the worker, but only precache week 1.
+        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest}', 'lessons/*/week-*.json'],
+        manifestTransforms: [async (entries) => {
+          const digests = new Map(weekFiles(loadCourses('content').lessons).map((week) => [
+            weekFileName(week.courseId, week.week),
+            `sha256-${createHash('sha256').update(JSON.stringify(week)).digest('base64')}`,
+          ]));
+          const emitted = new Set(entries.map((entry) => entry.url));
+          for (const url of digests.keys()) {
+            if (!emitted.has(url)) throw new Error(`Missing lesson asset from service-worker manifest: ${url}`);
+          }
+          return { manifest: entries.map((entry) => {
+            const integrity = digests.get(entry.url);
+            return integrity ? { ...entry, integrity } : entry;
+          }) };
+        }],
       },
       devOptions: { enabled: false },
     }),
