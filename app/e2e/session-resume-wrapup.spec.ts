@@ -35,7 +35,7 @@ for (const { courseComplete, blocksPlanned } of [
     await page.goto('/session');
     await expect(page.getByText('Session done')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Well done' })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Done for now|Save my progress/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Done for now|About my progress/ })).toBeVisible();
     if (courseComplete) {
       await expect(page.getByText('Next time', { exact: false })).toHaveCount(0);
     } else {

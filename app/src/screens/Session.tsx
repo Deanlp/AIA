@@ -6,7 +6,7 @@ import { ProgressBar } from '../components/ProgressBar.tsx';
 import { LessonCard } from '../components/LessonCard.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { Markdown } from '../components/Markdown.tsx';
-import { SignupStubSheet } from '../components/SignupStubSheet.tsx';
+import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { navigate, useLocation } from '../router.tsx';
@@ -18,7 +18,6 @@ import { badgeDef, badgesForLesson, type BadgeDef } from '../lib/badges.ts';
 import { newId } from '../lib/progressStore.ts';
 import { now } from '../lib/time.ts';
 import { shareGift } from '../lib/share.ts';
-import { config } from '../config.ts';
 import type { LengthChoice, ReviewItem, Session as SessionRow } from '../lib/types.ts';
 import s from './Session.module.css';
 
@@ -40,7 +39,7 @@ interface Answer {
 }
 
 export function SessionScreen() {
-  const { store, settings, saveSettings } = useApp();
+  const { store, settings } = useApp();
   const toast = useToast();
   const { search } = useLocation();
   const qid = useId();
@@ -552,16 +551,16 @@ export function SessionScreen() {
   const nextUp = nextUnfinishedLesson(courseId, completedIds);
   const reward = earned[0];
   const weekDone = earned.find((b) => b.kind === 'week');
-  const showSignup = config.features.signupStub && isFirstSession && !settings?.signupStubDone;
+  const showProgressInfo = isFirstSession;
   return (
     <>
       <Screen
         room={courseId}
         actions={
-          showSignup ? (
+          showProgressInfo ? (
             <>
               <Button full icon={Save} onClick={() => setSignup(true)}>
-                Save my progress
+                About my progress
               </Button>
               <Button variant="quiet" full onClick={() => navigate(`/course/${courseId}`)}>
                 Not now
@@ -608,12 +607,7 @@ export function SessionScreen() {
         </div>
       </Screen>
       {signup && (
-        <SignupStubSheet
-          onClose={() => setSignup(false)}
-          onDone={async () => {
-            await saveSettings({ signupStubDone: true });
-          }}
-        />
+        <ProgressInfoSheet onClose={() => setSignup(false)} />
       )}
     </>
   );

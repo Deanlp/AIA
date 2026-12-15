@@ -5,9 +5,9 @@ import { Button } from '../components/Button.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
 import { PermissionPrompt } from '../components/PermissionPrompt.tsx';
 import { Sheet } from '../components/Sheet.tsx';
-import { SignupStubSheet } from '../components/SignupStubSheet.tsx';
+import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useApp } from '../AppState.tsx';
-import { Link, navigate } from '../router.tsx';
+import { Link } from '../router.tsx';
 import { courses, lessons, shortTitle } from '../lib/course.ts';
 import { computeMetrics } from '../lib/metrics.ts';
 import { now } from '../lib/time.ts';
@@ -59,28 +59,20 @@ export function Me() {
     await saveSettings({ notificationsAsked: true, notificationsDenied: result === 'denied' });
   };
 
-  const showSignup = config.features.signupStub && !settings?.signupStubDone;
-
   return (
     <>
       <Screen
         room="home"
         nav
         actions={
-          showSignup ? (
-            <Button full icon={Save} onClick={() => setSignup(true)}>
-              Save my progress
-            </Button>
-          ) : (
-            <Button full onClick={() => navigate('/learn')}>
-              Keep learning
-            </Button>
-          )
+          <Button full icon={Save} onClick={() => setSignup(true)}>
+            About my progress
+          </Button>
         }
       >
         <div className="stack">
           <h1 className="display-lg">{settings?.firstName ?? 'Me'}</h1>
-          <p className="caption">Learning as a guest. Everything is saved on this phone only.</p>
+          <p className="caption">Learning as a guest. Your progress stays in this browser on this device.</p>
         </div>
 
         <section className={`paper ${s.section}`} aria-labelledby="prog-h">
@@ -200,8 +192,9 @@ export function Me() {
             Privacy and data
           </h2>
           <p className="body">
-            Nothing leaves this phone. <Link href="/privacy">Read the privacy notice</Link>
+            Your learning data stays in this browser on this device. <Link href="/privacy">Read the privacy notice</Link>
           </p>
+          <p className="caption">You can download a copy of your data, but you cannot restore it in the app.</p>
           <Button variant="secondary" full icon={FileDown} onClick={() => void downloadMyData(store)}>
             Download my data
           </Button>
@@ -251,7 +244,7 @@ export function Me() {
         </Sheet>
       )}
 
-      {signup && <SignupStubSheet onClose={() => setSignup(false)} onDone={async () => void (await saveSettings({ signupStubDone: true }))} />}
+      {signup && <ProgressInfoSheet onClose={() => setSignup(false)} />}
     </>
   );
 }
