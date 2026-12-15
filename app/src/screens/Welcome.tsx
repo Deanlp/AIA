@@ -32,7 +32,7 @@ export function Welcome() {
     >
       <div className={s.hero}>
         <div className={s.covers} aria-hidden="true">
-          {['beginner-ai', 'ai-words', 'ai-small-business', 'stay-safe', 'ai-periodic-table'].map((c) => (
+          {['beginner-ai', 'ai-words', 'ai-small-business', 'stay-safe'].map((c) => (
             <Cover key={c} courseId={c} width={60} />
           ))}
         </div>

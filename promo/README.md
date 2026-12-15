@@ -11,7 +11,7 @@ cd promo
 npm install
 npm run studio                 # preview and tweak in the browser (Remotion Studio)
 npm run render -- safe-w1-l1   # one clip: out/promo-safe-w1-l1.mp4
-npm run render                 # all 136 clips (about 35 s each on one machine)
+npm run render                 # all 124 clips (about 35 s each on one machine)
 npm run still -- sb-w1-l1      # poster frame PNG
 ```
 

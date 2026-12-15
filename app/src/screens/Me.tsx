@@ -8,8 +8,9 @@ import { Sheet } from '../components/Sheet.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link } from '../router.tsx';
-import { courses, lessons, shortTitle } from '../lib/course.ts';
+import { courses, lessons, shortTitle, withKnownLessons } from '../lib/course.ts';
 import { computeMetrics } from '../lib/metrics.ts';
+import { badgeDef } from '../lib/badges.ts';
 import { now } from '../lib/time.ts';
 import { downloadWeek, isWeekDownloaded } from '../lib/offline.ts';
 import { notificationsSupported, permissionState, requestOsPermission } from '../lib/notifications.ts';
@@ -33,7 +34,7 @@ export function Me() {
     void (async () => {
       const [p, ss, r, b] = await Promise.all([store.allProgress(), store.allSessions(), store.allReviews(), store.allBadges()]);
       const m = computeMetrics(ss, r, now());
-      setStats({ done: p.filter((x) => x.status === 'done').length, minutes: m.minutesThisWeek, badges: b.length });
+      setStats({ done: withKnownLessons(p).filter((x) => x.status === 'done').length, minutes: m.minutesThisWeek, badges: b.filter((x) => badgeDef(x.badgeId)).length });
       const d: Record<string, boolean> = {};
       for (const c of courses) for (const w of c.weeks) d[`${c.id}/${w.week}`] = await isWeekDownloaded(c.id, w.week);
       setDownloaded(d);

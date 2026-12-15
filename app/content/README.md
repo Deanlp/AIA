@@ -1,6 +1,6 @@
 # SMME AI Academy: course content pack
 
-Five courses, 136 lessons, ready to load into the learning app. Every lesson follows the same template, so the app's lesson player works for all of them.
+Seven courses, 124 lessons, ready to load into the learning app. Every lesson follows the same template, so the app's lesson player works for all of them.
 
 | Course | id | Level | Weeks | Lessons | Needs first |
 |---|---|---|---|---|---|
@@ -8,7 +8,9 @@ Five courses, 136 lessons, ready to load into the learning app. Every lesson fol
 | AI Words in Plain English | ai-words | Beginner | 3 | 24 | none |
 | AI for Your Small Business | ai-small-business | Beginner to intermediate | 3 | 24 | beginner-ai |
 | Stay Safe from AI Scams | stay-safe | Beginner | 2 | 16 | none |
-| The Unofficial AI Periodic Table | ai-periodic-table | Intermediate | 3 | 24 | beginner-ai, ai-words |
+| AI at Work: Start Safely | ai-at-work | Beginner | 1 | 4 | none |
+| Test a Side Hustle with AI | side-hustle | Beginner | 1 | 4 | none |
+| WhatsApp Business for Small Sellers | whatsapp-business | Beginner | 1 | 4 | none |
 
 ## Files
 
@@ -20,9 +22,8 @@ Five courses, 136 lessons, ready to load into the learning app. Every lesson fol
 
 ```
 course: id, title, level, audience, description, prerequisites[], weeks[]
-  (ai-periodic-table also has: credit, elements[] with symbol, name, row, family)
 week: week, theme, intro, badge {id, name, line}, lessons[8]
-lesson: id, title, minutes (3 to 5), outcome, hook, teach[2 to 4], check, try, recap, task? (true on lesson 8), element? (periodic table only)
+lesson: id, title, minutes (3 to 5), outcome, hook, teach[2 to 4], check, try, recap, task? (true on lesson 8)
 check: q, options[2 to 4], correct (0-based index), why {"<wrong index>": "one kind sentence"}
 ```
 
@@ -40,7 +41,6 @@ Screens in order: Hook → each Teach → Check (select, then a Check button; wr
 ## Before publishing: check these
 
 - **Menu paths and app features** change often. Recheck any lesson that names where something sits in an app, such as WhatsApp Business quick replies (ai-small-business w1-l2), Meta AI in WhatsApp (beginner-ai w1-l2) and memory settings (ai-words w2-l3).
-- **Periodic table:** inspired by the AI periodic table framework explained by Martin Keen (IBM Technology). Credit it as unofficial, and draw your own table graphic rather than copying IBM's. The row and family placement in `elements[]` is our simplified version; confirm it against the original video if you want it to match exactly.
 - **Stay Safe** (w2-l5): keep the advice to contact the bank's fraud line and the police general. Add specific reporting numbers only after checking them with official sources.
 
 ## Design tokens (current palette: black, grey, navy, chocolate)

@@ -49,20 +49,6 @@
    "file": "courses/stay-safe.json"
   },
   {
-   "id": "ai-periodic-table",
-   "title": "The Unofficial AI Periodic Table",
-   "level": "Intermediate",
-   "audience": "People who've done the beginner course and want to understand how AI products are built",
-   "description": "Learn the building blocks of AI systems as “elements” and how they combine. Based on the AI periodic table framework explained by Martin Keen of IBM Technology; this is an unofficial, simplified version.",
-   "prerequisites": [
-    "beginner-ai",
-    "ai-words"
-   ],
-   "weeks": 3,
-   "lessons": 24,
-   "file": "courses/ai-periodic-table.json"
-  },
-  {
    "id": "ai-at-work",
    "title": "AI at Work: Start Safely",
    "level": "Beginner",
