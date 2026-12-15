@@ -28,7 +28,7 @@ export function sisterLinks() {
 const NAV = [
   ["/#courses", "Start here", "start"],
   ["/#get-more", "Get more out of AI", "get-more"],
-  ["/learn/free-tools", "Free tools", "free-tools"],
+  ["/learn/free-tools", "Free tools <small>(account needed)</small>", "free-tools"],
   ["/safe-ai", "Free safety guide", "safe-ai"],
   ["/about", "About", "about"],
 ];

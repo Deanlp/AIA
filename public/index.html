@@ -6,8 +6,8 @@
   <title>Life AI Academy: free AI courses for South Africans</title>
   <meta name="description" content="Free, plain-language AI courses for South Africans: for beginners who are wary of AI, and for regular users who want to get more out of it.">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="img/hero-personal.webp" type="image/webp">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/home.css">
   <!-- share -->
   <link rel="canonical" href="https://aia.dean-lepere.workers.dev/">
   <link rel="preload" href="/fonts/display-400_900-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,7 +39,7 @@
         <li><a class="nav-learn" href="/learn">My learning</a></li>
         <li><a href="/#courses">Start here</a></li>
         <li><a href="/#get-more">Get more out of AI</a></li>
-        <li><a href="/learn/free-tools">Free tools</a></li>
+        <li><a href="/learn/free-tools">Free tools <small>(account needed)</small></a></li>
         <li><a href="/safe-ai">Free safety guide</a></li>
         <li><a href="/about">About</a></li>
         <li><a class="nav-auth" href="/account/login">Log in</a></li>
@@ -52,7 +52,7 @@
         <li><a class="nav-learn" href="/learn">My learning</a></li>
         <li><a href="/#courses">Start here</a></li>
         <li><a href="/#get-more">Get more out of AI</a></li>
-        <li><a href="/learn/free-tools">Free tools</a></li>
+        <li><a href="/learn/free-tools">Free tools <small>(account needed)</small></a></li>
         <li><a href="/safe-ai">Free safety guide</a></li>
         <li><a href="/about">About</a></li>
         <li><a class="nav-auth" href="/account/login">Log in</a></li>
@@ -64,40 +64,65 @@
 <script src="/js/nav.js"></script>
 
 <main id="main">
-  <section class="hype-hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1>
-          <span class="line" aria-hidden="true">AI is <span class="cycle"><span><span class="struck">magic.</span></span><span><span class="struck">a genius.</span></span><span><span class="struck">your friend.</span></span><span><span class="struck">always right.</span></span><span><span class="struck">coming for you.</span></span></span></span>
-          <span class="line plain" aria-hidden="true">A <em>tool</em>.</span>
-          <span class="sr-only">AI isn’t magic. AI is a tool.</span>
-        </h1>
-        <p class="lead">Free, plain-language courses for South Africans who are new to AI or wary of it. Learn how it really works, what’s safe to use it for and what isn’t, and how to spot scams and an AI that only tells you what you want to hear. Already use AI? Our <a href="#get-more">Get more out of AI</a> courses help you do more with it.</p>
-        <ul class="hero-facts"><li>Free</li><li>Plain language</li><li>Works on your phone</li></ul>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/learn/ai-without-fear">Start here: AI without the fear <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#courses">See all courses</a>
-        </div>
-        <p class="hero-meta">Try the first lesson of any course without signing up. A free account opens the rest and saves your progress. Works with any AI tool.</p>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="wrap home-hero-grid">
+      <div class="home-intro">
+        <p class="home-eyebrow">Free AI courses for South Africans</p>
+        <h1 id="home-title">AI can help.<br><span>Let’s learn how.</span></h1>
+        <p class="home-lead">Learn at your own pace, with practical examples and no experience needed. Just bring your curiosity.</p>
+        <div class="home-actions"><a class="home-button home-primary" href="#try-it">Try one small task <span aria-hidden="true">→</span></a><a class="home-button home-secondary" href="#learner-paths">Find your path</a></div>
+        <p><a href="/learn/small-data">Using a phone or watching your data?</a></p>
+        <p class="home-access">Most course introductions and first lessons are open without an Academy account. Some later lessons and resources need a free account. You must be <strong>18 or older</strong> to create an account.</p>
       </div>
-      <figure class="hero-art">
-        <img src="img/hero-personal.webp" width="1000" height="1000" alt="A grandmother and her granddaughter on a couch, smiling at an AI chat on a phone, with a family photo album and reading glasses on the coffee table." fetchpriority="high" decoding="async">
-        <figcaption>Learn it together, at your own pace.</figcaption>
-      </figure>
+      <div class="home-try" id="try-it" tabindex="-1">
+        <p class="home-badge">No Academy sign-in needed</p>
+        <h2>Try it: plan tonight’s supper</h2>
+        <p>Imagine you have <strong>cooked rice, tinned beans and tomatoes</strong> and about <strong>20 minutes</strong>. You could ask an AI tool:</p>
+        <blockquote>Suggest a simple supper using cooked rice, tinned beans and tomatoes. It should take no more than 20 minutes. List the steps briefly.</blockquote>
+        <p><strong>Fictional AI answer:</strong> “Boil pasta, then mix it with the beans and tomatoes.”</p>
+        <p><strong>Can you spot what doesn't match the request?</strong> Take a moment to check the ingredients.</p>
+        <details class="home-reveal"><summary>See what to check</summary><p>The answer uses pasta, not the rice you have. You could reply: “Please use cooked rice instead of pasta.” That’s the skill: <strong>ask, check, ask again.</strong></p></details>
+        <p><a href="/learn/ai-without-fear">Try the first lesson—no Academy account needed</a>.</p>
+        <p class="home-small">You can think through this example without signing in. If you try a separate AI tool, use fictional details—not names, passwords, ID numbers or bank details. That tool may have its own account and age rules.</p>
+      </div>
     </div>
+  </section>
+
+  <section class="home-paths" id="learner-paths" aria-labelledby="paths-heading">
+    <div class="wrap"><h2 id="paths-heading">Find a path that feels right for you</h2><p>Choose what’s useful—there’s no need to follow every step.</p>
+    <div class="home-path-grid home-paths-mobile"><details class="home-path" open><summary><span class="home-icon" aria-hidden="true">😊</span><span>New to AI?</span><span class="home-disclosure-indicator" aria-hidden="true">+</span></summary><div class="home-path-content"><p>Start at the beginning, with no jargon and no rush. Get comfortable, then practise a little at a time.</p><div class="home-course-links"><a href="/learn/ai-without-fear">AI Without the Fear</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/beginner-ai">AI for Beginners</a></div></div></details>
+<details class="home-path"><summary><span class="home-icon" aria-hidden="true">🛡️</span><span>Want to stay safe?</span><span class="home-disclosure-indicator" aria-hidden="true">+</span></summary><div class="home-path-content"><p>Learn what to keep private, how to check an answer, and what to look out for when something doesn’t feel right.</p><div class="home-course-links"><a href="/learn/safe-and-unsafe">Safe and Unsafe Uses</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/check-ai">Checking AI’s Answers</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/stay-safe">AI Scams</a></div></div></details>
+<details class="home-path"><summary><span class="home-icon" aria-hidden="true">💼</span><span>Looking for work?</span><span class="home-disclosure-indicator" aria-hidden="true">+</span></summary><div class="home-path-content"><p>Get a hand with your CV and applications, then practise an interview if you’d like.</p><div class="home-course-links"><a href="/learn/job-seekers">AI for Job Seekers</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/voice-mode">Voice Mode</a></div></div></details>
+<details class="home-path"><summary><span class="home-icon" aria-hidden="true">📚</span><span>Studying or helping someone learn?</span><span class="home-disclosure-indicator" aria-hidden="true">+</span></summary><div class="home-path-content"><p>Use AI to explain tricky ideas and help you practise, while learning to check its answers for yourself. Under 18? Read the first lesson without an Academy account, or learn alongside a caregiver.</p><div class="home-course-links"><a href="/learn/studying">AI for Studying</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/check-ai">Checking AI’s Answers</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/research-with-sources">Research with Sources</a></div></div></details>
+<details class="home-path"><summary><span class="home-icon" aria-hidden="true">🏢</span><span>Using AI at work?</span><span class="home-disclosure-indicator" aria-hidden="true">+</span></summary><div class="home-path-content"><p>Find useful ways to get started while respecting workplace rules and keeping confidential information safe.</p><div class="home-course-links"><a href="/learn/ai-at-work">Using AI Safely at Work</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/check-ai">Checking AI’s Answers</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/photos-and-files">Photos, Screenshots and Files</a></div></div></details>
+<details class="home-path"><summary><span class="home-icon" aria-hidden="true">🚀</span><span>Thinking about a side hustle?</span><span class="home-disclosure-indicator" aria-hidden="true">+</span></summary><div class="home-path-content"><p>Explore your idea with AI, then discover practical tools that could help you take the next step.</p><div class="home-course-links"><a href="/learn/side-hustle">Starting a Side Hustle</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/whatsapp-business">WhatsApp Business</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/free-tools">Free Tools (account needed)</a></div></div></details></div>
+    <div class="home-path-grid home-paths-desktop"><article class="home-path"><h3><span class="home-icon" aria-hidden="true">😊</span><span>New to AI?</span></h3><div class="home-path-content"><p>Start at the beginning, with no jargon and no rush. Get comfortable, then practise a little at a time.</p><div class="home-course-links"><a href="/learn/ai-without-fear">AI Without the Fear</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/beginner-ai">AI for Beginners</a></div></div></article>
+<article class="home-path"><h3><span class="home-icon" aria-hidden="true">🛡️</span><span>Want to stay safe?</span></h3><div class="home-path-content"><p>Learn what to keep private, how to check an answer, and what to look out for when something doesn’t feel right.</p><div class="home-course-links"><a href="/learn/safe-and-unsafe">Safe and Unsafe Uses</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/check-ai">Checking AI’s Answers</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/stay-safe">AI Scams</a></div></div></article>
+<article class="home-path"><h3><span class="home-icon" aria-hidden="true">💼</span><span>Looking for work?</span></h3><div class="home-path-content"><p>Get a hand with your CV and applications, then practise an interview if you’d like.</p><div class="home-course-links"><a href="/learn/job-seekers">AI for Job Seekers</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/voice-mode">Voice Mode</a></div></div></article>
+<article class="home-path"><h3><span class="home-icon" aria-hidden="true">📚</span><span>Studying or helping someone learn?</span></h3><div class="home-path-content"><p>Use AI to explain tricky ideas and help you practise, while learning to check its answers for yourself. Under 18? Read the first lesson without an Academy account, or learn alongside a caregiver.</p><div class="home-course-links"><a href="/learn/studying">AI for Studying</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/check-ai">Checking AI’s Answers</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/research-with-sources">Research with Sources</a></div></div></article>
+<article class="home-path"><h3><span class="home-icon" aria-hidden="true">🏢</span><span>Using AI at work?</span></h3><div class="home-path-content"><p>Find useful ways to get started while respecting workplace rules and keeping confidential information safe.</p><div class="home-course-links"><a href="/learn/ai-at-work">Using AI Safely at Work</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/check-ai">Checking AI’s Answers</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/photos-and-files">Photos, Screenshots and Files</a></div></div></article>
+<article class="home-path"><h3><span class="home-icon" aria-hidden="true">🚀</span><span>Thinking about a side hustle?</span></h3><div class="home-path-content"><p>Explore your idea with AI, then discover practical tools that could help you take the next step.</p><div class="home-course-links"><a href="/learn/side-hustle">Starting a Side Hustle</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/whatsapp-business">WhatsApp Business</a> <span class="home-arrow" aria-hidden="true">→</span> <a href="/learn/free-tools">Free Tools (account needed)</a></div></div></article></div>
+    <p class="home-path-note">Using a phone or watching your data? Try <a href="/learn/small-data">AI on Your Phone and a Small Data Budget</a>. <a href="#courses">Browse course categories</a>.</p>
+    </div>
+  </section>
+  <section class="home-habits" aria-labelledby="habits-heading"><div class="wrap"><h2 id="habits-heading">Three habits worth keeping</h2><div class="home-habit-grid">
+    <article><h3>Pause before you share</h3><p>Keep passwords, PINs, ID numbers, bank details and other people’s private information out of AI tools.</p></article>
+    <article><h3>Check things that matter</h3><p>AI can sound completely sure and still be wrong. Check important answers with a reliable source.</p></article>
+    <article><h3>You’re in charge</h3><p>AI is there to help you think, not to make important decisions for you.</p></article>
+    </div><a class="home-safety" href="/safe-ai"><strong>Read the free safety guide</strong><span>Spot fakes and stay safe <span aria-hidden="true">→</span></span></a></div>
   </section>
 
   <section class="section alt">
     <div class="wrap">
       <div class="section-head">
         <h2>Hype or plain?</h2>
-        <p class="lead">About seven in ten South African adults have used an AI chatbot (Google/Ipsos, 2025). Most were never told what it can’t do. Here are the claims we cross out.</p>
+        <p class="lead">AI can be useful, but some claims about it need a closer look. Here are a few to question.</p>
       </div>
       <ul class="hype-list">
         <li><p class="claim"><span class="label">You hear</span><span class="struck">“AI knows everything.”</span></p><p class="truth"><span class="label">The plain answer</span>It predicts likely words from what it has read. It can sound sure and still be <b>wrong</b>, so the answers that matter get checked.</p></li>
         <li><p class="claim"><span class="label">You hear</span><span class="struck">“AI is on your side.”</span></p><p class="truth"><span class="label">The plain answer</span>It tends to agree with you. Ask “Great idea, right?” and it usually says yes. That’s the <b>yes-man trap</b>, and you can learn to get the honest case against.</p></li>
         <li><p class="claim"><span class="label">You hear</span><span class="struck">“You need to be technical.”</span></p><p class="truth"><span class="label">The plain answer</span>If you can send a WhatsApp, you can use AI well. The skill is <b>asking clearly</b> and checking what comes back.</p></li>
-        <li><p class="claim"><span class="label">You hear</span><span class="struck">“That voice note is really your son.”</span></p><p class="truth"><span class="label">The plain answer</span>AI can copy a voice from a few seconds of audio. A <b>family code word</b> and a call back beat any clever fake.</p></li>
+        <li><p class="claim"><span class="label">You hear</span><span class="struck">“That voice note is really your son.”</span></p><p class="truth"><span class="label">The plain answer</span>AI can copy a voice from a short recording. If someone asks for money, stop and call them on a number you already know. A family code word can help, but don’t rely on it alone.</p></li>
         <li><p class="claim"><span class="label">You hear</span><span class="struck">“Make R5,000 a day with AI.”</span></p><p class="truth"><span class="label">The plain answer</span>AI can help with real work, like writing, planning and studying. Get-rich offers that use its name are <b>scams</b>.</p></li>
       </ul>
     </div>
@@ -107,7 +132,8 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Start here</h2>
-        <p class="lead">New to AI, or wary of it? Take these in order. Every one works on your phone.</p>
+        <p class="lead">New to AI, or wary of it? Start with the course that feels right for you. Each course works on your phone.</p>
+        <nav class="home-category-links" aria-label="Course categories"><a href="#courses">Start here</a><a href="#everyday-courses">Use AI in your life</a><a href="#free-tools">Side hustle tools</a><a href="#get-more">Get more out of AI</a><a href="#look-up">Look things up</a></nav>
       </div>
       <ol class="course-index numbered">
         <li><a class="row" href="/learn/ai-without-fear"><h3>Start Here: AI Without the Fear</h3><p class="subtitle">Use AI with confidence</p><p>What AI really is, without the hype. What's safe to use it for, what isn't, the yes-man trap and one safe first conversation.</p><span class="meta">Beginner · 6 short lessons · phone</span><span class="go" aria-hidden="true">→</span></a></li>
@@ -120,7 +146,7 @@
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt" id="everyday-courses">
     <div class="wrap">
       <div class="section-head">
         <h2>Use AI in your life</h2>
@@ -146,7 +172,7 @@
         <p class="lead">Tools that cost R0 and work in South Africa, with short guides to set them up safely.</p>
       </div>
       <ul class="course-index">
-        <li><a class="row" href="/learn/free-tools"><h3>Free Tools List and Quick Guides</h3><p>Free invoices and books with Zoho, AI pictures, video editing, getting found on Google and staying safe.</p><span class="meta">Beginner · 6 quick guides · phone and computer</span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="row" href="/learn/free-tools"><h3>Free Tools List and Quick Guides <small>(account needed)</small></h3><p>Free invoices and books with Zoho, AI pictures, video editing, getting found on Google and staying safe.</p><span class="meta">Beginner · 6 quick guides · phone and computer</span><span class="go" aria-hidden="true">→</span></a></li>
         <li><a class="row" href="/learn/whatsapp-business"><h3>WhatsApp Business for Your Side Hustle</h3><p>Set up the free app, add a catalogue and automatic replies, respect your customers and avoid scams aimed at sellers.</p><span class="meta">Beginner · 4 short lessons · phone</span><span class="go" aria-hidden="true">→</span></a></li>
       </ul>
     </div>
@@ -174,7 +200,7 @@
       <h2>Habits that protect you and your family</h2>
       <ul class="rules">
         <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#traffic"/></svg><h3>Your traffic light</h3><p>Know what's fine to type into AI, what to blank out first, and what never goes in: ID numbers, bank details, passwords and PINs, one-time PINs, and other people's private details.</p></li>
-        <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#key"/></svg><h3>A family code word</h3><p>A word only your family knows, so a cloned voice note asking for money can't fool you.</p></li>
+        <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#key"/></svg><h3>Call before sending money</h3><p>If a message asks for money, stop and call the person on a number you already know. A family code word can help, but don’t rely on it alone.</p></li>
         <li><svg class="icon" aria-hidden="true"><use href="img/icons.svg#check"/></svg><h3>Check before you trust</h3><p>A 60-second check for any AI answer that matters, and knowing when to ask a real person instead.</p></li>
       </ul>
       <div class="btn-row"><a class="btn btn-ghost" href="/safe-ai">Get the free safety guide</a></div>
@@ -185,18 +211,18 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Go further</h2>
-        <p class="lead">Done the Start here courses? Keep going with one short lesson a day, or go deeper.</p>
+        <p class="lead">Ready to practise more? Try one short lesson a day, or go deeper at your own pace.</p>
       </div>
       <ul class="course-index cols">
         <li><a class="row" href="/learn/beginner-ai"><h3>AI for Beginners</h3><p>The daily version, best after the Start here courses: four weeks of short lessons on asking well, everyday writing, life admin and money, and your own AI toolkit.</p><span class="meta">Beginner · 16 short lessons · phone</span><span class="go" aria-hidden="true">→</span></a></li>
         <li><a class="row" href="/learn/personal"><h3>AI for Everyday Life</h3><p>The deeper version, best after the Start here courses: practical everyday help, the yes-man in depth, and a personal second brain (best on a computer). Plus an optional website project.</p><span class="meta">Beginner · 7 lessons · phone and computer</span><span class="go" aria-hidden="true">→</span></a></li>
       </ul>
-      <h2 class="h3 look-up-h">Look things up</h2>
+      <h2 class="h3 look-up-h" id="look-up">Look things up</h2>
       <p class="muted">Dip in whenever a word or idea comes up. No need to go in order.</p>
       <ul class="course-index cols">
         <li><a class="row" href="/learn/ai-words"><h3>AI Words in Plain English</h3><p>24 AI terms, one per lesson, each explained in plain words with a South African example.</p><span class="meta">Beginner · 24 short lessons · phone</span><span class="go" aria-hidden="true">→</span></a></li>
         <li><a class="row" href="/learn/ai-periodic-table"><h3>The Unofficial AI Periodic Table</h3><p>For the curious: the building blocks of AI systems as “elements” and how they combine. A simplified, unofficial version of a framework explained by IBM Technology.</p><span class="meta">Regular user · 24 short lessons · phone</span><span class="go" aria-hidden="true">→</span></a></li>
-        <li><a class="row" href="/learn/personal-toolbox"><h3>Personal Toolbox</h3><p>The prompt cheat sheet, your second-brain templates, the glossary, the FAQ and our sources.</p><span class="meta">3 resources · dip in any time · phone and computer</span><span class="go" aria-hidden="true">→</span></a></li>
+        <li><a class="row" href="/learn/personal-toolbox"><h3>Personal Toolbox <small>(account needed)</small></h3><p>The prompt cheat sheet, your second-brain templates, the glossary, the FAQ and our sources.</p><span class="meta">3 resources · dip in any time · phone and computer</span><span class="go" aria-hidden="true">→</span></a></li>
       </ul>
     </div>
   </section>
@@ -217,7 +243,7 @@
   <section class="section band-choc">
     <div class="wrap">
       <h2>Free. Your progress, saved.</h2>
-      <p class="lead">Try the first lesson of any course, no sign-up needed. Create a free account to read the rest, save the lessons you finish, your ticks and quiz scores, and get a completion record for each course.</p>
+      <p class="lead">Most course introductions and first lessons are open without an account. A free account opens more lessons and saves your progress, quiz scores and completion records. You must be 18 or older to create an account. Some resources require sign-in.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/account/signup">Create a free account <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/account/login">Log in</a>
@@ -242,7 +268,7 @@
     <ul>
       <li><a href="/about">About</a></li>
       <li><a href="/privacy">Privacy notice</a></li>
-      <li><a href="mailto:hello@example.com">Contact</a></li>
+      <!-- Contact link omitted until a verified public address is provided. -->
     </ul>
     <p class="fine">General education, not legal, financial, medical or tax advice. © 2026 Life AI Academy.</p>
   </div>
