@@ -3,7 +3,7 @@
   "title": "AI at Work: Start Safely",
   "level": "Beginner",
   "audience": "Small-business staff and managers who are starting to use AI at work",
-  "description": "Learn to check workplace rules, protect personal information, understand POPIA basics and take responsibility for AI-assisted work.",
+  "description": "Check your workplace's AI rules, keep people's details out of AI, learn POPIA basics and check AI's work before you share it.",
   "prerequisites": [],
   "weeks": [
     {
@@ -20,112 +20,109 @@
           "id": "ai-at-work-w1-l1",
           "title": "Check your workplace's rules first",
           "minutes": 3,
-          "outcome": "Find out which AI tools and uses your workplace allows before starting a work task",
-          "hook": "A busy receptionist wants AI to draft appointment reminders. Before opening an app, there's one important step: check the workplace rules.",
+          "outcome": "Know which AI apps and uses your workplace allows",
+          "hook": "A busy receptionist wants AI to draft appointment reminders. First step: check the workplace rules.",
           "teach": [
-            "At work, you may handle your employer's information and other people's details. A mistake can affect customers, colleagues and the business.",
-            "Ask your manager or HR: Is there an AI policy? Which tools and accounts are approved? What information and tasks are allowed, and what must never go in?",
-            "No policy or unclear rules? Ask your manager before using AI for work; don't guess. If a tool is approved, use the work account and only for its approved uses. Don't put work information into your personal AI account."
+            "Work AI can touch customers' and colleagues' details. A mistake can hurt them and the business.",
+            "Ask your manager: Is there an AI policy? Which apps are OK? What must never go in?",
+            "No policy? Ask before you use AI for work. Use the work account, never your personal one."
           ],
           "check": {
-            "q": "Your workplace has no AI policy. What's the safest first step?",
+            "q": "Your workplace has no AI policy. What should you do first?",
             "options": [
               "Use a free phone app for small tasks",
-              "Ask your manager what's allowed before using AI for work",
-              "Use any app and delete the chat afterwards"
+              "Ask your manager what's allowed",
+              "Use any app and delete the chat after"
             ],
             "correct": 1,
             "why": {
-              "0": "Even a small task can contain information the workplace must protect.",
-              "2": "Deleting a chat doesn't undo sending information to the app."
+              "0": "Even small tasks can hold details the business must protect.",
+              "2": "Deleting the chat doesn't undo what you sent."
             }
           },
-          "try": "Practise with a fictional shop: write a question asking its manager whether staff may use AI for a general notice. Then find out how to check your own workplace policy and approved tools. Don't send work information to AI.",
-          "recap": "Ask about the policy, approved tools and accounts, permitted uses and information before using AI for work."
+          "try": "Write one question to ask your manager about using AI for work. Then find out if your workplace has an AI policy.",
+          "recap": "Ask about the rules and approved apps before using AI for work."
         },
         {
           "id": "ai-at-work-w1-l2",
           "title": "Protect people's details",
           "minutes": 4,
-          "outcome": "Use a generic template without exposing personal or confidential information",
-          "hook": "A reminder can be useful without telling an AI tool who the customer is or why they are visiting.",
+          "outcome": "Get a reminder template without sharing anyone's details",
+          "hook": "A reminder can work well without AI knowing who the customer is or why they're coming in.",
           "teach": [
-            "Don't enter a patient, client, customer or colleague's personal details into AI unless your employer has approved that tool for that exact use. Details include names, ID numbers, phone numbers, addresses, account details, health information and salaries.",
-            "For an allowed task, ask for a general template with placeholders such as [NAME], [DAY] and [TIME], using no real details. Add details later in your authorised work system, not the AI app. Keep appointment reminders general; don't reveal the reason for a visit.",
-            "Removing names or using placeholders doesn't automatically make real information safe: other details can still identify someone, and confidential business information may remain. Check workplace rules and use only an approved tool and permitted information.",
-            "For a staff matter, request a generic template without a real person's details only if permitted. Have HR or the appropriate person check it before use."
+            "Don't put a customer's or colleague's details into AI: names, ID or phone numbers, addresses, health or pay.",
+            "Ask for a template with gaps: “Reminder for [NAME] on [DAY] at [TIME].” Fill in the details in your work system.",
+            "Leave the reason for a visit out of reminders. For staff matters, let HR check the wording."
           ],
           "check": {
-            "q": "Your manager permits generic templates in an approved work AI tool. Which request fits?",
+            "q": "Which request is fine for an approved work AI app?",
             "options": [
-              "Summarise a named customer's actual overdue account email",
-              "Draft a general reminder template using [NAME] and [AMOUNT], with no real details",
-              "Write to a named patient about their actual test results"
+              "Summarise a named customer's overdue account email",
+              "Draft a reminder template with [NAME] and [AMOUNT]",
+              "Write to a named patient about their test results"
             ],
             "correct": 1,
             "why": {
-              "0": "A real customer's email can expose personal and financial details.",
-              "2": "A name and test results are personal health information, not a generic request."
+              "0": "A real customer's email shows personal and money details.",
+              "2": "A name with test results is private health information."
             }
           },
-          "try": "On paper, write a fictional shop's general appointment reminder with [NAME], [DAY] and [TIME]. Use no real person, appointment or business information; keep the reason for the visit out.",
-          "recap": "Use permitted generic templates, not real details; placeholders alone don't guarantee safety."
+          "try": "On paper or in an approved app, write an appointment reminder template with [NAME], [DAY] and [TIME]. Leave out the reason for the visit.",
+          "recap": "Use templates with gaps, never real people's details."
         },
         {
           "id": "ai-at-work-w1-l3",
           "title": "POPIA basics and mistakes",
           "minutes": 4,
-          "outcome": "Recognise basic POPIA responsibilities and report an accidental disclosure promptly",
-          "hook": "A colleague accidentally pastes a customer list into an AI app. There's a useful next step, and it isn't hiding the mistake.",
+          "outcome": "Know the POPIA basics and what to do after a mistake",
+          "hook": "A colleague pastes a customer list into an AI app by mistake. The right next step isn't hiding it.",
           "teach": [
-            "POPIA is South Africa's Protection of Personal Information Act. This is a plain-language introduction, not legal advice. Ask your Information Officer, manager or a qualified adviser about your organisation's duties.",
-            "Putting personal information into AI is using it. Use only what is needed for an appropriate purpose, protect it and follow workplace rules. Sending it to an outside AI service can create risks; transfers to other countries can have extra legal requirements.",
-            "If you've pasted information you shouldn't have, stop and tell your manager or Information Officer straight away. Share which tool was used, what information was involved and when. Don't hide it by deleting the chat: deletion doesn't undo the disclosure.",
-            "The organisation must assess the incident and any reporting duties, including whether the Information Regulator and affected people must be notified. Owners can set a clear AI policy and get it checked by someone qualified in POPIA."
+            "POPIA is South Africa's law on personal information. Use only what you need, for the reason you collected it, and keep it safe.",
+            "Pasting personal details into an AI app counts as sharing them.",
+            "Pasted something by mistake? Tell your manager straight away: which app, what details, when. Deleting the chat doesn't undo it."
           ],
           "check": {
-            "q": "A colleague accidentally pastes real customer phone numbers into an unapproved AI app. What should they do?",
+            "q": "A colleague pastes real customer phone numbers into an unapproved AI app. What now?",
             "options": [
               "Delete the chat and say nothing",
-              "Ask the AI app to forget the numbers and carry on",
-              "Stop and tell the manager or Information Officer straight away"
+              "Ask the app to forget the numbers",
+              "Tell the manager straight away"
             ],
             "correct": 2,
             "why": {
-              "0": "Deleting a chat doesn't undo sending the numbers, and the organisation needs to know.",
-              "1": "Asking the app to forget doesn't undo the disclosure or replace reporting it."
+              "0": "Deleting doesn't undo it, and the business needs to know.",
+              "1": "The app can't undo what was sent, and it still needs reporting."
             }
           },
-          "try": "Imagine a shop worker pasted customer numbers into an unapproved app. On paper, list whom to tell and the tool, information and time to report. Don't write actual numbers. Find out who your workplace Information Officer is.",
-          "recap": "Protect personal information, check POPIA questions with the right person and report mistakes promptly."
+          "try": "Write the three things you'd tell your manager after a mistake: which app, what details, when. Find out who handles POPIA at your work.",
+          "recap": "Use only the details you need, and report mistakes straight away."
         },
         {
           "id": "ai-at-work-w1-l4",
           "title": "Useful tasks and owning the result",
           "minutes": 4,
-          "outcome": "Choose a permitted low-risk AI task and check the result before sharing it",
-          "hook": "AI can help draft a notice quickly. But if it promises something your business can't deliver, who needs to fix it? You do.",
+          "outcome": "Pick a safe first task and check AI's work before sharing",
+          "hook": "AI drafts a notice fast. If it promises something your business can't deliver, you fix it.",
           "teach": [
-            "With workplace permission and an approved tool, start with general tasks that need no personal or confidential information: a notice, a template, a stocktake checklist, a meeting agenda or practice for a customer conversation.",
-            "AI can get things wrong. Before sharing its work, check every fact, number, date and promise against a reliable source. Read it from the recipient's point of view: is it clear and polite? Follow workplace rules on disclosing AI use.",
-            "Your name stays on the work. AI can help explain a non-confidential policy or contract term, but it isn't a legal, financial or tax adviser; ask a qualified person when needed.",
-            "For AI meeting recording or notes, get employer approval and tell everyone at the start. Never record a patient or client meeting without their clear permission and your employer's approval."
+            "Good first tasks need no personal details: a notice, a checklist, a meeting agenda.",
+            "Before you share AI's work, check every fact, number, date and promise. Your name is on it.",
+            "Recording a meeting with AI? Get your manager's OK and tell everyone at the start."
           ],
           "check": {
-            "q": "AI drafts an email promising a refund within 3 working days, but your company's policy says 10. What should you do?",
+            "q": "AI's email promises a refund in 3 working days. Your policy says 10. What do you do?",
             "options": [
-              "Send it because AI wrote the promise",
-              "Correct it to match the checked policy before sending",
-              "Send it with a note saying AI wrote it"
+              "Send it, AI wrote it",
+              "Change it to 10 days before sending",
+              "Send it with a note that AI wrote it"
             ],
             "correct": 1,
             "why": {
-              "0": "You remain responsible for promises in work you send.",
-              "2": "A disclosure about AI doesn't fix an incorrect promise."
+              "0": "Your name is on it, so the promise is yours.",
+              "2": "A note about AI doesn't fix a wrong promise."
             }
           },
-          "try": "For a fictional shop, write a short notice saying it closes at 4 pm on Fridays. Imagine AI drafted it, then check that the notice matches that fictional closing time. Use no real business information.",
-          "recap": "Choose a permitted general task, check the whole result and take responsibility before sharing it."
+          "try": "If your workplace allows it, ask AI to draft a notice you need, like new Friday hours. Check every date, time and promise before you share it.",
+          "recap": "Start with tasks that need no personal details, and check everything."
         }
       ]
     }

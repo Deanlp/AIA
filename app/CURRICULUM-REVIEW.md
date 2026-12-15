@@ -6,7 +6,8 @@ Reviewed against the five app courses at branch `smme-ai-academy-app` (`09bcc2b`
 
 | Course | Role | Suggested next step |
 |---|---|---|
-| AI for Beginners | Broad 48-lesson, six-week foundation with everyday practice | Choose a relevant practical course; use AI Words as a companion |
+| AI Basics | 16-lesson, two-week starting point for everyone (weeks 1 and 2 of the old AI for Beginners) | AI for Your Small Business or AI for Everyday Life, by goal |
+| AI for Everyday Life | 30 lessons on everyday writing, life admin, checking AI and a personal toolkit (weeks 3 to 6 of the old AI for Beginners) | Stay Safe, or AI Words as a companion |
 | AI Words in Plain English | Vocabulary reference and practice; no need to finish before other courses | Use alongside another course |
 | AI for Your Small Business | 24 lessons on customer communication, quotes, admin and marketing | WhatsApp Business for a focused setup clinic, or Stay Safe for broader scam practice |
 | Stay Safe from AI Scams | 16-lesson standalone scam-protection route | A relevant business, workplace or personal course |

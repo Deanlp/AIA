@@ -2,7 +2,7 @@
 
 BetterGetter was called SMME AI Academy until December 2026.
 
-A mobile-first Progressive Web App (PWA) for the BetterGetter courses (the SMME AI Academy course pack): 7 courses, 124 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
+A mobile-first Progressive Web App (PWA) for the BetterGetter courses (the SMME AI Academy course pack): 8 courses, 122 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
 
 This folder is **separate from the live Life AI Academy website** (`../public`, `../src`, `../wrangler.jsonc`). Nothing here changes or deploys the live site.
 
@@ -38,7 +38,7 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 | Path | What it is |
 |---|---|
-| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (7 courses, 124 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
+| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (8 courses, 122 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
 | `content-pipeline/` | Loader, validator and the Vite plugin that turns the pack into `virtual:course-index` + `/lessons/<course>/week-N.json` |
 | `src/components/` | Button, ProgressBar, WeeklyThemeBanner, LessonCard, QuizOption, AchievementCard, CelebrationToast, PermissionPrompt (+ Sheet, Screen, BottomNav) |
 | `src/screens/` | Welcome, Onboarding, Journey, Learn, Session, Rewards, Me, Privacy, dev pages |
@@ -131,7 +131,7 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 
 ## Decisions the brief left open
 
-0. **Courses and prerequisites.** "Needs first" (`prerequisites`) is shown as a soft "Best after …" note and doesn't lock the course, because learners are self-paced and there are no accounts to check. The first onboarding answer picks the starting course: everyday life → AI for Beginners; small business → AI for Beginners, then AI for Your Small Business; scams → Stay Safe; AI words → AI Words.
+0. **Courses and prerequisites.** "Needs first" (`prerequisites`) is shown as a soft "Best after …" note and doesn't lock the course, because learners are self-paced and there are no accounts to check. The first onboarding answer picks the starting course: everyday life → AI Basics, then AI for Everyday Life; small business → AI Basics, then AI for Your Small Business (a finished AI Basics hands the next session to that follow-on course); scams → Stay Safe; AI words → AI Words.
 1. **Where the app lives.** The repo already holds the live marketing site and learning area (static HTML + Cloudflare Worker, deployed from `main`). The new app is a different product and stack, so it sits in `app/` and doesn't touch the live site. To host it, give it its own Worker or Pages project (build `npm run build`, output `app/dist`, SPA fallback to `index.html`).
 2. **Lesson delivery.** Light metadata (titles, recaps, check questions) is bundled, so menus, resume and reviews work instantly. Full lesson text ships per week as `/lessons/week-N.json`, which lets weeks be precached (week 1), auto-downloaded on Wi-Fi, or downloaded by hand in Me.
 3. **Data-model extensions.** These optional fields were added so the required metrics and rules can be computed locally: `Session.lastActiveAt/endedAt/resumedAt/blocksPlanned`, `ReviewItem.lastReviewedAt`, and Settings flags (`onboarded`, `lengthChoice`, `notificationsDenied`, `lastReminderDay`, `ratingAskedAt`, `rewardsSeenAt`, `downloadAsked`, `signupStubDone`). The guest ID lives in `localStorage`.

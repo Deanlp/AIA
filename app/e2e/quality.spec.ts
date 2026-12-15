@@ -119,7 +119,7 @@ test('first load is under 3 seconds on throttled Fast 3G; a lesson uses less tha
   });
   const start = Date.now();
   await page.goto('/', { waitUntil: 'load' });
-  await expect(page.getByRole('heading', { name: 'What do you want AI to help you with?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What do you want to get better at?' })).toBeVisible();
   const elapsed = Date.now() - start;
   console.log(`First load on Fast 3G: ${elapsed} ms`);
   expect(elapsed).toBeLessThan(3000);

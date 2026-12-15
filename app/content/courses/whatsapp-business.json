@@ -3,7 +3,7 @@
   "title": "WhatsApp Business for Small Sellers",
   "level": "Beginner",
   "audience": "South African small-business owners, side-hustlers and their staff",
-  "description": "Set up WhatsApp Business, show products, organise orders and communicate respectfully while spotting common seller scams. This course is educational, not legal or financial advice.",
+  "description": "Set up WhatsApp Business, show your products, organise orders and spot seller scams. Not legal or financial advice.",
   "prerequisites": [],
   "weeks": [
     {
@@ -20,113 +20,111 @@
           "id": "whatsapp-business-w1-l1-setup",
           "title": "Set up WhatsApp Business safely",
           "minutes": 4,
-          "outcome": "Plan a clear business profile and protect the account",
-          "hook": "Bongani's spaza orders get lost among family chats. A business profile can make his hours and services easier to find.",
+          "outcome": "Set up a clear business profile and protect your account",
+          "hook": "Bongani's spaza orders get lost among family chats. A business profile shows his hours and what he sells.",
           "teach": [
-            "Choose a number. A separate SIM or dual-SIM phone can keep business and personal chats apart. Moving your existing number makes it your business account; consider what customers can see. Back up chats before moving a number.",
-            "Get the free WhatsApp Business app from your app store; check that its publisher is WhatsApp LLC or WhatsApp Inc. Never pay someone for ‘activation’. Menus and features can vary by app version and device.",
-            "Make a profile with the business name, a clear photo or logo, a truthful description, area and hours. Add a website or social page if useful. Your home street address, ID number and family details need not be public.",
-            "Turn on two-step verification in the account settings. Never share the six-digit SMS code or your two-step PIN, even with someone claiming to be support. Find settings in the app yourself; their location can change."
+            "A second SIM or dual-SIM phone keeps business and family chats apart. Back up chats before you move a number.",
+            "Get the free app from your app store. Nobody needs paying to “activate” it.",
+            "Profile: business name, logo, what you sell, area and hours. Keep your home address and ID off it.",
+            "Turn on two-step verification: a PIN that protects your account. Never share the 6-digit code or your PIN."
           ],
           "check": {
-            "q": "Which details belong in Bongani's public business profile?",
+            "q": "What belongs on Bongani's business profile?",
             "options": [
-              "His ID number and home street address",
-              "His shop name, photo, what he sells, area and hours",
-              "His children's school and his SMS verification code"
+              "His ID number and home address",
+              "Shop name, photo, what he sells, area and hours",
+              "His children's school and his SMS code"
             ],
             "correct": 1,
             "why": {
-              "0": "Customers can find the business without these private details.",
-              "2": "Family details are private, and verification codes must never be shared."
+              "0": "Customers don't need these to find the shop.",
+              "2": "Family details are private, and codes are never shared."
             }
           },
-          "try": "On paper, plan a profile for a fictional spaza: a name, area, hours and one truthful description. Decide whether its owner would use a separate number. Do not include real people's details.",
-          "recap": "Choose a number carefully, back up before moving one, use the official free app, share only business basics and protect your codes."
+          "try": "Plan your own business profile: name, what you sell, area and hours. Leave out your home address and ID.",
+          "recap": "Use the free app, share business basics only and protect your code."
         },
         {
           "id": "whatsapp-business-w1-l2-catalogue",
           "title": "Show products and set expectations",
           "minutes": 4,
-          "outcome": "Plan a catalogue item and appropriate automatic messages",
-          "hook": "Bongani wants customers to see what he sells, even when his shop is closed.",
+          "outcome": "Plan a catalogue item and an honest away message",
+          "hook": "Bongani wants customers to see what he sells, even when the shop is closed.",
           "teach": [
-            "A WhatsApp Business catalogue lets customers browse items and send an order. An item can have a clear photo, name, price, short description and optional link. Share an item or the whole catalogue when useful.",
-            "Look for Catalogue under the app's business tools. Menu names, locations and availability vary by version and device. Check the details and use only claims you can support before adding an item.",
-            "Quick replies are saved answers for prices, delivery, payment and thanks; try shortcuts such as /prices. Greeting messages welcome a new or returning contact and away messages respond outside your hours. Find these business tools in the app; menus may change.",
-            "Set an honest expectation: for example, ‘We're closed now and will reply from 8am tomorrow.’ Promise only a response time you can keep. For payment, say you will check in your own banking app before handing over goods."
+            "A catalogue shows your items with a photo, name and price, so customers can browse even when you're closed.",
+            "Quick replies are saved answers: type / in a chat. To write them with AI, see the lesson “WhatsApp Business quick replies” in AI for Your Small Business.",
+            "An away message answers when you're closed: “We're closed and will reply from 8am.” Promise only what you can keep."
           ],
           "check": {
-            "q": "What is an away message for?",
+            "q": "What's an away message for?",
             "options": [
               "Hiding your business profile",
-              "Automatically responding when you are away or closed",
-              "Marking every customer message as read"
+              "Replying for you when you're closed",
+              "Marking every message as read"
             ],
             "correct": 1,
             "why": {
-              "0": "An away message communicates your availability; it does not hide your profile.",
-              "2": "It sends a response rather than marking every message as read."
+              "0": "It tells people when you're back. It doesn't hide anything.",
+              "2": "It sends a reply. It doesn't mark messages as read."
             }
           },
-          "try": "Draft a fictional R25 loaf item and an away message with an imaginary reopening time. If using AI, ask for a short description using fictional details, then check it. Use no real customer information.",
-          "recap": "Show accurate item details and use greeting, away and saved replies to set expectations you can keep."
+          "try": "Add one item to your catalogue: photo, name, price. Then write an away message with your real opening time. Menus differ between phones, so look under Business tools.",
+          "recap": "Show real prices and promise only reply times you can keep."
         },
         {
           "id": "whatsapp-business-w1-l3-respect",
           "title": "Organise orders and respect customers",
           "minutes": 4,
-          "outcome": "Plan labels and permission-based updates without exposing customer details",
-          "hook": "Bongani wants to find orders quickly and share specials without turning customers' phones into a noisy group.",
+          "outcome": "Sort orders with labels and send specials only with permission",
+          "hook": "Bongani wants to find orders fast and share specials without annoying customers.",
           "teach": [
-            "Labels are coloured tags that can help organise chats, such as New order, Waiting for payment, Paid and Delivered. You can filter by a label. How to add or find labels varies by app version and device.",
-            "A broadcast sends an update as separate private messages, not as a group chat. Recipients generally need to have saved your number. Business broadcast availability, menus and charges can change by version and country; check in the app.",
-            "Ask people to agree before sending promotional updates. Include an easy opt-out such as ‘Reply STOP for no more specials’, and remove anyone who opts out. Do not add customers to a group without asking: group members can see one another's numbers.",
-            "Collect only details needed for an order, keep them private and delete them when no longer needed and no longer required by law. Don't share chat screenshots or customer details. POPIA governs personal information; this is education, not legal advice. Ask a qualified professional about your obligations."
+            "Labels sort your chats: New order, Waiting for payment, Paid, Delivered.",
+            "Send specials only to people who said yes, and add “Reply STOP for no more specials”.",
+            "Never add customers to a group without asking: everyone in a group sees each other's numbers.",
+            "Keep only the details you need for an order. Never share chat screenshots."
           ],
           "check": {
             "q": "May Bongani add a customer to a specials group without asking?",
             "options": [
-              "Yes, because the customer bought once",
-              "No; ask first because group members can see their number",
+              "Yes, they bought once",
+              "No, ask first: the group sees their number",
               "Yes, if he removes them next month"
             ],
             "correct": 1,
             "why": {
-              "0": "A purchase does not mean the customer agreed to have their number visible to a group.",
-              "2": "Removing someone later does not prevent their number being exposed now."
+              "0": "Buying once isn't agreeing to share their number with a group.",
+              "2": "Their number is already exposed by then."
             }
           },
-          "try": "On paper, choose four order labels for a fictional shop. Draft a short imaginary special for people who agreed to updates, ending with ‘Reply STOP for no more specials’. Do not send it or use real customer details.",
-          "recap": "Use labels to track orders, seek permission for promotions, honour opt-outs and protect customer information."
+          "try": "Choose four labels for your orders. Then write a short special for customers who said yes, ending with “Reply STOP for no more specials”.",
+          "recap": "Label orders, ask before sending specials and keep details private."
         },
         {
           "id": "whatsapp-business-w1-l4-scams",
           "title": "Spot scams aimed at sellers",
           "minutes": 5,
-          "outcome": "Recognise account and payment scam signs and choose a safer response",
-          "hook": "A message threatens to delete Bongani's account unless he pays for a badge today. Urgency is a reason to pause, not pay.",
+          "outcome": "Spot account scams and know what to do",
+          "hook": "A message threatens to delete Bongani's account unless he pays for a badge today. Urgency means pause, not pay.",
           "teach": [
-            "Messages claiming to be WhatsApp or Meta support may threaten a ban, offer a paid badge or demand a code. Don't click their links, pay or share your SMS code or two-step PIN. Check account information by opening the app yourself.",
-            "Turn on two-step verification. If you lose account access, warn customers through another trusted channel and follow WhatsApp's official recovery help. Never share a code with someone offering to recover the account.",
-            "A payment screenshot or PDF can be fake. Check your own banking app and wait for funds to show as cleared, not pending, before handing over goods. This reduces risk but does not guarantee payment safety; ask your bank if unsure.",
-            "For a claimed overpayment, funds can be fake or reversible even if they appear. Contact your bank using verified details and follow its guidance before refunding; don't send money to a new account on the buyer's request. A deposit may reduce no-shows, but cannot eliminate risk."
+            "“WhatsApp support” threatening to delete your account, or selling a badge, is a scam.",
+            "Never send your code or PIN. Locked out? Use the help inside the app, and warn customers another way.",
+            "Payment screenshot or overpayment? Check your own banking app first. Stay Safe from AI Scams covers these in full."
           ],
           "check": {
-            "q": "A message says ‘Pay R299 today for verification or your account will be deleted.’ What should Bongani do?",
+            "q": "A message says “Pay R299 today for verification or your account will be deleted.” What should Bongani do?",
             "options": [
-              "Pay quickly to prevent a ban",
-              "Reply with his six-digit code to prove ownership",
-              "Avoid the link and payment, and check the account in the app himself"
+              "Pay quickly to avoid a ban",
+              "Reply with his 6-digit code to prove it's his",
+              "Ignore the link and check his account in the app"
             ],
             "correct": 2,
             "why": {
-              "0": "A threat and urgency are warning signs; paying may send money to a scammer.",
-              "1": "A verification code can let someone take over the account and should never be shared."
+              "0": "Threats and rush are scam signs. The money goes to a scammer.",
+              "1": "That code lets someone take over his account."
             }
           },
-          "try": "Read this fictional message: ‘Urgent! Send your code for a badge.’ Write two warning signs and a safer response. Use only this invented example, not a real customer's information.",
-          "recap": "Pause at threats, protect codes, use official recovery help and independently check payments; no check removes every risk."
+          "try": "Read this: “Urgent! Send your code for a badge.” Write two warning signs and what you'd do instead.",
+          "recap": "Never share your code or PIN, and check payments in your banking app."
         }
       ]
     }

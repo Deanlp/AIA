@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'BetterGetter',
         short_name: 'BetterGetter',
-        description: 'Learn AI in 10-minute sessions, wherever you wait.',
+        description: 'Short lessons for work, money and life, in 10 minutes wherever you wait.',
         lang: 'en-ZA',
         start_url: '/',
         display: 'standalone',
