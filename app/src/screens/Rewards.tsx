@@ -43,7 +43,7 @@ export function Rewards() {
   useEffect(() => {
     void (async () => {
       const [b, p, ss] = await Promise.all([store.allBadges(), store.allProgress(), store.allSessions()]);
-      setBadges(b);
+      setBadges(b.filter((x) => badgeDef(x.badgeId)));
       setProgress(p);
       setSessions(ss);
     })();

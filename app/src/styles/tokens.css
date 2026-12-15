@@ -14,7 +14,6 @@
   --words-bg: #2e2e2e; --words-ink: #eeece7;
   --business-bg: #b8ad6b; --business-ink: #24210f;
   --safe-bg: #6f2338; --safe-ink: #f8e4e8;
-  --table-bg: #c9966f; --table-ink: #15193b;
   --cover-red: #f2493e; --cover-blue: #1f3fd1; --cover-rose: #e2546b;
   --shadow-book: 0 18px 26px -14px rgba(0,0,0,0.7);
   --shadow-card: 0 20px 40px -24px rgba(0,0,0,0.45);
@@ -61,7 +60,6 @@
 [data-room="ai-words"]          { --room-bg: var(--words-bg); --room-ink: var(--words-ink); --paper-brand: var(--words-bg); --on-paper-brand: var(--words-ink); }
 [data-room="ai-small-business"] { --room-bg: var(--business-bg); --room-ink: var(--business-ink); --paper-brand: var(--business-ink); --on-paper-brand: #f1ecd0; }
 [data-room="stay-safe"]         { --room-bg: var(--safe-bg); --room-ink: var(--safe-ink); --paper-brand: var(--safe-bg); --on-paper-brand: var(--safe-ink); }
-[data-room="ai-periodic-table"] { --room-bg: var(--table-bg); --room-ink: var(--table-ink); --paper-brand: var(--table-ink); --on-paper-brand: #f3e4d6; }
 [data-room="ai-at-work"]        { --room-bg: #c5d8e8; --room-ink: #142c3b; --room-muted: #142c3b; --paper-brand: #142c3b; --on-paper-brand: #ffffff; }
 [data-room="side-hustle"]       { --room-bg: #f3d396; --room-ink: #3b2810; --room-muted: #3b2810; --paper-brand: #3b2810; --on-paper-brand: #ffffff; }
 [data-room="whatsapp-business"] { --room-bg: #b8dac6; --room-ink: #123a2a; --room-muted: #123a2a; --paper-brand: #123a2a; --on-paper-brand: #ffffff; }

@@ -2,7 +2,7 @@
 
 BetterGetter was called SMME AI Academy until December 2026.
 
-A mobile-first Progressive Web App (PWA) for the BetterGetter courses (the SMME AI Academy course pack): 5 courses, 136 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
+A mobile-first Progressive Web App (PWA) for the BetterGetter courses (the SMME AI Academy course pack): 7 courses, 124 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
 
 This folder is **separate from the live Life AI Academy website** (`../public`, `../src`, `../wrangler.jsonc`). Nothing here changes or deploys the live site.
 
@@ -38,7 +38,7 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 | Path | What it is |
 |---|---|
-| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (5 courses, 136 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
+| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (7 courses, 124 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
 | `content-pipeline/` | Loader, validator and the Vite plugin that turns the pack into `virtual:course-index` + `/lessons/<course>/week-N.json` |
 | `src/components/` | Button, ProgressBar, WeeklyThemeBanner, LessonCard, QuizOption, AchievementCard, CelebrationToast, PermissionPrompt (+ Sheet, Screen, BottomNav) |
 | `src/screens/` | Welcome, Onboarding, Journey, Learn, Session, Rewards, Me, Privacy, dev pages |
@@ -125,5 +125,5 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 
 - First load on throttled Fast 3G: about 2.1 s (budget 3 s).
 - A course week is about 11–14 KB, so a lesson is about 1.7 KB (budget 1 MB). There are no images in lessons. Covers are inline SVG.
-- axe (WCAG 2.2 AA, including contrast and target size) passes on every screen, in all five course rooms and on the home gallery.
+- axe (WCAG 2.2 AA, including contrast and target size) passes on every screen, in the four main course rooms and on the home gallery.
 - Not built from the design system's Patterns: the paywall and pricing (no payments in v1), the AI coach (needs a backend), and "hours saved" stats.

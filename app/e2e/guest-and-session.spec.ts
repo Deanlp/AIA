@@ -13,7 +13,7 @@ test('a guest finishes lesson 1 with no account, cookies or consent wall; one pr
   const progress = await readTable<{ lessonId: string; status: string }>(page, 'progress');
   expect(progress.find((p) => p.lessonId === 'w1-l1')?.status).toBe('done');
 
-  for (const path of ['/learn', '/rewards', '/me', '/privacy', '/course/beginner-ai', '/course/stay-safe', '/course/ai-periodic-table']) {
+  for (const path of ['/learn', '/rewards', '/me', '/privacy', '/course/beginner-ai', '/course/stay-safe']) {
     await page.goto(path);
     await expectOnePrimary(page, path);
   }

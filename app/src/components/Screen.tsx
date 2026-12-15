@@ -18,7 +18,6 @@ const ROOM_COLOURS: Record<string, string> = {
   'ai-words': '#2e2e2e',
   'ai-small-business': '#b8ad6b',
   'stay-safe': '#6f2338',
-  'ai-periodic-table': '#c9966f',
   'ai-at-work': '#c5d8e8',
   'side-hustle': '#f3d396',
   'whatsapp-business': '#b8dac6',

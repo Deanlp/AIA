@@ -12,6 +12,5 @@ export const rooms: Record<string, { bg: string; ink: string; onInk: string }> =
   'ai-words': { bg: '#2e2e2e', ink: '#eeece7', onInk: '#2e2e2e' },
   'ai-small-business': { bg: '#b8ad6b', ink: '#24210f', onInk: '#f1ecd0' },
   'stay-safe': { bg: '#6f2338', ink: '#f8e4e8', onInk: '#6f2338' },
-  'ai-periodic-table': { bg: '#c9966f', ink: '#15193b', onInk: '#f3e4d6' },
 };
 export const room = (id: string) => rooms[id] ?? rooms['beginner-ai']!;
