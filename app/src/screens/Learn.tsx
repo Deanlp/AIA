@@ -93,8 +93,8 @@ export function Learn() {
       }
     >
       <div className="stack">
-        <p className="caption">{settings?.firstName ? `Hi ${settings.firstName}` : 'BetterGetter'}</p>
-        <h1 className="display-xl">Your shelf</h1>
+        {settings?.firstName && <p className="caption">{`Hi ${settings.firstName}`}</p>}
+        <h1 className={s.brand}><img src="/brand/bettergetter-logo.svg" alt="BetterGetter" width={280} height={83} /></h1>
         <p className="subtitle muted">Practical AI skills, one small win at a time.</p>
         {streak && (
           <p className={`body-strong ${s.streak}`}>

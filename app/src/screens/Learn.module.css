@@ -1,3 +1,5 @@
+.brand { margin: 0; line-height: 0; }
+.brand img { display: block; width: 280px; max-width: 100%; height: auto; }
 .layout { display: grid; grid-template-columns: 20px 1fr; gap: var(--space-3); }
 /* Vertical tick rail: one tick per book; the one in view stands longer. */
 .rail { position: sticky; top: 40vh; align-self: start; display: grid; gap: 10px; padding-top: var(--space-2); }
