@@ -5,7 +5,7 @@
 .railNow { width: 20px; background: var(--home-ink); }
 .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8); perspective: 1000px; }
 .book {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: start;
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: start;
   text-decoration: none; color: var(--home-ink);
   padding: var(--space-2) 0;
   min-height: 48px;
@@ -28,7 +28,7 @@
   overflow: hidden; white-space: nowrap;
 }
 .cover { border-radius: 0 4px 4px 0; box-shadow: var(--shadow-book); }
-.text { display: grid; min-width: 0; overflow-wrap: anywhere; gap: var(--space-1); }
+.text { display: grid; gap: var(--space-1); }
 .meta { font: 500 14px/20px var(--font-sans); color: var(--home-muted); margin: 0; }
 .continue { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-6); display: grid; gap: var(--space-3); }
 .card { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-6); display: grid; gap: var(--space-2); }

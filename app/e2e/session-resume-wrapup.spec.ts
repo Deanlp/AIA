@@ -8,13 +8,16 @@ for (const { courseComplete, blocksPlanned } of [
 ]) {
   test(`resumed wrap-up: courseComplete=${courseComplete}, blocksPlanned=${blocksPlanned}`, async ({ page }) => {
     await onboard(page);
-    const ids = courseComplete
-      ? await page.evaluate(async () => {
-          const weeks = await Promise.all(Array.from({ length: 6 }, (_, i) =>
-            fetch(`/lessons/beginner-ai/week-${i + 1}.json`).then((res) => res.json() as Promise<{ lessons: { id: string }[] }>)));
-          return weeks.flatMap((week) => week.lessons.map((lesson) => lesson.id));
-        })
-      : ['w1-l1'];
+    const lessons = await page.evaluate(async () => {
+      const weeks = await Promise.all(Array.from({ length: 6 }, async (_, i) => {
+        const res = await fetch(`/lessons/beginner-ai/week-${i + 1}.json`);
+        if (!res.ok) throw new Error(`Could not load week ${i + 1}`);
+        return res.json() as Promise<{ lessons: { id: string; title: string }[] }>;
+      }));
+      return weeks.flatMap((week) => week.lessons);
+    });
+    expect(lessons.length).toBeGreaterThan(1);
+    const ids = (courseComplete ? lessons : lessons.slice(0, 1)).map((lesson) => lesson.id);
     await page.evaluate(({ lessonIds, blocksPlanned }) => new Promise<void>((resolve, reject) => {
       const request = indexedDB.open('smme-ai-academy');
       request.onerror = () => reject(request.error);
@@ -31,9 +34,14 @@ for (const { courseComplete, blocksPlanned } of [
     }), { lessonIds: ids, blocksPlanned });
     await page.goto('/session');
     await expect(page.getByText('Session done')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Well done' })).toBeVisible();
     await expect(page.getByRole('button', { name: /Done for now|Save my progress/ })).toBeVisible();
-    await expect(page.getByText('Course complete! You might enjoy next')).toHaveCount(courseComplete ? 1 : 0);
-    await expect(page.getByText('Next time', { exact: false })).toHaveCount(courseComplete ? 0 : 1);
+    if (courseComplete) {
+      await expect(page.getByText('Next time', { exact: false })).toHaveCount(0);
+    } else {
+      await expect(page.getByText('Next time', { exact: false })).toBeVisible();
+      await expect(page.getByText(lessons[1]!.title, { exact: true })).toBeVisible();
+    }
     const sessions = await readTable<{ id: string; blocksDone: number; ended?: string }>(page, 'sessions');
     expect(sessions.find((row) => row.id === 'resume-wrapup')).toMatchObject({ blocksDone: 1, ended: 'finished' });
     const progress = await readTable<{ status: string }>(page, 'progress');

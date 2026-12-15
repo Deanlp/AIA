@@ -9,9 +9,8 @@ import { Markdown } from '../components/Markdown.tsx';
 import { SignupStubSheet } from '../components/SignupStubSheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
-import { Link, navigate, useLocation } from '../router.tsx';
-import { course, courseLessons, courses, lessons as allLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
-import { recommendedCourses } from '../lib/recommendations.ts';
+import { navigate, useLocation } from '../router.tsx';
+import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
 import { BLOCKS, currentLesson, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
@@ -551,7 +550,6 @@ export function SessionScreen() {
   // ---------- wrap-up ----------
   const recaps = doneIds.slice(-2).map((id) => lessonMeta(id)?.recap).filter(Boolean) as string[];
   const nextUp = nextUnfinishedLesson(courseId, completedIds);
-  const recommendations = recommendedCourses(courseId, courses, allLessons, completedIds);
   const reward = earned[0];
   const weekDone = earned.find((b) => b.kind === 'week');
   const showSignup = config.features.signupStub && isFirstSession && !settings?.signupStubDone;
@@ -605,19 +603,6 @@ export function SessionScreen() {
             <div className={s.next}>
               <p className="caption">Next time · {nextUp.minutes} min</p>
               <p className="heading">{nextUp.title}</p>
-            </div>
-          )}
-          {recommendations.length > 0 && (
-            <div className={s.next}>
-              <p className="heading">Course complete! You might enjoy next</p>
-              <p className="caption">These are suggestions, not requirements.</p>
-              <ul>
-                {recommendations.map((recommendation) => (
-                  <li key={recommendation.id}>
-                    <Link className="body" href={`/course/${recommendation.id}`}>{recommendation.title}</Link>
-                  </li>
-                ))}
-              </ul>
             </div>
           )}
         </div>

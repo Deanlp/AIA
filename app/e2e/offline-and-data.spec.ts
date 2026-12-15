@@ -44,7 +44,7 @@ test('"Delete everything" removes all local data', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'What do you want AI to help you with?' })).toBeVisible();
   const left = await page.evaluate(async () => ({
     ls: Object.keys(localStorage).filter((k) => k !== 'aia.theme' && k !== 'aia.learnerId'),
-    caches: (await caches.keys()).filter((k) => k === 'lessons-v3'),
+    caches: (await caches.keys()).filter((k) => k === 'lessons-v2'),
   }));
   expect(left.ls).toEqual([]);
   expect(left.caches).toEqual([]);

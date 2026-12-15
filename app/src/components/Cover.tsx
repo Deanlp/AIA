@@ -111,17 +111,6 @@ function Table() {
   );
 }
 
-function Generic() {
-  return (
-    <>
-      <rect width={W} height={H} fill="#f2e9da" />
-      <circle cx={150} cy={184} r={84} fill="none" stroke="#273f38" strokeWidth={9} />
-      <path d="M98 310 h104 M113 331 h74" stroke="#273f38" strokeWidth={8} strokeLinecap="round" />
-      <path d="M150 131 v106 M97 184 h106" stroke="#273f38" strokeWidth={8} strokeLinecap="round" />
-    </>
-  );
-}
-
 function Work() {
   return (
     <>
@@ -168,7 +157,7 @@ const ART: Record<string, () => React.JSX.Element> = {
 };
 
 export function Cover({ courseId, width = 150, className }: Props) {
-  const Art = ART[courseId] ?? Generic;
+  const Art = ART[courseId] ?? Beginner;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width={width} height={(width * H) / W} className={className} aria-hidden="true" focusable="false">
       <Art />

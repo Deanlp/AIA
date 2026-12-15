@@ -41,12 +41,6 @@
 
 /* A room sets its background and its ink. Everything on the room uses the ink. */
 [data-room] {
-  /* A readable neutral room for any course without its own palette. */
-  --room-bg: #f2e9da;
-  --room-ink: #273f38;
-  --room-muted: var(--room-ink);
-  --paper-brand: #273f38;
-  --on-paper-brand: #ffffff;
   --surface-100: var(--room-bg);
   --ink: var(--room-ink);
   --ink-muted: var(--room-muted, var(--room-ink));

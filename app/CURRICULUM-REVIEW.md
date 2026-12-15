@@ -26,12 +26,12 @@ The SMME app's AI for Beginners has 48 lessons; Life AI Academy's same-named dai
 - Earlier business exercises requested customer messages or actual records before the privacy lesson. Exercises now use fictional or non-sensitive examples and repeat safeguards at the point of use.
 - Corrected important overstatements around payment finality, entering sensitive information, AI guardrails, local systems, retrieval-augmented generation and emergency responses.
 - Added three short four-lesson courses adapted from Life's `site-content/courses/ai-at-work`, `side-hustle` and `whatsapp-business`, each with a different job rather than duplicating the existing business course.
-- Made short-course lesson counts dynamic and provided optional, completion-aware course suggestions and business starting options. Existing lesson IDs remain stable.
-- Updated the lesson runtime cache so online learners do not indefinitely retain superseded safety instructions. Previously downloaded non-precached weeks need to be saved again after this upgrade; this must be checked on a real device before release.
+- Made short-course lesson counts dynamic. The pathways above are editorial suggestions; the app does not present an onboarding course picker or completion recommendations. Existing lesson IDs remain stable.
+- Preserved the baseline offline implementation and its existing saved-week interactions; the experimental offline migration was reverted. Previously cached lessons may remain stale and may contain obsolete safety content. A saved status does not establish freshness. Safe migration and updating of existing offline lessons are not yet solved, and the baseline behavior has not been verified on a real device.
 
 ## Still to do before release
 
-1. Install dependencies and pass build, typecheck, lint, unit tests and Playwright, including accessibility, mobile fixed navigation and an upgrade from a populated old offline cache. Content validation alone does not validate factual accuracy or app behavior.
+1. Do not release until a safe offline update is designed and tested, including an upgrade from a populated old offline cache, preservation of previously saved weeks, freshness of safety content, and real-device offline behavior. Verify build, typecheck, lint, unit tests and Playwright, including accessibility and mobile fixed navigation. Content validation alone does not validate factual accuracy or app behavior.
 2. Review every revised lesson and its quiz/feedback on a phone; independently verify current product features and advice. Check current emergency and fraud guidance against official sources.
 3. Review assessment quality: a prior audit found a strong answer-position bias. Rebalance correct options and wrong-answer feedback together, and consider adding explanations for correct answers. Preserve old progress and spaced-review history.
 4. Learner testing found that fixed navigation could cover session controls, shared `/learn` links could resume unexpectedly, and lesson listings were not direct links. These findings need reproduction and fixes; the present draft does not claim they are resolved.

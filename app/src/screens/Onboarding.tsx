@@ -7,9 +7,7 @@ import { ChoiceGroup } from '../components/ChoiceGroup.tsx';
 import { PermissionPrompt } from '../components/PermissionPrompt.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate, useLocation } from '../router.tsx';
-import { availableBusinessStarts, BUSINESS_STARTS, COMFORT, ONBOARDING_STEPS, REMINDER_TIMES } from './onboardingData.ts';
-import { courseLessons, courses } from '../lib/course.ts';
-import { countLabel } from '../lib/format.ts';
+import { COMFORT, ONBOARDING_STEPS, REMINDER_TIMES } from './onboardingData.ts';
 import { BLOCKS, LENGTH_LABEL, LENGTH_MINUTES } from '../lib/sessionPlan.ts';
 import type { LengthChoice } from '../lib/types.ts';
 import { notificationsSupported, permissionState, requestOsPermission } from '../lib/notifications.ts';
@@ -33,7 +31,6 @@ export function Onboarding() {
   const { settings, saveSettings, award } = useApp();
   const id = useId();
   const [comfort, setComfort] = useState<string | null>(settings?.comfort || null);
-  const [startCourse, setStartCourse] = useState(settings?.courseId ?? 'beginner-ai');
   const [length, setLength] = useState<LengthChoice>(settings?.lengthChoice ?? 'standard');
   const [reminder, setReminder] = useState<string | null>(settings?.reminderTime ?? null);
   const [name, setName] = useState(settings?.firstName ?? '');
@@ -86,8 +83,6 @@ export function Onboarding() {
   let action: ReactNode;
   if (step === 2) {
     const picked = COMFORT.find((c) => c.key === comfort);
-    const businessStarts = availableBusinessStarts(courses.filter((c) => courseLessons(c.id).length > 0));
-    const chosenStart = businessStarts.some((c) => c.id === startCourse) ? startCourse : businessStarts[0]?.id;
     body = (
       <>
         <h1 className="display-lg" id={id}>
@@ -98,7 +93,10 @@ export function Onboarding() {
           className={s.grid2}
           itemClassName={s.tile}
           value={comfort}
-          onChange={setComfort}
+          onChange={(k) => {
+            setComfort(k);
+            void saveSettings({ comfort: k });
+          }}
           options={COMFORT.map((c) => {
             const Icon = COMFORT_ICON[c.key];
             return {
@@ -113,30 +111,10 @@ export function Onboarding() {
           })}
         />
         {picked && <Feedback>{picked.feedback}</Feedback>}
-        {settings?.goal === 'business' && businessStarts.length > 0 && (
-          <section className="stack" aria-labelledby={`${id}-start`}>
-            <h2 className="heading" id={`${id}-start`}>Choose your starting course</h2>
-            <p className="body">Start with what matters to you. No other course is required, and you can switch anytime.</p>
-            <ChoiceGroup
-              labelledBy={`${id}-start`}
-              className="stack"
-              itemClassName={s.tall}
-              value={chosenStart ?? null}
-              onChange={setStartCourse}
-              options={businessStarts.map((c) => ({
-                key: c.id,
-                content: <span><span className="body-strong">{c.title}</span><br /><span className="caption">{BUSINESS_STARTS.find((start) => start.id === c.id)?.detail} · {countLabel(courseLessons(c.id).length, 'lesson')}</span></span>,
-              }))}
-            />
-          </section>
-        )}
       </>
     );
     action = (
-      <Button full iconAfter={ArrowRight} disabled={!comfort} onClick={() => void (async () => {
-        await saveSettings({ comfort: comfort!, ...(settings?.goal === 'business' && chosenStart ? { courseId: chosenStart } : {}) });
-        go(3);
-      })()}>
+      <Button full iconAfter={ArrowRight} disabled={!comfort} onClick={() => go(3)}>
         Continue
       </Button>
     );
@@ -168,14 +146,14 @@ export function Onboarding() {
                     {k === 'standard' ? ' (most popular)' : ''}
                   </span>
                   <br />
-                  <span className="caption">minutes · up to {BLOCKS[k]} short lessons</span>
+                  <span className="caption">minutes · {BLOCKS[k]} short lessons</span>
                 </span>
               </>
             ),
           }))}
         />
         <Feedback>
-          That's up to {BLOCKS[length]} lessons a session, about {LENGTH_MINUTES[length]} minutes. You can stop after any lesson.
+          That's {BLOCKS[length]} lessons a session, about {LENGTH_MINUTES[length]} minutes. You can stop after any lesson.
         </Feedback>
       </>
     );

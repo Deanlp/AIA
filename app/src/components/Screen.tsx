@@ -27,7 +27,7 @@ const ROOM_COLOURS: Record<string, string> = {
 export function Screen({ children, actions, nav = false, room = 'home', className }: Props) {
   // Paint the page and the browser bar in the room's colour too.
   useEffect(() => {
-    const c = ROOM_COLOURS[room] ?? '#f2e9da';
+    const c = ROOM_COLOURS[room] ?? ROOM_COLOURS.home!;
     document.body.style.background = c;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
   }, [room]);

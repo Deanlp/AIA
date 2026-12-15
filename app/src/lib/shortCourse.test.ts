@@ -62,17 +62,37 @@ describe('short and uneven courses', () => {
 
   it('downloads only real weeks and loads the full short-week file offline', async () => {
     const saved = new Map<string, Response>();
-    const fetch = vi.fn(async (_url: string) => new Response(JSON.stringify({ courseId: 'single', week: 1, lessons: [{ id: 's1', title: 'Offline lesson' }] })));
-    vi.stubGlobal('fetch', fetch);
-    vi.stubGlobal('caches', {
-      match: async (url: string) => saved.get(url)?.clone(),
-      open: async () => ({ put: async (url: string, res: Response) => { saved.set(url, res.clone()); } }),
+    const fetch = vi.fn(async (_url: string) => new Response(JSON.stringify({
+      courseId: 'single', week: 1, lessons: [{
+        id: 's1', courseId: 'single', week: 1, n: 1, theme: 'Theme 1', title: 'Offline lesson',
+        minutes: 4, outcome: 'Done', task: false, element: null, recap: 'Done',
+        reviewQuestionIds: [], question: null, screenCount: 2,
+        screens: [{ kind: 'hook', body: 'Introduction' }, { kind: 'teach', body: 'First idea' }, { kind: 'teach', body: 'Second idea' }, { kind: 'teach', body: 'Third idea' }], tryIt: null,
+      }],
+    })));
+    const match = vi.fn(async (url: string, options?: { ignoreSearch?: boolean }) => {
+      const entry = [...saved.entries()].find(([key]) =>
+        options?.ignoreSearch ? key.split('?')[0] === url.split('?')[0] : key === url,
+      );
+      return entry?.[1].clone();
     });
+    const put = vi.fn(async (url: string, res: Response) => { saved.set(url, res.clone()); });
+    const open = vi.fn(async () => ({ put }));
+    vi.stubGlobal('fetch', fetch);
+    vi.stubGlobal('caches', { match, open });
+
     expect(await autoDownload('single', 1)).toEqual([1]);
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(fetch).toHaveBeenCalledWith('/lessons/single/week-1.json', { cache: 'reload' });
+    expect(open).toHaveBeenCalledWith('lessons-v2');
+    expect(put).toHaveBeenCalledWith('/lessons/single/week-1.json', expect.any(Response));
     expect(await isWeekDownloaded('single', 1)).toBe(true);
+    expect(match).toHaveBeenCalledWith('/lessons/single/week-1.json', { ignoreSearch: true });
     expect(await autoDownload('single', 1)).toEqual([]);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    // Precached weeks can have a revision query string.
+    saved.set('/lessons/mixed/week-1.json?__WB_REVISION__=revision', new Response('{}'));
+    expect(await isWeekDownloaded('mixed', 1)).toBe(true);
     // Simulate the service worker satisfying a lesson fetch from the saved week.
     fetch.mockImplementation(async (url: string) => saved.get(url)!.clone());
     expect((await loadLesson('s1')).title).toBe('Offline lesson');
