@@ -36,7 +36,7 @@ export function Welcome() {
             <Cover key={c} courseId={c} width={60} />
           ))}
         </div>
-        <p className="overline muted">SMME AI Academy</p>
+        <img className={s.logo} src="/brand/bettergetter-logo.svg" alt="BetterGetter" width={234} height={69} />
         <h1 className="display-xl" id={id}>
           What do you want AI to help you with?
         </h1>

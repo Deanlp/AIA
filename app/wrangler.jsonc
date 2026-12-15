@@ -1,4 +1,4 @@
-// Cloudflare Worker for the SMME AI Academy learning app.
+// Cloudflare Worker for the BetterGetter learning app (formerly SMME AI Academy).
 // This is a SEPARATE Worker from the live site ("aia", configured in ../wrangler.jsonc).
 // Static assets only: no Worker script, no KV, no secrets.
 {

@@ -1,6 +1,8 @@
-# SMME AI Academy: learning app (v1)
+# BetterGetter: learning app (v1)
 
-A mobile-first Progressive Web App (PWA) for the SMME AI Academy courses: 5 courses, 136 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
+BetterGetter was called SMME AI Academy until December 2026.
+
+A mobile-first Progressive Web App (PWA) for the BetterGetter courses (the SMME AI Academy course pack): 5 courses, 136 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
 
 This folder is **separate from the live Life AI Academy website** (`../public`, `../src`, `../wrangler.jsonc`). Nothing here changes or deploys the live site.
 
@@ -46,7 +48,9 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 ## Design
 
-The design follows the **SMME AI Academy design system**: a shelf of books in a dark gallery.
+The design follows the **BetterGetter design system** (formerly the SMME AI Academy design system): a shelf of books in a dark gallery.
+
+- **Logo.** The name is spelled on a shelf of twelve books, one letter per spine, in the cover colours and Newsreader (`public/brand/bettergetter-logo.svg`). The app and browser-tab icon is the navy B and red G books on an apricot tile (`public/icons/`). The maskable and Apple touch icons are full-bleed versions with the books inside the safe zone.
 
 - **Home is "Your shelf".** It has an aubergine-black background, and each course is a book with its own original geometric cover and a spine. The books turn slightly as you scroll (a scroll-driven CSS animation that stays still under reduced motion), and a tick rail on the left shows which book is in view.
 - **Course rooms.** Each course opens into a full-height room in its cover colours: apricot and navy, charcoal and off-white, olive gold and dark olive, burgundy and pink, terracotta and navy.

@@ -93,7 +93,7 @@ export function Learn() {
       }
     >
       <div className="stack">
-        <p className="caption">{settings?.firstName ? `Hi ${settings.firstName}` : 'SMME AI Academy'}</p>
+        <p className="caption">{settings?.firstName ? `Hi ${settings.firstName}` : 'BetterGetter'}</p>
         <h1 className="display-xl">Your shelf</h1>
         <p className="subtitle muted">Practical AI skills, one small win at a time.</p>
         {streak && (

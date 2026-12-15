@@ -10,7 +10,7 @@ export function Privacy() {
         <p className="overline muted">Privacy notice</p>
         <h1 className="display-lg">Your data stays on your phone</h1>
         <p className="body-lg">
-          This notice explains, in plain language, what the SMME AI Academy app keeps about you and your rights under the Protection of Personal Information Act (POPIA).
+          This notice explains, in plain language, what the BetterGetter app keeps about you and your rights under the Protection of Personal Information Act (POPIA).
         </p>
 
         <h2 className="heading">What we keep</h2>
