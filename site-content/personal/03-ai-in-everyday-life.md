@@ -14,11 +14,11 @@ summary: "Use AI for real South African life admin (letters, budgets, study, hea
 Each area has an example, a ready prompt, a safety note and how much to check the answer: low, medium or high. High means check every fact with the original or a qualified person before you act. Skim them all, then try the two that matter most to you.
 
 > [!warning] One rule before you paste
-> Remove ID numbers, account numbers, addresses and other people's names before you paste a letter or message. Never type passwords, PINs or OTPs. Lesson 4 gives you the full traffic light.
+> For practice, use made-up examples. Don't paste private letters, account details or other people's information into AI. Never type passwords, PINs or OTPs. Lesson 4 gives you the full traffic light.
 
 ## 1. Letters, forms and admin (check: medium)
 
-**Example (Johan):** A letter from the municipality about a rates account he does not understand. He used the letter prompt from [Lesson 2](/learn/personal/how-to-ask-well) (Win 3), with his account number and address taken out.
+**Example (Johan):** He wants to understand a letter from the municipality about a rates account. Practise the skill with the made-up notice in [Lesson 2](/learn/personal/how-to-ask-well) (Win 3). For a real rates letter, check the original and ask the municipality about anything unclear.
 
 Other uses: complaint letters (to a cellphone network, an insurer, a retailer), cancelling a contract, writing to your body corporate, a letter to your child's school.
 
@@ -69,7 +69,7 @@ Other uses: understanding a term your doctor used; making a medication schedule 
 **Example (Johan):** Three school newsletters and a WhatsApp group full of messages.
 
 ```prompt
-Here are this week's messages from my children's school [paste: remove other parents' names and numbers]. Make me a list of: dates, things to buy, things to sign, and money to pay. Sort by date.
+Here are made-up school messages: “Family reading day is Friday. Bring a book. Return the permission form by Thursday.” Make a short list of the dates and things to bring or return. Don't invent times, costs or other details.
 ```
 
 Other uses: a weekly meal plan on a budget, a chore chart, birthday party ideas, help explaining a hard topic to a child, a bedtime story with your child's favourite animal.
@@ -114,10 +114,11 @@ Look at your week. Which three tasks take time, cause stress, or keep getting pu
 - A weekly meal plan.
 - A birthday message for a friend.
 
-? What should you remove before pasting a municipal letter?
-- The date and the heading.
-- The amount you owe.
-+ Your account number and address.
+? What is a safer way to practise explaining a municipal letter?
+- Paste the real letter after removing only its date.
+- Paste the real letter after removing only the amount.
++ Use a made-up notice instead of a private letter.
+> Keep private letters out of AI. For a real letter, check the original and contact the municipality about anything unclear.
 
 ? What is the best way to use AI for homework?
 + Ask it to quiz and guide the learner, not give the answer.

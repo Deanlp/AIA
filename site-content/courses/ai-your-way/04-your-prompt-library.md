@@ -3,7 +3,7 @@ title: "Build your own prompt library"
 track: "personal"
 stage: "core"
 order: 4
-reading_time: "2 min"
+reading_time: "3 min"
 summary: "Save the prompts that work as fill-in-the-blank templates in a notes app, so you can reuse them in seconds in any AI app."
 ---
 
@@ -15,24 +15,22 @@ Keep it in a notes app (Google Keep, Samsung Notes, Apple Notes or OneNote) rath
 
 ## Turn a prompt into a template
 
-Nomsa wrote a good prompt to answer a letter from the municipality. Next time, she won't have the same letter, but she'll want the same help. So she replaced the details with blanks in square brackets.
+Nomsa used a made-up notice to practise. Next time, she wants the same kind of help but with a different notice. She replaces the details with blanks in square brackets.
 
 Before:
 
-> Explain this letter from the City of Tshwane about my rates account in simple words and tell me what I must do by when.
+> Explain the community hall notice about Saturday bookings in three short bullets. Tell me if it gives a deadline. Don't guess if it doesn't say. Notice: “Bookings for Saturday close on Friday.”
 
 After:
 
 ```prompt
-Explain this letter from [who sent it] in simple words. Tell me: 1) what it's about, 2) what I must do, 3) by when, 4) who to contact if I disagree. Here's the letter: [paste or attach]
+Explain this [type of notice] about [topic] in [format, e.g. three short bullets]. Tell me if it gives a deadline. Don't guess if it doesn't say. Notice: [add fictional or public text that's safe to share]
 ```
 
-## Build a template from your 4-part prompt
+Think of [the 4-part prompt](/learn/beginner-ai/w1-the-4-part-prompt) as a quick check: Role (who), Task (what), Context and Format. Save the wording that stays the same. Turn the details that change into named blanks. Keep useful limits, such as “Don't guess,” in the template.
 
-Start from the **4-part prompt** you already know: who, what, context and format. Then:
-
-1. **Swap the details for blanks:** [who], [budget], [how many people].
-2. **Add a safety line where it matters:** "Tell me what to check with a real person."
+> [!warning] Save the template, not the private details
+> Don't keep account numbers, customers' details or private letters in your template or paste them into AI. To test your template, fill it in with a made-up example. Read it back: is every blank clear, and does it still ask for the same kind of answer?
 
 ## Starter library
 
@@ -69,4 +67,4 @@ Ten prompts you actually use beat a hundred you never open. Every few weeks, del
 
 - [ ] Create a note called "My prompts".
 - [ ] Add the three starter templates.
-- [ ] Turn one prompt that worked well for you into a template with [blanks].
+- [ ] Turn one prompt into a template with [blanks]. Fill every blank with two different made-up examples. Read both back: do they keep the answer format and “Don't guess” instruction the same?
