@@ -5,7 +5,7 @@
 // fenced code blocks, horizontal rules, block quotes and Obsidian callouts
 // (> [!tip] Title). Two special fenced blocks:
 //
-//   ```prompt   → a copy-ready prompt box with a "Copy" button
+//   ```prompt   → a copy-ready prompt box, enhanced with a "Copy prompt" button
 //   ```quiz     → a self-check quiz (see content/README.md for the format)
 //
 // Task-list items become tracked checkboxes; each gets an index in page order.
@@ -183,7 +183,7 @@ function renderBlocks(lines, ctx) {
       i++;
       if (lang === "quiz") out += renderQuiz(buf, ctx);
       else if (lang === "prompt")
-        out += `<div class="prompt"><div class="prompt-head"><span>Prompt — copy and paste</span></div><pre data-copy><code>${esc(buf.join("\n"))}</code></pre></div>`;
+        out += `<div class="prompt"><div class="prompt-head"><span>Prompt — copy and paste</span></div><pre data-copy data-prompt><code>${esc(buf.join("\n"))}</code></pre></div>`;
       else out += `<pre data-copy><code>${esc(buf.join("\n"))}</code></pre>`;
       continue;
     }

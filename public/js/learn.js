@@ -21,8 +21,52 @@
     if (el) el.textContent = text;
   }
 
-  // Copy buttons on prompts and code blocks
-  document.querySelectorAll("pre[data-copy]").forEach(function (pre) {
+  // Prompt controls are added only when JavaScript is available; the code
+  // remains readable and selectable without it.
+  document.querySelectorAll("pre[data-copy][data-prompt]").forEach(function (pre) {
+    var head = pre.parentNode.querySelector(".prompt-head");
+    var code = pre.querySelector("code");
+    if (!head || !code) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "copy-btn prompt-copy-btn";
+    btn.textContent = "Copy prompt";
+    var message = document.createElement("p");
+    message.className = "prompt-copy-status";
+    message.setAttribute("role", "status");
+    message.setAttribute("aria-live", "polite");
+    head.appendChild(btn);
+    pre.parentNode.insertBefore(message, pre);
+
+    btn.addEventListener("click", function () {
+      var manual = " Select the prompt text below and copy it manually.";
+      if (window.isSecureContext === false) {
+        message.textContent = "Copying requires a secure connection (HTTPS)." + manual;
+        return;
+      }
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+          message.textContent = "Clipboard copying is unavailable in this browser." + manual;
+          return;
+        }
+        message.textContent = "Copying prompt…";
+        btn.disabled = true;
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          message.textContent = "Prompt copied.";
+          btn.disabled = false;
+        }, function () {
+          message.textContent = "The browser couldn't copy the prompt; clipboard access may have been denied." + manual;
+          btn.disabled = false;
+        });
+      } catch (err) {
+        message.textContent = "The browser couldn't start copying the prompt." + manual;
+        btn.disabled = false;
+      }
+    });
+  });
+
+  // Existing generic copy buttons on ordinary code blocks.
+  document.querySelectorAll("pre[data-copy]:not([data-prompt])").forEach(function (pre) {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "copy-btn";
