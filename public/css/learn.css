@@ -111,10 +111,14 @@ dl.details dd { margin: 0; overflow-wrap: anywhere; }
 .lesson-body blockquote { margin: 0 0 1em; padding: 10px 16px; border-left: 4px solid var(--line); color: var(--muted); }
 .lesson-body hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 .prompt { position: relative; margin: 0 0 1em; }
-.prompt-head { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--amber-ink); margin-bottom: 6px; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--amber-ink); margin-bottom: 6px; }
 .prompt pre { margin: 0; border-top: 4px solid var(--amber); }
 .copy-btn { float: right; margin: 0 0 6px 8px; background: var(--choc, #5b3a29); color: #fff; border: 0; border-radius: 4px; padding: 6px 12px; font-weight: 700; font-family: inherit; cursor: pointer; }
 .copy-btn:hover { background: var(--ink, #141518); }
+.prompt-copy-btn { float: none; margin: 0; min-height: 44px; min-width: 44px; }
+.prompt-copy-btn:disabled { cursor: wait; opacity: .7; }
+.prompt-copy-status { margin: 0; font-size: .9rem; }
+.prompt-copy-status:not(:empty) { margin-bottom: 8px; }
 
 /* Callouts */
 .callout { border-radius: 12px; padding: 14px 18px; margin: 0 0 1em; border: 1px solid var(--line); background: var(--tint); }
