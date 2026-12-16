@@ -19,12 +19,12 @@ Nomsa used a made-up notice to practise. Next time, she wants the same kind of h
 
 Before:
 
-> Explain the community hall notice about Saturday bookings in three short bullets. Tell me if it gives a deadline. Don't guess if it doesn't say.
+> Explain the community hall notice about Saturday bookings in three short bullets. Tell me if it gives a deadline. Don't guess if it doesn't say. Notice: “Bookings for Saturday close on Friday.”
 
 After:
 
 ```prompt
-Explain this [type of notice] about [topic] in [three short bullets]. Tell me if it gives a deadline. Don't guess if it doesn't say. Notice: [add fictional or public text that's safe to share]
+Explain this [type of notice] about [topic] in [format, e.g. three short bullets]. Tell me if it gives a deadline. Don't guess if it doesn't say. Notice: [add fictional or public text that's safe to share]
 ```
 
 Think of [the 4-part prompt](/learn/beginner-ai/w1-the-4-part-prompt) as a quick check: Role (who), Task (what), Context and Format. Save the wording that stays the same. Turn the details that change into named blanks. Keep useful limits, such as “Don't guess,” in the template.
@@ -67,4 +67,4 @@ Ten prompts you actually use beat a hundred you never open. Every few weeks, del
 
 - [ ] Create a note called "My prompts".
 - [ ] Add the three starter templates.
-- [ ] Turn one prompt into a template with [blanks]. Fill it in with two different made-up examples to check that it works for both.
+- [ ] Turn one prompt into a template with [blanks]. Fill every blank with two different made-up examples. Read both back: do they keep the answer format and “Don't guess” instruction the same?

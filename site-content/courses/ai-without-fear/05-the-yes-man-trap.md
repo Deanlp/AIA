@@ -31,11 +31,11 @@ No AI app needed: compare this with Thandi's first question. Which one leaves ro
 [The Yes-Man Trap](/learn/yes-man-trap) is where you can practise six different prompts and learn when to stop asking AI.
 
 ```quiz
-? A salesperson offers you a funeral policy for R300 a month. Which question to AI is most likely to get an honest answer?
+? A salesperson offers you a funeral policy for R300 a month. Which question asks what to check without telling AI what you hope to hear?
 - "This funeral policy sounds like a good deal, doesn't it?"
 - "Tell me why this funeral policy is right for my family."
 + "What should I check before I sign up for a R300-a-month funeral policy?"
-> **Answer:** the question about what to check. The other two tell the AI what you want to hear, so it will probably agree.
+> **Answer:** the question about what to check. The other two invite agreement. A neutral question still does not guarantee a reliable answer.
 ```
 
 ## Try it now

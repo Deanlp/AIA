@@ -38,9 +38,9 @@ Explain this made-up community hall notice in plain English: “Table bookings c
 
 **Check the draft:** does it keep both Friday and the exception for confirmed bookings?
 
-## A quick reminder, not a new method
+## Four parts you can use now
 
-**Role (who), Task (what), Context (what AI needs to know), Format (how the answer should look)** — that's [the 4-part prompt](/learn/beginner-ai/w1-the-4-part-prompt). Here, use it to improve a draft rather than learning the recipe again. A short example can help show the style you want; it isn't a fifth required part.
+**Role (who), Task (what), Context (what AI needs to know), Format (how the answer should look)** — that's [the 4-part prompt](/learn/beginner-ai/w1-the-4-part-prompt). In Win 1, the task is drafting a reply, the context is the duplicate R499 charge, and the format is under 80 words. A role is optional here. A short example can show the style you want; it isn't a fifth required part.
 
 ## Steer, do not restart
 
@@ -76,9 +76,9 @@ When a prompt works well, save it. Keep a note on your phone called "My prompts"
 ## Try it now (20 minutes)
 
 - [ ] Try one of the three fictional quick wins.
-- [ ] Choose another quick win. Ask for it in one short sentence first, such as “Explain this notice”. Save the first draft.
-- [ ] Ask again in a new chat using the full example prompt, with its task, facts and limits.
-- [ ] Compare the two answers. Which would you actually use?
+- [ ] Use the same made-up notice from Win 3 in two chats. In the first, paste the notice and ask only “Explain this notice”. Save the answer.
+- [ ] In a new chat, use the full Win 3 prompt, including the same notice, task and limits. Save this answer too.
+- [ ] Compare the answers against the notice: do both keep Friday and the exception? Did either add a time or contact details? Which is more useful?
 - [ ] Steer the better one twice with follow-up messages.
 - [ ] Save the prompt in your "My prompts" note.
 
@@ -88,13 +88,13 @@ When a prompt works well, save it. Keep a note on your phone called "My prompts"
 Explain [topic] to me as if I am a smart 14-year-old. Use one everyday South African example. Then ask me two questions to check I understood.
 ```
 ```prompt
-Help me write a reply to this message: [paste]. I want to be polite but firm. Give me two versions: one short, one detailed.
+Help me write a reply to this message: [paste a made-up or public example that's safe to share]. I want to be polite but firm. Give me two versions: one short, one detailed.
 ```
 ```prompt
 I want to [goal]. Interview me one question at a time, up to seven questions. Then make a step-by-step plan.
 ```
 ```prompt
-Turn these messy notes into a clear list I can follow: [paste notes].
+Turn these messy notes into a clear list I can follow: [paste a made-up or public example that's safe to share].
 ```
 
 ```quiz
@@ -102,7 +102,7 @@ Turn these messy notes into a clear list I can follow: [paste notes].
 - To make the reply shorter.
 + To tell AI your limits so you can check whether it stayed within them.
 - Because AI adds jokes unless you say not to.
-> Limits keep AI inside your decisions.
+> Limits tell AI what you want; check that the draft follows them.
 
 ? What are you asking AI to do with [CHECK]?
 - It checks your spelling and grammar.
