@@ -136,7 +136,7 @@ export function Rewards() {
             <h2 className="heading" id="gift-h">
               Give a friend week 1, free
             </h2>
-            <p className="body">Know someone who'd like this? Send them free access to the first week.</p>
+            <p className="body">Know someone who’d like this? Send them free access to the first week.</p>
             <Button variant="secondary" full icon={Gift} onClick={() => void shareGift()}>
               Send the gift
             </Button>

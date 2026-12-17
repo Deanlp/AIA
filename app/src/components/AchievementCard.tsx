@@ -93,7 +93,7 @@ export function AchievementCard({ badge, earned, flipped = false, isNew, onFlip,
           <div className={s.backBody}>
             <p className={s.line}>“{badge.line}”</p>
             <p className="caption">
-              {earned.dateText} · {earned.weekText}
+              {earned.dateText}, {earned.weekText}
             </p>
             <p className="caption">{earned.stat}</p>
           </div>

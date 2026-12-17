@@ -143,7 +143,7 @@ export function Me() {
               </ol>
             </div>
           )}
-          {reminder && perm === 'unsupported' && <p className="caption">This browser can't show reminders. Adding the app to your home screen usually fixes this.</p>}
+          {reminder && perm === 'unsupported' && <p className="caption">This browser can’t show reminders. Adding the app to your home screen usually fixes this.</p>}
         </section>
 
         <section className={`paper ${s.section}`} aria-labelledby="off-h">
@@ -160,7 +160,7 @@ export function Me() {
                   <span className="body">
                     {shortTitle(c.id)}
                     <br />
-                    <span className="caption">{all ? `All ${c.weekCount} weeks saved` : `${saved} of ${c.weekCount} weeks saved`}</span>
+                    <span className="caption">{all ? (c.weekCount === 1 ? '1 week saved' : `All ${c.weekCount} weeks saved`) : `${saved} of ${c.weekCount} weeks saved`}</span>
                   </span>
                   {all ? (
                     <span className={`body ${s.saved}`}>
@@ -247,7 +247,7 @@ export function Me() {
           <p className={`body ${s.notice}`}>
             <TriangleAlert size={24} aria-hidden="true" />
             This removes your progress, badges, settings and saved lessons from this phone, and ends buddy mode if you use it.
-            {account ? ' It also deletes your account and the progress saved to it, on every phone.' : ''} It can't be undone.
+            {account ? ' It also deletes your account and the progress saved to it, on every phone.' : ''} It can’t be undone.
           </p>
         </Sheet>
       )}

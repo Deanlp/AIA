@@ -19,6 +19,11 @@
   --shadow-card: 0 20px 40px -24px rgba(0,0,0,0.45);
 }
 :root {
+  /* Fields, scrims and shadows: tinted, never pure white or black. */
+  --field: #fffcf7; --on-danger: #fff8f3;
+  --scrim: rgb(14 13 11 / .55); --shadow-toast: 0 12px 28px -12px rgb(14 13 11 / .6);
+}
+:root {
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
   --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-pill: 999px;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;

@@ -102,7 +102,7 @@ export function Learn() {
         {streak && (
           <p className={`body-strong ${s.streak}`}>
             <Flame size={24} aria-hidden="true" /> {streak}-day streak
-            {streakInfo.restUsed && <span className="caption"> · rest day used this week</span>}
+            {streakInfo.restUsed && <span className="caption"> (rest day used this week)</span>}
           </p>
         )}
       </div>
@@ -111,10 +111,10 @@ export function Learn() {
 
       {curMeta && (
         <section className={`paper ${s.continue}`} aria-labelledby="continue-h" data-room={curMeta.courseId} style={{ background: 'var(--paper)' }}>
-          <p className="overline">Continue where you left off · {shortTitle(curMeta.courseId)}</p>
           <h2 className="title" id="continue-h">
             {curMeta.title}
           </h2>
+          <p className="overline">Continue where you left off in {shortTitle(curMeta.courseId)}</p>
           <p className="body">{curMeta.recap}</p>
         </section>
       )}
@@ -148,12 +148,14 @@ export function Learn() {
                   </span>
                   <span className={s.text}>
                     <span className="heading">{shortTitle(c.id)}</span>
-                    <span className="subtitle" style={{ fontSize: 17, lineHeight: '24px', color: 'var(--home-muted)' }}>
-                      {c.title.split(':')[1]?.trim() ?? c.level}
-                    </span>
+                    {c.title.split(':')[1]?.trim() && (
+                      <span className="subtitle" style={{ fontSize: 17, lineHeight: '24px', color: 'var(--home-muted)' }}>
+                        {c.title.split(':')[1]?.trim()}
+                      </span>
+                    )}
                     <hr className="rule" />
                     <span className={s.meta}>
-                      {c.level} · {countLabel(c.weekCount, 'week')} · {n > 0 ? `${n} of ${total} done` : countLabel(total, 'lesson')}
+                      {c.level}, {countLabel(c.weekCount, 'week')}, {n > 0 ? `${n} of ${total} done` : countLabel(total, 'lesson')}
                     </span>
                     {needs.length > 0 && <span className={s.meta}>Best after: {needs.map(shortTitle).join(', ')}</span>}
                   </span>

@@ -55,7 +55,7 @@ export function SignInLink() {
         )}
         {state === 'done' && (
           <>
-            <h1 className="display-lg">You're signed in</h1>
+            <h1 className="display-lg">You’re signed in</h1>
             <p className="body-lg">
               <CircleCheck size={24} aria-hidden="true" /> Your progress is saved to your account, and anything from your other phones is here now.
             </p>
@@ -63,7 +63,7 @@ export function SignInLink() {
         )}
         {state === 'failed' && (
           <>
-            <h1 className="display-lg">That link didn't work</h1>
+            <h1 className="display-lg">That link didn’t work</h1>
             <p className="body-lg">
               Sign-in links work once, for 20 minutes. {error}
             </p>

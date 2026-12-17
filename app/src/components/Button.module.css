@@ -1,3 +1,4 @@
+/* Hallmark · checked with the stamp in src/styles/base.css · redesign: polish */
 .btn {
   min-height: 48px;
   min-width: 48px;
@@ -23,7 +24,7 @@
 }
 .danger {
   background: var(--danger);
-  color: #ffffff;
+  color: var(--on-danger);
   box-shadow: var(--shadow-press);
 }
 .secondary {
@@ -52,5 +53,5 @@
   .primary:active:not(:disabled),
   .danger:active:not(:disabled),
   .secondary:active:not(:disabled),
-  .pressed { transform: none; opacity: .8; }
+  .pressed { transform: none; box-shadow: var(--shadow-none); filter: brightness(.92); }
 }

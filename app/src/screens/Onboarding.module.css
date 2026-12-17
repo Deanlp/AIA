@@ -40,7 +40,7 @@
 }
 .input {
   min-height: 48px; border-radius: var(--radius-md); border: 2px solid var(--paper-ink);
-  background: #ffffff; color: var(--paper-ink); padding: 0 var(--space-4); font: 400 18px/28px var(--font-serif);
+  background: var(--field); color: var(--paper-ink); padding: 0 var(--space-4); font: 400 18px/28px var(--font-serif);
 }
 .disc {
   width: 72px; height: 72px; border-radius: var(--radius-pill); background: var(--brand-tint);

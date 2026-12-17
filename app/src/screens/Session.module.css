@@ -21,7 +21,7 @@
 }
 .good { background: var(--ok-tint); }
 .good svg { color: var(--ok); flex: none; }
-.soft { background: #efe7dc; }
+.soft { background: var(--surface-300); }
 .soft svg { flex: none; }
 .center { display: grid; gap: var(--space-4); align-content: start; }
 .recapBox {
