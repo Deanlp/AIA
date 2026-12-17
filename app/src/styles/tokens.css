@@ -1,4 +1,4 @@
-/* BetterGetter design tokens.
+/* Lesson a Day design tokens.
  * Layer 1 is the design system's tokens.css, copied unchanged.
  * Layer 2 maps them onto the semantic names the components use (--surface-*, --ink, --brand ...),
  * per "room": home (the dark gallery) and one room per course. Lessons, options, sheets and toasts

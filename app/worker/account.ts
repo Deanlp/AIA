@@ -170,14 +170,14 @@ async function signedIn(request: Request, db: D1Database, at: number): Promise<{
 // ---------- email ----------
 
 async function sendSignInEmail(env: Env, to: string, code: string, link: string): Promise<boolean> {
-  const text = `Your BetterGetter sign-in code is ${code}\n\nOr open this link on the phone you're signing in on:\n${link}\n\nThe code and link work for 20 minutes. If you didn't ask to sign in, you can ignore this email.`;
-  const html = `<p>Your BetterGetter sign-in code is</p><p style="font-size:28px;font-weight:600;letter-spacing:4px">${escapeHtml(code)}</p>
+  const text = `Your Lesson a Day sign-in code is ${code}\n\nOr open this link on the phone you're signing in on:\n${link}\n\nThe code and link work for 20 minutes. If you didn't ask to sign in, you can ignore this email.`;
+  const html = `<p>Your Lesson a Day sign-in code is</p><p style="font-size:28px;font-weight:600;letter-spacing:4px">${escapeHtml(code)}</p>
 <p>Or <a href="${escapeHtml(link)}">sign in with this link</a> on the phone you're signing in on.</p>
 <p>The code and link work for 20 minutes. If you didn't ask to sign in, you can ignore this email.</p>`;
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: env.EMAIL_FROM, to: [to], subject: 'Your BetterGetter sign-in code', text, html }),
+    body: JSON.stringify({ from: env.EMAIL_FROM, to: [to], subject: 'Your Lesson a Day sign-in code', text, html }),
   });
   return res.ok;
 }

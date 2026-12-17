@@ -1,5 +1,5 @@
 /**
- * BetterGetter Worker. It only runs for /api/* (see wrangler.jsonc "run_worker_first");
+ * Lesson a Day Worker. It only runs for /api/* (see wrangler.jsonc "run_worker_first");
  * every other path is served straight from the static assets.
  *
  * Buddy API (D1 "bettergetter-buddies", schema in ./schema.sql). A learner gets a row only when

@@ -1,8 +1,8 @@
-# BetterGetter: learning app (v1)
+# Lesson a Day: learning app (v1)
 
-BetterGetter was called SMME AI Academy until December 2026.
+Lesson a Day was called SMME AI Academy until December 2026, then briefly BetterGetter. Tagline: *Lesson a day keeps the brain fog away.* Brand rules: [`BRAND.md`](BRAND.md).
 
-A mobile-first Progressive Web App (PWA) for the BetterGetter courses (the SMME AI Academy course pack): 8 courses, 122 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
+A mobile-first Progressive Web App (PWA) for the Lesson a Day courses (the SMME AI Academy course pack): 8 courses, 122 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
 
 This folder is **separate from the live Life AI Academy website** (`../public`, `../src`, `../wrangler.jsonc`). Nothing here changes or deploys the live site.
 
@@ -49,9 +49,9 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 ## Design
 
-The design follows the **BetterGetter design system** (formerly the SMME AI Academy design system): a shelf of books in a dark gallery.
+The design follows the **Lesson a Day design system** (formerly the SMME AI Academy design system): a shelf of books in a dark gallery.
 
-- **Logo.** The name is spelled on a shelf of twelve books, one letter per spine, in the cover colours and Newsreader (`public/brand/bettergetter-logo.svg`). The app and browser-tab icon is the navy B and red G books on an apricot tile (`public/icons/`). The maskable and Apple touch icons are full-bleed versions with the books inside the safe zone.
+- **Logo.** A day page from a tear-off calendar with the sun rising out of the fog, beside the name in Newsreader with an italic *a* (`public/brand/lessonaday-logo.svg` for dark grounds, `lessonaday-logo-light.svg` for light ones, `lessonaday-mark.svg` for the page on its own). The app and browser-tab icon is the day page on a navy tile (`public/icons/`); the maskable and Apple touch icons keep it inside the safe zone. See [`BRAND.md`](BRAND.md).
 
 - **Home is "Your shelf".** It has an aubergine-black background, and each course is a book with its own original geometric cover and a spine. The books turn slightly as you scroll (a scroll-driven CSS animation that stays still under reduced motion), and a tick rail on the left shows which book is in view.
 - **Course rooms.** Each course opens into a full-height room in its cover colours: apricot and navy, charcoal and off-white, olive gold and dark olive, burgundy and pink, terracotta and navy.
@@ -95,16 +95,16 @@ Nobody has to sign in: guests keep everything on the phone, as before. A learner
 
 ### Switch on Google sign-in (free)
 
-1. In [Google Cloud Console](https://console.cloud.google.com/), create a project (e.g. BetterGetter).
-2. **Google Auth Platform → Branding:** app name BetterGetter, support email, logo (optional), the app's home page and privacy notice (`/privacy`) links, and the authorised domain. Audience: **External**. Data access: the default `openid`, `email` and `profile` scopes only.
+1. In [Google Cloud Console](https://console.cloud.google.com/), create a project (e.g. Lesson a Day).
+2. **Google Auth Platform → Branding:** app name Lesson a Day, support email, logo (optional), the app's home page and privacy notice (`/privacy`) links, and the authorised domain. Audience: **External**. Data access: the default `openid`, `email` and `profile` scopes only.
 3. **Clients → Create client → Web application.** Under **Authorised JavaScript origins** add the app's address, e.g. `https://smme-ai-academy.dean-lepere.workers.dev` (and your own domain later).
 4. Copy the client ID into `GOOGLE_CLIENT_ID` in `wrangler.jsonc` (it isn't a secret) and push, or set it as a variable in the Cloudflare dashboard.
 
 ### Switch on email sign-in (Resend free plan: 100 emails a day)
 
-1. Email needs a domain you own (a `workers.dev` address can't send). Create a free account at resend.com, then **Domains → Add domain** (a subdomain like `mail.bettergetter.co.za`), add the DNS records it shows and wait for **Verified**.
+1. Email needs a domain you own (a `workers.dev` address can't send). Create a free account at resend.com, then **Domains → Add domain** (a subdomain like `mail.lessonaday.co.za`), add the DNS records it shows and wait for **Verified**.
 2. **API Keys → Create** (sending access only). In Cloudflare → `smme-ai-academy` → Settings → Variables and Secrets, add a **Secret** `RESEND_API_KEY`.
-3. Set `EMAIL_FROM` in `wrangler.jsonc`, e.g. `BetterGetter <hello@mail.bettergetter.co.za>`, and push.
+3. Set `EMAIL_FROM` in `wrangler.jsonc`, e.g. `Lesson a Day <hello@mail.lessonaday.co.za>`, and push.
 4. Try it: Me → Save my progress → your email.
 
 ## Deploy to Cloudflare (separate Worker)

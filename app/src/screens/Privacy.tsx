@@ -10,7 +10,7 @@ export function Privacy() {
         <p className="overline muted">Privacy notice</p>
         <h1 className="display-lg">Your data stays on your phone unless you sign in</h1>
         <p className="body-lg">
-          This notice explains, in plain language, what the BetterGetter app keeps about you and your rights under the Protection of Personal Information Act (POPIA).
+          This notice explains, in plain language, what the Lesson a Day app keeps about you and your rights under the Protection of Personal Information Act (POPIA).
         </p>
 
         <h2 className="heading">What we keep</h2>
@@ -24,7 +24,7 @@ export function Privacy() {
 
         <h2 className="heading">Where it's kept</h2>
         <p className="body-lg">
-          Your learning data is kept in this browser on this device. You don't need an account. If you choose to sign in, or to learn with a buddy, some of it is also kept on BetterGetter's server, as explained below. There are no ads, tracking cookies or third-party analytics.
+          Your learning data is kept in this browser on this device. You don't need an account. If you choose to sign in, or to learn with a buddy, some of it is also kept on Lesson a Day's server, as explained below. There are no ads, tracking cookies or third-party analytics.
         </p>
         <p className="body-lg">
           If you don't sign in, your progress and badges can be lost if you clear your browser data or lose or change your phone. A downloaded copy of your data cannot be restored in the app.
@@ -32,7 +32,7 @@ export function Privacy() {
 
         <h2 className="heading">If you sign in</h2>
         <p className="body-lg">
-          Signing in is optional. It saves your progress to an account, so you can keep it if you change phones and learn on more than one device. When you sign in, BetterGetter keeps these on its server (Cloudflare):
+          Signing in is optional. It saves your progress to an account, so you can keep it if you change phones and learn on more than one device. When you sign in, Lesson a Day keeps these on its server (Cloudflare):
         </p>
         <ul className="body-lg">
           <li>your email address, and your first name if you gave one or your Google account shares it</li>
@@ -49,7 +49,7 @@ export function Privacy() {
 
         <h2 className="heading">If you learn with a buddy</h2>
         <p className="body-lg">
-          Buddy mode is optional. Only when you invite a friend or accept an invite, BetterGetter keeps these on its server (Cloudflare), so the two of you can see each other's days:
+          Buddy mode is optional. Only when you invite a friend or accept an invite, Lesson a Day keeps these on its server (Cloudflare), so the two of you can see each other's days:
         </p>
         <ul className="body-lg">
           <li>the first name you give</li>

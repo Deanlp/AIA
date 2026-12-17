@@ -2,7 +2,7 @@ import type { BadgeDef } from './badges.ts';
 import { config } from '../config.ts';
 
 /**
- * Sharing a badge. The image is drawn on the phone in the BetterGetter look (dark gallery, paper card,
+ * Sharing a badge. The image is drawn on the phone in the Lesson a Day look (dark gallery, paper card,
  * Newsreader + Instrument Sans) and nothing is uploaded: the learner picks where it goes.
  */
 export type ShareFormat = 'status' | 'square' | 'wide';
@@ -70,33 +70,67 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, max
   return lines;
 }
 
-/** Three books on a shelf and the name, as on the site's logo. */
+/** The day page (calendar page, sun rising out of the fog) and the name with an italic "a", as on the logo. */
 function drawMark(ctx: CanvasRenderingContext2D, cx: number, y: number, scale: number) {
   ctx.save();
-  ctx.font = `600 ${Math.round(44 * scale)}px ${SERIF}`;
-  const word = config.appName;
-  const wordW = ctx.measureText(word).width;
-  const bookW = 16 * scale;
-  const gap = 5 * scale;
-  const booksW = bookW * 3 + gap * 2;
-  const total = booksW + 18 * scale + wordW;
-  let x = cx - total / 2;
-  const base = y;
-  const heights = [40, 48, 44].map((h) => h * scale);
-  const colours = [C.apricot, C.olive, C.red];
-  heights.forEach((h, i) => {
-    ctx.fillStyle = colours[i]!;
-    ctx.beginPath();
-    ctx.roundRect(x, base - h, bookW, h, 3 * scale);
-    ctx.fill();
-    x += bookW + gap;
+  const size = Math.round(44 * scale);
+  const roman = `600 ${size}px ${SERIF}`;
+  const italic = `italic 500 ${size}px ${SERIF}`;
+  const parts: [string, string, string][] = [
+    ['Lesson', roman, C.homeInk],
+    [' ', roman, C.homeInk],
+    ['a', italic, C.apricot],
+    [' ', roman, C.homeInk],
+    ['Day', roman, C.homeInk],
+  ];
+  const widths = parts.map(([t, f]) => {
+    ctx.font = f;
+    return ctx.measureText(t).width;
   });
-  ctx.fillStyle = C.homeMuted;
-  ctx.fillRect(cx - total / 2 - 6 * scale, base, booksW + 12 * scale, 4 * scale);
-  ctx.fillStyle = C.homeInk;
+  const wordW = widths.reduce((a, b) => a + b, 0);
+  const u = (54 * scale) / 64; // the mark is drawn on a 64-unit grid, 54px tall at scale 1
+  const markW = 64 * u;
+  const total = markW + 16 * scale + wordW;
+  const ox = cx - total / 2;
+  const oy = y - 60 * u; // page bottom sits on the text baseline
+  const box = (x: number, yy: number, w: number, h: number, r: number, colour: string) => {
+    ctx.fillStyle = colour;
+    ctx.beginPath();
+    ctx.roundRect(ox + x * u, oy + yy * u, w * u, h * u, r * u);
+    ctx.fill();
+  };
+  box(6, 11, 52, 47, 9, C.paper);
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(ox + 6 * u, oy + 11 * u, 52 * u, 47 * u, 9 * u);
+  ctx.clip();
+  ctx.fillStyle = C.navy;
+  ctx.fillRect(ox + 6 * u, oy + 11 * u, 52 * u, 15 * u);
+  ctx.beginPath();
+  ctx.rect(ox + 6 * u, oy + 26 * u, 52 * u, 21 * u);
+  ctx.clip();
+  ctx.fillStyle = C.apricot;
+  ctx.beginPath();
+  ctx.arc(ox + 32 * u, oy + 47 * u, 16 * u, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  box(17, 5, 6, 13, 3, C.apricot);
+  box(41, 5, 6, 13, 3, C.apricot);
+  ctx.fillStyle = C.paper;
+  ctx.fillRect(ox + 12 * u, oy + 38.6 * u, 40 * u, 2.8 * u);
+  box(12, 46, 40, 3.6, 1.8, C.navy);
+  ctx.globalAlpha = 0.45;
+  box(20, 51.6, 24, 3.6, 1.8, C.navy);
+  ctx.globalAlpha = 1;
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-  ctx.fillText(word, x - gap + 18 * scale, base);
+  let x = ox + markW + 16 * scale;
+  parts.forEach(([t, f, colour], i) => {
+    ctx.font = f;
+    ctx.fillStyle = colour;
+    ctx.fillText(t, x, y);
+    x += widths[i]!;
+  });
   ctx.restore();
 }
 
@@ -324,7 +358,7 @@ export async function shareAchievement(badge: BadgeDef, dateText: string, format
 /** Referral framed as a gift. */
 export async function shareGift(): Promise<'shared' | 'copied' | 'cancelled'> {
   const url = `${location.origin}${config.referralPath}`;
-  const text = `I'm learning with BetterGetter in 10-minute sessions. Here's free access to week 1 for you:`;
+  const text = `I'm learning with Lesson a Day in 10-minute sessions. Lesson a day keeps the brain fog away! Here's free access to week 1 for you:`;
   if (navigator.share) {
     try {
       await navigator.share({ text, url });
