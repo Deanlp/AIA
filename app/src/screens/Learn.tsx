@@ -129,7 +129,7 @@ export function Learn() {
           {courses.map((c, i) => {
             const total = c.lessonCount;
             const n = courseLessons(c.id).filter((l) => done.has(l.id)).length;
-            const [spineBg, spineInk] = SPINE[c.id] ?? ['#000', '#fff'];
+            const [spineBg, spineInk] = SPINE[c.id] ?? ['var(--home)', 'var(--home-ink)'];
             const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => done.has(l.id)));
             return (
               <li

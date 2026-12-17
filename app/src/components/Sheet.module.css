@@ -4,7 +4,9 @@
   display: flex; align-items: flex-end; justify-content: center;
   animation: fade-in 200ms ease both;
 }
+.dismiss { position: absolute; inset: 0; border: 0; padding: 0; background: transparent; cursor: default; }
 .sheet {
+  position: relative;
   width: 100%; max-width: 640px;
   max-height: 92dvh; overflow-y: auto;
   border: 0;
