@@ -23,7 +23,7 @@ const ICONS: Record<string, LucideIcon> = {
   'buddy-streak-7': HeartHandshake,
 };
 
-function iconFor(badge: BadgeDef): LucideIcon {
+export function iconFor(badge: BadgeDef): LucideIcon {
   const fixed = ICONS[badge.id];
   if (fixed) return fixed;
   if (badge.id.startsWith('streak-')) return Flame;

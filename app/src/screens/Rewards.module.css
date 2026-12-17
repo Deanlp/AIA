@@ -24,3 +24,35 @@
 .chip[aria-checked="true"] { background: var(--paper-ink); color: var(--paper); }
 .check { display: flex; gap: var(--space-3); align-items: center; min-height: 48px; }
 .check input { width: 24px; height: 24px; accent-color: var(--paper-ink); }
+
+/* Up next: one row per group, the badge's own icon beside its name. */
+.goals { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.goal {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: center;
+  background: var(--highlight-tint); color: var(--paper-ink); --ink-muted: var(--paper-muted);
+  border-radius: var(--radius-lg); padding: var(--space-4);
+}
+.goalIcon {
+  width: 48px; height: 48px; border-radius: var(--radius-pill);
+  display: grid; place-items: center;
+  border: 2px dashed var(--highlight); color: var(--highlight);
+}
+.goalText { display: grid; gap: var(--space-1); }
+/* Every badge, folded away until asked for. */
+.all { border-top: 1px solid var(--line); padding-top: var(--space-2); }
+.summary {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-3);
+  min-height: 48px; cursor: pointer; list-style: none;
+}
+.summary::-webkit-details-marker { display: none; }
+.count { margin-left: auto; }
+.chev { flex: none; transition: transform 200ms var(--spring); }
+.all[open] .chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+.groupHead { margin: var(--space-4) 0 var(--space-2); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+.item > span:last-child { display: grid; }
+.tick, .tickOff { width: 24px; height: 24px; border-radius: var(--radius-pill); display: grid; place-items: center; margin-top: 2px; }
+.tick { background: var(--highlight); color: var(--on-highlight); }
+.tickOff { border: 2px solid var(--line); }
