@@ -5,9 +5,9 @@ import { extname, resolve, sep } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { onboard, readTable } from './helpers.ts';
 
-const budget = '/lessons/beginner-ai/week-4.json';
+const budget = '/lessons/everyday-ai/week-2.json';
 const business = '/lessons/ai-small-business/week-2.json';
-const unopened = '/lessons/ai-periodic-table/week-2.json';
+const unopened = '/lessons/stay-safe/week-2.json';
 const cacheName = 'lessons-v2';
 const staleText = 'Old fixture: use your real financial figures.';
 const dist = resolve('dist');
@@ -100,7 +100,7 @@ test('old saved weeks and an interrupted session survive a worker upgrade and re
     expect(await fetchTask(budget, budgetId)).toBe(staleText);
     expect(await fetchTask(business, businessId)).toBe(staleText);
 
-    const finished = [1, 2, 3].flatMap((n) => builtWeek(`/lessons/beginner-ai/week-${n}.json`).lessons.map((l) => l.id));
+    const finished = ['beginner-ai/week-1', 'beginner-ai/week-2', 'everyday-ai/week-1'].flatMap((w) => builtWeek(`/lessons/${w}.json`).lessons.map((l) => l.id));
     const learnerId = await page.evaluate(({ finished, budgetId }) => new Promise<string>((resolve, reject) => {
       const request = indexedDB.open('smme-ai-academy');
       request.onerror = () => reject(request.error);
@@ -112,7 +112,7 @@ test('old saved weeks and an interrupted session survive a worker upgrade and re
         for (const lessonId of finished) tx.objectStore('progress').put({ learnerId, lessonId, status: 'done', lastScreen: 6, updatedAt: now });
         tx.objectStore('progress').put({ learnerId, lessonId: budgetId, status: 'in_progress', lastScreen: 5, updatedAt: now });
         tx.objectStore('badges').put({ learnerId, badgeId: 'first-lesson', earnedAt: now });
-        tx.objectStore('sessions').put({ learnerId, id: 'interrupted', courseId: 'beginner-ai', startedAt: now, lastActiveAt: now, lengthChoice: 'quick', blocksPlanned: 1, blocksDone: 0 });
+        tx.objectStore('sessions').put({ learnerId, id: 'interrupted', courseId: 'everyday-ai', startedAt: now, lastActiveAt: now, lengthChoice: 'quick', blocksPlanned: 1, blocksDone: 0 });
         tx.oncomplete = () => { db.close(); resolve(learnerId); };
         tx.onerror = () => reject(tx.error);
       };
@@ -134,7 +134,7 @@ test('old saved weeks and an interrupted session survive a worker upgrade and re
       await (await navigator.serviceWorker.ready).update();
       await changed;
     });
-    await expect.poll(() => cachedTask(budget, budgetId)).toMatch(/fictional figures/);
+    await expect.poll(() => cachedTask(budget, budgetId)).toMatch(/rough monthly figures/);
     // The new worker must not discard this saved week when the first refresh fails.
     expect(await fetchTask(business, businessId)).toBe(staleText);
     expect(await Promise.all(['progress', 'badges', 'sessions'].map((table) => readTable(page, table)))).toEqual(snapshot);
@@ -143,17 +143,17 @@ test('old saved weeks and an interrupted session survive a worker upgrade and re
     serveLessons = false;
     await context.setOffline(true);
     expect(await fetchTask(business, businessId)).toBe(staleText);
-    await resume(/fictional figures/);
+    await resume(/rough monthly figures/);
     serveLessons = true;
     businessAvailable = true;
     await context.setOffline(false);
     await page.evaluate(() => window.dispatchEvent(new Event('online')));
-    await expect.poll(() => cachedTask(business, businessId)).toMatch(/Invent a month's money/);
+    await expect.poll(() => cachedTask(business, businessId)).toMatch(/money in and out in round numbers/);
 
     serveLessons = false;
     await context.setOffline(true);
-    await resume(/fictional figures/);
-    expect(await fetchTask(business, businessId)).toMatch(/Invent a month's money/);
+    await resume(/rough monthly figures/);
+    expect(await fetchTask(business, businessId)).toMatch(/money in and out in round numbers/);
     expect(await fetchTask(unopened, 'irrelevant')).toBe('HTTP 503');
     const firstWeekId = builtWeek('/lessons/ai-at-work/week-1.json').lessons[0]!.id;
     expect(await fetchTask('/lessons/ai-at-work/week-1.json', firstWeekId)).toBe(builtWeek('/lessons/ai-at-work/week-1.json').lessons[0]!.tryIt);
