@@ -3,7 +3,7 @@ id: safe-w2-l5
 course: stay-safe
 week: 2
 theme: Protect yourself and others
-title: If you've been scammed
+title: If you’ve been scammed
 minutes: 4
 outcome: Know what to do immediately after a scam
 reviewQuestionIds: [safe-w2-l5-q1]

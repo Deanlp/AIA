@@ -18,7 +18,7 @@
    "lessons": [
     {
      "id": "w1-l1",
-     "title": "What AI is (and isn't)",
+     "title": "What AI is (and isn’t)",
      "minutes": 4,
      "outcome": "Explain in one sentence what an AI chat tool does",
      "hook": "Everyone's talking about AI, but nobody explains it simply. Here's the short version, in plain words, before your number is called.",
@@ -126,7 +126,7 @@
     },
     {
      "id": "w1-l4",
-     "title": "Don't stop at the first answer",
+     "title": "Don’t stop at the first answer",
      "minutes": 4,
      "outcome": "Use follow-up messages to improve an answer",
      "hook": "Most people read the first answer, shrug and close the app. The real magic happens in the second and third message.",
