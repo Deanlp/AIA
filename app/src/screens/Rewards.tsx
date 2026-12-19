@@ -93,7 +93,7 @@ export function Rewards() {
     .map((g) => ({ group: g.title, def: g.defs.find((d) => !earned.has(d.id)) }))
     .filter((x): x is { group: string; def: BadgeDef } => Boolean(x.def));
 
-  const goal = (d: BadgeDef, group?: string) => {
+  const goal = (d: BadgeDef) => {
     const Icon = iconFor(d);
     return (
       <li key={d.id} className={s.goal} data-testid={`badge-${d.id}`} data-locked="true">
@@ -102,7 +102,7 @@ export function Rewards() {
         </span>
         <span className={s.goalText}>
           <span className="heading">{d.name}</span>
-          <span className="caption">{group ? `${d.howToEarn}. ${group}.` : `${d.howToEarn}.`}</span>
+          <span className="caption">{d.howToEarn}.</span>
         </span>
       </li>
     );
@@ -186,7 +186,7 @@ export function Rewards() {
             <h2 className="heading" id="next-h">
               Up next
             </h2>
-            <ul className={s.goals}>{upNext.map((x) => goal(x.def, x.group))}</ul>
+            <ul className={s.goals}>{upNext.map((x) => goal(x.def))}</ul>
           </section>
         )}
         <details className={s.all}>

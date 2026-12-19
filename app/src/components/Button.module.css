@@ -55,3 +55,4 @@
   .secondary:active:not(:disabled),
   .pressed { transform: none; box-shadow: var(--shadow-none); filter: brightness(.92); }
 }
+.btn svg { flex-shrink: 0; }

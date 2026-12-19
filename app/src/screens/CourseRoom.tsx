@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Check, CircleCheck, Circle, Play } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown, CircleCheck, Circle, Play } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { Cover } from '../components/Cover.tsx';
@@ -140,8 +140,9 @@ export function CourseRoom({ id }: { id: string }) {
                   </p>
                   <p className="caption">Badge: {w.badge.name}</p>
                   <details>
-                    <summary className="caption" style={{ minHeight: 48, display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-                      {countLabel(ls.length, 'lesson')}
+                    <summary className={`caption ${s.toggle}`}>
+                      See the {countLabel(ls.length, 'lesson')}
+                      <ChevronDown size={18} aria-hidden="true" className={s.chev} />
                     </summary>
                     <ul className={s.lessons}>
                       {ls.map((l) => (
