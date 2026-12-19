@@ -1,4 +1,4 @@
-/* BetterGetter design tokens.
+/* Lesson a Day design tokens.
  * Layer 1 is the design system's tokens.css, copied unchanged.
  * Layer 2 maps them onto the semantic names the components use (--surface-*, --ink, --brand ...),
  * per "room": home (the dark gallery) and one room per course. Lessons, options, sheets and toasts
@@ -17,6 +17,11 @@
   --cover-red: #f2493e; --cover-blue: #1f3fd1; --cover-rose: #e2546b;
   --shadow-book: 0 18px 26px -14px rgba(0,0,0,0.7);
   --shadow-card: 0 20px 40px -24px rgba(0,0,0,0.45);
+}
+:root {
+  /* Fields, scrims and shadows: tinted, never pure white or black. */
+  --field: #fffcf7; --on-danger: #fff8f3;
+  --scrim: rgb(14 13 11 / .55); --shadow-toast: 0 12px 28px -12px rgb(14 13 11 / .6);
 }
 :root {
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;

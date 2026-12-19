@@ -29,6 +29,9 @@ test('killing the app mid-screen and reopening within 24 hours returns to the sa
   await page.getByRole('button', { name: "Let's go" }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   expect(await currentScreen(page)).toBe(2);
+  // The kill must come after the screen is saved, as it would on a real phone.
+  await expect.poll(() => readTable<{ lessonId: string; lastScreen: number }>(page, 'progress')
+    .then((rows) => rows.find((row) => row.lessonId === 'w1-l1')?.lastScreen)).toBe(2);
   await page.close(); // kill
 
   const again = await context.newPage();
@@ -36,7 +39,7 @@ test('killing the app mid-screen and reopening within 24 hours returns to the sa
   await expect(again.getByTestId('resume-recap')).toContainText('Last time: AI chat tools are fast, well-read assistants');
   await expectOnePrimary(again, 'resume recap');
   await again.getByRole('button', { name: 'Carry on' }).click();
-  expect(await currentScreen(again)).toBe(2);
+  await expect(again.getByTestId('screen')).toHaveAttribute('data-screen', '2');
   const sessions = await readTable<{ resumedAt?: number }>(again, 'sessions');
   expect(sessions.some((s) => s.resumedAt)).toBe(true);
 });
@@ -56,7 +59,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
 
   const again = await context.newPage();
   await again.goto('/');
-  await expect(again.getByRole('heading', { name: 'BetterGetter' })).toBeVisible();
+  await expect(again.getByRole('heading', { name: 'Lesson a Day' })).toBeVisible();
   await again.getByRole('button', { name: 'Continue' }).click();
   // Lesson 1's review is now due, so a warm-up comes first.
   await expect(again.getByText('Quick review')).toBeVisible();
@@ -66,7 +69,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
   await again.getByRole('button', { name: 'Next' }).click();
   await expect(again.getByTestId('resume-recap')).toHaveCount(0);
   expect(await currentScreen(again)).toBe(0);
-  await expect(again.getByRole('heading', { name: /The free tools/ })).toBeVisible();
+  await expect(again.getByRole('heading', { name: /What never to share/ })).toBeVisible();
 
   const progress = await readTable<{ lessonId: string; status: string }>(again, 'progress');
   expect(progress.find((p) => p.lessonId === 'w1-l1')?.status).toBe('done');

@@ -31,7 +31,7 @@ export function ProgressBar({ value, caption, label = 'Progress', started = true
             <span key={i} className={`${s.tick} ${i < ticks.current ? s.tickDone : ''} ${i === ticks.current ? s.tickNow : ''}`} />
           ))
         ) : (
-          <div className={s.fill} style={{ width: `${pct}%` }} />
+          <div className={s.fill} style={{ transform: `translateX(${pct - 100}%)` }} />
         )}
       </div>
       <p className="caption">{caption}</p>

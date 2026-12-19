@@ -291,7 +291,7 @@ export function SessionScreen() {
   if (phase.k === 'error') {
     return (
       <Screen room={courseId} actions={<Button full onClick={() => navigate('/learn')}>Back to my shelf</Button>}>
-        <h1 className="title">This lesson isn't on your phone yet</h1>
+        <h1 className="title">This lesson isn’t on your phone yet</h1>
         <p className="body-lg">{phase.msg} Connect to the internet once and it will download.</p>
       </Screen>
     );
@@ -300,8 +300,8 @@ export function SessionScreen() {
   if (phase.k === 'empty') {
     return (
       <Screen room={courseId} actions={<Button full onClick={() => navigate('/rewards')}>See my rewards</Button>}>
-        <h1 className="display-lg">You're up to date</h1>
-        <p className="body-lg">You've finished every lesson that's ready. New lessons are coming soon.</p>
+        <h1 className="display-lg">You’re up to date</h1>
+        <p className="body-lg">You’ve finished every lesson that’s ready. New lessons are coming soon.</p>
       </Screen>
     );
   }
@@ -333,11 +333,11 @@ export function SessionScreen() {
     return (
       <Screen room={courseId}>
         <div className={s.wrap}>
-          {header(`Warm-up · ${phase.i + 1} of ${warmup.length}`, (phase.i + (answer.checked ? 1 : 0)) / totalUnits)}
+          {header(`Warm-up: ${phase.i + 1} of ${warmup.length}`, (phase.i + (answer.checked ? 1 : 0)) / totalUnits)}
           {tip}
           <div className={s.cardArea}>
             <LessonCard
-              caption={`Warm-up · from week ${q.week}`}
+              caption={`Warm-up from week ${q.week}`}
               heading="Quick review"
               question={
                 <>
@@ -390,7 +390,7 @@ export function SessionScreen() {
   // A resumed session can already have completed all its planned blocks.
   // Its wrap-up still works without inventing a last lesson or week.
   if (!lesson && phase.k !== 'wrapup') return null;
-  const caption = lesson ? `${lesson.minutes} min · ${lessonPosition(lesson)} · ${shortTitle(lesson.courseId)}` : '';
+  const caption = lesson ? `${lesson.minutes} min, ${lessonPosition(lesson)}, ${shortTitle(lesson.courseId)}` : '';
 
   if (phase.k === 'recap' && lesson) {
     return (
@@ -411,7 +411,7 @@ export function SessionScreen() {
               <p className="body-lg" data-testid="resume-recap">
                 Last time: {lesson.recap}
               </p>
-              <p className="caption">We'll pick up on the screen where you stopped in “{lesson.title}”.</p>
+              <p className="caption">We’ll pick up on the screen where you stopped in “{lesson.title}”.</p>
             </LessonCard>
           </div>
         </div>
@@ -423,13 +423,13 @@ export function SessionScreen() {
     const textCount = lesson.screens.length;
     const screen = phase.screen;
     const sessionValue = (doneUnitsBefore + screen) / totalUnits;
-    const sessionCaption = `Lesson ${blockIdx + 1} of ${totalBlocks} · screen ${screen + 1} of ${lesson.screenCount}`;
+    const sessionCaption = `Lesson ${blockIdx + 1} of ${totalBlocks}, screen ${screen + 1} of ${lesson.screenCount}`;
     let card;
     if (screen < textCount) {
       const sc = lesson.screens[screen]!;
       card = (
         <LessonCard
-          caption={lesson.task && sc.kind === 'teach' ? `Real task · Step ${screen} of ${textCount - 1}` : caption}
+          caption={lesson.task && sc.kind === 'teach' ? `Real task, step ${screen} of ${textCount - 1}` : caption}
           heading={lesson.title}
           headingId="lesson-heading"
           action={
@@ -501,7 +501,7 @@ export function SessionScreen() {
     } else {
       card = (
         <LessonCard
-          caption="Optional · about 1 minute"
+          caption="Optional, about 1 minute"
           heading="Try it now"
           headingId="lesson-heading"
           action={
@@ -553,15 +553,15 @@ export function SessionScreen() {
       >
         {header(`${blockIdx + 1} of ${totalBlocks} lessons done`, (doneUnitsBefore + lesson.screenCount) / totalUnits)}
         <div className={s.center}>
-          <p className="overline">Lesson done</p>
           <h1 className="display-lg">{lesson.title}</h1>
+          <p className="overline">Lesson done</p>
           <p className={`body-lg ${s.feedback} ${s.good}`}>
             <CircleCheck size={24} aria-hidden="true" />
             {lesson.recap}
           </p>
           {nextMeta && (
             <div className={s.next}>
-              <p className="caption">Up next · {nextMeta.minutes} min</p>
+              <p className="caption">Up next: {nextMeta.minutes} min</p>
               <p className="heading">{nextMeta.title}</p>
             </div>
           )}
@@ -599,8 +599,8 @@ export function SessionScreen() {
         }
       >
         <div className={s.center}>
-          <p className="overline">Session done</p>
           <h1 className="display-lg">{settings?.firstName ? `Well done, ${settings.firstName}` : 'Well done'}</h1>
+          <p className="overline">Session done</p>
           {recaps.length > 0 && (
             <div className={`paper ${s.recapBox}`}>
               {recaps.map((r, i) => (
@@ -625,7 +625,7 @@ export function SessionScreen() {
           )}
           {nextUp && (
             <div className={s.next}>
-              <p className="caption">Next time · {nextUp.minutes} min</p>
+              <p className="caption">Next time: {nextUp.minutes} min</p>
               <p className="heading">{nextUp.title}</p>
             </div>
           )}

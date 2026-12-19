@@ -1,4 +1,4 @@
--- BetterGetter buddy mode and optional sign-in (D1 database "bettergetter-buddies").
+-- Lesson a Day buddy mode and optional sign-in (D1 database "bettergetter-buddies").
 -- Buddy mode: only learners who invite or join a buddy have a row, with no lessons, answers or badges.
 -- Sign-in (bottom of this file): only learners who choose to sign in have an account.
 

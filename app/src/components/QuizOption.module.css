@@ -17,11 +17,13 @@
   transition: transform 150ms var(--spring), border-color 150ms ease, background-color 150ms ease;
 }
 .option:active:not([aria-disabled="true"]) { transform: scale(.98); }
+/* Draw the ring inside the option, in ink, so it reads on any room. */
+.option:focus-visible { outline: 3px solid var(--paper-ink); outline-offset: -6px; }
 .key { font: 600 14px/28px var(--font-sans); min-width: 1.25em; }
 .selected { background: var(--paper); border-color: var(--paper-ink); }
 .correct { background: var(--accent-tint); border-color: var(--accent); }
 .wrong { background: var(--danger-tint); border-color: var(--danger); }
-.status { display: inline-flex; align-items: center; gap: var(--space-1); font: 600 14px/20px var(--font-sans); letter-spacing: .04em; text-transform: uppercase; margin-top: var(--space-1); }
+.status { display: inline-flex; align-items: center; gap: var(--space-1); font: 600 14px/20px var(--font-sans); margin-top: var(--space-1); }
 .correct .status { color: var(--ok); }
 .wrong .status { color: var(--bad); }
 .correct .status svg { color: var(--accent); }

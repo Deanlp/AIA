@@ -34,7 +34,6 @@ export function Journey() {
       <div className="stack">
         <div className={s.head}>
           <div>
-            <p className="overline">Your plan</p>
             <h1 className="display-xl">{name ? `${name}, in ${countLabel(c.weekCount, 'week')}` : `You in ${countLabel(c.weekCount, 'week')}`}</h1>
           </div>
           <Cover courseId={c.id} width={84} />
@@ -79,11 +78,10 @@ export function Journey() {
 
       {first && (
         <section className={`paper ${s.tonight}`} aria-labelledby="tonight-h">
-          <p className="overline">Tonight</p>
           <h2 className="title" id="tonight-h">
             {first.title}
           </h2>
-          <p className="caption">{first.minutes} min · {lessonPosition(first)} · no account needed</p>
+          <p className="caption">Tonight, {first.minutes} min, {lessonPosition(first)}, no account needed</p>
         </section>
       )}
     </Screen>

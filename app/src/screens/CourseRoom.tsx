@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Check, CircleCheck, Circle, Play } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown, CircleCheck, Circle, Play } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { Cover } from '../components/Cover.tsx';
@@ -75,17 +75,17 @@ export function CourseRoom({ id }: { id: string }) {
       <div className="stack">
         <div className={s.head}>
           <div>
-            <p className="overline">
-              {c.level} · {countLabel(c.weekCount, 'week')} · {countLabel(c.lessonCount, 'lesson')}
-            </p>
             <h1 className="display-xl">{shortTitle(c.id)}</h1>
+            <p className="caption">
+              {c.level}, {countLabel(c.weekCount, 'week')}, {countLabel(c.lessonCount, 'lesson')}
+            </p>
           </div>
           <Cover courseId={c.id} width={96} />
         </div>
         <p className="subtitle">{c.title.split(':')[1]?.trim() ?? c.audience}</p>
         <hr className="rule" />
         <p className="body">{c.description}</p>
-        <p className="caption">For: {c.audience}</p>
+        {c.title.split(':')[1]?.trim() && <p className="caption">For: {c.audience}</p>}
         {needs.length > 0 && (
           <p className={`body ${s.note}`}>
             Best after {needs.map(shortTitle).join(' and ')}. You can start now, but some lessons build on {needs.length > 1 ? 'those courses' : 'that course'}.
@@ -94,9 +94,9 @@ export function CourseRoom({ id }: { id: string }) {
       </div>
 
       {next && week && (
-        <WeeklyThemeBanner title={week.theme} overline={`This week · week ${week.week}`}>
+        <WeeklyThemeBanner title={week.theme} overline={`This week: week ${week.week}`}>
           <p className="body">{week.intro}</p>
-          <ProgressBar value={weekStats.done / Math.max(weekStats.total, 1)} caption={`${weekStats.done} of ${countLabel(weekStats.total, 'lesson')} · ${doneHere} of ${c.lessonCount} in the course`} started={weekStats.done > 0} label="Week progress" />
+          <ProgressBar value={weekStats.done / Math.max(weekStats.total, 1)} caption={`${weekStats.done} of ${countLabel(weekStats.total, 'lesson')}, ${doneHere} of ${c.lessonCount} in the course`} started={weekStats.done > 0} label="Week progress" />
         </WeeklyThemeBanner>
       )}
 
@@ -106,14 +106,14 @@ export function CourseRoom({ id }: { id: string }) {
             {cur ? 'Or start a new session' : 'Pick a session length'}
           </h2>
           <p className="caption">
-            Next: {next.title} · {next.minutes} min
+            Next: {next.title}, {next.minutes} min
           </p>
           <div className={s.lengths}>
             {(['quick', 'standard', 'long'] as const)
               .filter((k) => cur || k !== preferred)
               .map((k) => (
                 <Button key={k} full variant="secondary" onClick={() => start(k)}>
-                  {`${LENGTH_LABEL[k]} · ${LENGTH_MINUTES[k]} min · ${BLOCKS[k]} lessons`}
+                  {`${LENGTH_LABEL[k]}: ${LENGTH_MINUTES[k]} min, ${BLOCKS[k]} lessons`}
                 </Button>
               ))}
           </div>
@@ -140,8 +140,9 @@ export function CourseRoom({ id }: { id: string }) {
                   </p>
                   <p className="caption">Badge: {w.badge.name}</p>
                   <details>
-                    <summary className="caption" style={{ minHeight: 48, display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-                      {countLabel(ls.length, 'lesson')}
+                    <summary className={`caption ${s.toggle}`}>
+                      See the {countLabel(ls.length, 'lesson')}
+                      <ChevronDown size={18} aria-hidden="true" className={s.chev} />
                     </summary>
                     <ul className={s.lessons}>
                       {ls.map((l) => (

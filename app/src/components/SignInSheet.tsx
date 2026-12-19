@@ -189,7 +189,7 @@ export function SignInSheet({ options, onClose, onSignedIn }: Props) {
     <Sheet title="Save your progress" onClose={onClose} actions={<Button variant="quiet" full onClick={onClose}>Not now</Button>}>
       <p className="body">Sign in to keep your progress and badges if you change or lose your phone, and to learn on more than one device. You can keep learning without signing in.</p>
       {options.google && !googleFailed && <div ref={googleRef} className={s.google} aria-busy={busy} />}
-      {options.google && googleFailed && <p className="caption">Google sign-in couldn't load. Check your connection{options.email ? ', or use your email below' : ''}.</p>}
+      {options.google && googleFailed && <p className="caption">Google sign-in couldn’t load. Check your connection{options.email ? ', or use your email below' : ''}.</p>}
       {options.google && options.email && <p className={`caption ${s.or}`}>or</p>}
       {options.email && (
         <form

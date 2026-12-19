@@ -72,7 +72,7 @@ export function ProgressInfoSheet({ onClose }: Props) {
         }
       >
         <p className="body">
-          You're signed in as <strong>{account.email}</strong>. Your progress and badges are saved to your account, so you can sign in on another phone and carry on.
+          You’re signed in as <strong>{account.email}</strong>. Your progress and badges are saved to your account, so you can sign in on another phone and carry on.
         </p>
         {synced && <p className="caption">Last saved {new Date(synced).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short' })}.</p>}
         <p className="caption">Signing out keeps your progress on this phone too.</p>
@@ -109,7 +109,7 @@ export function ProgressInfoSheet({ onClose }: Props) {
     >
       <p className="body">Your progress and badges are saved in this browser on this device.</p>
       {canSignIn ? (
-        <p className="body">They can be lost if you clear your browser data or lose or change your phone. Sign in to keep them safe and use them on another phone. It's optional.</p>
+        <p className="body">They can be lost if you clear your browser data or lose or change your phone. Sign in to keep them safe and use them on another phone. It’s optional.</p>
       ) : (
         <p className="body">They can be lost if you clear your browser data or lose or change your phone. There is no account or sync yet.</p>
       )}

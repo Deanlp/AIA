@@ -75,11 +75,10 @@ export function BuddyCard({ place }: Props) {
   if (invite && buddyName === undefined) {
     return (
       <section className={`paper ${s.card}`} aria-labelledby={`${id}-h`}>
-        <p className="overline">Learn with a buddy</p>
         <h2 className="heading" id={`${id}-h`}>
           {invite.from} invited you to learn together
         </h2>
-        <p className="body">You'll each see whether the other learned today, and keep a streak going together. Your lessons and answers stay private.</p>
+        <p className="body">You’ll each see whether the other learned today, and keep a streak going together. Your lessons and answers stay private.</p>
         {nameField}
         {msg && (
           <p className="body" role="status">
@@ -125,7 +124,6 @@ export function BuddyCard({ place }: Props) {
     const learnedToday = buddyDays.includes(dayKey(now()));
     return (
       <section className={`paper ${s.card}`} aria-labelledby={`${id}-h`}>
-        <p className="overline">Your buddy</p>
         <h2 className="heading" id={`${id}-h`}>
           Learning with {buddyName || 'your buddy'}
         </h2>
@@ -170,11 +168,10 @@ export function BuddyCard({ place }: Props) {
 
   return (
     <section className={`paper ${s.card}`} aria-labelledby={`${id}-h`}>
-      <p className="overline">Learn with a buddy</p>
       <h2 className="heading" id={`${id}-h`}>
         Invite a friend to learn with you
       </h2>
-      <p className="body">When they join, you'll each see whether the other learned today and build a buddy streak. You both earn the Study buddy badge.</p>
+      <p className="body">When they join, you’ll each see whether the other learned today and build a buddy streak. You both earn the Study buddy badge.</p>
       {nameField}
       {msg && (
         <p className="body" role="status">

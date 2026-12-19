@@ -8,3 +8,9 @@
 .lessons { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: 2px; }
 .lessons li { display: flex; gap: var(--space-2); align-items: center; font: 400 16px/24px var(--font-serif); }
 .note { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-6); }
+
+.toggle { min-height: 48px; display: flex; align-items: center; gap: var(--space-1); cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
+.toggle::-webkit-details-marker { display: none; }
+.chev { flex-shrink: 0; transition: transform .2s ease; }
+details[open] > .toggle .chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }

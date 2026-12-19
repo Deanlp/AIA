@@ -7,10 +7,10 @@ export function Privacy() {
   return (
     <Screen actions={<Button full onClick={() => navigate('/me')}>Back to Me</Button>}>
       <article className="stack">
-        <p className="overline muted">Privacy notice</p>
-        <h1 className="display-lg">Your data stays on your phone unless you sign in</h1>
+        <h1 className="display-lg">Privacy notice</h1>
+        <p className="heading">Your data stays on your phone unless you sign in</p>
         <p className="body-lg">
-          This notice explains, in plain language, what the BetterGetter app keeps about you and your rights under the Protection of Personal Information Act (POPIA).
+          This notice explains, in plain language, what the Lesson a Day app keeps about you and your rights under the Protection of Personal Information Act (POPIA).
         </p>
 
         <h2 className="heading">What we keep</h2>
@@ -18,25 +18,25 @@ export function Privacy() {
         <ul className="body-lg">
           <li>your first name, if you chose to give it</li>
           <li>your answers to the setup questions (your goal, how you feel about AI, session length, reminder time and theme)</li>
-          <li>which lessons you've done, where you stopped, and your quiz results for reviews</li>
-          <li>when your sessions started and ended, and the badges you've earned</li>
+          <li>which lessons you’ve done, where you stopped, and your quiz results for reviews</li>
+          <li>when your sessions started and ended, and the badges you’ve earned</li>
         </ul>
 
-        <h2 className="heading">Where it's kept</h2>
+        <h2 className="heading">Where it’s kept</h2>
         <p className="body-lg">
-          Your learning data is kept in this browser on this device. You don't need an account. If you choose to sign in, or to learn with a buddy, some of it is also kept on BetterGetter's server, as explained below. There are no ads, tracking cookies or third-party analytics.
+          Your learning data is kept in this browser on this device. You don’t need an account. If you choose to sign in, or to learn with a buddy, some of it is also kept on Lesson a Day’s server, as explained below. There are no ads, tracking cookies or third-party analytics.
         </p>
         <p className="body-lg">
-          If you don't sign in, your progress and badges can be lost if you clear your browser data or lose or change your phone. A downloaded copy of your data cannot be restored in the app.
+          If you don’t sign in, your progress and badges can be lost if you clear your browser data or lose or change your phone. A downloaded copy of your data cannot be restored in the app.
         </p>
 
         <h2 className="heading">If you sign in</h2>
         <p className="body-lg">
-          Signing in is optional. It saves your progress to an account, so you can keep it if you change phones and learn on more than one device. When you sign in, BetterGetter keeps these on its server (Cloudflare):
+          Signing in is optional. It saves your progress to an account, so you can keep it if you change phones and learn on more than one device. When you sign in, Lesson a Day keeps these on its server (Cloudflare):
         </p>
         <ul className="body-lg">
           <li>your email address, and your first name if you gave one or your Google account shares it</li>
-          <li>if you use Google, Google's ID for your account (not your Google password)</li>
+          <li>if you use Google, Google’s ID for your account (not your Google password)</li>
           <li>a copy of the learning data listed above (except your theme and reminder settings), combined from every phone you sign in on</li>
           <li>a sign-in cookie, used only to keep you signed in on that phone</li>
         </ul>
@@ -49,7 +49,7 @@ export function Privacy() {
 
         <h2 className="heading">If you learn with a buddy</h2>
         <p className="body-lg">
-          Buddy mode is optional. Only when you invite a friend or accept an invite, BetterGetter keeps these on its server (Cloudflare), so the two of you can see each other's days:
+          Buddy mode is optional. Only when you invite a friend or accept an invite, Lesson a Day keeps these on its server (Cloudflare), so the two of you can see each other’s days:
         </p>
         <ul className="body-lg">
           <li>the first name you give</li>
@@ -57,7 +57,7 @@ export function Privacy() {
           <li>a random code that links your phone to your buddy (not your phone number or email)</li>
         </ul>
         <p className="body-lg">
-          Your buddy sees your first name and whether you learned on each day. They don't see your lessons, answers, badges or anything else. Tap “Stop learning together” in Rewards to end it, or Me → Delete everything to remove your buddy data from the server too.
+          Your buddy sees your first name and whether you learned on each day. They don’t see your lessons, answers, badges or anything else. Tap “Stop learning together” in Rewards to end it, or Me → Delete everything to remove your buddy data from the server too.
         </p>
 
         <h2 className="heading">What you type into AI apps</h2>
@@ -68,10 +68,10 @@ export function Privacy() {
 
         <h2 className="heading">Your rights</h2>
         <p className="body-lg">
-          You can see everything we keep (Me → Download my data) and delete it all at any time (Me → Delete everything), including your account if you signed in. Clearing your browser data removes what's on the phone, but not your account. Removing the app may also remove its data, depending on your device and browser.
+          You can see everything we keep (Me → Download my data) and delete it all at any time (Me → Delete everything), including your account if you signed in. Clearing your browser data removes what’s on the phone, but not your account. Removing the app may also remove its data, depending on your device and browser.
         </p>
         <p className="body-lg">
-          If you have a concern, you can contact the Information Regulator of South Africa. TODO: add the academy's information officer contact details before launch.
+          If you have a concern, you can contact the Information Regulator of South Africa. TODO: add the academy’s information officer contact details before launch.
         </p>
       </article>
     </Screen>

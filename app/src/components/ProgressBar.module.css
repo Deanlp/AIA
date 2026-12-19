@@ -9,10 +9,11 @@
   height: 100%;
   border-radius: var(--radius-pill);
   background: var(--progress);
-  transition: width 400ms var(--spring);
+  transition: transform 400ms var(--spring);
 }
 /* Tick marks: one per screen; the current one stands taller. */
 .ticks { display: flex; gap: 4px; align-items: flex-end; height: 18px; }
-.tick { flex: 1; height: 8px; border-radius: 2px; background: var(--track); transition: height 300ms var(--spring), background-color 300ms ease; }
+.tick { flex: 1; height: 18px; border-radius: 2px; background: var(--track); transform: scaleY(.45); transform-origin: bottom; transition: transform 300ms var(--spring), background-color 300ms ease; }
 .tickDone { background: var(--progress); }
-.tickNow { height: 18px; background: var(--progress); }
+.tickNow { transform: none; background: var(--progress); }
+@media (prefers-reduced-motion: reduce) { .fill, .tick { transition: none; } }

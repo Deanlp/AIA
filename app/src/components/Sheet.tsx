@@ -28,7 +28,9 @@ export function Sheet({ title, children, actions, onClose, top }: Props) {
     };
   }, [onClose]);
   return createPortal(
-    <div className={s.backdrop} onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={s.backdrop}>
+      {/* Tapping outside the sheet closes it; keyboard users have Escape. */}
+      <button type="button" className={s.dismiss} aria-label="Close" tabIndex={-1} onClick={onClose} />
       <div className={`paper ${s.sheet}`} role="dialog" aria-modal="true" aria-labelledby={id} ref={ref} tabIndex={-1}>
         {top}
         <h2 className="title" id={id}>

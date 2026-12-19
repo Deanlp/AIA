@@ -7,7 +7,7 @@
 .statNum { font: 600 34px/38px var(--font-serif); }
 .select {
   min-height: 48px; border-radius: var(--radius-md); border: 2px solid var(--paper-ink);
-  background: #ffffff; color: var(--paper-ink); padding: 0 var(--space-4); font: 500 16px/24px var(--font-sans); width: 100%;
+  background: var(--field); color: var(--paper-ink); padding: 0 var(--space-4); font: 500 16px/24px var(--font-sans); width: 100%;
 }
 .steps { margin: 0; padding-left: var(--space-6); display: grid; gap: var(--space-2); }
 .steps li { padding-left: var(--space-1); }

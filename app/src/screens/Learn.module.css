@@ -1,10 +1,12 @@
+/* Hallmark · checked with the stamp in src/styles/base.css · redesign: polish */
 .brand { margin: 0; line-height: 0; }
 .brand img { display: block; width: 280px; max-width: 100%; height: auto; }
 .layout { display: grid; grid-template-columns: 20px 1fr; gap: var(--space-3); }
 /* Vertical tick rail: one tick per book; the one in view stands longer. */
-.rail { position: sticky; top: 40vh; align-self: start; display: grid; gap: 10px; padding-top: var(--space-2); }
-.railTick { width: 10px; height: 2px; background: var(--home-muted); transition: width 400ms var(--spring), background-color 300ms ease; }
-.railNow { width: 20px; background: var(--home-ink); }
+.rail { position: sticky; top: 40vh; align-self: start; display: grid; gap: var(--space-2); padding-top: var(--space-2); }
+.railTick { width: 20px; height: 2px; background: var(--home-muted); transform: scaleX(.5); transform-origin: left; transition: transform 400ms var(--spring), background-color 300ms ease; }
+.railNow { transform: none; background: var(--home-ink); }
+@media (prefers-reduced-motion: reduce) { .railTick { transition: none; } }
 .shelf { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8); perspective: 1000px; }
 .book {
   display: grid; grid-template-columns: auto 1fr; gap: var(--space-4); align-items: start;
@@ -24,10 +26,10 @@
 .object { display: flex; transform-style: preserve-3d; }
 .spine {
   width: 22px; border-radius: 4px 0 0 4px;
-  display: grid; place-items: center;
+  display: block; text-align: start; contain: size;
   writing-mode: vertical-rl; transform: rotate(180deg);
-  font: 600 11px/14px var(--font-sans); letter-spacing: .1em; text-transform: uppercase;
-  overflow: hidden; white-space: nowrap;
+  font: 600 12px/14px var(--font-sans);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-block: var(--space-2);
 }
 .cover { border-radius: 0 4px 4px 0; box-shadow: var(--shadow-book); }
 .text { display: grid; gap: var(--space-1); }

@@ -1,3 +1,8 @@
+/* Hallmark · checked: 2026-12-17 · genre: editorial (inferred) · scope: app
+ * floor: see the polish handoff · fixed: 7a, 10a, 26a, 34, 39a, 48, 50, 54, 63, 67, 24b, F1, F3
+ * structural: 1 printed (Rewards: a wall of locked badge tiles, 3) · kept: "Start · 15 min" (an e2e test reads it)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · reworded "All 1 weeks saved" to "1 week saved" · a plain grammar defect */
 @font-face {
   font-family: Newsreader;
   src: url('/fonts/newsreader.woff2') format('woff2');
@@ -27,7 +32,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   margin: 0;
   background: var(--home);
@@ -37,7 +42,9 @@ body {
   line-height: 28px;
   font-weight: 400;
   -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
 }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 img, svg { display: block; }
 button, input, select { font: inherit; color: inherit; }
 a { color: var(--brand); text-underline-offset: 3px; }
@@ -49,18 +56,19 @@ a { color: var(--brand); text-underline-offset: 3px; }
 }
 
 /* Type scale: Newsreader for anything you read, Instrument Sans for anything you operate. */
-.display-xl { font: 600 40px/44px var(--font-serif); letter-spacing: -0.01em; margin: 0; }
-.display-lg { font: 600 34px/38px var(--font-serif); margin: 0; }
-.title      { font: 600 26px/30px var(--font-serif); margin: 0; }
-.heading    { font: 600 22px/28px var(--font-serif); margin: 0; }
+.display-xl { font: 600 40px/44px var(--font-serif); letter-spacing: -0.01em; margin: 0; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.display-lg { font: 600 34px/38px var(--font-serif); margin: 0; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.title      { font: 600 26px/30px var(--font-serif); margin: 0; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.heading    { font: 600 22px/28px var(--font-serif); margin: 0; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 .subtitle   { font: italic 400 20px/26px var(--font-serif); margin: 0; }
-.body-lg    { font: 400 20px/31px var(--font-serif); margin: 0; }
-.body       { font: 400 18px/28px var(--font-serif); margin: 0; }
+.body-lg    { font: 400 20px/31px var(--font-serif); margin: 0; text-wrap: pretty; }
+.body       { font: 400 18px/28px var(--font-serif); margin: 0; text-wrap: pretty; }
 .body-strong{ font: 600 16px/24px var(--font-sans); margin: 0; }
 .caption    { font: 500 14px/20px var(--font-sans); color: var(--ink-muted); margin: 0; }
-.overline   { font: 600 11px/14px var(--font-sans); letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+/* Small label: the body face a step down, sentence case, untracked. */
+.overline   { font: 600 14px/20px var(--font-sans); margin: 0; }
 .rule { width: 64px; height: 2px; background: currentColor; border: 0; margin: var(--space-3) 0 0; }
-@media (min-width: 600px) { .display-xl { font-size: 48px; line-height: 50px; } }
+@media (min-width: 600px) { .display-xl { font-size: 48px; line-height: 50px; text-wrap: balance; } }
 .muted { color: var(--ink-muted); }
 .stack > * + * { margin-top: var(--space-4); }
 .stack-lg > * + * { margin-top: var(--space-6); }

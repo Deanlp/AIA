@@ -54,7 +54,7 @@ export async function onboard(page: Page, opts: { checkPrimaries?: boolean; url?
   await page.getByRole('button', { name: 'Continue' }).click();
   await check('name');
   await page.getByRole('button', { name: 'Show my plan' }).click();
-  await expect(page.getByRole('heading', { name: 'You in 6 weeks' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'You in 2 weeks' })).toBeVisible();
   await check('journey');
 }
 

@@ -97,12 +97,12 @@ export function Learn() {
     >
       <div className="stack">
         {settings?.firstName && <p className="caption">{`Hi ${settings.firstName}`}</p>}
-        <h1 className={s.brand}><img src="/brand/bettergetter-logo.svg" alt="BetterGetter" width={280} height={83} /></h1>
-        <p className="subtitle muted">Useful skills for work and life, one small win at a time.</p>
+        <h1 className={s.brand}><img src="/brand/lessonaday-logo.svg" alt="Lesson a Day" width={280} height={59} /></h1>
+        <p className="subtitle muted">Lesson a day keeps the brain fog away.</p>
         {streak && (
           <p className={`body-strong ${s.streak}`}>
             <Flame size={24} aria-hidden="true" /> {streak}-day streak
-            {streakInfo.restUsed && <span className="caption"> · rest day used this week</span>}
+            {streakInfo.restUsed && <span className="caption"> (rest day used this week)</span>}
           </p>
         )}
       </div>
@@ -111,10 +111,10 @@ export function Learn() {
 
       {curMeta && (
         <section className={`paper ${s.continue}`} aria-labelledby="continue-h" data-room={curMeta.courseId} style={{ background: 'var(--paper)' }}>
-          <p className="overline">Continue where you left off · {shortTitle(curMeta.courseId)}</p>
           <h2 className="title" id="continue-h">
             {curMeta.title}
           </h2>
+          <p className="overline">Continue where you left off in {shortTitle(curMeta.courseId)}</p>
           <p className="body">{curMeta.recap}</p>
         </section>
       )}
@@ -129,7 +129,7 @@ export function Learn() {
           {courses.map((c, i) => {
             const total = c.lessonCount;
             const n = courseLessons(c.id).filter((l) => done.has(l.id)).length;
-            const [spineBg, spineInk] = SPINE[c.id] ?? ['#000', '#fff'];
+            const [spineBg, spineInk] = SPINE[c.id] ?? ['var(--home)', 'var(--home-ink)'];
             const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => done.has(l.id)));
             return (
               <li
@@ -148,12 +148,14 @@ export function Learn() {
                   </span>
                   <span className={s.text}>
                     <span className="heading">{shortTitle(c.id)}</span>
-                    <span className="subtitle" style={{ fontSize: 17, lineHeight: '24px', color: 'var(--home-muted)' }}>
-                      {c.title.split(':')[1]?.trim() ?? c.level}
-                    </span>
+                    {c.title.split(':')[1]?.trim() && (
+                      <span className="subtitle" style={{ fontSize: 17, lineHeight: '24px', color: 'var(--home-muted)' }}>
+                        {c.title.split(':')[1]?.trim()}
+                      </span>
+                    )}
                     <hr className="rule" />
                     <span className={s.meta}>
-                      {c.level} · {countLabel(c.weekCount, 'week')} · {n > 0 ? `${n} of ${total} done` : countLabel(total, 'lesson')}
+                      {c.level}, {countLabel(c.weekCount, 'week')}, {n > 0 ? `${n} of ${total} done` : countLabel(total, 'lesson')}
                     </span>
                     {needs.length > 0 && <span className={s.meta}>Best after: {needs.map(shortTitle).join(', ')}</span>}
                   </span>

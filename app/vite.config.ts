@@ -17,9 +17,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: false,
       manifest: {
-        name: 'BetterGetter',
-        short_name: 'BetterGetter',
-        description: 'Short lessons for work, money and life, in 10 minutes wherever you wait.',
+        name: 'Lesson a Day',
+        short_name: 'Lesson a Day',
+        description: 'Lesson a day keeps the brain fog away. Short lessons for work, money and life, in 10 minutes wherever you wait.',
         lang: 'en-ZA',
         start_url: '/',
         display: 'standalone',

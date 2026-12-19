@@ -1,15 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Copy, Download, Gift, MessageCircle, Share2 } from 'lucide-react';
+import { Check, ChevronDown, Copy, Download, Gift, MessageCircle, Share2 } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
-import { AchievementCard } from '../components/AchievementCard.tsx';
+import { AchievementCard, iconFor } from '../components/AchievementCard.tsx';
 import { BuddyCard } from '../components/BuddyCard.tsx';
 import { ChoiceGroup } from '../components/ChoiceGroup.tsx';
 import { Sheet } from '../components/Sheet.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
 import { BUDDY_BADGES, HABITS, QUESTS, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
-import { courses, shortTitle } from '../lib/course.ts';
+import { courseLessons, courses, shortTitle } from '../lib/course.ts';
 import { formatDate, now, DAY_MS } from '../lib/time.ts';
 import { streakFromDays, learnedDays } from '../lib/streak.ts';
 import {
@@ -71,27 +71,42 @@ export function Rewards() {
     };
   };
 
-  const section = (title: string, defs: BadgeDef[]) => (
-    <section className="stack" aria-label={title}>
-      <h2 className="heading">{title}</h2>
-      <div className={s.grid} tabIndex={0} role="group" aria-label={`${title}: scroll sideways for more`}>
-        {defs.map((d) => {
-          const b = earned.get(d.id);
-          return (
-            <AchievementCard
-              key={d.id}
-              badge={d}
-              earned={b ? info(b) : undefined}
-              isNew={b ? b.earnedAt > (seenBefore.current ?? Infinity) : false}
-              flipped={flipped === d.id}
-              onFlip={() => setFlipped((f) => (f === d.id ? null : d.id))}
-              onShare={() => setSharing(d)}
-            />
-          );
-        })}
-      </div>
-    </section>
-  );
+  // Badge groups, in the order a new learner meets them. Course groups only once the course is started.
+  const touched = new Set(progress.map((p) => p.lessonId));
+  const groups: { title: string; defs: BadgeDef[]; started: boolean }[] = [
+    { title: 'First steps', defs: QUESTS, started: true },
+    { title: 'Habits', defs: HABITS, started: true },
+    { title: 'Learning together', defs: BUDDY_BADGES, started: true },
+    ...courses.map((c) => ({
+      title: shortTitle(c.id),
+      defs: courseBadges(c.id),
+      started: courseLessons(c.id).some((l) => touched.has(l.id)),
+    })),
+  ];
+  const allDefs = groups.flatMap((g) => g.defs);
+  // Newest first, so a fresh win is the first card on the shelf.
+  const earnedDefs = allDefs
+    .filter((d) => earned.has(d.id))
+    .sort((x, y) => earned.get(y.id)!.earnedAt - earned.get(x.id)!.earnedAt);
+  const upNext = groups
+    .filter((g) => g.started)
+    .map((g) => ({ group: g.title, def: g.defs.find((d) => !earned.has(d.id)) }))
+    .filter((x): x is { group: string; def: BadgeDef } => Boolean(x.def));
+
+  const goal = (d: BadgeDef) => {
+    const Icon = iconFor(d);
+    return (
+      <li key={d.id} className={s.goal} data-testid={`badge-${d.id}`} data-locked="true">
+        <span className={s.goalIcon}>
+          <Icon size={24} strokeWidth={2} aria-hidden="true" />
+        </span>
+        <span className={s.goalText}>
+          <span className="heading">{d.name}</span>
+          <span className="caption">{d.howToEarn}.</span>
+        </span>
+      </li>
+    );
+  };
 
   const afterShare = async (note: string | null) => {
     setSharing(null);
@@ -136,19 +151,73 @@ export function Rewards() {
             <h2 className="heading" id="gift-h">
               Give a friend week 1, free
             </h2>
-            <p className="body">Know someone who'd like this? Send them free access to the first week.</p>
+            <p className="body">Know someone who’d like this? Send them free access to the first week.</p>
             <Button variant="secondary" full icon={Gift} onClick={() => void shareGift()}>
               Send the gift
             </Button>
           </section>
         )}
         <BuddyCard place="rewards" />
-        {section('First steps', QUESTS)}
-        {section('Habits', HABITS)}
-        {section('Learning together', BUDDY_BADGES)}
-        {courses.map((c) => (
-          <div key={c.id}>{section(shortTitle(c.id), courseBadges(c.id))}</div>
-        ))}
+        {earnedDefs.length > 0 && (
+          <section className="stack" aria-labelledby="earned-h">
+            <h2 className="heading" id="earned-h">
+              Your badges
+            </h2>
+            <div className={s.grid} tabIndex={0} role="group" aria-label="Your badges: scroll sideways for more">
+              {earnedDefs.map((d) => {
+                const b = earned.get(d.id)!;
+                return (
+                  <AchievementCard
+                    key={d.id}
+                    badge={d}
+                    earned={info(b)}
+                    isNew={b.earnedAt > (seenBefore.current ?? Infinity)}
+                    flipped={flipped === d.id}
+                    onFlip={() => setFlipped((f) => (f === d.id ? null : d.id))}
+                    onShare={() => setSharing(d)}
+                  />
+                );
+              })}
+            </div>
+          </section>
+        )}
+        {upNext.length > 0 && (
+          <section className="stack" aria-labelledby="next-h">
+            <h2 className="heading" id="next-h">
+              Up next
+            </h2>
+            <ul className={s.goals}>{upNext.map((x) => goal(x.def))}</ul>
+          </section>
+        )}
+        <details className={s.all}>
+          <summary className={s.summary}>
+            <span className="body-strong">All badges</span>
+            <span className={`caption ${s.count}`}>
+              {earnedDefs.length} of {allDefs.length} earned
+            </span>
+            <ChevronDown className={s.chev} size={24} strokeWidth={2} aria-hidden="true" />
+          </summary>
+          <div className="stack">
+            {groups.map((g) => (
+              <section key={g.title} aria-label={g.title}>
+                <h3 className={`body-strong ${s.groupHead}`}>{g.title}</h3>
+                <ul className={s.list}>
+                  {g.defs.map((d) => (
+                    <li key={d.id} className={s.item}>
+                      <span className={earned.has(d.id) ? s.tick : s.tickOff}>
+                        {earned.has(d.id) && <Check size={16} strokeWidth={3} aria-hidden="true" />}
+                      </span>
+                      <span>
+                        <span className="body">{d.name}</span>
+                        <span className="caption">{earned.has(d.id) ? `Earned ${formatDate(earned.get(d.id)!.earnedAt)}` : d.howToEarn}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </details>
       </Screen>
       {sharing && (
         <ShareSheet

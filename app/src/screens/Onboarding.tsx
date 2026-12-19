@@ -146,14 +146,14 @@ export function Onboarding() {
                     {k === 'standard' ? ' (most popular)' : ''}
                   </span>
                   <br />
-                  <span className="caption">minutes · {BLOCKS[k]} short lessons</span>
+                  <span className="caption">minutes, {BLOCKS[k]} short lessons</span>
                 </span>
               </>
             ),
           }))}
         />
         <Feedback>
-          That's {BLOCKS[length]} lessons a session, about {LENGTH_MINUTES[length]} minutes. You can stop after any lesson.
+          That’s {BLOCKS[length]} lessons a session, about {LENGTH_MINUTES[length]} minutes. You can stop after any lesson.
         </Feedback>
       </>
     );

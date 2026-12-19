@@ -11,7 +11,7 @@
   color: var(--on-highlight);
   border: 0;
   border-radius: var(--radius-md);
-  box-shadow: 0 12px 28px -12px rgba(0,0,0,.6);
+  box-shadow: var(--shadow-toast);
   padding: var(--space-4);
   display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: center;
   text-align: left; font: inherit; cursor: pointer;
