@@ -18,7 +18,7 @@
       "lessons": [
         {
           "id": "ai-at-work-w1-l1",
-          "title": "Check your workplace's rules first",
+          "title": "Check your workplace’s rules first",
           "minutes": 3,
           "outcome": "Know which AI apps and uses your workplace allows",
           "hook": "A busy receptionist wants AI to draft appointment reminders. First step: check the workplace rules.",
@@ -45,7 +45,7 @@
         },
         {
           "id": "ai-at-work-w1-l2",
-          "title": "Protect people's details",
+          "title": "Protect people’s details",
           "minutes": 4,
           "outcome": "Get a reminder template without sharing anyone's details",
           "hook": "A reminder can work well without AI knowing who the customer is or why they're coming in.",
