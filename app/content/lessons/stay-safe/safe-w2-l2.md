@@ -26,13 +26,13 @@ Ask your network about SIM swap protection, and use your banking app's notificat
 ## Check
 question: Someone says they're from your bank and asks for the OTP they just sent. What do you do?
 options:
-  - A) Give it, they're from the bank
-  - B) Hang up; banks never ask for OTPs
-  - C) Give half of it
+  - A) Give it, because they knew your name
+  - B) Hang up: banks never ask for OTPs
+  - C) Give it only if they called from the bank's number
 correct: B
 why:
-  A: Real banks never ask for your OTP.
-  C: Any part of it can help a scammer.
+  A: Scammers often know your name. Real banks never ask for your OTP.
+  C: Scammers can make any number show on your screen.
 
 ## Try it
 Turn on transaction notifications in your banking app if they aren't on already.

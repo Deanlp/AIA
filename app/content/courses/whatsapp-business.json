@@ -31,14 +31,14 @@
           "check": {
             "q": "What belongs on Bongani's business profile?",
             "options": [
-              "His ID number and home address",
-              "Shop name, photo, what he sells, area and hours",
-              "His children's school and his SMS code"
+              "His ID number, so that customers can trust him",
+              "What he sells, his area, his hours and a photo",
+              "His home address and his children's school"
             ],
             "correct": 1,
             "why": {
-              "0": "Customers don't need these to find the shop.",
-              "2": "Family details are private, and codes are never shared."
+              "0": "Customers don't need it, and scammers can use it.",
+              "2": "Family details are private. The shop's area is enough."
             }
           },
           "try": "Plan your own business profile: name, what you sell, area and hours. Leave out your home address and ID.",
@@ -58,9 +58,9 @@
           "check": {
             "q": "What's an away message for?",
             "options": [
-              "Hiding your business profile",
-              "Replying for you when you're closed",
-              "Marking every message as read"
+              "Hiding your profile when you're busy",
+              "Replying to people when you're closed",
+              "Marking every message as read for you"
             ],
             "correct": 1,
             "why": {
@@ -86,13 +86,13 @@
           "check": {
             "q": "May Bongani add a customer to a specials group without asking?",
             "options": [
-              "Yes, they bought once",
-              "No, ask first: the group sees their number",
-              "Yes, if he removes them next month"
+              "Yes, because he already has their number",
+              "No, the group would see their number",
+              "Yes, if he takes them out again next month"
             ],
             "correct": 1,
             "why": {
-              "0": "Buying once isn't agreeing to share their number with a group.",
+              "0": "Having a number isn't permission to share it with a group.",
               "2": "Their number is already exposed by then."
             }
           },
@@ -113,13 +113,13 @@
           "check": {
             "q": "A message says “Pay R299 today for verification or your account will be deleted.” What should Bongani do?",
             "options": [
-              "Pay quickly to avoid a ban",
+              "Pay now and ask WhatsApp for the money back",
               "Reply with his 6-digit code to prove it's his",
-              "Ignore the link and check his account in the app"
+              "Ignore the link, and check inside the app itself"
             ],
             "correct": 2,
             "why": {
-              "0": "Threats and rush are scam signs. The money goes to a scammer.",
+              "0": "Threats and rush are scam signs. The money goes to a scammer and won't come back.",
               "1": "That code lets someone take over his account."
             }
           },

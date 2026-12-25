@@ -24,15 +24,15 @@ Ask: “Summarise money in and out by category. What were the three biggest cost
 Check totals against your bank statement. For bigger decisions like loans, speak to your accountant.
 
 ## Check
-question: What should you remove before pasting financial data into AI?
+question: AI lists your three biggest costs and their total. What do you do before acting on it?
 options:
-  - A) The amounts
-  - B) Account numbers and personal details
-  - C) The categories
+  - A) Trust it, because AI is good with sums
+  - B) Check the totals with a calculator
+  - C) Cancel the biggest cost straight away
 correct: B
 why:
-  A: You need the amounts for the summary.
-  C: Categories help the summary.
+  A: AI can add wrong, so always check its totals.
+  C: First make sure it's right, and that you can do without it.
 
 ## Try it
 Paste last month's money in and out (no account numbers) and ask for the three biggest costs.

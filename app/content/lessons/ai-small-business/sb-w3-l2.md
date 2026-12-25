@@ -26,12 +26,12 @@ Batch it: take photos on jobs during the week, then schedule posts on a quiet af
 ## Check
 question: What's a realistic posting pace for a small business owner?
 options:
-  - A) 10 posts a day
+  - A) At least 3 posts every day
   - B) About 3 good posts a week
-  - C) Once a year
+  - C) One big post every few months
 correct: B
 why:
-  A: Unrealistic and hard to sustain.
+  A: Hard to keep up when you're also doing the work.
   C: Too rare to keep you in customers' minds.
 
 ## Try it

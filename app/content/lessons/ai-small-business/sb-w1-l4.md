@@ -26,13 +26,13 @@ Match tone to the customer: gentle for good regulars, firmer for repeat late pay
 ## Check
 question: What should every payment reminder include?
 options:
-  - A) How annoyed you are
+  - A) How long you've waited, and how you feel
   - B) Invoice number, amount, due date and how to pay
-  - C) A threat
+  - C) A warning about what happens if they don't pay
 correct: B
 why:
   A: Emotion makes it personal and can backfire.
-  C: Threats damage relationships and can cause trouble. Stay polite and factual.
+  C: A first reminder works best when it's friendly. Save warnings for the last one.
 
 ## Try it
 Ask AI for your three-step reminder sequence and save it to your prompt notes.

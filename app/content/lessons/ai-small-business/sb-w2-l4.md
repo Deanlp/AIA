@@ -26,13 +26,13 @@ Use it to think, not decide. You know your market and customers; AI doesn't.
 ## Check
 question: What's the best use of AI for pricing?
 options:
-  - A) Let it set your prices
-  - B) Use it to work out your real costs, then decide yourself
-  - C) Copy a competitor's prices
+  - A) Let it choose the prices for you
+  - B) Let it check sums; you set prices
+  - C) Ask it what your competitors charge
 correct: B
 why:
   A: It doesn't know your market or customers.
-  C: Their costs may be very different from yours.
+  C: It may guess or be out of date. Phone around or check their sites.
 
 ## Try it
 List your monthly costs and ask AI to calculate your real cost per working hour, step by step.

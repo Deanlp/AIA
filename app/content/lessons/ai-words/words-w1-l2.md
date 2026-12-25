@@ -28,11 +28,11 @@ question: What's the main difference between old and new chatbots?
 options:
   - A) New ones follow a stricter script
   - B) New ones understand normal language
-  - C) Old ones are always more accurate
+  - C) New ones always give the correct answer
 correct: B
 why:
   A: It's the other way round: old bots follow scripts.
-  C: Scripted bots are predictable, but they can't handle most questions.
+  C: New chatbots can be wrong, so you still check.
 
 ## Try it
 Ask your AI chatbot the same question you'd ask a bank's help bot. Compare how they'd answer.

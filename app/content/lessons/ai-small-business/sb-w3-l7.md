@@ -24,15 +24,15 @@ Don't paste customer names, numbers, addresses or ID numbers into public AI tool
 Check your AI app's settings to stop your chats being used for training, and agree simple rules with staff.
 
 ## Check
-question: You want AI to help write a reminder to a customer. What do you paste?
+question: You want AI to help write a payment reminder. What do you type?
 options:
-  - A) Their full name, number and address
-  - B) The situation, with [customer] as a placeholder
-  - C) Their ID number for accuracy
+  - A) The customer's name and number, so it's personal
+  - B) The amount and due date, with [customer] as a gap
+  - C) The customer's ID number, so there's no confusion
 correct: B
 why:
-  A: That shares personal information unnecessarily.
-  C: Never share ID numbers with AI tools.
+  A: That shares personal information AI doesn't need.
+  C: ID numbers never go into AI.
 
 ## Try it
 Write three AI rules for your business, like “no customer ID or phone numbers in AI chats”.

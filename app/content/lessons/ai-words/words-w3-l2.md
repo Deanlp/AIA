@@ -26,13 +26,13 @@ RAG reduces made-up answers because the AI uses real documents. It's only as goo
 ## Check
 question: What does the “retrieval” in RAG do?
 options:
-  - A) Finds relevant information before answering
-  - B) Deletes old chats
-  - C) Translates the answer
+  - A) Finds useful information before it answers
+  - B) Saves your old chats so it can learn from them
+  - C) Checks the spelling of the answer at the end
 correct: A
 why:
-  B: Retrieval is about finding information, not deleting.
-  C: Translation is a different task.
+  B: That's closer to memory. Retrieval looks things up in documents.
+  C: Retrieval happens before the answer, not after it.
 
 ## Try it
 Notice the next company chatbot you use. Does it quote its own documents? That's probably RAG.

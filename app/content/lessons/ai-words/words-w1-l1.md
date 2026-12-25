@@ -26,13 +26,13 @@ AI doesn't think or feel like a person. It finds patterns in huge amounts of dat
 ## Check
 question: Which of these is an everyday example of AI?
 options:
-  - A) A calculator adding numbers
-  - B) Your bank flagging an unusual card payment
-  - C) A light switch
+  - A) A calculator that adds up your shopping
+  - B) Your bank flagging an unusual payment
+  - C) An alarm clock that rings at 6am every day
 correct: B
 why:
   A: A calculator follows fixed rules. It doesn't learn patterns from data.
-  C: A switch just turns on and off. No pattern-finding involved.
+  C: It follows one fixed instruction. No pattern-finding involved.
 
 ## Try it
 Name two places AI already shows up in your day, like your phone's keyboard or your bank app.

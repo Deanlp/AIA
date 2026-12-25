@@ -26,13 +26,13 @@ Open models give more control and privacy for businesses. Closed models are usua
 ## Check
 question: What can you do with an open model that you usually can't with a closed one?
 options:
-  - A) Chat with it
-  - B) Download and run it yourself
-  - C) Ask it questions
+  - A) Chat with it for free on your phone
+  - B) Download it and run it yourself
+  - C) Ask it questions in your own language
 correct: B
 why:
-  A: You can chat with both.
-  C: You can ask questions of both.
+  A: You can chat with many closed models for free too.
+  C: You can do that with both.
 
 ## Try it
 Search “open-weight AI model” and note one name you find.

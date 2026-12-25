@@ -26,13 +26,13 @@ Watch for it, especially in hiring, lending and anything about people. Ask for d
 ## Check
 question: Where does AI bias usually come from?
 options:
-  - A) The AI's personal opinions
+  - A) Personal opinions that the AI has formed
   - B) Patterns in the data it learned from
-  - C) Your phone settings
+  - C) Settings that you changed on your phone
 correct: B
 why:
   A: AI has no personal opinions. It reflects its data.
-  C: Phone settings don't create bias.
+  C: Your settings don't create bias. The data does.
 
 ## Try it
 Ask an AI image tool for “a successful business owner”. Who does it show? Ask again with more detail.

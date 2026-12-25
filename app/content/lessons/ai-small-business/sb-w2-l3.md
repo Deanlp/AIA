@@ -26,13 +26,13 @@ AI isn't a tax adviser. If you're VAT-registered or unsure what an invoice must 
 ## Check
 question: Who should you check with about what your invoice legally needs to show?
 options:
-  - A) The AI
+  - A) The AI, if you ask it for the latest rules
   - B) SARS guidance or your accountant
-  - C) A customer
+  - C) Another business that sends you invoices
 correct: B
 why:
   A: AI can be wrong or out of date on tax rules.
-  C: Customers don't set invoice rules.
+  C: Their invoice may be wrong, or their rules may differ from yours.
 
 ## Try it
 Rewrite three line items from a recent invoice in plain language with AI's help.

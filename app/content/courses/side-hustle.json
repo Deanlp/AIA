@@ -58,8 +58,8 @@
           "check": {
             "q": "What best shows that people will pay your price?",
             "options": [
-              "AI calls the idea brilliant",
-              "Friends say they love it",
+              "AI says that the idea is brilliant",
+              "Friends say that they'd buy one",
               "A few customers place paid orders"
             ],
             "correct": 2,
@@ -85,7 +85,7 @@
           "check": {
             "q": "AI writes “The best cakes in Cape Town, guaranteed!” What should Ayesha do?",
             "options": [
-              "Keep it, adverts exaggerate",
+              "Keep it, because all adverts exaggerate",
               "Swap it for something she can prove",
               "Change “guaranteed” to “probably”"
             ],
@@ -112,9 +112,9 @@
           "check": {
             "q": "A buyer sends a payment screenshot and wants delivery now. What should Ayesha do first?",
             "options": [
-              "Deliver, the screenshot looks real",
-              "Ask AI if the screenshot is real",
-              "Check her own banking app for the money"
+              "Deliver, because the screenshot looks real",
+              "Ask AI whether the screenshot is real",
+              "Look for the money in her banking app"
             ],
             "correct": 2,
             "why": {
