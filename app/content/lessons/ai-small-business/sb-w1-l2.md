@@ -21,7 +21,7 @@ List your five most common questions: prices, hours, area, how to pay, how long 
 Ask AI: “Write a short, friendly WhatsApp answer to each, under 40 words, with [gaps] for details that change.”
 
 ## Teach
-Save them as Quick Replies in WhatsApp Business (Settings, Business tools, Quick replies). Type “/” in a chat to use them.
+Save them as Quick Replies in WhatsApp Business: open the menu, then Business tools, then Quick replies. Type “/” in a chat to use them.
 
 ## Check
 question: What makes a quick reply reusable?

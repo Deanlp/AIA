@@ -106,9 +106,9 @@
           "outcome": "Spot account scams and know what to do",
           "hook": "A message threatens to delete Bongani's account unless he pays for a badge today. Urgency means pause, not pay.",
           "teach": [
-            "“WhatsApp support” threatening to delete your account, or selling a badge, is a scam.",
+            "A message that threatens to delete your account unless you pay is a scam. WhatsApp does sell a real badge, but you'd choose it yourself inside the Business app.",
             "Never send your code or PIN. Locked out? Use the help inside the app, and warn customers another way.",
-            "Payment screenshot or overpayment? Check your own banking app first. Stay Safe from AI Scams covers these in full."
+            "Payment screenshot or overpayment? Check your own banking app and wait until the money shows as cleared, not pending. Stay Safe from AI Scams covers these in full."
           ],
           "check": {
             "q": "A message says “Pay R299 today for verification or your account will be deleted.” What should Bongani do?",

@@ -106,7 +106,7 @@
           "teach": [
             "Deepfake videos use AI to make real people appear to say things they never said. Celebrity investment adverts are a common example.",
             "Warning signs: guaranteed returns, pressure to act fast, links to unknown sites, lips slightly out of sync, a strange voice tone.",
-            "Real people and real firms get faked. Find the firm's number yourself and ask about the offer. For investments, check the FSCA register, the regulator's list of approved firms."
+            "Real people and real firms get faked. For investments, search for the firm on the website of the FSCA, the regulator. Then find the firm's number yourself and check that the person contacting you really works there."
           ],
           "check": {
             "q": "Which is the biggest red flag in an investment advert?",
@@ -185,9 +185,9 @@
           "outcome": "Spot fake job offers and investment schemes",
           "hook": "A great job offer on WhatsApp, a fee to start. Or a group where everyone is making money. Too good to be true usually is.",
           "teach": [
-            "Fake job offers often ask for a fee for training, uniforms or “admin”. Real employers don't charge you to start work.",
+            "Fake job offers often ask for a fee for training, uniforms or “admin”. In South Africa, the law says nobody may charge you a fee for finding you a job.",
             "Fake investment groups use AI-generated “members” and screenshots of profits to build trust, then pressure you to pay in more.",
-            "A real company name isn't proof. Find the company's number yourself and ask. For investments, check the FSCA register."
+            "A real company name isn't proof. Find the company's number yourself and ask. For investments, search for the firm on the FSCA's website."
           ],
           "check": {
             "q": "A job offer asks you to pay R500 for training before you start. What's most likely?",
@@ -210,14 +210,14 @@
           "title": "Romance and friendship scams",
           "minutes": 3,
           "outcome": "Recognise online relationship scams",
-          "hook": "Someone kind and attentive online, but they can never video call, and eventually they need money.",
+          "hook": "Someone kind and attentive online. They always have a reason not to meet, and eventually they need money.",
           "teach": [
             "Scammers build trust over weeks, sometimes using AI to write warm messages and fake photos.",
-            "Warning signs: they avoid live video calls, have an emergency needing money, or ask you to keep it secret.",
+            "Warning signs: they won't meet, they have an emergency needing money, or they ask you to keep it secret. A video call isn't proof: scammers can now change their face and voice live.",
             "Never send money to someone you haven't met in person. Talk to a trusted friend: scammers rely on secrecy."
           ],
           "check": {
-            "q": "Your online friend of three months needs money for a hospital bill but won't video call. What do you do?",
+            "q": "Your online friend of three months has video-called you twice. Now they need money for a hospital bill. What do you do?",
             "options": [
               "Send a little to help",
               "Don't send money; talk to someone you trust",
@@ -230,7 +230,7 @@
             }
           },
           "try": "If someone in your family is dating online, share this lesson with them kindly.",
-          "recap": "No video calls plus a money emergency means scam. Don't send money."
+          "recap": "Never met them and they need money? Treat it as a scam, even after a video call."
         },
         {
           "id": "safe-w1-l8",
@@ -363,7 +363,8 @@
           "teach": [
             "Call your bank's fraud line now, using the number on your card. Ask them to stop the payment and block your card. Getting money back isn't guaranteed.",
             "Change passwords and PINs, and report the crime at your local police station to get a case number. Keep screenshots of everything.",
-            "Tell people you trust. Scammers often target the same person again, offering to “recover” your money for a fee. That's another scam."
+            "Tell people you trust. Scammers often target the same person again, offering to “recover” your money for a fee. That's another scam.",
+            "Did they get your ID? Apply for free Protective Registration at the Southern African Fraud Prevention Service. Not happy with how your bank handled it? The National Financial Ombud Scheme takes complaints for free."
           ],
           "check": {
             "q": "Someone offers to recover your scammed money for a fee. What is it?",
@@ -416,7 +417,7 @@
           "hook": "A shocking photo spreads through every WhatsApp group by lunchtime. Many are AI-made or old images.",
           "teach": [
             "Before forwarding, check: is it on a trusted news site? Who first posted it? When?",
-            "AI images often have odd details: extra fingers, blurred text, warped backgrounds. But some look perfect.",
+            "Odd fingers and blurred text used to give AI images away. Many now look perfect, so check who posted it and where, not how it looks.",
             "If you can't confirm it, don't forward it. Forwarding fake news can cause panic and harm real people."
           ],
           "check": {

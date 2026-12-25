@@ -21,7 +21,7 @@ Give AI your quick-reply answers from lesson 2 plus any other common questions.
 Ask: “Turn these into a clear FAQ with 8 questions, short answers, in plain English. Group by booking, prices and payment.”
 
 ## Teach
-Use it on your website, Google Business profile, WhatsApp catalogue or as a pinned message. Update it when prices change.
+Use it on your website, in your WhatsApp catalogue or as a saved quick reply. Update it when prices change.
 
 ## Check
 question: Where does a FAQ save you the most time?

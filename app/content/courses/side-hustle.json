@@ -105,7 +105,7 @@
           "outcome": "Check payments and suppliers before you hand over or pay",
           "hook": "A customer sends Ayesha a payment screenshot and wants the cake now. A screenshot doesn't prove she's been paid.",
           "teach": [
-            "Before you hand over the cake, check your own banking app. A screenshot proves nothing.",
+            "Before you hand over the cake, check your own banking app and wait until the money shows as cleared, not pending. A screenshot proves nothing.",
             "“I overpaid, please refund the difference” is a classic scam. Ask your bank before you send anything back.",
             "A very cheap supplier who wants full payment upfront may disappear. Start with a small order."
           ],

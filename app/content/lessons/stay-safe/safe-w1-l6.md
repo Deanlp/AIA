@@ -15,7 +15,7 @@ status: ready
 A great job offer on WhatsApp, a fee to start. Or a group where everyone is making money. Too good to be true usually is.
 
 ## Teach
-Fake job offers often ask for a fee for training, uniforms or “admin”. Real employers don't charge you to start work.
+Fake job offers often ask for a fee for training, uniforms or “admin”. In South Africa, the law says nobody may charge you a fee for finding you a job.
 
 ## Teach
 Fake investment groups use AI-generated “members” and screenshots of profits to build trust, then pressure you to pay in more.

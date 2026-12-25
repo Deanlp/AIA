@@ -18,7 +18,7 @@ A shocking photo spreads through every WhatsApp group by lunchtime. Many are AI-
 Before forwarding, check: is it on a trusted news site? Who first posted it? When?
 
 ## Teach
-AI images often have odd details: extra fingers, blurred text, warped backgrounds. But some look perfect.
+Odd fingers and blurred text used to give AI images away. Many now look perfect, so check who posted it and where, not how it looks.
 
 ## Teach
 If you can't confirm it, don't forward it. Forwarding fake news can cause panic and harm real people.
