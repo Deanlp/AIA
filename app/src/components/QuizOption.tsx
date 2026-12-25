@@ -4,6 +4,8 @@ import s from './QuizOption.module.css';
 
 export interface QuizChoice {
   key: string;
+  /** The letter to show, when it isn't the key. */
+  letter?: string;
   label: ReactNode;
   /** Shown under a wrong choice once answered. */
   why?: string;
@@ -70,7 +72,7 @@ export function QuizOptionGroup({ labelledBy, options, value, onChange, correctK
             onKeyDown={(e) => onKey(e, i)}
             data-state={isCorrect ? 'correct' : isWrong ? 'wrong' : selected ? 'selected' : 'default'}
           >
-            {o.showKey !== false && <span className={s.key}>{o.key}</span>}
+            {o.showKey !== false && <span className={s.key}>{o.letter ?? o.key}</span>}
             <span className={s.label}>
               <span>{o.label}</span>
               {isCorrect && (

@@ -15,6 +15,7 @@ import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPo
 import { countLabel } from '../lib/format.ts';
 import { BLOCKS, currentLesson, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
+import { optionOrders } from '../lib/optionOrder.ts';
 import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
 import { habitBadges } from '../lib/rewards.ts';
 import { syncBuddy } from '../lib/buddy.ts';
@@ -55,6 +56,8 @@ export function SessionScreen() {
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [warmup, setWarmup] = useState<ReviewItem[]>([]);
   const [answer, setAnswer] = useState<Answer>({ selected: null, checked: false });
+  // One random order per question, kept while this session is open.
+  const [optionsFor] = useState(() => optionOrders());
   const [doneIds, setDoneIds] = useState<string[]>([]);
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
   const [earned, setEarned] = useState<BadgeDef[]>([]);
@@ -350,7 +353,7 @@ export function SessionScreen() {
                     onChange={(k) => setAnswer({ selected: k, checked: false })}
                     answered={answer.checked}
                     correctKey={q.correct}
-                    options={q.options.map((o) => ({ key: o.key, label: o.text, why: q.why[o.key] }))}
+                    options={optionsFor(q).map((o) => ({ key: o.key, letter: o.letter, label: o.text, why: q.why[o.key] }))}
                   />
                   {answer.checked && (
                     <p className={`body ${s.feedback} ${correct ? s.good : s.soft}`} role="status">
@@ -463,12 +466,12 @@ export function SessionScreen() {
                 onChange={(k) => setAnswer({ selected: k, checked: false })}
                 answered={answer.checked}
                 correctKey={q.correct}
-                options={q.options.map((o) => ({ key: o.key, label: o.text, why: q.why[o.key] }))}
+                options={optionsFor(q).map((o) => ({ key: o.key, letter: o.letter, label: o.text, why: q.why[o.key] }))}
               />
               {answer.checked && (
                 <p className={`body ${s.feedback} ${correct ? s.good : s.soft}`} role="status">
                   {correct ? <CircleCheck size={24} aria-hidden="true" /> : <Lightbulb size={24} aria-hidden="true" />}
-                  {correct ? `Nice. ${lesson.recap}` : `The answer is ${q.correct}. ${lesson.recap}`}
+                  {correct ? `Nice. ${lesson.recap}` : `The answer is ${optionsFor(q).find((o) => o.key === q.correct)?.letter ?? q.correct}. ${lesson.recap}`}
                 </p>
               )}
             </>
