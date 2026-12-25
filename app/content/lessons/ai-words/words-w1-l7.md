@@ -26,12 +26,12 @@ Protect yourself by checking specific facts (numbers, dates, names, laws) agains
 ## Check
 question: Which is an example of a hallucination?
 options:
-  - A) AI writes a polite email
-  - B) AI quotes a law section that doesn't exist
-  - C) AI refuses to answer
+  - A) AI writes an email that sounds too formal
+  - B) AI quotes a law that doesn't exist
+  - C) AI says that it can't help with a question
 correct: B
 why:
-  A: That's normal, useful output.
+  A: That's the wrong tone, not a made-up fact.
   C: Refusing isn't hallucinating. It's just not answering.
 
 ## Try it

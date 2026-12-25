@@ -26,13 +26,13 @@ Step 3: Write one sentence: what is this story really saying, without the buzzwo
 ## Check
 question: A headline says “New agent uses RAG to cut hallucinations”. What's the plain meaning?
 options:
-  - A) A new AI that takes actions looks up real documents to make fewer mistakes
-  - B) A new phone was released
-  - C) AI is now always right
+  - A) An AI that does tasks checks real documents and slips up less
+  - B) A new AI never makes mistakes, because it checks everything
+  - C) A company has hired agents to check what its AI tool says
 correct: A
 why:
-  B: Nothing in the headline is about phones.
-  C: Fewer mistakes doesn't mean none.
+  B: Fewer mistakes doesn't mean none.
+  C: Here an agent is an AI that takes actions, not a person.
 
 ## Try it
 Do it now: one headline, every buzzword decoded, one plain sentence.

@@ -26,13 +26,13 @@ Make it safe to ask. Say: “There's no silly question. Call me anytime somethin
 ## Check
 question: What works best when helping older relatives?
 options:
-  - A) Long lectures about every scam
-  - B) One simple rule and an open invitation to ask
-  - C) Taking their phone away
+  - A) A long talk about every scam you know of
+  - B) One simple rule, and “call me any time”
+  - C) Doing all their banking for them yourself
 correct: B
 why:
   A: Too much at once is easy to forget.
-  C: That removes their independence and connection.
+  C: That takes away their independence. Help them stay in charge.
 
 ## Try it
 Call an older relative this week and share one rule and your code word.

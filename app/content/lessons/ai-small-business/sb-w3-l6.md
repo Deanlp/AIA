@@ -26,9 +26,9 @@ List three tasks you do the same way every week. Those are your automation candi
 ## Check
 question: Which task is the best candidate to automate?
 options:
-  - A) Sending the same booking confirmation every time
-  - B) Handling an angry customer
-  - C) Deciding your prices
+  - A) Sending the same booking confirmation
+  - B) Replying to a customer who is angry
+  - C) Deciding what to charge for a new job
 correct: A
 why:
   B: That needs your judgement and a personal touch.

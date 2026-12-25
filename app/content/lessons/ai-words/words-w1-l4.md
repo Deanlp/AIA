@@ -26,12 +26,12 @@ You don't need to know model names to use AI well. A clear prompt matters more t
 ## Check
 question: In the shop-front comparison, what is the model?
 options:
-  - A) The app's logo
+  - A) The app's name and logo
   - B) The engine inside the app
-  - C) Your phone
+  - C) The phone that you use it on
 correct: B
 why:
-  A: The logo is branding. The model does the work.
+  A: The name and logo are the shop front. The model does the work.
   C: Your phone just runs the app. The model usually runs on the company's computers.
 
 ## Try it

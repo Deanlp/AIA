@@ -86,7 +86,7 @@
             "options": [
               "Delete the chat and say nothing",
               "Ask the app to forget the numbers",
-              "Tell the manager straight away"
+              "Tell the manager about it straight away"
             ],
             "correct": 2,
             "why": {

@@ -26,9 +26,9 @@ Step 3: Ask them to explain one back to you. If they can, you've nailed it.
 ## Check
 question: What's the best sign you understand a word?
 options:
-  - A) You can spell it
-  - B) You can explain it simply with an example
-  - C) You've heard it many times
+  - A) You can spell it and say it correctly
+  - B) You can explain it with a simple example
+  - C) You've heard it many times in the news
 correct: B
 why:
   A: Spelling isn't understanding.

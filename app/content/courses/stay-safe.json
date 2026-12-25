@@ -30,14 +30,14 @@
           "check": {
             "q": "Which is now the better clue that something is a scam?",
             "options": [
-              "Spelling mistakes",
-              "An urgent request for money or secrecy",
-              "A professional logo"
+              "Spelling mistakes and bad grammar",
+              "An urgent, secret request for money",
+              "A message from a number you don't know"
             ],
             "correct": 1,
             "why": {
               "0": "AI writes perfect spelling now.",
-              "2": "Logos are easy to copy."
+              "2": "New numbers are often harmless, and scammers can fake a number you know. Judge the request."
             }
           },
           "try": "Think of the last suspicious message you got. What was it asking you to do?",
@@ -57,14 +57,14 @@
           "check": {
             "q": "Where should you get the number to call back?",
             "options": [
-              "From the suspicious message",
-              "From your own contacts or the official website",
-              "From the caller"
+              "From the message, if it has a company logo",
+              "From your own contacts or the official site",
+              "From the caller, after they give their name"
             ],
             "correct": 1,
             "why": {
-              "0": "Scammers put their own numbers in messages.",
-              "2": "The caller could be the scammer."
+              "0": "Scammers put their own numbers and a copied logo in messages.",
+              "2": "A name proves nothing. The caller could be the scammer."
             }
           },
           "try": "Write “Pause, check, call back” somewhere you'll see it: your phone wallpaper or fridge.",
@@ -84,14 +84,14 @@
           "check": {
             "q": "A familiar voice begs for urgent money. What's your first move?",
             "options": [
-              "Send it quickly",
-              "Hang up and call them back on their usual number",
-              "Ask them to send a voice note"
+              "Send a small amount while you find out more",
+              "Hang up and call them on their usual number",
+              "Ask a question that only they could answer"
             ],
             "correct": 1,
             "why": {
-              "0": "Urgency is the scammer's main tool.",
-              "2": "A voice note can be cloned too."
+              "0": "Small amounts are also gone for good. Check first.",
+              "2": "Scammers can find answers online. Only your own call back is proof."
             }
           },
           "try": "Agree a call-back rule with the people you'd help in an emergency.",
@@ -112,13 +112,13 @@
             "q": "Which is the biggest red flag in an investment advert?",
             "options": [
               "A guaranteed high return",
-              "A nice background",
-              "A long video"
+              "A famous person in the video",
+              "A link to the company's website"
             ],
             "correct": 0,
             "why": {
-              "1": "Backgrounds are easy to fake.",
-              "2": "Length doesn't matter. The promise does."
+              "1": "Fame alone isn't the sign, though faces are easy to fake. The promise is the real giveaway.",
+              "2": "Honest adverts have links too. The promise is the real giveaway."
             }
           },
           "try": "Search “deepfake scam advert South Africa” to see real warnings from news sites or banks.",
@@ -138,14 +138,14 @@
           "check": {
             "q": "When should you hand over goods you sold online?",
             "options": [
-              "When you get a payment screenshot",
-              "When the money shows as cleared in your own banking app",
-              "When the buyer seems friendly"
+              "When the buyer sends you a payment screenshot",
+              "When the money has cleared in your banking app",
+              "When you get an SMS that says you've been paid"
             ],
             "correct": 1,
             "why": {
               "0": "Screenshots are easy to fake.",
-              "2": "Friendliness proves nothing."
+              "2": "An SMS can be faked too. Open your banking app yourself."
             }
           },
           "try": "If you sell online, write a rule: “No goods until the money shows as cleared in my own banking app.”",
@@ -165,14 +165,14 @@
           "check": {
             "q": "An SMS says your account is blocked and gives a link to unblock it. What do you do?",
             "options": [
-              "Click the link quickly",
-              "Ignore the link and open your bank's app yourself",
-              "Reply with your OTP"
+              "Tap the link, but don't type your password",
+              "Ignore the link and open your bank's app",
+              "Reply and ask if the message is real"
             ],
             "correct": 1,
             "why": {
-              "0": "That's exactly what the scammer wants.",
-              "2": "Never share an OTP with anyone."
+              "0": "The page itself can be harmful. Leave the link alone.",
+              "2": "The scammer will say yes. Check in your bank's own app."
             }
           },
           "try": "Next time a message about your money has a link, leave the link alone and open your bank's app yourself.",
@@ -192,14 +192,14 @@
           "check": {
             "q": "A job offer asks you to pay R500 for training before you start. What's most likely?",
             "options": [
-              "A normal process",
-              "A scam",
-              "A great deal"
+              "A normal cost for a new job",
+              "A scam to get your R500",
+              "A deposit you'll get back"
             ],
             "correct": 1,
             "why": {
               "0": "Genuine employers don't charge you to start.",
-              "2": "Paying to work is a classic warning sign."
+              "2": "That's what scammers promise. The money doesn't come back."
             }
           },
           "try": "Think of an offer you've seen and plan how you'd check it: find the company's number yourself, and for investments, check the FSCA register.",
@@ -219,14 +219,14 @@
           "check": {
             "q": "Your online friend of three months has video-called you twice. Now they need money for a hospital bill. What do you do?",
             "options": [
-              "Send a little to help",
-              "Don't send money; talk to someone you trust",
-              "Send gift vouchers instead"
+              "Send a little, because you've seen their face",
+              "Send nothing, and talk to someone you trust",
+              "Ask for the hospital's bill, then pay it"
             ],
             "correct": 1,
             "why": {
-              "0": "Small amounts often lead to bigger requests.",
-              "2": "Vouchers are a favourite scammer payment."
+              "0": "A face on a video call can be faked, and small amounts lead to bigger requests.",
+              "2": "A bill is easy to fake, and so are the bank details on it."
             }
           },
           "try": "If someone in your family is dating online, share this lesson with them kindly.",
@@ -247,14 +247,14 @@
           "check": {
             "q": "What should you do even if an urgent caller knows your family code word?",
             "options": [
-              "Send money immediately",
-              "Hang up and call back on the number you already have",
-              "Trust the voice without checking"
+              "Send the money, because the code word proves it",
+              "Hang up and call back on the number you have",
+              "Ask them a second question to be extra sure"
             ],
             "correct": 1,
             "why": {
               "0": "A code word can be stolen or guessed.",
-              "2": "Voices can be cloned. Call back before you pay."
+              "2": "Answers can be stolen or found online. The call back is the real check."
             }
           },
           "try": "Agree your call-back rule with your family today: “If I ever ask for money urgently, hang up and call me back.”",
@@ -286,14 +286,14 @@
           "check": {
             "q": "Someone says they're from your bank and asks for the OTP they just sent. What do you do?",
             "options": [
-              "Give it, they're from the bank",
-              "Hang up; banks never ask for OTPs",
-              "Give half of it"
+              "Give it, because they knew your name",
+              "Hang up: banks never ask for OTPs",
+              "Give it only if they called from the bank's number"
             ],
             "correct": 1,
             "why": {
-              "0": "Real banks never ask for your OTP.",
-              "2": "Any part of it can help a scammer."
+              "0": "Scammers often know your name. Real banks never ask for your OTP.",
+              "2": "Scammers can make any number show on your screen."
             }
           },
           "try": "Turn on transaction notifications in your banking app if they aren't on already.",
@@ -314,9 +314,9 @@
           "check": {
             "q": "Your cement supplier emails: “We've changed banks. Please pay this month's R38 500 invoice into our new account.” What do you do first?",
             "options": [
-              "Pay it, the invoice is correct",
+              "Pay it, because the invoice and amount are correct",
               "Call the supplier on the number you already have",
-              "Reply to the email to confirm"
+              "Reply to the email and ask them to confirm it"
             ],
             "correct": 1,
             "why": {
@@ -341,14 +341,14 @@
           "check": {
             "q": "Which is safest to keep private?",
             "options": [
-              "Your children's school and daily routine",
-              "A photo of a sunset",
-              "Your favourite recipe"
+              "Your children's school and routine",
+              "A photo of a meal that you cooked",
+              "A review of a film that you watched"
             ],
             "correct": 0,
             "why": {
-              "1": "A sunset reveals little.",
-              "2": "Recipes don't help scammers much."
+              "1": "Food photos don't help scammers much.",
+              "2": "Your taste in films doesn't help scammers much."
             }
           },
           "try": "Check your main social media account's privacy settings and make one change.",
@@ -369,14 +369,14 @@
           "check": {
             "q": "Someone offers to recover your scammed money for a fee. What is it?",
             "options": [
-              "A helpful service",
+              "A service that your bank offers",
               "Probably another scam",
-              "A bank service"
+              "A lawyer who helps victims"
             ],
             "correct": 1,
             "why": {
-              "0": "Recovery-fee offers are a common second scam.",
-              "2": "Banks don't charge you to investigate fraud."
+              "0": "Banks don't charge you to investigate fraud.",
+              "2": "Scammers often pretend to be lawyers. Ask your bank or the police for help."
             }
           },
           "try": "Save your bank's fraud number in your phone today, from the back of your card.",
@@ -396,14 +396,14 @@
           "check": {
             "q": "What works best when helping older relatives?",
             "options": [
-              "Long lectures about every scam",
-              "One simple rule and an open invitation to ask",
-              "Taking their phone away"
+              "A long talk about every scam you know of",
+              "One simple rule, and “call me any time”",
+              "Doing all their banking for them yourself"
             ],
             "correct": 1,
             "why": {
               "0": "Too much at once is easy to forget.",
-              "2": "That removes their independence and connection."
+              "2": "That takes away their independence. Help them stay in charge."
             }
           },
           "try": "Call an older relative today and share the call-back rule.",
@@ -423,14 +423,14 @@
           "check": {
             "q": "A shocking image is only on WhatsApp, not on any news site. What do you do?",
             "options": [
-              "Forward it to warn people",
-              "Don't forward until it's confirmed",
-              "Add your own comment and forward"
+              "Forward it quickly, to warn other people",
+              "Wait, and don't forward it until it's confirmed",
+              "Forward it, and say you're not sure it's real"
             ],
             "correct": 1,
             "why": {
               "0": "You may spread fake news.",
-              "2": "That still spreads it."
+              "2": "That still spreads it, and people miss the warning."
             }
           },
           "try": "Next shocking forward you get, search for it on a trusted news site before reacting.",
@@ -451,14 +451,14 @@
           "check": {
             "q": "Which of these makes the biggest difference quickly?",
             "options": [
-              "Transaction notifications and a call-back rule",
-              "A new phone cover",
-              "Changing your ringtone"
+              "Bank notifications and a call-back rule",
+              "Changing your profile photo every month",
+              "Deleting every message from new numbers"
             ],
             "correct": 0,
             "why": {
-              "1": "Nice, but not a safety measure.",
-              "2": "Doesn't affect scams."
+              "1": "That doesn't stop a scammer who has your number.",
+              "2": "You could lose real messages, and scams can come from numbers you know."
             }
           },
           "try": "Do it now: fraud number saved, notifications on, privacy checked, rule shared.",

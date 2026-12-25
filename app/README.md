@@ -73,6 +73,10 @@ There is no dark mode: each room has fixed colours, and the theme setting was re
    - a wrong option has no "why"
    - there is no Recap
    - a lesson ID is used twice
+
+   It also checks that quizzes can't be guessed from length (`content-pipeline/fairness.ts`). In every course on the `FAIR_COURSES` list, the right answer may be at most 20% longer than the longest wrong answer. It may be the longest option in at most 40% of the course's quizzes, and the shortest in at most 40%. Add a new course to the list once it passes.
+
+   The app shows quiz options in a random order, so an option or a "why" must never mention a letter or "the one above".
 3. Each lesson's Check becomes its review question (`<lesson id>-q1`).
 4. Lesson 8 of a week (`task: true`) labels its teach screens "Real task · Step n of 3".
 5. Finishing all 8 lessons of a week earns that week's badge from the pack.

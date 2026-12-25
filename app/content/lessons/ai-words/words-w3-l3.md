@@ -26,13 +26,13 @@ Most people never need fine-tuning. Good prompts and examples in your chat get y
 ## Check
 question: When would a company fine-tune a model?
 options:
-  - A) To make it better at a specific task or style
-  - B) To make the app load faster on your phone
-  - C) To change its logo
+  - A) To make it better at one kind of task
+  - B) To make the app load faster on a phone
+  - C) To let the AI search the web for news
 correct: A
 why:
   B: Fine-tuning changes the model's behaviour, not app speed.
-  C: Branding is separate from the model.
+  C: Search is a separate tool. Fine-tuning changes how the model behaves.
 
 ## Try it
 Instead of fine-tuning, paste an example into your next prompt and say “in this style”.

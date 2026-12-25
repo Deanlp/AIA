@@ -26,13 +26,13 @@ Step 3: Save them as WhatsApp Quick Replies or in a shared note your staff can u
 ## Check
 question: Before saving a template, what should you check?
 options:
-  - A) That it sounds like your business and has [gaps]
-  - B) That it's as long as possible
-  - C) That it uses AI words
+  - A) That it sounds like you and has [gaps]
+  - B) That it covers every question they could ask
+  - C) That it uses the longest version AI gave you
 correct: A
 why:
-  B: Shorter templates are easier to use.
-  C: Customers want clarity, not jargon.
+  B: One template, one job. Short ones are easier to use.
+  C: Shorter templates are easier to read on a phone.
 
 ## Try it
 Do it now: five templates, tested and saved.

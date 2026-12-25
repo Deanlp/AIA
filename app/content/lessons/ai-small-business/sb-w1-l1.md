@@ -26,9 +26,9 @@ Always end with a clear next step: “Shall I book Thursday at 14:00?” Questio
 ## Check
 question: What should every enquiry reply end with?
 options:
-  - A) A long list of your services
-  - B) A clear next step, like a booking question
-  - C) Your company history
+  - A) A list of all the services you offer
+  - B) A clear next step, like a question
+  - C) A line about how long you've been in business
 correct: B
 why:
   A: Too much information slows the customer down.

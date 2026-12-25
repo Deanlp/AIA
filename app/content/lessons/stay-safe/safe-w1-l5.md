@@ -26,13 +26,13 @@ If in doubt, don't click. Open your bank's app yourself, or call the number on t
 ## Check
 question: An SMS says your account is blocked and gives a link to unblock it. What do you do?
 options:
-  - A) Click the link quickly
-  - B) Ignore the link and open your bank's app yourself
-  - C) Reply with your OTP
+  - A) Tap the link, but don't type your password
+  - B) Ignore the link and open your bank's app
+  - C) Reply and ask if the message is real
 correct: B
 why:
-  A: That's exactly what the scammer wants.
-  C: Never share an OTP with anyone.
+  A: The page itself can be harmful. Leave the link alone.
+  C: The scammer will say yes. Check in your bank's own app.
 
 ## Try it
 Check your SMS inbox for a suspicious message. Did the sender's number or link look wrong?

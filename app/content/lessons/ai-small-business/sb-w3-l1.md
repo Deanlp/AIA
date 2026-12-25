@@ -26,9 +26,9 @@ Ask for seasonal ideas too: back-to-school, winter, payday weekends, public holi
 ## Check
 question: Which post type usually builds the most trust?
 options:
-  - A) “Buy now!” every day
-  - B) Helpful tips and behind-the-scenes
-  - C) Stock photos only
+  - A) “Buy now” posts with a new special
+  - B) Useful tips and a look behind the scenes
+  - C) Nice stock photos with a short quote
 correct: B
 why:
   A: Constant selling tires people out.

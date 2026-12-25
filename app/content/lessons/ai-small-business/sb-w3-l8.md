@@ -27,8 +27,8 @@ Step 3: Schedule or note the posting days. Check every price and phone number be
 question: What should you double-check in every marketing post?
 options:
   - A) Prices and contact details
-  - B) The number of emojis
-  - C) That it's very long
+  - B) The number of emojis you used
+  - C) That it's longer than the last one
 correct: A
 why:
   B: Emojis are a style choice; wrong details cost customers.

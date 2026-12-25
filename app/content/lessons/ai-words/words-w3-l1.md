@@ -26,13 +26,13 @@ Agents can make mistakes at each step. Good agents ask before doing anything tha
 ## Check
 question: What makes something an agent rather than a chatbot?
 options:
-  - A) It has a name
-  - B) It takes actions to complete a task
-  - C) It uses emojis
+  - A) It has its own name and voice
+  - B) It takes steps to finish a task
+  - C) It answers faster than a chatbot
 correct: B
 why:
-  A: Many chatbots have names.
-  C: Style doesn't matter. Actions do.
+  A: Many chatbots have names and voices too.
+  C: Speed doesn't matter. Actions do.
 
 ## Try it
 Think of one boring multi-step task you do weekly that an agent could help with.

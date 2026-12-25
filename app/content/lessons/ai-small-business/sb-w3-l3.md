@@ -26,9 +26,9 @@ Use AI for the words; design it in a free tool like Canva, and check spelling of
 ## Check
 question: Which flyer headline is strongest?
 options:
-  - A) “Quality services at great prices”
-  - B) “Fridge not cooling? Same-day repairs in Bellville”
-  - C) “Welcome to our business”
+  - A) “Quality services at great prices, every time”
+  - B) “Fridge not cooling? Same-day repairs, Bellville”
+  - C) “Welcome to our family-owned repair business”
 correct: B
 why:
   A: Too vague to stand out.

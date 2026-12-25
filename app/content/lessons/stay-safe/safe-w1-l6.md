@@ -26,13 +26,13 @@ Check the company is real: an official website, a physical address, and news sea
 ## Check
 question: A job offer asks you to pay R500 for training before you start. What's most likely?
 options:
-  - A) A normal process
-  - B) A scam
-  - C) A great deal
+  - A) A normal cost for a new job
+  - B) A scam to get your R500
+  - C) A deposit you'll get back
 correct: B
 why:
   A: Genuine employers don't charge you to start.
-  C: Paying to work is a classic warning sign.
+  C: That's what scammers promise. The money doesn't come back.
 
 ## Try it
 Search any job or investment you're unsure about with the word “scam” after its name.

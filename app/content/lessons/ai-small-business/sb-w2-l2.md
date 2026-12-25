@@ -26,13 +26,13 @@ Background noise can garble numbers. Read every figure back before sending.
 ## Check
 question: Why read back every number from a voice quote?
 options:
-  - A) Background noise can garble what you said
-  - B) AI dislikes numbers
-  - C) It's a legal requirement
+  - A) Background noise can change what it heard
+  - B) The law says that you must read quotes aloud
+  - C) Customers like to hear the price twice
 correct: A
 why:
-  B: It handles numbers fine if it hears them right.
-  C: It's about accuracy, not law.
+  B: It's about getting it right, not law.
+  C: It's for you, not the customer. A wrong number costs you money.
 
 ## Try it
 Next job, describe it by voice and ask for a quote in your usual format.

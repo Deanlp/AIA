@@ -57,9 +57,9 @@
      "check": {
       "q": "You want AI to help write a complaint to your bank. What should you include?",
       "options": [
-       "Your account number so it's accurate",
-       "What happened, with “[account number]” as a placeholder",
-       "Your online banking password so it can check"
+       "Your account number, so the letter is accurate",
+       "What happened, with [account number] as a gap",
+       "Your banking password, so it can check your account"
       ],
       "correct": 1,
       "why": {
@@ -111,13 +111,13 @@
      "check": {
       "q": "Which prompt will get the most useful answer?",
       "options": [
-       "“Help me with a kids party.”",
-       "“Plan a kids party for my 8-year-old's birthday: 10 kids, at home, budget R800.”",
-       "“Kids party ideas please, thanks.”"
+       "“Plan a really fun birthday party for my child, with games and food.”",
+       "“Plan a party for my 8-year-old: 10 kids, at home, budget R800.”",
+       "“Please give me your very best kids party ideas, thank you!”"
       ],
       "correct": 1,
       "why": {
-       "0": "The AI doesn't know how old they are, how many kids are coming or your budget, so it will guess.",
+       "0": "Better than nothing, but it doesn't say the child's age, how many kids are coming or your budget.",
        "2": "Being polite is fine, but without details you'll get a generic list."
       }
      },
@@ -192,9 +192,9 @@
      "check": {
       "q": "AI tells you the closing time for your local Home Affairs office. What should you do?",
       "options": [
-       "Trust it, it sounds confident",
-       "Check the official website or call before you go",
-       "Ask the AI again until it agrees"
+       "Go by the AI's time, because it sounds confident",
+       "Check the official website or call first",
+       "Ask the AI again until it gives the same answer"
       ],
       "correct": 1,
       "why": {
@@ -220,9 +220,9 @@
      "check": {
       "q": "The plan puts your gym session at 6am, but you're not a morning person. What's the best follow-up?",
       "options": [
-       "“Start over.”",
-       "“Move the gym to after work, around 18:00. I'm not a morning person.”",
-       "Accept it and hope for the best"
+       "“Start over and make me a completely new plan.”",
+       "“Move the gym to 18:00, I'm not a morning person.”",
+       "“Thanks, I'll try to get up earlier for the gym.”"
       ],
       "correct": 1,
       "why": {
@@ -285,13 +285,13 @@
      "check": {
       "q": "You want AI to write in your usual casual WhatsApp style. What works best?",
       "options": [
-       "Ask for “casual”",
-       "Paste a message you wrote and say “write like this”",
-       "Ask it to guess your style"
+       "Ask it to make the message “casual and fun”",
+       "Paste one of your own messages as an example",
+       "Ask it to guess how you normally write"
       ],
       "correct": 1,
       "why": {
-       "0": "“Casual” means different things to different people. An example removes the guesswork.",
+       "0": "“Casual and fun” means different things to different people. An example removes the guesswork.",
        "2": "It can't guess your style. An example shows it."
       }
      },
@@ -312,13 +312,13 @@
      "check": {
       "q": "You need a name for your baking side-hustle. What's the best prompt?",
       "options": [
-       "“Name my business.”",
-       "“Give me 5 name options for a home baking business in Soweto, warm and easy to say.”",
-       "“What's the best business name?”"
+       "“Think of a good name for my home baking business in Soweto.”",
+       "“Give me 5 warm, short names for a home bakery in Soweto.”",
+       "“What is the best name that a baking business could have?”"
       ],
       "correct": 1,
       "why": {
-       "0": "You'll get one generic name with no choice.",
+       "0": "Good details, but you'll get one name and no choice.",
        "2": "There's no single best name. Asking for options lets you choose."
       }
      },
@@ -339,13 +339,13 @@
      "check": {
       "q": "Your message to your child's school principal came out too chatty. What's the best follow-up?",
       "options": [
-       "“Fix it.”",
-       "“Make it respectful and formal, this is for the principal.”",
-       "“Add more emojis.”"
+       "“Fix it, this doesn't sound right to me at all.”",
+       "“Make it formal, it's for the school principal.”",
+       "“Add a few emojis so that it sounds friendlier.”"
       ],
       "correct": 1,
       "why": {
-       "0": "“Fix it” doesn't say what's wrong, so the AI has to guess.",
+       "0": "That doesn't say what's wrong, so the AI has to guess.",
        "2": "That would make it more casual, not less."
       }
      },
@@ -392,14 +392,14 @@
      "check": {
       "q": "You want help with a CV but don't know where to start. What's the best prompt?",
       "options": [
-       "“Write my CV.”",
-       "“Help me write a CV for a retail job. Ask me questions first.”",
-       "“What's a CV?”"
+       "“Write me a professional CV for a job in a shop.”",
+       "“Help me write a CV. Ask me questions first.”",
+       "“Show me what a really good CV looks like.”"
       ],
       "correct": 1,
       "why": {
        "0": "The AI doesn't know your experience, so it will fill the gaps with guesses.",
-       "2": "That explains CVs, but doesn't help you write one."
+       "2": "That gives you someone else's CV. It doesn't help you write your own."
       }
      },
      "try": "Pick a real job, like a budget or a CV, and add “Ask me questions first.” Then answer what it asks.",
@@ -419,14 +419,14 @@
      "check": {
       "q": "What makes a saved prompt easy to reuse?",
       "options": [
-       "Real names and amounts left in",
-       "Gaps like [name] and [amount] you fill in each time",
-       "Making it as long as possible"
+       "The real names and amounts from last time",
+       "Gaps like [name] that you fill in each time",
+       "As many extra instructions as you can think of"
       ],
       "correct": 1,
       "why": {
        "0": "You'd have to edit them every time, and it risks sharing old private details.",
-       "2": "Length doesn't help. Clear gaps do."
+       "2": "Extra length doesn't help. Clear gaps do."
       }
      },
      "try": "Save one prompt from this week to your notes or WhatsApp, with [gaps] for the details that change.",
@@ -448,13 +448,13 @@
       "q": "Why use a new chat for the strong prompt?",
       "options": [
        "So the first answer doesn't shape the second",
-       "Because AI can only answer once per chat",
-       "It's faster"
+       "Because AI can only answer once in each chat",
+       "Because a new chat always gives longer answers"
       ],
       "correct": 0,
       "why": {
        "1": "You can keep chatting in one chat. A new chat just makes the comparison fair.",
-       "2": "Speed isn't the point. A new chat makes it a fair test."
+       "2": "A new chat doesn't change the length. It makes the test fair."
       }
      },
      "try": "Do it now: weak prompt, strong prompt, compare, and save the winner.",

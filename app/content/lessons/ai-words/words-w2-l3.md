@@ -26,13 +26,13 @@ Treat memory like a notebook someone else can read: don't let it store private d
 ## Check
 question: Where should you look to see what an AI tool remembers about you?
 options:
-  - A) Its settings
-  - B) Your phone's gallery
-  - C) It can't be checked
+  - A) In its settings
+  - B) In your phone's photo gallery
+  - C) Nowhere, because it can't be checked
 correct: A
 why:
-  B: Memories are stored in the AI app, not your photos.
-  C: Most tools with memory let you view and delete it.
+  B: Check the AI app's settings rather than your photos.
+  C: Many tools let you see and delete saved memories in settings.
 
 ## Try it
 Check your AI app's settings for a memory option and see what, if anything, it has saved.

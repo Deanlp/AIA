@@ -26,9 +26,9 @@ Because it predicts rather than looks up facts, an LLM can sound sure and still 
 ## Check
 question: How does an LLM produce its answers?
 options:
-  - A) By looking up each fact in a database
-  - B) By predicting the next word from learned patterns
-  - C) By asking a human
+  - A) By looking up each fact in a big database
+  - B) By predicting which word comes next
+  - C) By sending your question to a human expert
 correct: B
 why:
   A: Most LLMs don't look up facts unless they're connected to search.

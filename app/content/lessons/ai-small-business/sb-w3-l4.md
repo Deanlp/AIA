@@ -26,9 +26,9 @@ Keep it honest. Don't claim awards, years or certifications you don't have.
 ## Check
 question: Which words help customers find you on Google?
 options:
-  - A) The words customers actually type, with your area
-  - B) Fancy industry terms
-  - C) Your company registration number
+  - A) The words customers type, plus your area
+  - B) The technical terms used in your trade
+  - C) Your company registration and VAT number
 correct: A
 why:
   B: Customers rarely search using jargon.

@@ -26,13 +26,13 @@ Training data has a cut-off date. Unless the tool can search the web, it may not
 ## Check
 question: Why might an AI not know about last month's news?
 options:
-  - A) It's being rude
-  - B) Its training data stopped before then
-  - C) News isn't allowed
+  - A) News is blocked in most AI apps
+  - B) Its training stopped before then
+  - C) It only learns from what you tell it
 correct: B
 why:
-  A: It has no attitude. It just wasn't trained on it.
-  C: News is fine. It's about when the training data was collected.
+  A: News is fine. It's about when the training data was collected.
+  C: It learned from lots of text before you ever used it.
 
 ## Try it
 Ask your AI tool: “What's your knowledge cut-off date?”

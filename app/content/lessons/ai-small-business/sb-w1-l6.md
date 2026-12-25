@@ -26,13 +26,13 @@ Use it on your website, in your WhatsApp catalogue or as a saved quick reply. Up
 ## Check
 question: Where does a FAQ save you the most time?
 options:
-  - A) Hidden in your files
-  - B) Where customers see it before messaging you
-  - C) Printed in a drawer
+  - A) On a page you send after they've booked
+  - B) Where customers look before they message
+  - C) In a file that you copy answers from
 correct: B
 why:
-  A: It only helps if customers can find it.
-  C: Customers can't read a drawer.
+  A: By then they've already asked. Put it where they look first.
+  C: You'd still be doing the sending. Let customers find it themselves.
 
 ## Try it
 Ask AI to turn your common questions into an 8-question FAQ.

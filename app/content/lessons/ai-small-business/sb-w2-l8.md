@@ -27,12 +27,12 @@ Step 3: Check every number, adjust anything wrong, then put it into your quoting
 question: What's the last step before a quote goes to a customer?
 options:
   - A) Checking every number and detail yourself
-  - B) Asking AI if it's correct
-  - C) Making it longer
+  - B) Asking the AI if the quote is correct
+  - C) Adding more detail so it looks professional
 correct: A
 why:
   B: AI can't confirm your prices or the job details.
-  C: Clear beats long.
+  C: Clear beats long. Correct beats both.
 
 ## Try it
 Do it now: voice, quote, check.

@@ -29,13 +29,13 @@ Did they get your ID? Apply for free Protective Registration at the Southern Afr
 ## Check
 question: Someone offers to recover your scammed money for a fee. What is it?
 options:
-  - A) A helpful service
+  - A) A service that your bank offers
   - B) Probably another scam
-  - C) A bank service
+  - C) A lawyer who helps victims
 correct: B
 why:
-  A: Recovery-fee offers are a common second scam.
-  C: Banks don't charge you to investigate fraud.
+  A: Banks don't charge you to investigate fraud.
+  C: Scammers often pretend to be lawyers. Ask your bank or the police for help.
 
 ## Try it
 Save your bank's fraud number in your phone today.

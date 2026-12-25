@@ -26,9 +26,9 @@ Save them as Quick Replies in WhatsApp Business: open the menu, then Business to
 ## Check
 question: What makes a quick reply reusable?
 options:
-  - A) Customer names written in
-  - B) [Gaps] for details that change
-  - C) Making it very long
+  - A) Customers' names, already filled in
+  - B) [Gaps] for the details that change
+  - C) As much information as you can fit
 correct: B
 why:
   A: You'd have to edit it every time.

@@ -26,13 +26,13 @@ Cheapest isn't always best. Delivery reliability can matter more when a customer
 ## Check
 question: Supplier A is cheapest but delivers in 10 days. Supplier B is 8% more and delivers in 2. When is B better?
 options:
-  - A) When customers are waiting on the part
-  - B) Never
-  - C) Only on Mondays
+  - A) When customers are waiting
+  - B) When you're stocking up early
+  - C) When both quotes look alike
 correct: A
 why:
-  B: Speed can win you jobs and good reviews.
-  C: The day of the week isn't the point.
+  B: With time to spare, the cheaper supplier can win.
+  C: They aren't alike: one is cheaper and one is faster. It depends on what you need.
 
 ## Try it
 Compare two suppliers you use with an AI table and a list of questions.
