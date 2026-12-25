@@ -220,8 +220,8 @@ export function Me() {
       {asking && reminder && (
         <PermissionPrompt
           question={`Get a reminder at ${reminder}?`}
-          benefit={`A 2-minute lesson at ${reminder}, at most once a day.`}
-          preview={{ title: 'Your 2-minute lesson is ready', body: `It's ${reminder}. One short lesson, then you're done for today.` }}
+          benefit={`A short lesson at ${reminder}, at most once a day.`}
+          preview={{ title: 'Your short lesson is ready', body: `It's ${reminder}. One short lesson, then you're done for today.` }}
           confirmLabel="Turn on reminders"
           onConfirm={() => void onAllow()}
           onLater={() => {

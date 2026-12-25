@@ -39,3 +39,11 @@ The SMME app's AI for Beginners has 48 lessons; Life AI Academy's same-named dai
 6. Further Life AI Academy topics (including checking AI answers, the yes-man trap and research) need a course-by-course fit assessment before importing. This draft adds three priority courses, not the entire Life catalogue.
 
 Source material: [SMME shelf](https://smme-ai-academy.dean-lepere.workers.dev/learn), [Life AI Academy](https://aia.dean-lepere.workers.dev/), [SMME app source](https://github.com/Deanlp/AIA/tree/smme-ai-academy-app/app), [Life course source](https://github.com/Deanlp/AIA/tree/main/site-content/courses).
+
+## Update, December 2026
+
+A full read of all 122 lessons led to the plan in issue #17:
+
+- **Safety and facts:** 18 lessons corrected.
+- **Quizzes:** 103 rewritten, options shown in random order, and a fairness check added.
+- **Path for private individuals:** AI for Everyday Life moved to second on the shelf, and five lessons added: "Get the real app and set it up", "Ask AI to look it up", "Fake bank calls and QR codes", "AI likes to agree with you" and "When AI feels like a friend". There are now 127 lessons.

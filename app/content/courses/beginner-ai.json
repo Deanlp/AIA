@@ -40,7 +40,7 @@
        "2": "It isn't a person, and it only knows your situation if you tell it."
       }
      },
-     "try": "If you have an AI app, ask it: “Explain what you are in two sentences, as if I'm 12.” Notice how it answers.",
+     "try": "Think of one thing you'd like help with this week, like a message, a meal plan or a form. You'll try it with AI in a few lessons.",
      "recap": "AI chat tools are fast, well-read assistants: they draft, you check and decide."
     },
     {
@@ -79,7 +79,7 @@
      "teach": [
       "The best-known free AI chat tools are ChatGPT, Claude and Gemini. Each has a free app and a website. They all work in a similar way: you type or speak, and they answer.",
       "If you use WhatsApp, look for Meta AI: a blue-purple ring icon in your chats list or search bar. You can chat to it like a contact, which is handy if you live in WhatsApp already.",
-      "Pick one tool and stick with it for this course. The skills you learn here work in all of them, so the choice matters less than starting."
+      "Pick one tool and stick with it for this course. The skills work in all of them. If you want help in isiZulu, isiXhosa or Afrikaans, or care most about privacy, compare the apps' settings first."
      ],
      "check": {
       "q": "What's the most important thing about choosing your first AI tool?",
@@ -94,8 +94,36 @@
        "1": "Switching between tools slows you down. The skills carry over, so one is enough for now."
       }
      },
-     "try": "Open or install one AI app now (on Wi-Fi if you can). If you use WhatsApp, check whether Meta AI is in your chats.",
+     "try": "Choose the app you'd like to use. The next lesson shows you how to get the real one.",
      "recap": "ChatGPT, Claude, Gemini and Meta AI are free: pick one and stick with it."
+    },
+    {
+     "id": "w1-real-app",
+     "title": "Get the real app and set it up",
+     "minutes": 5,
+     "outcome": "Install a real AI app and set its privacy",
+     "hook": "Search for an AI app and you'll find copycats with almost the same name and logo. Here's how to get the real one, safely.",
+     "teach": [
+      "Use your phone's own app store, never a link in a message or advert. Check the maker's name: OpenAI makes ChatGPT, Anthropic makes Claude, Google makes Gemini. If the name is slightly off, leave it.",
+      "The real apps are free to start. Say no if a chat app wants to read your SMSes or contacts, or asks for card details before you've tried it.",
+      "Sign up with an email address and a password you don't use anywhere else. Then find the box at the bottom of the screen: that's where you type or talk.",
+      "Open the app's settings and look for privacy or data controls. Turn off the setting that lets the company use your chats to improve its AI. Not every app has one."
+     ],
+     "check": {
+      "q": "What's the safest way to get an AI app?",
+      "options": [
+       "Check the maker's name in your app store",
+       "Follow the download link in an advert online",
+       "Install the file that someone shared in a group"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Adverts can lead to copycat apps. Search your app store yourself.",
+       "2": "A shared file skips the app store's checks and could be harmful."
+      }
+     },
+     "try": "Install one AI app from your app store. Check the maker's name first, then find its privacy settings.",
+     "recap": "Use the app store, check the maker's name, then set your privacy."
     },
     {
      "id": "w1-l3",
@@ -257,7 +285,7 @@
       "You don't need all four parts every time. Add the one that's missing."
      ],
      "check": {
-      "q": "Which part is missing from “Write a short, friendly email asking for a refund”?",
+      "q": "Which of these is missing from “Write a short, friendly email asking for a refund”?",
       "options": [
        "Format",
        "Context",
@@ -404,6 +432,33 @@
      },
      "try": "Pick a real job, like a budget or a CV, and add “Ask me questions first.” Then answer what it asks.",
      "recap": "Stuck on details? Ask the AI to ask you questions first."
+    },
+    {
+     "id": "w2-look-it-up",
+     "title": "Ask AI to look it up",
+     "minutes": 4,
+     "outcome": "Get a current answer with a link you can check",
+     "hook": "What an AI learned stops at a certain date. For today's prices, dates and rules, ask it to search the web.",
+     "teach": [
+      "Many AI apps can search the web. Add this to your question: “Search the web and show me your links.”",
+      "Open the link and find the fact on the page yourself. AI can read a page wrong, or link to one that doesn't say what it claims.",
+      "Choose the source: “Use only the official website.” Government sites end in .gov.za. If there's no link, treat the answer as a guess."
+     ],
+     "check": {
+      "q": "AI gives you a new licence renewal fee, with a link. What do you do next?",
+      "options": [
+       "Pay that amount, because it gave a link",
+       "Ask the AI to promise that the fee is right",
+       "Open the link and check the fee is there"
+      ],
+      "correct": 2,
+      "why": {
+       "0": "A link doesn't prove the page says that. Open it first.",
+       "1": "A promise from AI isn't proof. The official page is."
+      }
+     },
+     "try": "Ask: “Search the web for my municipality's customer care number and show me the link.” Then check it on the page.",
+     "recap": "Ask for a search, ask for links, then check the page yourself."
     },
     {
      "id": "w2-l7",

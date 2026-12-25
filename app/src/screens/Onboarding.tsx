@@ -8,7 +8,8 @@ import { PermissionPrompt } from '../components/PermissionPrompt.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate, useLocation } from '../router.tsx';
 import { COMFORT, ONBOARDING_STEPS, REMINDER_TIMES } from './onboardingData.ts';
-import { BLOCKS, LENGTH_LABEL, LENGTH_MINUTES } from '../lib/sessionPlan.ts';
+import { countLabel } from '../lib/format.ts';
+import { BLOCKS, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES } from '../lib/sessionPlan.ts';
 import type { LengthChoice } from '../lib/types.ts';
 import { notificationsSupported, permissionState, requestOsPermission } from '../lib/notifications.ts';
 import s from './Onboarding.module.css';
@@ -31,7 +32,7 @@ export function Onboarding() {
   const { settings, saveSettings, award } = useApp();
   const id = useId();
   const [comfort, setComfort] = useState<string | null>(settings?.comfort || null);
-  const [length, setLength] = useState<LengthChoice>(settings?.lengthChoice ?? 'standard');
+  const [length, setLength] = useState<LengthChoice>(settings?.lengthChoice ?? DEFAULT_LENGTH);
   const [reminder, setReminder] = useState<string | null>(settings?.reminderTime ?? null);
   const [name, setName] = useState(settings?.firstName ?? '');
   const [asking, setAsking] = useState(false);
@@ -143,17 +144,17 @@ export function Onboarding() {
                 <span>
                   <span className="body-strong">
                     {LENGTH_LABEL[k]}
-                    {k === 'standard' ? ' (most popular)' : ''}
+                    {k === DEFAULT_LENGTH ? ' (suggested)' : ''}
                   </span>
                   <br />
-                  <span className="caption">minutes, {BLOCKS[k]} short lessons</span>
+                  <span className="caption">minutes, {countLabel(BLOCKS[k], 'short lesson')}</span>
                 </span>
               </>
             ),
           }))}
         />
         <Feedback>
-          That’s {BLOCKS[length]} lessons a session, about {LENGTH_MINUTES[length]} minutes. You can stop after any lesson.
+          That’s {countLabel(BLOCKS[length], 'lesson')} a session, about {LENGTH_MINUTES[length]} minutes.{BLOCKS[length] > 1 ? ' You can stop after any lesson.' : ''}
         </Feedback>
       </>
     );
@@ -189,7 +190,7 @@ export function Onboarding() {
             { key: NO_REMINDER, content: 'No reminder' },
           ]}
         />
-        {reminder && reminder !== NO_REMINDER && <Feedback>A 2-minute lesson nudge at {reminder}, at most once a day.</Feedback>}
+        {reminder && reminder !== NO_REMINDER && <Feedback>A short lesson nudge at {reminder}, at most once a day.</Feedback>}
         {reminder === NO_REMINDER && <Feedback>No problem. You can set one later in Me.</Feedback>}
       </>
     );
@@ -247,8 +248,8 @@ export function Onboarding() {
       {asking && reminder && (
         <PermissionPrompt
           question={`Get a reminder at ${reminder}?`}
-          benefit={`A 2-minute lesson at ${reminder}, at most once a day. Turn it off any time in Me.`}
-          preview={{ title: 'Your 2-minute lesson is ready', body: `It's ${reminder}. One short lesson, then you're done for today.` }}
+          benefit={`A short lesson at ${reminder}, at most once a day. Turn it off any time in Me.`}
+          preview={{ title: 'Your short lesson is ready', body: `It's ${reminder}. One short lesson, then you're done for today.` }}
           confirmLabel="Turn on reminders"
           onConfirm={() => void onAllow()}
           onLater={() => void onLater()}

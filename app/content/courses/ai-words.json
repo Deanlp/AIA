@@ -118,7 +118,7 @@
     },
     {
       "week": 3, "theme": "The buzzwords",
-      "intro": "Agents, RAG, open source, AGI and the other words in the headlines.",
+      "intro": "Optional, for the curious: agents, RAG, open source, AGI and the other words in the headlines.",
       "badge": { "id": "words-buzz", "name": "Buzzword decoder", "line": "I can decode AI buzzwords in the news" },
       "lessons": [
         { "id": "words-w3-l1", "title": "AI agent", "minutes": 4, "outcome": "Explain the difference between a chatbot and an agent",
