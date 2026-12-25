@@ -210,9 +210,11 @@ export function Me() {
           </Button>
         </section>
 
-        <Button variant="quiet" icon={MessageCircle} href={config.whatsappCommunityUrl} external>
-          Join the WhatsApp community
-        </Button>
+        {config.whatsappCommunityUrl && (
+          <Button variant="quiet" icon={MessageCircle} href={config.whatsappCommunityUrl} external>
+            Join the WhatsApp community
+          </Button>
+        )}
       </Screen>
 
       {asking && reminder && (

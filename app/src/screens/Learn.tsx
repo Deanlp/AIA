@@ -11,8 +11,9 @@ import { currentLesson } from '../lib/sessionPlan.ts';
 import { learnedDays, streakFromDays } from '../lib/streak.ts';
 import { QUESTS, badgeDef } from '../lib/badges.ts';
 import { BuddyCard } from '../components/BuddyCard.tsx';
-import { DAY_MS, now } from '../lib/time.ts';
+import { now } from '../lib/time.ts';
 import { connectionType, autoDownload } from '../lib/offline.ts';
+import { canAskForRating } from '../lib/ratingPrompt.ts';
 import { config } from '../config.ts';
 import type { Badge, Progress, Session } from '../lib/types.ts';
 import s from './Learn.module.css';
@@ -59,7 +60,12 @@ export function Learn() {
 
   // Rating: only after a week's badge, never mid-lesson, at most once per 30 days.
   const weekBadge = badges.some((b) => badgeDef(b.badgeId)?.kind === 'week');
-  const canAskRating = weekBadge && (!settings?.ratingAskedAt || now() - settings.ratingAskedAt > 30 * DAY_MS);
+  const canAskRating = canAskForRating({
+    ratingUrl: config.ratingUrl,
+    hasWeekBadge: weekBadge,
+    askedAt: settings?.ratingAskedAt,
+    now: now(),
+  });
   useEffect(() => {
     if (canAskRating && !rateShown) {
       setRateShown(true);
@@ -233,9 +239,11 @@ export function Learn() {
         </section>
       )}
 
-      <Button variant="quiet" icon={MessageCircle} href={config.whatsappCommunityUrl} external>
-        Join the WhatsApp community
-      </Button>
+      {config.whatsappCommunityUrl && (
+        <Button variant="quiet" icon={MessageCircle} href={config.whatsappCommunityUrl} external>
+          Join the WhatsApp community
+        </Button>
+      )}
     </Screen>
   );
 }

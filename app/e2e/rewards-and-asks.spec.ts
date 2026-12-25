@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { finishCurrentLesson, onboard, stubNotifications } from './helpers.ts';
+import { config } from '../src/config.ts';
 
 test('two rewards earned together show one after the other', async ({ page }) => {
   await page.goto('/dev/components');
@@ -55,7 +56,16 @@ test('no streak shows below 2 days, and no rating prompt before a week badge', a
   await expect(page.getByText('Enjoying the course?')).toHaveCount(0);
 });
 
-test('rating prompt appears after a week badge, outside lessons, at most once per 30 days', async ({ page }) => {
+test('the WhatsApp community button shows only when there is an invite link', async ({ page }) => {
+  await onboard(page);
+  for (const path of ['/learn', '/me']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Join the WhatsApp community' })).toHaveCount(config.whatsappCommunityUrl ? 1 : 0);
+  }
+});
+
+test('rating prompt waits for a week badge and a store link, and shows at most once per 30 days', async ({ page }) => {
   await onboard(page);
   // Finish all of week 1 (8 lessons), in sessions.
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
@@ -77,7 +87,9 @@ test('rating prompt appears after a week badge, outside lessons, at most once pe
     await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
   }
   await page.goto('/learn');
-  await expect(page.getByText('Enjoying the course?')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lesson a Day' })).toBeVisible();
+  // Without a store listing there is nowhere to rate, so the app doesn't ask.
+  await expect(page.getByText('Enjoying the course?')).toHaveCount(config.ratingUrl ? 1 : 0);
   await page.goto('/rewards');
   await page.goto('/learn');
   await expect(page.getByText('Enjoying the course?')).toHaveCount(0);

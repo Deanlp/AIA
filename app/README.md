@@ -126,9 +126,9 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 - **Accounts and sync:** optional, see **Optional sign-in** above. Progress still lives on the phone (`DexieProgressStore`); signed-in learners also get a merged copy saved to their account. Downloading data provides a copy, not a restore.
 - **Push reminders:** reliable push needs a backend (Web Push + VAPID keys + a scheduler), which is out of scope for v1. In v1, when the app is opened it checks whether today's reminder time has passed with no session yet and, if so, the service worker shows one notification (at most one a day). While the app stays open, a timer covers later today. **Learners who don't open the app won't get a reminder.**
 - **Referral:** "Give a friend week 1" shares `/?gift=week1`. Nothing honours the code yet.
-- **Rating:** links to `config.ratingUrl` (placeholder until the app is listed).
-- **WhatsApp community:** `config.whatsappCommunityUrl` is a placeholder.
-- **Privacy notice:** the information officer contact is a TODO.
+- **Rating:** the app asks for a rating only when `config.ratingUrl` holds its store listing. It's empty until the app is listed.
+- **WhatsApp community:** the button on Learn and Me shows only when `config.whatsappCommunityUrl` holds a real invite link. It's empty for now.
+- **Privacy notice:** still needs the information officer's contact details (issue #23).
 
 ## Decisions the brief left open
 
