@@ -12,19 +12,19 @@ status: ready
 ---
 
 ## Hook
-Someone kind and attentive online, but they can never video call, and eventually they need money.
+Someone kind and attentive online. They always have a reason not to meet, and eventually they need money.
 
 ## Teach
 Scammers build trust over weeks, sometimes using AI to write warm messages and fake photos.
 
 ## Teach
-Warning signs: they avoid live video calls, have an emergency needing money, or ask you to keep it secret.
+Warning signs: they won't meet, they have an emergency needing money, or they ask you to keep it secret. A video call isn't proof: scammers can now change their face and voice live.
 
 ## Teach
 Never send money to someone you haven't met in person. Talk to a trusted friend: scammers rely on secrecy.
 
 ## Check
-question: Your online friend of three months needs money for a hospital bill but won't video call. What do you do?
+question: Your online friend of three months has video-called you twice. Now they need money for a hospital bill. What do you do?
 options:
   - A) Send a little to help
   - B) Don't send money; talk to someone you trust
@@ -38,4 +38,4 @@ why:
 If someone in your family is dating online, share this lesson with them kindly.
 
 ## Recap
-No live video plus a money emergency is a red flag; never send money to someone you haven't met.
+Never met them and they need money? Treat it as a scam, even after a video call.

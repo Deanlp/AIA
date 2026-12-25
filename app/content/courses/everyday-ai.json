@@ -259,7 +259,7 @@
       "Check the maths with your phone's calculator. AI can add wrong. AI isn't a financial adviser, so big decisions need a real person."
      ],
      "check": {
-      "q": "The AI's budget says you have R1 900 left over. What should you do first?",
+      "q": "In this lesson's example, the AI says R1 900 is left over. What should you do first?",
       "options": [
        "Spend it",
        "Add the numbers yourself with a calculator",
@@ -272,7 +272,7 @@
       }
      },
      "try": "Jot down your own rough monthly figures and ask for a budget table. Check the sums with a calculator.",
-     "recap": "Let AI build the budget; check the maths yourself."
+     "recap": "Let AI build the budget; check the maths yourself. The example really leaves R2 700."
     },
     {
      "id": "w4-l2",
@@ -389,7 +389,7 @@
      "outcome": "Use AI to plan a trip and a packing list",
      "hook": "Visiting family for the holidays or planning a day out? AI can sort the plan, the budget and the packing list.",
      "teach": [
-      "Prompt: “Plan a 3-day visit to my family in East London from Cape Town, by bus, budget R2 500 for 2 people. Include a packing list.”",
+      "Prompt: “Plan a 6-day visit to my family in East London from Cape Town, by bus, budget R5 000 for 2 people. Include a packing list.”",
       "Ask for options: “Compare bus, flying and driving: rough cost and time.” Then check real prices and times on the companies' websites.",
       "AI may suggest places that have closed. Check opening times and prices before you go or book."
      ],
@@ -445,7 +445,7 @@
      "teach": [
       "Type out everything on your mind: “renew licence, buy cement, call gogo, fix the tap”.",
       "Prompt: “Sort this into a to-do list by urgency. Group by where I need to be. Suggest what to do this week.”",
-      "Then put the important dates into your phone's calendar or reminders yourself. AI chat tools usually can't set reminders for you."
+      "Some AI apps can now set reminders. Gemini can add them to Google Tasks, for example. Many can't, so check that the date really is in your calendar."
      ],
      "check": {
       "q": "After AI sorts your list, how do you make sure you don't forget the deadlines?",
@@ -456,7 +456,7 @@
       ],
       "correct": 1,
       "why": {
-       "0": "Most AI chats won't remind you later.",
+       "0": "Some AI apps can remind you, but many can't. Your calendar is the safe place.",
        "2": "That's what we're trying to avoid."
       }
      },
@@ -567,19 +567,19 @@
      "hook": "South Africa has a law protecting your personal information: POPIA. Here's what it means for you, in plain words.",
      "teach": [
       "POPIA (the Protection of Personal Information Act) is the law on how companies handle your personal information. They should collect only what they need and keep it safe.",
-      "You can ask a company what information they hold about you, ask them to correct it, and object to direct marketing. You can complain to the Information Regulator.",
+      "You can ask a company what it holds about you and have mistakes fixed. A company you've never bought from needs your yes before it sends you marketing. If you're a customer, it must stop when you ask.",
       "In your AI app's settings, you can usually turn off training on your chats and delete old ones."
      ],
      "check": {
       "q": "A company keeps sending you marketing SMSs you never agreed to. What can you do?",
       "options": [
        "Nothing, that's normal",
-       "Ask them to stop, and complain to the Information Regulator if they don't",
+       "Tell them to stop, then complain to the Regulator",
        "Reply with your ID number to unsubscribe"
       ],
       "correct": 1,
       "why": {
-       "0": "Under POPIA you can object to direct marketing.",
+       "0": "Under POPIA they needed your yes first, and they must stop when you ask.",
        "2": "Never send your ID number to unsubscribe."
       }
      },
@@ -595,7 +595,8 @@
      "teach": [
       "Homework: AI can explain and quiz, but copying its answers means they don't learn, and teachers notice. Rule of thumb: “Use it to understand, not to finish.”",
       "Safety: kids should never share their full name, school, address or photos with any AI or chatbot, just like with strangers online.",
-      "Talk about it: ask your child to show you how they use AI. Try it together. They'll be more open if it's not a secret."
+      "Talk about it: ask your child to show you how they use AI. Try it together. They'll be more open if it's not a secret.",
+      "Check the age rule first. ChatGPT is for 13 and up, with a parent's OK until 18. Gemini starts at 13. Claude is for adults, 18 and up."
      ],
      "check": {
       "q": "Your child asks AI to write their whole essay. What's a better way to use it?",
@@ -622,7 +623,7 @@
      "teach": [
       "For health, ask a nurse or doctor; for legal or big money decisions, ask a qualified adviser. In South Africa call 112 from a mobile, 10177 for an ambulance, or 10111 for police.",
       "AI can still help you prepare: “What questions should I ask the clinic about this?” You'll get more out of the appointment.",
-      "If you're in danger or someone's health is at risk, don't type: call for help."
+      "If you're in danger or someone's health is at risk, don't type: call for help. Feeling low or unsafe? Talk to a person, not an app. SADAG's crisis helpline is free, day and night: 0800 567 567."
      ],
      "check": {
       "q": "You have chest pain. What's the right first step?",
@@ -715,7 +716,7 @@
      "hook": "Need a picture for a kids party invite, a church notice or a stall sign? Many AI tools can make one from a description.",
      "teach": [
       "Describe what you want clearly: “A cheerful poster background with balloons, bright colours, space at the top for text.” Add style words like “cartoon”, “photo” or “simple flat illustration”.",
-      "AI images often get text wrong. Ask for the picture only, then add your words in a free design app or on your phone.",
+      "Many tools now get words right, but not every time. Check the spelling, or ask for a picture with no text and add the words yourself.",
       "Don't make images of real people without their permission, and never use AI images to trick anyone."
      ],
      "check": {
@@ -727,12 +728,12 @@
       ],
       "correct": 1,
       "why": {
-       "0": "AI is often bad at text in images. You may waste a lot of tries.",
+       "0": "You may waste a lot of tries. Adding the words yourself is quicker.",
        "2": "Guests might come on the wrong day."
       }
      },
      "try": "Ask for a simple background image for an invite or notice, with no text.",
-     "recap": "Describe the picture clearly, add text yourself, and never use AI to fake real people."
+     "recap": "Describe the picture clearly, check any words on it, and never use AI to fake real people."
     },
     {
      "id": "w6-l4",

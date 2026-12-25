@@ -23,6 +23,9 @@ Change passwords and PINs, and report the crime at your local police station to 
 ## Teach
 Tell people you trust. Scammers often target the same person again, offering to “recover” your money for a fee. That's another scam.
 
+## Teach
+Did they get your ID? Apply for free Protective Registration at the Southern African Fraud Prevention Service. Not happy with how your bank handled it? The National Financial Ombud Scheme takes complaints for free.
+
 ## Check
 question: Someone offers to recover your scammed money for a fee. What is it?
 options:

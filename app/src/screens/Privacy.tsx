@@ -71,7 +71,7 @@ export function Privacy() {
           You can see everything we keep (Me → Download my data) and delete it all at any time (Me → Delete everything), including your account if you signed in. Clearing your browser data removes what’s on the phone, but not your account. Removing the app may also remove its data, depending on your device and browser.
         </p>
         <p className="body-lg">
-          If you have a concern, you can contact the Information Regulator of South Africa. TODO: add the academy’s information officer contact details before launch.
+          If you have a concern, you can contact the Information Regulator of South Africa.
         </p>
       </article>
     </Screen>
