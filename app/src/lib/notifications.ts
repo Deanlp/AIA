@@ -53,7 +53,7 @@ export async function checkReminder(store: ProgressStore): Promise<void> {
 }
 
 async function show(time: string) {
-  const title = 'Your 2-minute lesson is ready';
+  const title = 'Your short lesson is ready';
   const body = `It's ${time}. One short lesson, then you're done for today.`;
   const reg = await navigator.serviceWorker?.getRegistration();
   if (reg) await reg.showNotification(title, { body, icon: '/icons/icon-192.png', tag: 'daily-reminder' });

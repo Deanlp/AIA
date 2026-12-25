@@ -47,10 +47,10 @@ test('killing the app mid-screen and reopening within 24 hours returns to the sa
 test('after more than 24 hours the current block restarts at screen 1 and finished blocks stay finished', async ({ page, context }) => {
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
-  await finishCurrentLesson(page);
+  await finishCurrentLesson(page, { answer: /search engine/ }); // wrong on purpose
   await page.getByRole('button', { name: 'Not now' }).click();
   await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Start · 15 min' }).click();
+  await page.getByRole('button', { name: 'Start · 5 min' }).click();
   await page.getByRole('button', { name: "Let's go" }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   expect(await currentScreen(page)).toBe(2);
@@ -63,7 +63,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
   await again.getByRole('button', { name: 'Continue' }).click();
   // Lesson 1's review is now due, so a warm-up comes first.
   await expect(again.getByText('Quick review')).toBeVisible();
-  await again.getByRole('radio').nth(1).click();
+  await again.getByRole('radio', { name: /well-read assistant/ }).click();
   await again.getByRole('button', { name: 'Check answer' }).click();
   await expect(again.getByText('Correct', { exact: true })).toBeVisible();
   await again.getByRole('button', { name: 'Next' }).click();
@@ -83,7 +83,7 @@ test('"Stop here" at a block boundary records a finished session', async ({ page
   await onboard(page);
   await page.getByRole('button', { name: 'See all courses' }).click();
   await page.getByRole('link', { name: /^AI Words in Plain English/ }).click();
-  await page.getByRole('button', { name: /^Quick/ }).click();
+  await page.getByRole('button', { name: /^Standard/ }).click();
   await finishCurrentLesson(page);
   await expect(page.getByRole('button', { name: 'Keep going' })).toBeVisible();
   await expectOnePrimary(page, 'block boundary');
@@ -94,4 +94,49 @@ test('"Stop here" at a block boundary records a finished session', async ({ page
   expect(sessions[0]).toMatchObject({ ended: 'stopped_at_boundary', blocksDone: 1, courseId: 'ai-words' });
   await page.goto('/dev/metrics');
   await expect(page.getByRole('row', { name: /completion rate/ })).toContainText('100%');
+});
+
+test('a finished lesson opens again from its course page and changes nothing that is saved', async ({ page }) => {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Start lesson 1' }).click();
+  await finishCurrentLesson(page);
+  await page.getByRole('button', { name: 'Not now' }).click();
+  const tables = ['progress', 'sessions', 'reviews', 'badges', 'settings'];
+  const before = await Promise.all(tables.map((t) => readTable(page, t)));
+
+  await page.getByText(/See or open the \d+ lessons/).first().click();
+  await page.getByRole('link', { name: /What AI is/ }).click();
+  expect(await currentScreen(page)).toBe(0);
+  await page.getByRole('button', { name: "Let's go" }).click();
+  for (let n = 0; n < 3; n++) await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('radio').first().click();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('button', { name: 'Back to the course' }).click();
+  await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
+  expect(await Promise.all(tables.map((t) => readTable(page, t)))).toEqual(before);
+});
+
+test('an unfinished lesson can be done on its own, and an unknown one goes to the course page', async ({ page }) => {
+  await onboard(page);
+  await page.goto('/session?course=stay-safe&lesson=safe-w2-l5');
+  await expect(page.getByRole('heading', { name: /been scammed/ })).toBeVisible();
+  await finishCurrentLesson(page);
+  await expect(page.getByText('Session done')).toBeVisible();
+  const progress = await readTable<{ lessonId: string; status: string }>(page, 'progress');
+  expect(progress).toEqual([expect.objectContaining({ lessonId: 'safe-w2-l5', status: 'done' })]);
+
+  await page.goto('/session?course=stay-safe&lesson=no-such-lesson');
+  await expect(page).toHaveURL(/\/course\/stay-safe$/);
+});
+
+test('"Copy prompt" copies the prompt without its quote marks', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await onboard(page);
+  await page.goto('/session?course=beginner-ai&lesson=w1-l3');
+  await page.getByRole('button', { name: "Let's go" }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByRole('button', { name: 'Copy prompt' }).click();
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Suggest three quick dinners for a family of four, under R150, using chicken and rice.');
 });

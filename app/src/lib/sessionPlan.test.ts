@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isResumable, planBlocks, resumePoint } from './sessionPlan.ts';
+import { BLOCKS, DEFAULT_LENGTH, isResumable, lessonRequest, planBlocks, resumePoint } from './sessionPlan.ts';
 import { computeMetrics } from './metrics.ts';
 import { streakDays, visibleStreak } from './streak.ts';
 import { DAY_MS, HOUR_MS, formatRand } from './time.ts';
@@ -21,6 +21,16 @@ describe('session planning and resume', () => {
   });
   it('finished lessons stay finished', () => {
     expect(planBlocks(ids, [p('w1-l1', 'done', 5, T - 3 * DAY_MS)], 2)).toEqual(['w1-l2', 'w1-l3']);
+  });
+  it('a new learner gets one lesson a session', () => {
+    expect(BLOCKS[DEFAULT_LENGTH]).toBe(1);
+  });
+  it('opening one lesson: a finished one is only read again, others make a session of one', () => {
+    const done = new Set(['w1-l1']);
+    expect(lessonRequest(null, ids, done)).toEqual({ kind: 'none' });
+    expect(lessonRequest('w1-l1', ids, done)).toEqual({ kind: 'reread', lessonId: 'w1-l1' });
+    expect(lessonRequest('w1-l3', ids, done)).toEqual({ kind: 'single', lessonId: 'w1-l3' });
+    expect(lessonRequest('no-such-lesson', ids, done)).toEqual({ kind: 'unknown' });
   });
   it('open sessions are resumable for 24 hours', () => {
     const s: Session = { id: 'a', learnerId: 'me', startedAt: T - 2 * HOUR_MS, lastActiveAt: T - HOUR_MS, lengthChoice: 'quick', blocksDone: 0 };

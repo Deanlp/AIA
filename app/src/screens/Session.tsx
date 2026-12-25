@@ -6,6 +6,7 @@ import { ProgressBar } from '../components/ProgressBar.tsx';
 import { LessonCard } from '../components/LessonCard.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { Markdown } from '../components/Markdown.tsx';
+import { CopyPrompts } from '../components/CopyPrompt.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useProgressButtonLabel } from '../lib/account.ts';
 import { useApp } from '../AppState.tsx';
@@ -13,7 +14,7 @@ import { useToast } from '../components/CelebrationToast.tsx';
 import { navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
-import { BLOCKS, currentLesson, isResumable, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
+import { BLOCKS, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
 import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
@@ -66,6 +67,8 @@ export function SessionScreen() {
   const progressLabel = useProgressButtonLabel();
   const [isFirstSession, setFirstSession] = useState(false);
   const [courseId, setCourseId] = useState<string>(DEFAULT_COURSE);
+  /** Reading a finished lesson again: nothing is saved. */
+  const [reread, setReread] = useState(false);
   const started = useRef(false);
 
   // ---------- start or resume ----------
@@ -96,18 +99,35 @@ export function SessionScreen() {
         setCourseId(cid);
         const readyIds = courseLessons(cid).map((l) => l.id);
         const courseProgress = progress.filter((p) => readyIds.includes(p.lessonId));
-        setCompletedIds(new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId)));
+        const doneAlready = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
+        setCompletedIds(doneAlready);
+        const request = lessonRequest(search.get('lesson'), readyIds, doneAlready);
+        if (request.kind === 'unknown') {
+          navigate(`/course/${cid}`, { replace: true });
+          return;
+        }
+        if (request.kind === 'reread') {
+          const l = await loadLesson(request.lessonId);
+          setReread(true);
+          setPlan([l.id]);
+          setLesson(l);
+          setShowTip(false);
+          setPhase({ k: 'lesson', screen: 0 });
+          return;
+        }
+        const single = request.kind === 'single' ? request.lessonId : undefined;
         let row: SessionRow;
         let resuming = false;
 
-        if (open && isResumable(open, at) && !explicit && !first && (open.courseId ?? DEFAULT_COURSE) === cid) {
+        if (!single && open && isResumable(open, at) && !explicit && !first && (open.courseId ?? DEFAULT_COURSE) === cid) {
           row = { ...open, resumedAt: open.resumedAt ?? at, lastActiveAt: at };
           resuming = true;
         } else {
-          if (open) {
+          // Opening one lesson from the list leaves a session that's still open where it was.
+          if (open && !(single && isResumable(open, at))) {
             await store.updateSession(open.id, { ended: 'interrupted', endedAt: open.lastActiveAt ?? open.startedAt });
           }
-          const length: LengthChoice = explicit ?? settings?.lengthChoice ?? 'standard';
+          const length: LengthChoice = explicit ?? settings?.lengthChoice ?? DEFAULT_LENGTH;
           row = {
             id: newId(),
             learnerId: store.learnerId,
@@ -116,7 +136,7 @@ export function SessionScreen() {
             lengthChoice: length,
             courseId: cid,
             blocksDone: 0,
-            blocksPlanned: first ? 1 : BLOCKS[length],
+            blocksPlanned: first || single ? 1 : BLOCKS[length],
           };
         }
         await store.saveSession(row);
@@ -124,7 +144,7 @@ export function SessionScreen() {
         setFirstSession(sessions.filter((x) => x.id !== row.id).length === 0);
 
         const remaining = (row.blocksPlanned ?? BLOCKS[row.lengthChoice]) - row.blocksDone;
-        const lessons = planBlocks(readyIds, courseProgress, Math.max(remaining, 0));
+        const lessons = single ? [single] : planBlocks(readyIds, courseProgress, Math.max(remaining, 0));
         setPlan(lessons);
         if (lessons.length === 0) {
           if (row.blocksDone > 0) {
@@ -144,7 +164,7 @@ export function SessionScreen() {
         // Warm-up: never in the very first session, never when nothing is due, and not when
         // we're reopening the exact screen of an interrupted lesson.
         const priorSessions = sessions.filter((x) => x.id !== row.id).length;
-        const items = !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews.filter((r) => questionById(r.questionId)), at, weekKeyOfQuestion) : [];
+        const items = !single && !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews.filter((r) => questionById(r.questionId)), at, weekKeyOfQuestion) : [];
         const l = await loadLesson(firstLesson);
         setLesson(l);
         if (items.length > 0) {
@@ -167,12 +187,13 @@ export function SessionScreen() {
   sessionRef.current = session;
   const saveScreen = useCallback(
     async (lessonId: string, screen: number) => {
+      if (reread) return;
       const at = now();
       await store.saveProgress({ lessonId, lastScreen: screen, status: 'in_progress', updatedAt: at });
       const sid = sessionRef.current?.id;
       if (sid) await store.updateSession(sid, { lastActiveAt: at });
     },
-    [store],
+    [store, reread],
   );
 
   const resetAnswer = () => setAnswer({ selected: null, checked: false });
@@ -185,6 +206,7 @@ export function SessionScreen() {
   };
 
   const recordAnswer = async (q: LessonQuestion, correct: boolean) => {
+    if (reread) return;
     const existing = await store.getReview(q.id);
     await store.saveReview(scheduleAnswer(existing, store.learnerId, q.id, correct ? 'correct' : 'wrong', now()));
     // Sharp mind: answers right in a row, across lesson checks and quick reviews.
@@ -216,6 +238,10 @@ export function SessionScreen() {
   );
 
   const finishBlock = async (triedIt: boolean) => {
+    if (reread) {
+      navigate(`/course/${courseId}`);
+      return;
+    }
     if (!lesson || !session) return;
     const at = now();
     const before = await store.allProgress();
@@ -265,7 +291,7 @@ export function SessionScreen() {
   const header = (caption: string, value: number, ticks?: { total: number; current: number }) => (
     <div className={s.top}>
       <ProgressBar value={value} caption={caption} label="Session progress" ticks={ticks} />
-      <button type="button" className={s.close} onClick={() => void leave()} aria-label="Leave the session (your place is saved)">
+      <button type="button" className={s.close} onClick={() => void leave()} aria-label={reread ? 'Close the lesson' : 'Leave the session (your place is saved)'}>
         <X size={24} strokeWidth={2} aria-hidden="true" />
       </button>
     </div>
@@ -443,6 +469,7 @@ export function SessionScreen() {
         >
           <div data-testid="screen" data-screen={screen}>
             <Markdown text={sc.body} />
+            <CopyPrompts key={sc.body} text={sc.body} />
           </div>
         </LessonCard>
       );
@@ -483,7 +510,7 @@ export function SessionScreen() {
                 iconAfter={ArrowRight}
                 onClick={() => (lesson.tryIt ? goScreen(screen + 1) : void finishBlock(false))}
               >
-                {lesson.tryIt ? 'Next' : 'Finish lesson'}
+                {lesson.tryIt ? 'Next' : reread ? 'Back to the course' : 'Finish lesson'}
               </Button>
             ) : (
               <Button
@@ -504,22 +531,29 @@ export function SessionScreen() {
     } else {
       card = (
         <LessonCard
-          caption="Optional, about 1 minute"
-          heading="Try it now"
+          caption={lesson.task ? 'Real task, about 10 minutes' : 'Optional, about 1 minute'}
+          heading={lesson.task ? 'Do it now' : 'Try it now'}
           headingId="lesson-heading"
           action={
-            <>
-              <Button full icon={Sparkles} onClick={() => void finishBlock(true)}>
-                I tried it
+            reread ? (
+              <Button full onClick={() => void finishBlock(false)}>
+                Back to the course
               </Button>
-              <Button variant="quiet" full onClick={() => void finishBlock(false)}>
-                Skip for now
-              </Button>
-            </>
+            ) : (
+              <>
+                <Button full icon={Sparkles} onClick={() => void finishBlock(true)}>
+                  {lesson.task ? 'I did it' : 'I tried it'}
+                </Button>
+                <Button variant="quiet" full onClick={() => void finishBlock(false)}>
+                  {lesson.task ? "I'll do it later" : 'Skip for now'}
+                </Button>
+              </>
+            )
           }
         >
           <div data-testid="screen" data-screen={screen}>
             <Markdown text={lesson.tryIt ?? ''} />
+            <CopyPrompts text={lesson.tryIt ?? ''} />
           </div>
         </LessonCard>
       );

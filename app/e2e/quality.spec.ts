@@ -126,7 +126,7 @@ test('first load is under 3 seconds on throttled Fast 3G; a lesson uses less tha
 
   const res = await page.request.get('/lessons/beginner-ai/week-1.json');
   const bytes = (await res.body()).length;
-  console.log(`Week 1 (8 lessons): ${bytes} bytes`);
+  console.log(`Week 1: ${bytes} bytes`);
   expect(bytes / 8).toBeLessThan(1024 * 1024);
   expect(bytes).toBeLessThan(1024 * 1024);
 });

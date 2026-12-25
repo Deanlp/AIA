@@ -67,11 +67,11 @@ test('the WhatsApp community button shows only when there is an invite link', as
 
 test('rating prompt waits for a week badge and a store link, and shows at most once per 30 days', async ({ page }) => {
   await onboard(page);
-  // Finish all of week 1 (8 lessons), in sessions.
+  // Finish all of week 1 (9 lessons), in sessions.
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
   await page.getByRole('button', { name: 'Not now' }).click();
-  for (let n = 0; n < 2; n++) {
+  for (let n = 0; n < 3; n++) {
     await page.goto('/session?course=beginner-ai&length=long');
     for (;;) {
       await finishCurrentLesson(page);

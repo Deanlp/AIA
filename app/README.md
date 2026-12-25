@@ -2,7 +2,7 @@
 
 Lesson a Day was called SMME AI Academy until December 2026, then briefly BetterGetter. Tagline: *Lesson a day keeps the brain fog away.* Brand rules: [`BRAND.md`](BRAND.md).
 
-A mobile-first Progressive Web App (PWA) for the Lesson a Day courses (the SMME AI Academy course pack): 8 courses, 122 lessons. Learners use it in 10–20 minute sessions made of 3–5 minute lessons, often on mid-range Android phones and paid mobile data.
+A mobile-first Progressive Web App (PWA) for the Lesson a Day courses (the SMME AI Academy course pack): 8 courses, 127 lessons. Learners use it one short lesson at a time (3 to 5 minutes), or up to three in a session, often on mid-range Android phones and paid mobile data.
 
 This folder is **separate from the live Life AI Academy website** (`../public`, `../src`, `../wrangler.jsonc`). Nothing here changes or deploys the live site.
 
@@ -39,7 +39,7 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 | Path | What it is |
 |---|---|
-| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (8 courses, 122 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
+| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (8 courses, 127 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
 | `content-pipeline/` | Loader, validator and the Vite plugin that turns the pack into `virtual:course-index` + `/lessons/<course>/week-N.json` |
 | `src/components/` | Button, ProgressBar, WeeklyThemeBanner, LessonCard, QuizOption, AchievementCard, CelebrationToast, PermissionPrompt (+ Sheet, Screen, BottomNav) |
 | `src/screens/` | Welcome, Onboarding, Journey, Learn, Session, Rewards, Me, Privacy, dev pages |
@@ -78,8 +78,14 @@ There is no dark mode: each room has fixed colours, and the theme setting was re
 
    The app shows quiz options in a random order, so an option or a "why" must never mention a letter or "the one above".
 3. Each lesson's Check becomes its review question (`<lesson id>-q1`).
-4. Lesson 8 of a week (`task: true`) labels its teach screens "Real task · Step n of 3".
-5. Finishing all 8 lessons of a week earns that week's badge from the pack.
+4. The last lesson of most weeks is a real task (`task: true`). It labels its teach screens "Real task, step n of 3" and its practice screen "Real task, about 10 minutes".
+5. Finishing every lesson of a week earns that week's badge from the pack.
+
+6. Example prompts get a **Copy prompt** button when they follow words like "Ask:" or "Prompt:" and have at least six words (`src/lib/prompts.ts`).
+
+## Opening one lesson
+
+`/session?course=<course>&lesson=<lesson id>` opens a single lesson, and the lesson titles on a course page link to it. A finished lesson opens for reading only, and nothing is saved. An unfinished one counts as normal.
 
 ## Rewards, streaks and buddy mode
 
@@ -140,7 +146,7 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 1. **Where the app lives.** The repo already holds the live marketing site and learning area (static HTML + Cloudflare Worker, deployed from `main`). The new app is a different product and stack, so it sits in `app/` and doesn't touch the live site. To host it, give it its own Worker or Pages project (build `npm run build`, output `app/dist`, SPA fallback to `index.html`).
 2. **Lesson delivery.** Light metadata (titles, recaps, check questions) is bundled, so menus, resume and reviews work instantly. Full lesson text ships per week as `/lessons/<course>/week-N.json`. Week 1 is precached. Later weeks are saved when opened or downloaded, and checked against the installed release’s content digest. On app open, worker change or reconnect, only saved later weeks with an outdated digest are refreshed. A failed refresh leaves the last saved copy available offline. A screen already open is not replaced mid-lesson: reopen it to pick up the latest saved version. Progress and badges are stored separately and are not migrated.
 3. **Data-model extensions.** These optional fields were added so the required metrics and rules can be computed locally: `Session.lastActiveAt/endedAt/resumedAt/blocksPlanned`, `ReviewItem.lastReviewedAt`, and Settings flags (`onboarded`, `lengthChoice`, `notificationsDenied`, `lastReminderDay`, `ratingAskedAt`, `rewardsSeenAt`, `downloadAsked`, `signupStubDone`). The guest ID lives in `localStorage`.
-4. **Week badges** come from the course pack and are earned by finishing all 8 lessons of a week. **Quests are badges.** "Set a reminder", "Finish lesson 1" and "Try your first prompt" are stored in the Badge table (`quest-*`), so session 1 can earn a reward. "Try your first prompt" is earned by tapping **I tried it** on a Try-it screen.
+4. **Week badges** come from the course pack and are earned by finishing every lesson of a week. **Quests are badges.** "Set a reminder", "Finish lesson 1" and "Try your first prompt" are stored in the Badge table (`quest-*`), so session 1 can earn a reward. "Try your first prompt" is earned by tapping **I tried it** (or **I did it** on a real task) on a Try-it screen.
 5. **The first session is lesson 1 only.** "Start lesson 1" on the Journey screen runs a one-block session, and its wrap-up offers **About my progress** as the primary action.
 6. **Resume.** Reopening the app with an open session from the last 24 hours jumps straight to `/session`, shows "Last time: …" (the lesson recap), and then the exact screen. After 24 hours the open session is counted as *interrupted*, and the next session restarts that lesson at screen 1. Leaving with the X also counts as interrupted, and Learn then shows **Continue where you left off**.
 7. **Wrong answers.** These show the kind "why", reveal the correct option and let the learner continue (no forced retry). The first-try result feeds the review scheduler.

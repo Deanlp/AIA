@@ -59,7 +59,7 @@ export async function onboard(page: Page, opts: { checkPrimaries?: boolean; url?
 }
 
 /** Clicks through text screens of the current lesson up to the check, answers, and finishes. */
-export async function finishCurrentLesson(page: Page, opts: { checkPrimaries?: boolean } = {}) {
+export async function finishCurrentLesson(page: Page, opts: { checkPrimaries?: boolean; answer?: RegExp } = {}) {
   for (;;) {
     if (opts.checkPrimaries) await expectOnePrimary(page, `lesson screen`);
     const go = page.getByRole('button', { name: /^(Let's go|Next)$/ });
@@ -68,7 +68,8 @@ export async function finishCurrentLesson(page: Page, opts: { checkPrimaries?: b
     if (await checkBtn.isVisible()) break;
     await go.click();
   }
-  await page.getByRole('radio').first().click();
+  // Options are in random order, so a test that needs a right or wrong answer names it.
+  await (opts.answer ? page.getByRole('radio', { name: opts.answer }) : page.getByRole('radio').first()).click();
   await page.getByRole('button', { name: 'Check answer' }).click();
   if (opts.checkPrimaries) await expectOnePrimary(page, 'answered check');
   const finish = page.getByRole('button', { name: 'Finish lesson' });
@@ -77,7 +78,7 @@ export async function finishCurrentLesson(page: Page, opts: { checkPrimaries?: b
   if (await next.isVisible()) {
     await next.click();
     if (opts.checkPrimaries) await expectOnePrimary(page, 'try it');
-    await page.getByRole('button', { name: 'I tried it' }).click();
+    await page.getByRole('button', { name: /^I (tried|did) it$/ }).click();
   } else {
     await finish.click();
   }

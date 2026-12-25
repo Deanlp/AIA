@@ -8,7 +8,7 @@ import { WeeklyThemeBanner } from '../components/WeeklyThemeBanner.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
 import { course, courseLessons, shortTitle, weekLessons, weekProgress } from '../lib/course.ts';
-import { currentLesson, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } from '../lib/sessionPlan.ts';
+import { currentLesson, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } from '../lib/sessionPlan.ts';
 import { countLabel } from '../lib/format.ts';
 import type { LengthChoice, Progress } from '../lib/types.ts';
 import s from './CourseRoom.module.css';
@@ -39,7 +39,7 @@ export function CourseRoom({ id }: { id: string }) {
   const next = lessons.find((l) => l.id === cur?.lessonId) ?? lessons.find((l) => !done.has(l.id));
   const week = c.weeks.find((w) => w.week === (next?.week ?? c.weekCount));
   const weekStats = week ? weekProgress(c.id, week.week, done) : { done: 0, total: 0 };
-  const preferred: LengthChoice = settings?.lengthChoice ?? 'standard';
+  const preferred: LengthChoice = settings?.lengthChoice ?? DEFAULT_LENGTH;
   const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => done.has(l.id)));
   const start = (k?: LengthChoice) => {
     void saveSettings({ courseId: c.id, ...(k ? { lengthChoice: k } : {}) });
@@ -113,7 +113,7 @@ export function CourseRoom({ id }: { id: string }) {
               .filter((k) => cur || k !== preferred)
               .map((k) => (
                 <Button key={k} full variant="secondary" onClick={() => start(k)}>
-                  {`${LENGTH_LABEL[k]}: ${LENGTH_MINUTES[k]} min, ${BLOCKS[k]} lessons`}
+                  {`${LENGTH_LABEL[k]}: ${LENGTH_MINUTES[k]} min, ${countLabel(BLOCKS[k], 'lesson')}`}
                 </Button>
               ))}
           </div>
@@ -141,14 +141,14 @@ export function CourseRoom({ id }: { id: string }) {
                   <p className="caption">Badge: {w.badge.name}</p>
                   <details>
                     <summary className={`caption ${s.toggle}`}>
-                      See the {countLabel(ls.length, 'lesson')}
+                      See or open the {countLabel(ls.length, 'lesson')}
                       <ChevronDown size={18} aria-hidden="true" className={s.chev} />
                     </summary>
                     <ul className={s.lessons}>
                       {ls.map((l) => (
                         <li key={l.id}>
                           {done.has(l.id) ? <CircleCheck size={18} aria-label="Done" /> : <Circle size={18} aria-label="Not done" />}
-                          {l.title}
+                          <Link href={`/session?course=${c.id}&lesson=${l.id}`}>{l.title}</Link>
                         </li>
                       ))}
                     </ul>

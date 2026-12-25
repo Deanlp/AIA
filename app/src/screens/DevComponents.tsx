@@ -138,8 +138,8 @@ export function DevComponents() {
         {prompt && (
           <PermissionPrompt
             question="Get a reminder at 20:00?"
-            benefit="A 2-minute lesson at 20:00, at most once a day."
-            preview={{ title: 'Your 2-minute lesson is ready', body: "It's 20:00. One short lesson, then you're done for today." }}
+            benefit="A short lesson at 20:00, at most once a day."
+            preview={{ title: 'Your short lesson is ready', body: "It's 20:00. One short lesson, then you're done for today." }}
             confirmLabel="Turn on reminders"
             onConfirm={() => setPrompt(false)}
             onLater={() => setPrompt(false)}
