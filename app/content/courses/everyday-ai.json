@@ -310,7 +310,7 @@
      "teach": [
       "Practise on a public sample, like a standard lease from a rental site. Ask: “Explain this in plain language. List duties, fees and how to cancel.”",
       "Ask: “What questions should I ask about this?” Compare every answer with the original. AI can miss terms or invent them.",
-      "AI isn't a lawyer. For a real lease, loan or job contract, read the original and get qualified help before you sign."
+      "AI isn't a lawyer. Before you sign a real lease, loan or job contract, read the original and get help. Legal Aid South Africa has a free advice line, and the Rental Housing Tribunal helps renters for free."
      ],
      "check": {
       "q": "AI summarised a lease for you. What should you do next?",
@@ -335,7 +335,7 @@
      "outcome": "Get the key points from a long document fast",
      "hook": "A 20-page document and 10 minutes in a queue? AI can pull out what matters to you.",
      "teach": [
-      "Paste in a long public document, like a policy or a school notice, and ask about what matters to you.",
+      "Paste in a long public document, like a policy or a school notice. Many AI apps can also open a PDF or a photo of a page. If it holds private details, type out only the part you need.",
       "Ask targeted questions: “What does this say about cancellation?” “List all the deadlines.” “What do I need to bring?” Specific questions beat “summarise this”.",
       "Ask where it found the answer: “Quote the section you're using.” Then look at that part yourself to make sure."
      ],
@@ -512,7 +512,7 @@
      "teach": [
       "AI predicts what a good answer looks like. When it doesn't know, it can still write something that sounds right. This is called a “hallucination”: a confident answer that's made up.",
       "The 2-source rule: before relying on an AI fact, find it in two trustworthy places. Think official websites (ending in .gov.za), the company itself, or a known news site.",
-      "Some tools show sources. Open the link and check it says what the AI claims. For numbers, ask the AI to show its working, then check the sums with a calculator.",
+      "Some tools show sources (see “Ask AI to look it up” in AI Basics). Open the link and check it says what the AI claims. For numbers, ask the AI to show its working, then check the sums with a calculator.",
       "If you can't confirm it, treat it as a guess. Say so if you pass it on: “AI says this, but I haven't checked.”"
      ],
      "check": {
@@ -530,6 +530,33 @@
      },
      "try": "Ask your AI for the customer care number of a company you use. Then check it on the company's own website.",
      "recap": "Two trustworthy sources before you rely on it; check sums with a calculator."
+    },
+    {
+     "id": "w5-agrees",
+     "title": "AI likes to agree with you",
+     "minutes": 4,
+     "outcome": "Get an honest view from AI, not just a yes",
+     "hook": "Tell AI that your plan is brilliant and it will often say yes. That feels good, but it isn't a check.",
+     "teach": [
+      "AI tends to go along with the way you ask. “Isn't this a great idea?” invites a yes.",
+      "Ask a neutral question instead: “What are the good and bad points of this plan?” Don't say which answer you want.",
+      "Then ask for the other side: “Give me three reasons this could go wrong.” For big money, health or legal choices, ask a qualified person too."
+     ],
+     "check": {
+      "q": "You want an honest view on a used car. Which prompt is best?",
+      "options": [
+       "“This car is a real bargain, isn't it?”",
+       "“Tell me why I should buy this car today.”",
+       "“What could go wrong with this car deal?”"
+      ],
+      "correct": 2,
+      "why": {
+       "0": "That pushes the AI to say yes.",
+       "1": "That asks for one side only."
+      }
+     },
+     "try": "Ask AI about a plan you like. Then ask for three reasons it could go wrong.",
+     "recap": "Ask neutral questions, then ask what could go wrong."
     },
     {
      "id": "w5-l3",
@@ -613,6 +640,34 @@
      },
      "try": "Ask your child (or a young relative) to show you how they use AI, and agree on one family rule.",
      "recap": "Use AI to understand, not to finish; keep personal details private; talk openly."
+    },
+    {
+     "id": "w5-friend",
+     "title": "When AI feels like a friend",
+     "minutes": 4,
+     "outcome": "Know what AI can and cannot do on a hard day",
+     "hook": "AI is kind, patient and awake at 2am. That can help on a hard day, but it isn't a person who knows you.",
+     "teach": [
+      "AI writes warm words because it learned patterns from people. It can't check on you tomorrow, and it can get things badly wrong.",
+      "Use it for small steps: finding words for a hard talk, or listing who to call. Keep names and private details out.",
+      "Watch for signs that it's taking over: hiding the chats, choosing AI over people, or feeling worse afterwards. Then talk to someone you trust.",
+      "In a crisis, don't type. Call SADAG's free crisis helpline, day or night: 0800 567 567. In danger? Call 112."
+     ],
+     "check": {
+      "q": "A friend only talks to an AI app about feeling hopeless. What helps most?",
+      "options": [
+       "Suggest a better AI app that they could use",
+       "Tell them to delete the app straight away",
+       "Listen, and help them call a real person"
+      ],
+      "correct": 2,
+      "why": {
+       "0": "A different app is still not a person who can help.",
+       "1": "Taking it away leaves them with nobody. Be there first."
+      }
+     },
+     "try": "Save the SADAG helpline, then write down two people you'd call on a bad day.",
+     "recap": "AI can help you find words. People help you through it."
     },
     {
      "id": "w5-l7",

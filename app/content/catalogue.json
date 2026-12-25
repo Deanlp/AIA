@@ -10,32 +10,21 @@
    "description": "Two weeks of short lessons: what AI is, which free tools to use, what never to share, and how to ask so you get useful answers.",
    "prerequisites": [],
    "weeks": 2,
-   "lessons": 16,
+   "lessons": 18,
    "file": "courses/beginner-ai.json"
   },
   {
-   "id": "ai-small-business",
-   "title": "AI for Your Small Business",
-   "level": "Beginner to intermediate",
-   "audience": "South African small-business owners, side-hustlers and their staff",
-   "description": "Use AI to answer customers, write quotes and market your business, in your own voice. AI drafts; you check the money, tax and legal parts.",
+   "id": "everyday-ai",
+   "title": "AI for Everyday Life",
+   "level": "Beginner",
+   "audience": "People who want AI to help at home and in daily life",
+   "description": "Four weeks of short lessons: everyday writing, life admin and money, checking what AI tells you, and building your own AI toolkit.",
    "prerequisites": [
     "beginner-ai"
    ],
-   "weeks": 3,
-   "lessons": 24,
-   "file": "courses/ai-small-business.json"
-  },
-  {
-   "id": "whatsapp-business",
-   "title": "WhatsApp Business for Small Sellers",
-   "level": "Beginner",
-   "audience": "South African small-business owners, side-hustlers and their staff",
-   "description": "Set up WhatsApp Business, show your products, organise orders and spot seller scams. Not legal or financial advice.",
-   "prerequisites": [],
-   "weeks": 1,
-   "lessons": 4,
-   "file": "courses/whatsapp-business.json"
+   "weeks": 4,
+   "lessons": 32,
+   "file": "courses/everyday-ai.json"
   },
   {
    "id": "stay-safe",
@@ -45,8 +34,19 @@
    "description": "How scammers use AI, and simple habits that protect you, your money and your family. Short enough to share with a community group.",
    "prerequisites": [],
    "weeks": 2,
-   "lessons": 16,
+   "lessons": 17,
    "file": "courses/stay-safe.json"
+  },
+  {
+   "id": "ai-words",
+   "title": "AI Words in Plain English",
+   "level": "Beginner",
+   "audience": "Anyone who hears AI words on the news or at work and wants to know what they mean",
+   "description": "24 AI terms, one per lesson, each explained in plain words with a South African example. Good as a free taster or a companion to AI Basics.",
+   "prerequisites": [],
+   "weeks": 3,
+   "lessons": 24,
+   "file": "courses/ai-words.json"
   },
   {
    "id": "ai-at-work",
@@ -71,28 +71,28 @@
    "file": "courses/side-hustle.json"
   },
   {
-   "id": "ai-words",
-   "title": "AI Words in Plain English",
-   "level": "Beginner",
-   "audience": "Anyone who hears AI words on the news or at work and wants to know what they mean",
-   "description": "24 AI terms, one per lesson, each explained in plain words with a South African example. Good as a free taster or a companion to AI Basics.",
-   "prerequisites": [],
-   "weeks": 3,
-   "lessons": 24,
-   "file": "courses/ai-words.json"
-  },
-  {
-   "id": "everyday-ai",
-   "title": "AI for Everyday Life",
-   "level": "Beginner",
-   "audience": "People who want AI to help at home and in daily life",
-   "description": "Four weeks of short lessons: everyday writing, life admin and money, checking what AI tells you, and building your own AI toolkit.",
+   "id": "ai-small-business",
+   "title": "AI for Your Small Business",
+   "level": "Beginner to intermediate",
+   "audience": "South African small-business owners, side-hustlers and their staff",
+   "description": "Use AI to answer customers, write quotes and market your business, in your own voice. AI drafts; you check the money, tax and legal parts.",
    "prerequisites": [
     "beginner-ai"
    ],
-   "weeks": 4,
-   "lessons": 30,
-   "file": "courses/everyday-ai.json"
+   "weeks": 3,
+   "lessons": 24,
+   "file": "courses/ai-small-business.json"
+  },
+  {
+   "id": "whatsapp-business",
+   "title": "WhatsApp Business for Small Sellers",
+   "level": "Beginner",
+   "audience": "South African small-business owners, side-hustlers and their staff",
+   "description": "Set up WhatsApp Business, show your products, organise orders and spot seller scams. Not legal or financial advice.",
+   "prerequisites": [],
+   "weeks": 1,
+   "lessons": 4,
+   "file": "courses/whatsapp-business.json"
   }
  ]
 }

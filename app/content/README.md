@@ -1,40 +1,42 @@
-# SMME AI Academy: course content pack
+# Lesson a Day: course content pack
 
-Seven courses, 124 lessons, ready to load into the learning app. Every lesson follows the same template, so the app's lesson player works for all of them.
+Eight courses, 127 lessons, ready to load into the learning app. Every lesson follows the same template, so the app's lesson player works for all of them.
 
 | Course | id | Level | Weeks | Lessons | Needs first |
 |---|---|---|---|---|---|
-| AI for Beginners | beginner-ai | Beginner | 6 | 48 | none |
+| AI Basics | beginner-ai | Beginner | 2 | 18 | none |
+| AI for Everyday Life | everyday-ai | Beginner | 4 | 32 | beginner-ai |
+| Stay Safe from AI Scams | stay-safe | Beginner | 2 | 17 | none |
 | AI Words in Plain English | ai-words | Beginner | 3 | 24 | none |
-| AI for Your Small Business | ai-small-business | Beginner to intermediate | 3 | 24 | beginner-ai |
-| Stay Safe from AI Scams | stay-safe | Beginner | 2 | 16 | none |
 | AI at Work: Start Safely | ai-at-work | Beginner | 1 | 4 | none |
 | Test a Side Hustle with AI | side-hustle | Beginner | 1 | 4 | none |
+| AI for Your Small Business | ai-small-business | Beginner to intermediate | 3 | 24 | beginner-ai |
 | WhatsApp Business for Small Sellers | whatsapp-business | Beginner | 1 | 4 | none |
 
 ## Files
 
 - `catalogue.json`: the course list (id, title, level, audience, description, prerequisites, counts, file path). Build the course picker from this.
 - `courses/<id>.json`: one file per course. **This is the source of truth.**
-- `lessons/<course-id>/<lesson-id>.md`: the same lessons as Markdown with front matter, in case the build prefers one file per lesson. They're generated from the JSON; if you edit content, edit the JSON.
+- `lessons/<course-id>/<lesson-id>.md`: the same lessons as Markdown with front matter, in case the build prefers one file per lesson. They cover only some courses and can be behind the JSON; if you edit content, edit the JSON.
 
 ## Course JSON shape
 
 ```
 course: id, title, level, audience, description, prerequisites[], weeks[]
-week: week, theme, intro, badge {id, name, line}, lessons[8]
-lesson: id, title, minutes (3 to 5), outcome, hook, teach[2 to 4], check, try, recap, task? (true on lesson 8)
+week: week, theme, intro, badge {id, name, line}, lessons[4 to 9]
+lesson: id, title, minutes (3 to 5), outcome, hook, teach[2 to 4], check, try, recap, task? (true on real tasks)
 check: q, options[2 to 4], correct (0-based index), why {"<wrong index>": "one kind sentence"}
 ```
 
 ## How the player uses a lesson
 
-Screens in order: Hook → each Teach → Check (select, then a Check button; wrong answers show “Not quite” + the why, and the right answer) → Try it (with a Skip option) → Recap. Lesson 8 of each week is a real task (`task: true`): show the teach screens as “Step 1 of 3”. Finishing all 8 lessons of a week earns that week's `badge`. Each lesson's check question goes into the spaced-review warm-up (1, 3, 7, 14, 30 days; a wrong answer resets to 1 day).
+Screens in order: Hook → each Teach → Check (select, then a Check button; wrong answers show “Not quite” + the why, and the right answer) → Try it (with a Skip option) → Recap. The last lesson of most weeks is a real task (`task: true`): show the teach screens as “Step 1 of 3”. Finishing every lesson of a week earns that week's `badge`. Each lesson's check question goes into the spaced-review warm-up (1, 3, 7, 14, 30 days; a wrong answer resets to 1 day).
 
 ## Content rules already applied (keep them when editing)
 
 - Hook at most 40 words, each Teach screen at most 60 words, one idea per screen.
-- Every wrong option has a "why". South African English, rand amounts, local examples.
+- The right answer never stands out by its length (see `content-pipeline/fairness.ts`), and wrong answers are things people really do.
+- Every wrong option has a "why". It never mentions a letter, because the app mixes the order of the options. South African English, rand amounts, local examples.
 - Money, tax and legal lessons say AI isn't an adviser and point to a qualified person.
 - No lesson asks learners to paste ID numbers, bank details or OTPs into AI.
 

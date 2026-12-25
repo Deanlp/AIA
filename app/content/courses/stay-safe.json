@@ -300,32 +300,60 @@
           "recap": "Never share OTPs; sudden lost signal could be a SIM swap, so act fast."
         },
         {
-          "id": "safe-w2-supplier-bank-details",
-          "title": "A supplier says their bank details changed",
+          "id": "safe-w2-calls-qr",
+          "title": "Fake bank calls and QR codes",
           "minutes": 4,
-          "outcome": "Check new bank details before you pay a supplier",
-          "hook": "An email from your supplier: same logo, same invoice, same amount. One line says their bank details have changed. That one line is the scam.",
+          "outcome": "Handle a bank call or QR code that could be fake",
+          "hook": "Your phone shows your bank's real number. The caller knows your name and sounds professional. It can still be a scammer.",
           "teach": [
-            "Scammers hack a supplier's email or WhatsApp, or use a look-alike email address that's one letter off. Then they send a real-looking invoice with new bank details.",
-            "Example: your building supplies invoice for R38 500 arrives. The items, prices and order number all match. Only the account number is new. That's the warning sign.",
-            "Before you pay to new bank details, pause, check, call back: phone the supplier on the number you already have, not the one in the message. Unsure? Ask your bank.",
-            "A small business can lose a whole month's payment this way, and the bank may not get it back."
+            "Scammers can make a call show your bank's real number, and use AI voices to sound like staff. A familiar number on the screen proves nothing.",
+            "If a caller asks you to install an app or share your screen, stop. It can let them see and use your banking. Hang up and call the number on your card.",
+            "QR codes can hide fake links. Don't scan one from an email, a message or a flyer to log in or pay. Open the official app yourself.",
+            "Already installed something or shared your screen? Switch off your data and Wi-Fi, then call your bank's fraud line from another phone."
           ],
           "check": {
-            "q": "Your cement supplier emails: “We've changed banks. Please pay this month's R38 500 invoice into our new account.” What do you do first?",
+            "q": "Your bank's real number calls and asks you to install a “security app”. What do you do?",
             "options": [
-              "Pay it, because the invoice and amount are correct",
-              "Call the supplier on the number you already have",
+              "Install it, because the number is your bank's",
+              "Hang up and call the number on your card",
+              "Ask the caller to prove who they are first"
+            ],
+            "correct": 1,
+            "why": {
+              "0": "Scammers can make any number show on your screen.",
+              "2": "They've practised that answer. Only your own call back is proof."
+            }
+          },
+          "try": "Save your bank's fraud number from the back of your card. Then tell one person: “Never install an app because a caller told you to.”",
+          "recap": "A real-looking number isn't proof. Hang up and call your bank yourself."
+        },
+        {
+          "id": "safe-w2-supplier-bank-details",
+          "title": "The bank details have changed",
+          "minutes": 4,
+          "outcome": "Check new bank details before you pay anyone",
+          "hook": "A message from your child's school: same logo, same name, same amount. One line says the bank details have changed. That one line is the scam.",
+          "teach": [
+            "Scammers hack a school's, landlord's or builder's email or WhatsApp, or use an address that's one letter off. Then they send a real-looking message with new bank details.",
+            "Example: the school fees reminder arrives. Your child's name and the amount are right. Only the account number is new. That's the warning sign.",
+            "Before you pay into new bank details, pause, check, call back: phone the school on the number you already have, not the one in the message. Unsure? Ask your bank.",
+            "It happens with rent, deposits and building work too. You can lose a whole month's money, and the bank may not get it back."
+          ],
+          "check": {
+            "q": "Your landlord emails: “We've changed banks. Please pay this month's rent into our new account.” What do you do first?",
+            "options": [
+              "Pay it, because the name and amount are correct",
+              "Call the landlord on the number you already have",
               "Reply to the email and ask them to confirm it"
             ],
             "correct": 1,
             "why": {
-              "0": "Scammers copy real invoices. Only the account number is fake.",
+              "0": "Scammers copy real messages. Only the account number is fake.",
               "2": "If the email is hacked, the scammer answers."
             }
           },
-          "try": "Write a rule for whoever pays your bills: “New bank details? Call the supplier on our saved number before paying.”",
-          "recap": "New bank details? Call the supplier on the number you already have."
+          "try": "Tell whoever pays the bills at home: “New bank details? We call first, on the number we already have.”",
+          "recap": "New bank details? Call on the number you already have before you pay."
         },
         {
           "id": "safe-w2-l4",
@@ -442,7 +470,7 @@
           "minutes": 5,
           "task": true,
           "outcome": "Complete a personal and family safety check-up",
-          "hook": "Final task: a 10-minute check-up that makes you and your family much harder targets.",
+          "hook": "Final task: a short check-up that makes you and your family much harder targets.",
           "teach": [
             "Step 1: Save your bank's fraud number from your card and turn on notifications.",
             "Step 2: Check one social media account's privacy and agree the call-back rule.",
