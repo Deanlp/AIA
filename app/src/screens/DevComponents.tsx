@@ -6,26 +6,24 @@ import { WeeklyThemeBanner } from '../components/WeeklyThemeBanner.tsx';
 import { LessonCard } from '../components/LessonCard.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { AchievementCard } from '../components/AchievementCard.tsx';
-import { PermissionPrompt } from '../components/PermissionPrompt.tsx';
 import { EarnedBadges } from '../components/EarnedBadges.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { BADGES, QUESTS } from '../lib/badges.ts';
 import { courses } from '../lib/course.ts';
 import { shareAchievement } from '../lib/share.ts';
 
-const WON = QUESTS.slice(1, 3);
+const WON = QUESTS;
 
-/** Dev-only demo of the 8 components in every state. (Exempt from the one-primary rule.) */
+/** Dev-only demo of the 7 components in every state. (Exempt from the one-primary rule.) */
 export function DevComponents() {
   const toast = useToast();
   const q = useId();
   const [sel, setSel] = useState<string | null>('A');
   const [flip, setFlip] = useState(false);
   const [finished, setFinished] = useState(0);
-  const [prompt, setPrompt] = useState(false);
   const [room, setRoom] = useState('beginner-ai');
-  const badge = BADGES[4]!;
-  const locked = BADGES[5]!;
+  const badge = BADGES[3]!;
+  const locked = BADGES[4]!;
   const opts = [
     { key: 'A', label: 'Format', why: "Short and friendly is the format, so that's there." },
     { key: 'B', label: 'Context' },
@@ -144,23 +142,6 @@ export function DevComponents() {
           Finish a lesson with two badges
         </Button>
         {finished > 0 && <EarnedBadges key={finished} badges={WON} />}
-      </section>
-
-      <section className="stack">
-        <h2 className="title">8. PermissionPrompt</h2>
-        <Button variant="secondary" onClick={() => setPrompt(true)}>
-          Show prompt
-        </Button>
-        {prompt && (
-          <PermissionPrompt
-            question="Get a reminder at 20:00?"
-            benefit="A short lesson at 20:00, at most once a day."
-            preview={{ title: 'Your short lesson is ready', body: "It's 20:00. One short lesson, then you're done for today." }}
-            confirmLabel="Turn on reminders"
-            onConfirm={() => setPrompt(false)}
-            onLater={() => setPrompt(false)}
-          />
-        )}
       </section>
     </main>
     </div>

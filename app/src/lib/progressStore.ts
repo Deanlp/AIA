@@ -47,8 +47,15 @@ export const DEFAULT_SETTINGS: Omit<Settings, 'learnerId'> = {
   goal: '',
   comfort: '',
   theme: 'system',
-  notificationsAsked: false,
 };
+
+/** Settings of the daily reminder, which the app no longer has. Phones from before can still hold them. */
+const OLD_SETTINGS = ['reminderTime', 'notificationsAsked', 'notificationsDenied', 'lastReminderDay'];
+
+/** Leaves out old settings, so they're neither shown in a download nor saved again. */
+function current(row: Settings): Settings {
+  return Object.fromEntries(Object.entries(row).filter(([k]) => !OLD_SETTINGS.includes(k))) as unknown as Settings;
+}
 
 export class DexieProgressStore implements ProgressStore {
   readonly learnerId: string;
@@ -60,13 +67,14 @@ export class DexieProgressStore implements ProgressStore {
   }
 
   async getSettings() {
-    return this.db.settings.get(this.learnerId);
+    const row = await this.db.settings.get(this.learnerId);
+    return row && current(row);
   }
 
   async saveSettings(patch: Partial<Omit<Settings, 'learnerId'>>) {
     return this.db.transaction('rw', this.db.settings, async () => {
-      const current = (await this.db.settings.get(this.learnerId)) ?? { ...DEFAULT_SETTINGS, learnerId: this.learnerId };
-      const next: Settings = { ...current, ...patch, learnerId: this.learnerId };
+      const saved = (await this.getSettings()) ?? { ...DEFAULT_SETTINGS, learnerId: this.learnerId };
+      const next: Settings = { ...saved, ...patch, learnerId: this.learnerId };
       await this.db.settings.put(next);
       return next;
     });
@@ -142,8 +150,8 @@ export class DexieProgressStore implements ProgressStore {
       await db.reviews.bulkPut(snap.reviews.map((r) => ({ ...r, learnerId })));
       await db.sessions.bulkPut(snap.sessions.map((s) => ({ ...s, learnerId })));
       await db.badges.bulkPut(snap.badges.map((b) => ({ ...b, learnerId })));
-      const current = (await db.settings.get(learnerId)) ?? { ...DEFAULT_SETTINGS, learnerId };
-      const next: Settings = { ...current, learnerId };
+      const saved = (await this.getSettings()) ?? { ...DEFAULT_SETTINGS, learnerId };
+      const next: Settings = { ...saved, learnerId };
       for (const k of SYNCED_SETTINGS) {
         const v = snap.settings[k];
         if (v !== undefined) (next as unknown as Record<string, unknown>)[k] = v;

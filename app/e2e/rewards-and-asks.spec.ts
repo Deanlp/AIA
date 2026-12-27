@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { finishCurrentLesson, onboard, stubNotifications } from './helpers.ts';
+import { finishCurrentLesson, onboard } from './helpers.ts';
 import { config } from '../src/config.ts';
 
 test('two rewards earned together show one after the other', async ({ page }) => {
@@ -18,31 +18,17 @@ test('two rewards earned together show one after the other', async ({ page }) =>
   await expect(toasts).toHaveCount(0, { timeout: 6000 });
 });
 
-test('the OS notification dialog never appears without the PermissionPrompt first', async ({ page }) => {
-  await stubNotifications(page, 'denied');
+test('the welcome questions are four, and an old link past the last one still opens it', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('radio', { name: 'My small business' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('radio', { name: 'Tried it a bit' }).click();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('radio', { name: '20:00' }).click();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Get a reminder at 20:00?' });
-  await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText('A 2-minute lesson at 20:00');
-  expect(await page.evaluate(() => (window as unknown as { __osPrompts: number }).__osPrompts)).toBe(0);
-  await dialog.getByRole('button', { name: 'Turn on reminders' }).click();
-  expect(await page.evaluate(() => (window as unknown as { __promptVisibleAtRequest: boolean[] }).__promptVisibleAtRequest)).toEqual([true]);
-  // Denied: never asked again automatically; Me shows the steps instead.
+  await expect(page.getByText('1 of 4 answered')).toBeVisible();
+  // Someone who was on the old fifth question when the app updated.
+  await page.goto('/onboarding?step=5');
+  await expect(page.getByText('3 of 4 answered')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What should we call you?' })).toBeVisible();
   await page.getByRole('button', { name: 'Show my plan' }).click();
-  await page.goto('/me');
-  await expect(page.getByTestId('notification-steps')).toBeVisible();
-  // (The counter restarts on this page load.) Changing the time does not ask again.
-  await page.getByLabel('Remind me at').selectOption('21:00');
-  await expect(page.getByTestId('notification-steps')).toBeVisible();
-  await expect(page.getByRole('dialog')).toHaveCount(0);
-  expect(await page.evaluate(() => (window as unknown as { __osPrompts: number }).__osPrompts)).toBe(0);
+  await expect(page.getByRole('button', { name: 'Start lesson 1' })).toBeVisible();
 });
 
 test('no streak shows below 2 days, and no rating prompt before a week badge', async ({ page }) => {

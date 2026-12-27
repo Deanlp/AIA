@@ -7,7 +7,7 @@ import { BuddyCard } from '../components/BuddyCard.tsx';
 import { ShareBadge } from '../components/ShareBadge.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
-import { BUDDY_BADGES, HABITS, MASTER_BADGES, QUESTS, TRACK_BADGES, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
+import { BUDDY_BADGES, HABITS, MASTER_BADGES, QUESTS, RETIRED_BADGES, TRACK_BADGES, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
 import { courseLessons, courses, shortTitle } from '../lib/course.ts';
 import { onFastTrack } from '../lib/fastTrack.ts';
 import { masterTopics } from '../lib/masters.ts';
@@ -67,7 +67,7 @@ export function Rewards() {
   const topicStarted = new Set(masterTopics.filter((t) => t.steps.some((step) => touched.has(step.id))).map((t) => t.badge.id));
   const topicBadges = [...MASTER_BADGES].sort((x, y) => Number(topicStarted.has(y.id)) - Number(topicStarted.has(x.id)));
   const groups: { title: string; defs: BadgeDef[]; started: boolean }[] = [
-    { title: 'First steps', defs: QUESTS, started: true },
+    { title: 'First steps', defs: [...QUESTS, ...RETIRED_BADGES.filter((b) => earned.has(b.id))], started: true },
     { title: 'Habits', defs: HABITS, started: true },
     { title: 'Learning together', defs: BUDDY_BADGES, started: true },
     ...(topicBadges.length ? [{ title: 'Topics', defs: topicBadges, started: topicBadges.some((d) => topicStarted.has(d.id) && !earned.has(d.id)) }] : []),

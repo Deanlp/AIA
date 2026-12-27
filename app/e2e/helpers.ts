@@ -1,28 +1,5 @@
 import { expect, type Page } from '@playwright/test';
 
-/** Stubs the Notification API and records every OS permission request. */
-export async function stubNotifications(page: Page, result: NotificationPermission = 'granted') {
-  await page.addInitScript((res) => {
-    const w = window as unknown as { __osPrompts: number; __promptVisibleAtRequest: boolean[] };
-    w.__osPrompts = 0;
-    w.__promptVisibleAtRequest = [];
-    let perm: NotificationPermission = 'default';
-    class FakeNotification {
-      static get permission() {
-        return perm;
-      }
-      static async requestPermission() {
-        w.__osPrompts++;
-        // Was our in-app PermissionPrompt on screen (or just tapped) when the OS dialog was requested?
-        w.__promptVisibleAtRequest.push(Boolean(document.querySelector('[role="dialog"]')));
-        perm = res;
-        return res;
-      }
-    }
-    Object.defineProperty(window, 'Notification', { value: FakeNotification, configurable: true });
-  }, result);
-}
-
 /** Counts visible, non-inert primary buttons. */
 export async function primaryCount(page: Page): Promise<number> {
   return page.evaluate(() =>
@@ -48,9 +25,6 @@ export async function onboard(page: Page, opts: { checkPrimaries?: boolean; url?
   await check('comfort');
   await page.getByRole('button', { name: 'Continue' }).click();
   await check('length');
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('radio', { name: 'No reminder' }).click();
-  await check('reminder');
   await page.getByRole('button', { name: 'Continue' }).click();
   await check('name');
   await page.getByRole('button', { name: 'Show my plan' }).click();

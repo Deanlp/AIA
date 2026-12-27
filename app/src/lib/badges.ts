@@ -16,9 +16,14 @@ export interface BadgeDef {
 }
 
 export const QUESTS: BadgeDef[] = [
-  { id: 'quest-reminder', kind: 'quest', name: 'Time set', line: 'I set a time to learn every day', howToEarn: 'Pick a reminder time' },
   { id: 'quest-lesson-1', kind: 'quest', name: 'First lesson', line: 'I finished my first lesson', howToEarn: 'Finish your first lesson' },
   { id: 'quest-first-prompt', kind: 'quest', name: 'First try', line: 'I tried it for real, not just read about it', howToEarn: 'Do a "Try it now" task' },
+];
+
+/** Can't be earned any more. Someone who has one keeps it, and nobody else sees it. */
+export const RETIRED_BADGES: BadgeDef[] = [
+  // For choosing a time for the daily reminder, which the app no longer has.
+  { id: 'quest-reminder', kind: 'quest', name: 'Time set', line: 'I set a time to learn every day', howToEarn: 'Not available any more' },
 ];
 
 /** One badge per course week, from the course pack. Earned by finishing all lessons of that week. */
@@ -116,7 +121,7 @@ export const BUDDY_BADGES: BadgeDef[] = [
   },
 ];
 
-export const BADGES: BadgeDef[] = [...QUESTS, ...WEEK_BADGES, ...COURSE_BADGES, ...TRACK_BADGES, ...MASTER_BADGES, ...HABITS, ...BUDDY_BADGES];
+export const BADGES: BadgeDef[] = [...QUESTS, ...WEEK_BADGES, ...COURSE_BADGES, ...TRACK_BADGES, ...MASTER_BADGES, ...HABITS, ...BUDDY_BADGES, ...RETIRED_BADGES];
 
 export function badgeDef(id: string): BadgeDef | undefined {
   return BADGES.find((b) => b.id === id);

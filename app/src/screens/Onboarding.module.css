@@ -26,13 +26,6 @@
 }
 .tall[aria-checked="true"] { border-color: var(--ink); background: var(--brand-tint); }
 .minutes { font: 600 40px/44px var(--font-serif); min-width: 2em; }
-.chips { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.chip {
-  min-height: 48px; min-width: 88px; border-radius: var(--radius-pill);
-  border: 2px solid var(--ink); background: transparent; color: var(--ink);
-  font: 600 18px/24px var(--font-sans); padding: 0 var(--space-4); cursor: pointer;
-}
-.chip[aria-checked="true"] { background: var(--ink); color: var(--surface-100); }
 .note {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card); padding: var(--space-6); display: grid; gap: var(--space-3);
@@ -41,9 +34,5 @@
 .input {
   min-height: 48px; border-radius: var(--radius-md); border: 2px solid var(--paper-ink);
   background: var(--field); color: var(--paper-ink); padding: 0 var(--space-4); font: 400 18px/28px var(--font-serif);
-}
-.disc {
-  width: 72px; height: 72px; border-radius: var(--radius-pill); background: var(--brand-tint);
-  display: grid; place-items: center; color: var(--ink);
 }
 @media (prefers-reduced-motion: reduce) { .note { transform: none; } .tile:active { transform: none; } }

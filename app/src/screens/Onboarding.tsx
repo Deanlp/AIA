@@ -1,18 +1,16 @@
 import { useId, useState, type ReactNode } from 'react';
-import { ArrowRight, BellRing, CircleCheck, Coffee, Hand, Rocket, Sprout } from 'lucide-react';
+import { ArrowRight, CircleCheck, Coffee, Hand, Rocket, Sprout } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
 import { ChoiceGroup } from '../components/ChoiceGroup.tsx';
-import { PermissionPrompt } from '../components/PermissionPrompt.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate, useLocation } from '../router.tsx';
-import { COMFORT, ONBOARDING_STEPS, REMINDER_TIMES, comfortFeedback, goalCourse } from './onboardingData.ts';
+import { COMFORT, ONBOARDING_STEPS, comfortFeedback, goalCourse } from './onboardingData.ts';
 import { hasFastTrack } from '../lib/fastTrack.ts';
 import { countLabel } from '../lib/format.ts';
 import { BLOCKS, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES } from '../lib/sessionPlan.ts';
 import type { LengthChoice } from '../lib/types.ts';
-import { notificationsSupported, permissionState, requestOsPermission } from '../lib/notifications.ts';
 import s from './Onboarding.module.css';
 
 function Feedback({ children }: { children: ReactNode }) {
@@ -25,56 +23,19 @@ function Feedback({ children }: { children: ReactNode }) {
 }
 
 const COMFORT_ICON = { new: Sprout, some: Coffee, often: Rocket } as const;
-const NO_REMINDER = 'none';
 
 export function Onboarding() {
   const { search } = useLocation();
-  const step = Math.min(5, Math.max(2, Number(search.get('step')) || 2));
-  const { settings, saveSettings, award } = useApp();
+  const step = Math.min(ONBOARDING_STEPS, Math.max(2, Number(search.get('step')) || 2));
+  const { settings, saveSettings } = useApp();
   const id = useId();
   const [comfort, setComfort] = useState<string | null>(settings?.comfort || null);
   const [length, setLength] = useState<LengthChoice>(settings?.lengthChoice ?? DEFAULT_LENGTH);
-  const [reminder, setReminder] = useState<string | null>(settings?.reminderTime ?? null);
   const [name, setName] = useState(settings?.firstName ?? '');
-  const [asking, setAsking] = useState(false);
 
   // Answers so far, for the progress bar (goal was step 1).
-  const answered = step - 1 + (step === 2 && comfort ? 1 : 0) + (step === 3 ? 1 : 0) + (step === 4 && reminder ? 1 : 0);
+  const answered = step - 1 + (step === 2 && comfort ? 1 : 0) + (step === 3 ? 1 : 0);
   const go = (n: number) => navigate(`/onboarding?step=${n}`);
-
-  const finishReminderStep = async () => {
-    if (reminder && reminder !== NO_REMINDER) {
-      await award(['quest-reminder'], true);
-    }
-    go(5);
-  };
-
-  const onReminderContinue = async () => {
-    if (reminder && reminder !== NO_REMINDER) {
-      await saveSettings({ reminderTime: reminder });
-      // In-app explanation first; the OS dialog only ever comes from its primary button.
-      if (notificationsSupported() && permissionState() === 'default' && !settings?.notificationsDenied) {
-        setAsking(true);
-        return;
-      }
-    } else {
-      await saveSettings({ reminderTime: undefined });
-    }
-    await finishReminderStep();
-  };
-
-  const onAllow = async () => {
-    setAsking(false);
-    const result = await requestOsPermission();
-    await saveSettings({ notificationsAsked: true, notificationsDenied: result === 'denied' });
-    await finishReminderStep();
-  };
-
-  const onLater = async () => {
-    setAsking(false);
-    await saveSettings({ notificationsAsked: true });
-    await finishReminderStep();
-  };
 
   const finish = async () => {
     await saveSettings({ firstName: name.trim() || undefined, onboarded: true });
@@ -171,35 +132,6 @@ export function Onboarding() {
         Continue
       </Button>
     );
-  } else if (step === 4) {
-    body = (
-      <>
-        <div className={s.disc}>
-          <BellRing size={32} strokeWidth={2} aria-hidden="true" />
-        </div>
-        <h1 className="display-lg" id={id}>
-          When should we remind you?
-        </h1>
-        <ChoiceGroup
-          labelledBy={id}
-          className={s.chips}
-          itemClassName={s.chip}
-          value={reminder}
-          onChange={setReminder}
-          options={[
-            ...REMINDER_TIMES.map((t) => ({ key: t, content: t })),
-            { key: NO_REMINDER, content: 'No reminder' },
-          ]}
-        />
-        {reminder && reminder !== NO_REMINDER && <Feedback>A short lesson nudge at {reminder}, at most once a day.</Feedback>}
-        {reminder === NO_REMINDER && <Feedback>No problem. You can set one later in Me.</Feedback>}
-      </>
-    );
-    action = (
-      <Button full iconAfter={ArrowRight} disabled={!reminder} onClick={() => void onReminderContinue()}>
-        Continue
-      </Button>
-    );
   } else {
     body = (
       <>
@@ -239,23 +171,11 @@ export function Onboarding() {
   }
 
   return (
-    <>
-      <Screen actions={action}>
-        <ProgressBar value={answered / ONBOARDING_STEPS} caption={`${answered} of ${ONBOARDING_STEPS} answered`} label="Getting started" />
-        <div className="stack-lg enter" key={step}>
-          {body}
-        </div>
-      </Screen>
-      {asking && reminder && (
-        <PermissionPrompt
-          question={`Get a reminder at ${reminder}?`}
-          benefit={`A short lesson at ${reminder}, at most once a day. Turn it off any time in Me.`}
-          preview={{ title: 'Your short lesson is ready', body: `It's ${reminder}. One short lesson, then you're done for today.` }}
-          confirmLabel="Turn on reminders"
-          onConfirm={() => void onAllow()}
-          onLater={() => void onLater()}
-        />
-      )}
-    </>
+    <Screen actions={action}>
+      <ProgressBar value={answered / ONBOARDING_STEPS} caption={`${answered} of ${ONBOARDING_STEPS} answered`} label="Getting started" />
+      <div className="stack-lg enter" key={step}>
+        {body}
+      </div>
+    </Screen>
   );
 }

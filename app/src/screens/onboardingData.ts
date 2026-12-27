@@ -1,4 +1,4 @@
-export const ONBOARDING_STEPS = 5;
+export const ONBOARDING_STEPS = 4;
 
 /** The first answer picks the course the learner starts with (each answer changes what they see). */
 export const GOALS = [
@@ -19,8 +19,6 @@ export function comfortFeedback(comfort: string, fastTrack: boolean): string {
   if (comfort === 'often' && fastTrack) return 'Good. You can skip the basics you already know.';
   return COMFORT.find((c) => c.key === comfort)?.feedback ?? '';
 }
-
-export const REMINDER_TIMES = ['07:00', '12:30', '17:30', '20:00', '21:00'] as const;
 
 export function goalCourse(goal: string | undefined): string {
   return GOALS.find((g) => g.key === goal)?.course ?? 'beginner-ai';

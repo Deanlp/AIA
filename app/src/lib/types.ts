@@ -70,14 +70,10 @@ export interface Settings {
   firstName?: string;
   goal: string;
   comfort: string;
-  reminderTime?: string;
   theme: ThemeChoice;
-  notificationsAsked: boolean;
   /** v1-extensions */
   onboarded?: boolean;
   lengthChoice?: LengthChoice;
-  notificationsDenied?: boolean;
-  lastReminderDay?: string;
   ratingAskedAt?: number;
   rewardsSeenAt?: number;
   downloadAsked?: boolean;

@@ -10,8 +10,6 @@ async function onboardOften(page: Page, goal = 'Everyday life and home') {
   const status = await page.getByRole('status').innerText();
   await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Continue' }).click();
-  await page.getByRole('radio', { name: 'No reminder' }).click();
-  await page.getByRole('button', { name: 'Continue' }).click();
   await page.getByRole('button', { name: 'Show my plan' }).click();
   await expect(page.getByRole('heading', { name: /^You in/ })).toBeVisible();
   return status;
