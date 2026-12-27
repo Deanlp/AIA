@@ -16,7 +16,13 @@ export async function downloadMyData(store: ProgressStore): Promise<void> {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-/** Removes the learner's account and buddy data on the server, then all local data: IndexedDB, localStorage, sessionStorage and caches (incl. saved lessons). */
+/**
+ * The app's own files, saved by the service worker. They hold nothing about the learner, and the service worker
+ * answers every page from them, so without them a refresh fails until the next update.
+ */
+export const isAppShell = (cacheName: string) => cacheName.startsWith('workbox-precache');
+
+/** Removes the learner's account and buddy data on the server, then all local data: IndexedDB, localStorage, sessionStorage and saved lessons. */
 export async function deleteEverything(store: ProgressStore): Promise<void> {
   // Signed in: delete the account and the progress saved to it.
   try {
@@ -63,7 +69,7 @@ export async function deleteEverything(store: ProgressStore): Promise<void> {
   }
   if ('caches' in globalThis) {
     const keys = await caches.keys();
-    await Promise.all(keys.map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => !isAppShell(k)).map((k) => caches.delete(k)));
   }
   location.replace('/');
 }

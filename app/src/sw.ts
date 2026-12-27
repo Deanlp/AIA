@@ -21,7 +21,13 @@ const weekCache = createWeekCache(self.caches, self.fetch.bind(self), releases);
 // The shell, fonts and first week remain available on a fresh offline install.
 precacheAndRoute(manifest.filter(({ url }) => !laterWeek.test(url)));
 cleanupOutdatedCaches();
-registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')));
+const appShell = createHandlerBoundToURL('/index.html');
+registerRoute(new NavigationRoute(async (options) => {
+  const res = await appShell(options);
+  // Without the saved copy this comes from the network, where /index.html leads to /. Browsers refuse a page that
+  // was redirected on the way, so hand over a plain copy.
+  return res.redirected ? new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers }) : res;
+}));
 
 registerRoute(({ url }) => releases.has(url.href), ({ url }) => weekCache.read(url.href));
 // Files of the current build are answered above, from the precache.
