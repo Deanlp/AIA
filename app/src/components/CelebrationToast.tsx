@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { PartyPopper } from 'lucide-react';
-import { BadgeCelebration } from './BadgeCelebration.tsx';
 import { Fireworks } from './Fireworks.tsx';
 import type { BadgeDef } from '../lib/badges.ts';
 import s from './Toast.module.css';
@@ -23,6 +22,13 @@ interface ToastApi {
 
 const ToastContext = createContext<ToastApi | null>(null);
 
+/** What is open full screen, for BadgeCelebrationLayer. Apart from the API, so opening a badge doesn't redraw every screen. */
+interface OpenBadge {
+  open: { badge?: BadgeDef } | null;
+  close: () => void;
+}
+const OpenBadgeContext = createContext<OpenBadge>({ open: null, close: () => {} });
+
 export const TOAST_MS = 4000;
 
 /**
@@ -36,7 +42,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState<ToastItem | null>(null);
   const [leaving, setLeaving] = useState(false);
   const busy = useRef(false);
-  const [celebration, setCelebration] = useState<{ badge?: BadgeDef } | null>(null);
+  const [celebration, setCelebration] = useState<OpenBadge['open']>(null);
   const held = useRef(false);
 
   const showNext = useCallback(() => {
@@ -81,9 +87,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const api = useMemo<ToastApi>(() => ({ celebrate, showBadge, pending: () => queue.current.length }), [celebrate, showBadge]);
 
+  const openBadge = useMemo<OpenBadge>(() => ({ open: celebration, close: closeBadge }), [celebration, closeBadge]);
+
   return (
     <ToastContext.Provider value={api}>
-      {children}
+      <OpenBadgeContext.Provider value={openBadge}>{children}</OpenBadgeContext.Provider>
       {current?.badge && <Fireworks key={current.id} kind="message" className={s.fireworks} />}
       <div className={s.region} role="status" aria-live="polite">
         {current && (
@@ -106,7 +114,6 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           </button>
         )}
       </div>
-      {celebration && <BadgeCelebration badge={celebration.badge} onClose={closeBadge} />}
     </ToastContext.Provider>
   );
 }
@@ -115,4 +122,8 @@ export function useToast(): ToastApi {
   const ctx = useContext(ToastContext);
   if (!ctx) throw new Error('useToast needs <ToastProvider>');
   return ctx;
+}
+
+export function useOpenBadge(): OpenBadge {
+  return useContext(OpenBadgeContext);
 }
