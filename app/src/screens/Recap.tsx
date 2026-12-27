@@ -23,7 +23,7 @@ export function Recap() {
   const courseId = search.get('course');
   const lessonId = search.get('lesson');
   const [recap, setRecap] = useState<LessonRecap | null>(null);
-  /** null while loading, 'missing' when the week isn't on this phone. */
+  /** null while loading, 'missing' when the week didn't load. */
   const [points, setPoints] = useState<string[] | 'missing' | null>(null);
   const card = useRef<HTMLElement>(null);
 
@@ -76,7 +76,11 @@ export function Recap() {
             {lesson.task ? 'The steps' : 'The main points'}
           </h2>
           {points === 'missing' ? (
-            <p className="body muted">Week {lesson.week} isn’t saved on your phone. Connect to the internet to see the main points.</p>
+            <p className="body muted">
+              {navigator.onLine
+                ? 'The main points didn’t load just now. Check your internet connection, then open this recap again.'
+                : `Week ${lesson.week} isn’t saved on your phone. Connect to the internet to see the main points.`}
+            </p>
           ) : (
             points && (
               <>

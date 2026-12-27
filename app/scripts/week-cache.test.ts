@@ -20,6 +20,7 @@ function fixture() {
   let body = corrected;
   let mode: 'online' | 'offline' | 'slow' | 'error' = 'online';
   let failWrite = false;
+  let failedCheck = '';
   const storage = {
     has: async () => saved.size > 0,
     async open(name: string) {
@@ -38,14 +39,20 @@ function fixture() {
     requested.push(String(input));
     notifyFirstRequest();
     assert.equal(init?.cache, 'no-store');
-    assert.ok(init.integrity);
+    // Only a week whose check has just failed may be asked for again without one.
+    if (!init.integrity) assert.equal(failedCheck, String(input));
     if (mode === 'error') return new Response(null, { status: 503 });
     if (mode === 'offline') throw new TypeError('offline');
     if (mode === 'slow') {
       return new Promise<Response>((_, reject) => init.signal!.addEventListener('abort', () => reject(new Error('timeout')), { once: true }));
     }
     // Exercise native Fetch integrity against the exact bytes at the origin.
-    return fetch(`data:application/json,${encodeURIComponent(body)}`, init);
+    try {
+      return await fetch(`data:application/json,${encodeURIComponent(body)}`, init);
+    } catch (e) {
+      failedCheck = String(input);
+      throw e;
+    }
   };
   return {
     saved, requested, firstRequest,
@@ -122,6 +129,46 @@ test('a reconnect during an active offline refresh schedules another pass', asyn
   await Promise.all([first, worker.refreshSaved()]);
   assert.deepEqual(f.requested, [budget, budget]);
   assert.equal(await f.saved.get(budget)?.text(), corrected);
+});
+
+test('#82: a changed week that was never saved opens while the worker from before an update is still in charge', async () => {
+  const f = fixture();
+  const before = f.worker(corrected);
+  // The update is live, but this phone still runs the worker with the old digests.
+  f.setBody(following);
+  const opened = await before.read(other);
+  assert.equal(opened.status, 200);
+  assert.equal(opened.headers.get('Content-Type'), 'application/json');
+  assert.equal(await opened.text(), following);
+  // It didn't pass the check, so it isn't kept as a download.
+  assert.equal(f.saved.size, 0);
+
+  // Once the new worker takes over, the same week passes the check, is saved and opens offline.
+  const after = f.worker(following);
+  assert.equal(await (await after.read(other)).text(), following);
+  f.setMode('offline');
+  assert.equal(await (await after.read(other)).text(), following);
+});
+
+test('#82: a week that was never saved still fails offline, on a server error and when the answer is not a week', async () => {
+  const f = fixture();
+  const before = f.worker(corrected);
+  f.setMode('offline');
+  assert.equal((await before.read(other)).status, 503);
+  f.setMode('error');
+  assert.equal((await before.read(other)).status, 503);
+  f.setMode('online');
+  // The site answers an unknown address with its home page and status 200.
+  f.setBody('<!doctype html><title>Lesson a Day</title>');
+  assert.equal((await before.read(other)).status, 503);
+  assert.equal(f.saved.size, 0);
+});
+
+test('#82: a slow connection is not asked twice', async () => {
+  const f = fixture();
+  f.setMode('slow');
+  assert.equal((await f.worker().read(other)).status, 503);
+  assert.deepEqual(f.requested, [other]);
 });
 
 test('startup with no downloads does not recreate the lesson cache', async () => {
