@@ -35,11 +35,13 @@ for (const { courseComplete, blocksPlanned } of [
     await page.goto('/session');
     await expect(page.getByText('Session done')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Well done' })).toBeVisible();
-    await expect(page.getByRole('button', { name: /Done for now|About my progress/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Done for now' })).toBeVisible();
+    // A finished AI Basics carries on in AI for Everyday Life, the course for this learner's goal.
+    await expect(page.getByRole('button', { name: courseComplete ? 'Next course' : 'Next lesson' })).toBeVisible();
     if (courseComplete) {
-      await expect(page.getByText('Next time', { exact: false })).toHaveCount(0);
+      await expect(page.getByText('Next course: AI for Everyday Life')).toBeVisible();
     } else {
-      await expect(page.getByText('Next time', { exact: false })).toBeVisible();
+      await expect(page.getByText('Up next', { exact: false })).toBeVisible();
       await expect(page.getByText(lessons[1]!.title, { exact: true })).toBeVisible();
     }
     const sessions = await readTable<{ id: string; blocksDone: number; ended?: string }>(page, 'sessions');

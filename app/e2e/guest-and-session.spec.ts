@@ -48,7 +48,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page, { answer: /search engine/ }); // wrong on purpose
-  await page.getByRole('button', { name: 'Not now' }).click();
+  await page.getByRole('button', { name: 'Done for now' }).click();
   await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Start · 5 min' }).click();
   await page.getByRole('button', { name: "Let's go" }).click();
@@ -89,7 +89,7 @@ async function openDueReview(page: Page) {
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
-  await page.getByRole('button', { name: 'Not now' }).click();
+  await page.getByRole('button', { name: 'Done for now' }).click();
   await page.getByRole('button', { name: 'Start · 5 min' }).click();
   await finishCurrentLesson(page);
   await expect(page.getByText('Session done')).toBeVisible();
@@ -144,6 +144,80 @@ test('the last checked review question offers only "Next"', async ({ page }) => 
   expect(await currentScreen(page)).toBe(0);
 });
 
+interface SavedSession {
+  ended?: string;
+  blocksDone: number;
+  courseId?: string;
+}
+
+test('"Next lesson" on the wrap-up carries on, and both lessons count as finished sessions', async ({ page }) => {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Start lesson 1' }).click();
+  await expect(page.getByText(/^Mute message notifications/)).toBeVisible();
+  await finishCurrentLesson(page);
+  await expectOnePrimary(page, 'first wrap-up');
+  await expect(page.getByRole('button', { name: 'About my progress' })).toBeVisible();
+  await expect(page.getByText('Up next', { exact: false })).toBeVisible();
+  await page.getByRole('button', { name: 'Next lesson' }).click();
+
+  await expect(page.getByRole('heading', { name: /What never to share/ })).toBeVisible();
+  expect(await currentScreen(page)).toBe(0);
+  await expect(page.getByText(/^Mute message notifications/)).toHaveCount(0);
+  await finishCurrentLesson(page);
+  await expect(page.getByText('Session done')).toBeVisible();
+  await expectOnePrimary(page, 'second wrap-up');
+  await expect(page.getByRole('button', { name: 'About my progress' })).toHaveCount(0);
+  const sessions = await readTable<SavedSession>(page, 'sessions');
+  expect(sessions).toHaveLength(2);
+  for (const s of sessions) expect(s).toMatchObject({ ended: 'finished', blocksDone: 1, courseId: 'beginner-ai' });
+
+  // Back doesn't reopen a finished lesson.
+  await page.getByRole('button', { name: 'Next lesson' }).click();
+  await expect(page.getByTestId('screen')).toBeVisible();
+  await page.goBack();
+  await expect(page).not.toHaveURL(/\/session/);
+});
+
+test('carrying on after a skipped review goes straight to the next lesson and keeps the questions due', async ({ page }) => {
+  await openDueReview(page);
+  await page.getByRole('button', { name: 'Skip review' }).click();
+  await finishCurrentLesson(page);
+  await page.getByRole('button', { name: 'Next lesson' }).click();
+  await expect(page.getByTestId('screen')).toHaveAttribute('data-screen', '0');
+  await expect(page.getByText('Quick review')).toHaveCount(0);
+  await page.getByRole('button', { name: /^Leave the session/ }).click();
+  await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
+  await page.goto('/session?course=beginner-ai');
+  await expect(page.getByText('Warm-up: 1 of 2')).toBeVisible();
+});
+
+test('the end of a course with nothing after it offers the shelf', async ({ page }) => {
+  await onboard(page);
+  const ids = await page.evaluate(async () => {
+    const weeks = await Promise.all([1, 2].map(async (n) => (await fetch(`/lessons/stay-safe/week-${n}.json`)).json() as Promise<{ lessons: { id: string }[] }>));
+    return weeks.flatMap((w) => w.lessons.map((l) => l.id));
+  });
+  const last = ids.pop()!;
+  await page.evaluate((lessonIds) => new Promise<void>((resolve, reject) => {
+    const request = indexedDB.open('smme-ai-academy');
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const learnerId = localStorage.getItem('aia.learnerId')!;
+      const tx = db.transaction('progress', 'readwrite');
+      for (const lessonId of lessonIds) tx.objectStore('progress').put({ learnerId, lessonId, status: 'done', lastScreen: 5, updatedAt: Date.now() });
+      tx.oncomplete = () => { db.close(); resolve(); };
+      tx.onerror = () => reject(tx.error);
+    };
+  }), ids);
+  await page.goto(`/session?course=stay-safe&lesson=${last}`);
+  await finishCurrentLesson(page);
+  await expect(page.getByText('Session done')).toBeVisible();
+  await expect(page.getByText('Up next', { exact: false })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Choose a course' }).click();
+  await expect(page.getByRole('heading', { name: 'Lesson a Day' })).toBeVisible();
+});
+
 test('"Stop here" at a block boundary records a finished session', async ({ page }) => {
   await onboard(page);
   await page.getByRole('button', { name: 'See all courses' }).click();
@@ -165,7 +239,7 @@ test('a finished lesson opens again from its course page and changes nothing tha
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
-  await page.getByRole('button', { name: 'Not now' }).click();
+  await page.getByRole('button', { name: 'Done for now' }).click();
   const tables = ['progress', 'sessions', 'reviews', 'badges', 'settings'];
   const before = await Promise.all(tables.map((t) => readTable(page, t)));
 

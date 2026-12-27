@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLOCKS, DEFAULT_LENGTH, isResumable, lessonRequest, planBlocks, resumePoint } from './sessionPlan.ts';
+import { BLOCKS, carryingOn, DEFAULT_LENGTH, isResumable, lessonRequest, MUTE_TIP_MS, nextAfter, planBlocks, resumePoint } from './sessionPlan.ts';
 import { computeMetrics } from './metrics.ts';
 import { streakDays, visibleStreak } from './streak.ts';
 import { DAY_MS, HOUR_MS, formatRand } from './time.ts';
@@ -31,6 +31,24 @@ describe('session planning and resume', () => {
     expect(lessonRequest('w1-l1', ids, done)).toEqual({ kind: 'reread', lessonId: 'w1-l1' });
     expect(lessonRequest('w1-l3', ids, done)).toEqual({ kind: 'single', lessonId: 'w1-l3' });
     expect(lessonRequest('no-such-lesson', ids, done)).toEqual({ kind: 'unknown' });
+  });
+  it('carries on with the next unfinished lesson after the one just finished', () => {
+    expect(nextAfter(ids, new Set(['w1-l1']), 'w1-l1')).toBe('w1-l2');
+    // Opened out of order: on to 4, not back to 1.
+    expect(nextAfter(ids, new Set(['w1-l3']), 'w1-l3')).toBe('w1-l4');
+    expect(nextAfter(ids, new Set(['w1-l1', 'w1-l2']), 'w1-l1')).toBe('w1-l3');
+    // Nothing left after it: back to the first one that was missed.
+    expect(nextAfter(ids, new Set(['w1-l1', 'w1-l3', 'w1-l4']), 'w1-l4')).toBe('w1-l2');
+    expect(nextAfter(ids, new Set(ids), 'w1-l4')).toBeUndefined();
+    // A resumed wrap-up doesn't know the last lesson.
+    expect(nextAfter(ids, new Set(['w1-l1']))).toBe('w1-l2');
+  });
+  it('knows when a session follows straight on from another', () => {
+    const s: Session = { id: 'a', learnerId: 'me', startedAt: T - HOUR_MS, endedAt: T - 1000, lengthChoice: 'quick', blocksDone: 1, ended: 'finished' };
+    expect(carryingOn([], T)).toBe(false);
+    expect(carryingOn([{ ...s, endedAt: undefined, ended: undefined }], T)).toBe(false);
+    expect(carryingOn([s], T)).toBe(true);
+    expect(carryingOn([{ ...s, endedAt: T - MUTE_TIP_MS }], T)).toBe(false);
   });
   it('open sessions are resumable for 24 hours', () => {
     const s: Session = { id: 'a', learnerId: 'me', startedAt: T - 2 * HOUR_MS, lastActiveAt: T - HOUR_MS, lengthChoice: 'quick', blocksDone: 0 };

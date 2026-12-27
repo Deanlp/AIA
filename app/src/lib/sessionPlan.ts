@@ -9,6 +9,9 @@ export const LENGTH_MINUTES: Record<LengthChoice, number> = { quick: 5, standard
 
 export const RESUME_WINDOW_MS = DAY_MS;
 
+/** The mute tip asks for 15 minutes of quiet, so it isn't shown again to someone carrying straight on. */
+export const MUTE_TIP_MS = 15 * 60 * 1000;
+
 /** The lesson to continue: the most recently touched in-progress lesson. */
 export function currentLesson(progress: Progress[]): Progress | undefined {
   return progress
@@ -32,6 +35,20 @@ export function planBlocks(orderedReadyIds: string[], progress: Progress[], coun
     out.push(id);
   }
   return out.slice(0, count);
+}
+
+/**
+ * The lesson to carry on with: the first unfinished one after the lesson just finished, or else the
+ * first unfinished one in the course. Someone who opened lesson 5 from the list goes on to 6, not back to 2.
+ */
+export function nextAfter(orderedReadyIds: string[], doneIds: Set<string>, finishedId?: string): string | undefined {
+  const from = finishedId ? orderedReadyIds.indexOf(finishedId) + 1 : 0;
+  return [...orderedReadyIds.slice(from), ...orderedReadyIds.slice(0, from)].find((id) => !doneIds.has(id));
+}
+
+/** True when another session ended a moment ago, so this one is the learner carrying on. */
+export function carryingOn(sessions: Session[], at: number): boolean {
+  return sessions.some((s) => s.endedAt !== undefined && at - s.endedAt < MUTE_TIP_MS);
 }
 
 export interface ResumePoint {
