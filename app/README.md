@@ -85,7 +85,9 @@ There is no dark mode: each room has fixed colours, and the theme setting was re
 
 ## Opening one lesson
 
-`/session?course=<course>&lesson=<lesson id>` opens a single lesson, and the lesson titles on a course page link to it. A finished lesson opens for reading only, and nothing is saved. An unfinished one counts as normal.
+`/session?course=<course>&lesson=<lesson id>` opens a single lesson, and the titles of unfinished lessons on a course page link to it. A finished lesson opens for reading only, and nothing is saved. An unfinished one counts as normal.
+
+On the course page, a finished lesson goes to its **recap card** first: `/recap?course=<course>&lesson=<lesson id>` (`src/screens/Recap.tsx`, `src/lib/recap.ts`). The card shows the badge of the lesson's week (earned, or how many lessons are left), the recap sentence, the lesson's teach text as main points, and **Read the lesson again**. It saves nothing. The main points come from the week's file, so without internet they show only for saved weeks; the rest always shows. `/course/<course>?lesson=<lesson id>` opens the course page at that lesson, which is where Back goes.
 
 **Next lesson** on the "Session done" screen opens the next lesson the same way: a new session of one lesson, with no quick review first, so due questions wait for the next normal session. It goes to the first unfinished lesson after the one just finished (`nextAfter` in `src/lib/sessionPlan.ts`). A finished course offers its follow-on course, or the shelf.
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Check, ChevronDown, CircleCheck, Circle, Play } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
@@ -6,10 +6,11 @@ import { Cover } from '../components/Cover.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
 import { WeeklyThemeBanner } from '../components/WeeklyThemeBanner.tsx';
 import { useApp } from '../AppState.tsx';
-import { Link, navigate } from '../router.tsx';
+import { Link, navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, shortTitle, weekLessons, weekProgress } from '../lib/course.ts';
 import { currentLesson, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } from '../lib/sessionPlan.ts';
 import { countLabel, lessonTime } from '../lib/format.ts';
+import { lessonInCourseUrl, recapUrl } from '../lib/recap.ts';
 import type { LengthChoice, Progress } from '../lib/types.ts';
 import s from './CourseRoom.module.css';
 
@@ -18,10 +19,20 @@ export function CourseRoom({ id }: { id: string }) {
   const { store, settings, saveSettings } = useApp();
   const [progress, setProgress] = useState<Progress[] | null>(null);
   const c = course(id);
+  // Coming back from a recap: open that lesson's week again, at that lesson.
+  const { search } = useLocation();
+  const [backTo] = useState(() => c && courseLessons(c.id).find((l) => l.id === search.get('lesson')));
+  const backLink = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
     void store.allProgress().then(setProgress);
   }, [store]);
+
+  useEffect(() => {
+    if (!progress || !backLink.current) return;
+    backLink.current.scrollIntoView({ block: 'center' });
+    backLink.current.querySelector('a')?.focus({ preventScroll: true });
+  }, [progress]);
 
   if (!c) {
     return (
@@ -139,16 +150,23 @@ export function CourseRoom({ id }: { id: string }) {
                     {w.theme}
                   </p>
                   <p className="caption">Badge: {w.badge.name}</p>
-                  <details>
+                  <details open={backTo?.week === w.week || undefined}>
                     <summary className={`caption ${s.toggle}`}>
                       See or open the {countLabel(ls.length, 'lesson')}
                       <ChevronDown size={18} aria-hidden="true" className={s.chev} />
                     </summary>
                     <ul className={s.lessons}>
                       {ls.map((l) => (
-                        <li key={l.id}>
+                        <li key={l.id} ref={l.id === backTo?.id ? backLink : undefined}>
                           {done.has(l.id) ? <CircleCheck size={18} aria-label="Done" /> : <Circle size={18} aria-label="Not done" />}
-                          <Link href={`/session?course=${c.id}&lesson=${l.id}`}>{l.title}</Link>
+                          {done.has(l.id) ? (
+                            // The phone's Back button should come back to this lesson too, so its place goes in the history first.
+                            <Link href={recapUrl(l)} onClick={() => history.replaceState(null, '', lessonInCourseUrl(l))}>
+                              <span className={s.lessonName}>{l.title}</span> <span className={s.recap}>Recap</span>
+                            </Link>
+                          ) : (
+                            <Link href={`/session?course=${c.id}&lesson=${l.id}`}>{l.title}</Link>
+                          )}
                         </li>
                       ))}
                     </ul>

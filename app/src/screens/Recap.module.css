@@ -1,0 +1,44 @@
+.back { display: inline-flex; gap: var(--space-2); align-items: center; align-self: flex-start; min-height: 48px; }
+/* The medal sits over the top edge of the card, like a seal. */
+.card {
+  margin-top: var(--space-2);
+  border: 1px solid var(--paper-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  padding: 0 var(--space-6) var(--space-6);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6);
+}
+.card:focus { outline: none; }
+.badge {
+  width: 100%; padding: 0 0 var(--space-4); border: 0; border-bottom: 2px dashed var(--line);
+  background: transparent; color: inherit; text-align: left;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: start;
+}
+button.badge { cursor: pointer; border-radius: 0; }
+.medal {
+  position: relative; width: 88px; height: 88px; margin-top: calc(-1 * var(--space-6));
+  border-radius: var(--radius-pill); background: var(--highlight); color: var(--on-highlight);
+  display: grid; place-items: center; box-shadow: var(--shadow-book);
+}
+.notYet { background: var(--highlight-tint); color: var(--highlight); box-shadow: 0 0 0 1px var(--line); }
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 8; }
+.track { stroke: var(--line); }
+.fill { stroke: var(--beginner-bg); }
+.notYet .fill { stroke: var(--highlight); }
+.badgeText { display: grid; gap: 2px; padding-top: var(--space-4); }
+.hint { font: 600 14px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
+.head { display: grid; gap: var(--space-1); }
+.recap { font: 500 24px/32px var(--font-serif); margin: 0; text-wrap: pretty; }
+.points { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; counter-reset: point; }
+.list li {
+  counter-increment: point; border-top: 1px solid var(--line); padding: var(--space-3) 0;
+  display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-2);
+}
+.list li::before { content: counter(point); font: 600 20px/28px var(--font-serif); }
+.list :where(p) { font: 400 18px/28px var(--font-serif); margin: 0; overflow-wrap: break-word; }
+.actions { display: grid; gap: var(--space-2); }
+@media (max-width: 359px) {
+  .card { padding-inline: var(--space-4); }
+  .badge { gap: var(--space-3); }
+  .medal { width: 72px; height: 72px; }
+}

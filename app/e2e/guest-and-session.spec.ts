@@ -245,6 +245,7 @@ test('a finished lesson opens again from its course page and changes nothing tha
 
   await page.getByText(/See or open the \d+ lessons/).first().click();
   await page.getByRole('link', { name: /What AI is/ }).click();
+  await page.getByRole('button', { name: 'Read the lesson again' }).click();
   expect(await currentScreen(page)).toBe(0);
   await page.getByRole('button', { name: "Let's go" }).click();
   for (let n = 0; n < 3; n++) await page.getByRole('button', { name: 'Next' }).click();
