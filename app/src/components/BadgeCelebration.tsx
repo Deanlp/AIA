@@ -1,8 +1,10 @@
-import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
-import { Award, X } from 'lucide-react';
+import { useCallback, useEffect, useId, useRef, useState, type MouseEvent } from 'react';
+import { Award, Share2, X } from 'lucide-react';
 import { iconFor } from './AchievementCard.tsx';
 import { Button } from './Button.tsx';
+import { useOpenBadge } from './CelebrationToast.tsx';
 import { Fireworks, reducedMotion, type FireworksHandle } from './Fireworks.tsx';
+import { ShareBadge } from './ShareBadge.tsx';
 import { badgeDef, type BadgeDef } from '../lib/badges.ts';
 import { getStore } from '../lib/progressStore.ts';
 import { formatDate } from '../lib/time.ts';
@@ -15,14 +17,25 @@ interface Props {
   onClose: () => void;
 }
 
+/** Sits beside the app, and shows the full screen when a badge is opened. */
+export function BadgeCelebrationLayer() {
+  const { open, close } = useOpenBadge();
+  return open && <BadgeCelebration badge={open.badge} onClose={close} />;
+}
+
 /** Full screen: one badge floating among fireworks, or a shelf of every badge earned. */
-export function BadgeCelebration({ badge, onClose }: Props) {
+function BadgeCelebration({ badge, onClose }: Props) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [shown, setShown] = useState<BadgeDef | null>(badge ?? null);
   const [earned, setEarned] = useState<{ def: BadgeDef; row: Badge }[]>([]);
+  const [sharing, setSharing] = useState(false);
+  /** What to say after sharing. Null until then. */
+  const [shared, setShared] = useState<string | null>(null);
+  const stopSharing = useCallback(() => setSharing(false), []);
 
+  // Again after sharing, which can earn a badge of its own.
   useEffect(() => {
     void getStore()
       .allBadges()
@@ -36,7 +49,7 @@ export function BadgeCelebration({ badge, onClose }: Props) {
             .sort((a, b) => b.row.earnedAt - a.row.earnedAt),
         ),
       );
-  }, []);
+  }, [shared]);
 
   useEffect(() => {
     const d = dialog.current;
@@ -61,6 +74,7 @@ export function BadgeCelebration({ badge, onClose }: Props) {
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
     dialog.current?.scrollTo?.(0, 0);
+    setShared(null);
   }, [shown]);
 
   const row = earned.find((e) => e.def.id === shown?.id)?.row;
@@ -73,6 +87,12 @@ export function BadgeCelebration({ badge, onClose }: Props) {
       data-room="home"
       data-testid="celebration"
       aria-labelledby={id}
+      // The back button closes the share sheet first.
+      onCancel={(e) => {
+        if (!sharing) return;
+        e.preventDefault();
+        setSharing(false);
+      }}
       // Escape, and the back button where the browser supports it.
       onClose={() => {
         if (!dialog.current?.open) onClose();
@@ -93,6 +113,11 @@ export function BadgeCelebration({ badge, onClose }: Props) {
               <p className="subtitle">“{shown.line}”</p>
               {/* Keeps its line while the date loads, so the badge doesn't jump. */}
               <p className="caption">{row ? formatDate(row.earnedAt) : '\u00a0'}</p>
+              {shared !== null && (
+                <p className="body" role="status">
+                  {shared}
+                </p>
+              )}
             </div>
           </div>
         ) : (
@@ -119,16 +144,32 @@ export function BadgeCelebration({ badge, onClose }: Props) {
           </div>
         )}
         <div className={s.actions}>
-          <Button full onClick={onClose}>
-            Carry on
-          </Button>
+          {shown && (
+            <Button full icon={Share2} onClick={() => setSharing(true)}>
+              Share my win
+            </Button>
+          )}
           {shown && others > 0 && (
             <Button variant="secondary" full icon={Award} onClick={() => setShown(null)}>
               See my other badges
             </Button>
           )}
+          <Button variant={shown ? 'quiet' : 'primary'} full onClick={onClose}>
+            Carry on
+          </Button>
         </div>
       </div>
+      {shown && sharing && (
+        <ShareBadge
+          badge={shown}
+          earnedAt={row?.earnedAt}
+          onClose={stopSharing}
+          onDone={(note) => {
+            setSharing(false);
+            setShared(note ?? 'Thanks for sharing your win.');
+          }}
+        />
+      )}
     </dialog>
   );
 }

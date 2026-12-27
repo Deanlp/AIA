@@ -34,7 +34,10 @@ interface Layout {
   H: number;
   headerY: number;
   card: [number, number, number, number];
+  /** Baseline of the slogan. The web address goes under it. */
   footerY: number;
+  slogan: number;
+  address: number;
   medal: number;
   name: number;
   line: number;
@@ -45,9 +48,9 @@ interface Layout {
 }
 
 const LAYOUTS: Record<ShareFormat, Layout> = {
-  status: { W: 1080, H: 1920, headerY: 230, card: [90, 400, 900, 1200], footerY: 1760, medal: 150, name: 96, line: 52, meta: 34, lineLines: 3, wide: false },
-  square: { W: 1080, H: 1080, headerY: 110, card: [90, 170, 900, 820], footerY: 1045, medal: 80, name: 72, line: 40, meta: 28, lineLines: 2, wide: false },
-  wide: { W: 1200, H: 627, headerY: 70, card: [60, 110, 1080, 430], footerY: 590, medal: 110, name: 60, line: 32, meta: 24, lineLines: 2, wide: true },
+  status: { W: 1080, H: 1920, headerY: 230, card: [90, 400, 900, 1200], footerY: 1715, slogan: 36, address: 48, medal: 150, name: 96, line: 52, meta: 34, lineLines: 3, wide: false },
+  square: { W: 1080, H: 1080, headerY: 100, card: [90, 150, 900, 780], footerY: 995, slogan: 28, address: 42, medal: 72, name: 72, line: 40, meta: 28, lineLines: 2, wide: false },
+  wide: { W: 1200, H: 627, headerY: 64, card: [60, 100, 1080, 410], footerY: 561, slogan: 22, address: 34, medal: 110, name: 60, line: 32, meta: 24, lineLines: 2, wide: true },
 };
 
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
@@ -134,8 +137,26 @@ function drawMark(ctx: CanvasRenderingContext2D, cx: number, y: number, scale: n
   ctx.restore();
 }
 
-/** A medal: two ribbon tails behind an apricot disc with a navy star. */
-function drawMedal(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) {
+/** The badge's symbol as a picture the canvas can draw, in navy. Null if this browser can't. */
+async function symbolImage(svg: SVGElement | undefined, size: number): Promise<HTMLImageElement | null> {
+  if (!svg) return null;
+  try {
+    const copy = svg.cloneNode(true) as SVGElement;
+    copy.setAttribute('width', String(size));
+    copy.setAttribute('height', String(size));
+    copy.setAttribute('stroke', C.navy);
+    copy.removeAttribute('class');
+    const img = new Image();
+    img.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`;
+    await img.decode();
+    return img;
+  } catch {
+    return null;
+  }
+}
+
+/** A medal: two ribbon tails behind an apricot disc with the badge's own symbol, or a star without one. */
+function drawMedal(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, symbol: HTMLImageElement | null) {
   ctx.save();
   const tail = (dx: number, colour: string) => {
     ctx.fillStyle = colour;
@@ -161,6 +182,11 @@ function drawMedal(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: num
   ctx.arc(cx, cy, r * 0.8, 0, Math.PI * 2);
   ctx.stroke();
   ctx.globalAlpha = 1;
+  if (symbol) {
+    ctx.drawImage(symbol, cx - r * 0.5, cy - r * 0.5, r, r);
+    ctx.restore();
+    return;
+  }
   ctx.fillStyle = C.navy;
   ctx.beginPath();
   for (let i = 0; i < 10; i++) {
@@ -174,6 +200,12 @@ function drawMedal(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: num
   ctx.closePath();
   ctx.fill();
   ctx.restore();
+}
+
+/** The largest size, up to `most`, at which the text fits. */
+export function fitSize(most: number, room: number, widthAt: (size: number) => number): number {
+  const w = widthAt(most);
+  return w <= room ? most : Math.floor((most * room) / w);
 }
 
 async function fontsReady(): Promise<void> {
@@ -192,6 +224,8 @@ export interface ShareDetails {
   dateText: string;
   /** Shown as "Dean earned this" when given. */
   firstName?: string;
+  /** The badge's icon as shown on screen, for the medal. */
+  symbol?: SVGElement;
 }
 
 /** Renders an achievement as a PNG: 1080x1920 (status), 1080x1080 (square) or 1200x627 (wide). */
@@ -203,10 +237,12 @@ export async function renderAchievementPng(badge: BadgeDef, details: ShareDetail
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas not supported');
   await fontsReady();
+  const medalRadius = L.wide ? L.medal / 2 + 20 : L.medal;
+  const symbol = await symbolImage(details.symbol, medalRadius);
 
   ctx.fillStyle = C.home;
   ctx.fillRect(0, 0, L.W, L.H);
-  drawMark(ctx, L.W / 2, L.headerY, L.wide ? 0.8 : format === 'square' ? 1 : 1.3);
+  drawMark(ctx, L.W / 2, L.headerY, L.wide ? 0.8 : format === 'square' ? 1.1 : 1.8);
 
   const [x, y, w, h] = L.card;
   ctx.fillStyle = C.burgundy;
@@ -223,9 +259,9 @@ export async function renderAchievementPng(badge: BadgeDef, details: ShareDetail
   ctx.textBaseline = 'alphabetic';
 
   if (L.wide) {
-    const r = L.medal / 2 + 20;
+    const r = medalRadius;
     const mx = x + 70 + r;
-    drawMedal(ctx, mx, y + h / 2 - r * 0.3, r);
+    drawMedal(ctx, mx, y + h / 2 - r * 0.3, r, symbol);
     const tx = mx + r + 70;
     const tw = x + w - 60 - tx;
     let ty = y + 90;
@@ -252,14 +288,14 @@ export async function renderAchievementPng(badge: BadgeDef, details: ShareDetail
   } else {
     const cx = x + w / 2;
     const tw = w - 140;
-    const r = L.medal;
-    let ty = y + 110;
+    const r = medalRadius;
+    let ty = y + (format === 'square' ? 80 : 110);
     ctx.textAlign = 'center';
     ctx.fillStyle = C.paperMuted;
     ctx.font = `600 ${L.meta}px ${SANS}`;
     ctx.fillText(who.toUpperCase(), cx, ty);
     ty += 40 + r;
-    drawMedal(ctx, cx, ty, r);
+    drawMedal(ctx, cx, ty, r, symbol);
     ty += r * 1.5 + 40 + L.name;
     ctx.fillStyle = C.paperInk;
     ctx.font = `600 ${L.name}px ${SERIF}`;
@@ -278,10 +314,19 @@ export async function renderAchievementPng(badge: BadgeDef, details: ShareDetail
     ctx.fillText(meta, cx, y + h - 70);
   }
 
+  // The address on its own line and large: some apps drop the message and keep only the picture.
   ctx.textAlign = 'center';
   ctx.fillStyle = C.homeMuted;
-  ctx.font = `500 ${L.wide ? 22 : L.meta}px ${SANS}`;
-  ctx.fillText(`Learn AI ${config.dailyTime} · ${location.host}`, L.W / 2, L.footerY);
+  ctx.font = `500 ${L.slogan}px ${SANS}`;
+  ctx.fillText(`Learn AI ${config.dailyTime}`, L.W / 2, L.footerY);
+  ctx.fillStyle = C.homeInk;
+  const width = (size: number) => {
+    ctx.font = `600 ${size}px ${SANS}`;
+    return ctx.measureText(location.host).width;
+  };
+  const size = fitSize(L.address, w, width);
+  ctx.font = `600 ${size}px ${SANS}`;
+  ctx.fillText(location.host, L.W / 2, L.footerY + L.address * 1.25);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not make image'))), 'image/png'),

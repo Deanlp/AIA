@@ -4,6 +4,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import { App } from './App.tsx';
 import { AppStateProvider } from './AppState.tsx';
+import { BadgeCelebrationLayer } from './components/BadgeCelebration.tsx';
 import { ToastProvider } from './components/CelebrationToast.tsx';
 import { captureInviteFromUrl } from './lib/buddy.ts';
 import { REFRESH_SAVED_WEEKS } from './lib/week-cache.ts';
@@ -18,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
         <div data-app-root>
           <App />
         </div>
+        <BadgeCelebrationLayer />
       </AppStateProvider>
     </ToastProvider>
   </StrictMode>,
