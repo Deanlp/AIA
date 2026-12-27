@@ -1,0 +1,4 @@
+/* Up and down stay with the browser. Sideways comes to us, instead of the browser's back and forward. */
+.area { touch-action: pan-y pinch-zoom; }
+.hint { display: none; text-align: center; margin-top: var(--space-2); }
+@media (pointer: coarse) { .hint { display: block; } }
