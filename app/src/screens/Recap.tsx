@@ -64,7 +64,7 @@ export function Recap() {
       <article className={`paper enter ${s.card}`} aria-labelledby="recap-h" ref={card} tabIndex={-1} data-testid="recap">
         <WeekBadge recap={recap} />
         <div className={s.head}>
-          <p className="caption">{`Week ${lesson.week}, ${lessonPosition(lesson).toLowerCase()}`}</p>
+          <p className="caption">{`${lessonPosition(lesson)}, week ${lesson.week}`}</p>
           <h1 className="title" id="recap-h">
             {lesson.title}
           </h1>
