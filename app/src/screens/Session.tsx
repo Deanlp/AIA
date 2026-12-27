@@ -14,7 +14,7 @@ import { useProgressButtonLabel } from '../lib/account.ts';
 import { useApp } from '../AppState.tsx';
 import { EarnedBadges } from '../components/EarnedBadges.tsx';
 import { navigate, useLocation } from '../router.tsx';
-import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
+import { course, courseLessons, courseDone, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
 import { lessonProblem, type LessonProblem } from '../lib/lessonProblem.ts';
 import { countLabel, lessonTime, TASK_MINUTES } from '../lib/format.ts';
 import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
@@ -277,7 +277,6 @@ export function SessionScreen() {
   };
 
   // ---------- render ----------
-  const totalBlocks = plan.length;
   const leave = async () => {
     if (session) await store.updateSession(session.id, { ended: 'interrupted', endedAt: now() });
     navigate(`/course/${courseId}`);
@@ -438,14 +437,15 @@ export function SessionScreen() {
   // A resumed session can already have completed all its planned blocks.
   // Its wrap-up still works without inventing a last lesson or week.
   if (!lesson && phase.k !== 'wrapup') return null;
-  const caption = lesson ? `${lessonPosition(lesson)}, ${shortTitle(lesson.courseId)}, ${lessonTime(lesson)}` : '';
+  const position = lesson ? lessonPosition(lesson) : '';
+  const caption = lesson ? `${position}, ${shortTitle(lesson.courseId)}, ${lessonTime(lesson)}` : '';
 
   if (phase.k === 'recap' && lesson) {
     const carryOn = () => goScreen(phase.screen);
     return (
       <Screen room={courseId}>
         <div className={s.wrap}>
-          {header(`Lesson ${blockIdx + 1} of ${totalBlocks}`, (doneUnitsBefore + phase.screen) / totalUnits)}
+          {header(`${position}, screen ${phase.screen + 1} of ${lesson.screenCount}`, (doneUnitsBefore + phase.screen) / totalUnits, { total: lesson.screenCount, current: phase.screen })}
           {tip}
           <SwipeNext key="recap" className={s.cardArea} onNext={carryOn}>
             <LessonCard
@@ -472,7 +472,7 @@ export function SessionScreen() {
     const textCount = lesson.screens.length;
     const screen = phase.screen;
     const sessionValue = (doneUnitsBefore + screen) / totalUnits;
-    const sessionCaption = `Lesson ${blockIdx + 1} of ${totalBlocks}, screen ${screen + 1} of ${lesson.screenCount}`;
+    const sessionCaption = `${position}, screen ${screen + 1} of ${lesson.screenCount}`;
     let card;
     /** What a swipe does here: the same as the one button that moves on. Unset where the learner has to choose or answer first. */
     let onSwipe: (() => void) | undefined;
@@ -600,6 +600,7 @@ export function SessionScreen() {
   if (phase.k === 'boundary' && lesson) {
     const nextId = plan[blockIdx + 1];
     const nextMeta = nextId ? lessonMeta(nextId) : undefined;
+    const inCourse = courseDone(lesson.courseId, completedIds);
     return (
       <Screen
         room={courseId}
@@ -614,7 +615,7 @@ export function SessionScreen() {
           </>
         }
       >
-        {header(`${blockIdx + 1} of ${totalBlocks} lessons done`, (doneUnitsBefore + lesson.screenCount) / totalUnits)}
+        {header(`${inCourse.done} of ${inCourse.total} lessons done`, inCourse.done / inCourse.total)}
         <SwipeNext className={s.cardArea} onNext={() => void keepGoing()}>
           <div className={s.center}>
             <h1 className="display-lg">{lesson.title}</h1>
