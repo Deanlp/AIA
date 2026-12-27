@@ -41,6 +41,8 @@
   --shadow-none: none;
   --surface-200: var(--paper);
   --surface-300: #efe7dc;
+  /* Paper outside any room (sheets and toasts sit on the page itself): the home colours. */
+  --paper-brand: var(--home); --on-paper-brand: var(--home-ink);
 }
 
 /* A room sets its background and its ink. Everything on the room uses the ink.
