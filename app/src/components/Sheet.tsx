@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import s from './Sheet.module.css';
 
@@ -14,15 +14,23 @@ interface Props {
 export function Sheet({ title, children, actions, onClose, top }: Props) {
   const id = useId();
   const ref = useRef<HTMLDivElement>(null);
+  // An open full-screen dialog covers everything outside it, so a sheet on top of one goes inside it.
+  const [host] = useState(() => document.querySelector<HTMLElement>('dialog[open]') ?? document.body);
   useEffect(() => {
     const root = document.querySelector<HTMLElement>('[data-app-root]');
     const prev = document.activeElement as HTMLElement | null;
+    const wasInert = root?.inert ?? false;
     if (root) root.inert = true;
     ref.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      // Closes this sheet only, not a full-screen badge underneath it.
+      e.preventDefault();
+      onClose();
+    };
     document.addEventListener('keydown', onKey);
     return () => {
-      if (root) root.inert = false;
+      if (root) root.inert = wasInert;
       document.removeEventListener('keydown', onKey);
       prev?.focus?.();
     };
@@ -40,6 +48,6 @@ export function Sheet({ title, children, actions, onClose, top }: Props) {
         <div className={s.actions}>{actions}</div>
       </div>
     </div>,
-    document.body,
+    host,
   );
 }

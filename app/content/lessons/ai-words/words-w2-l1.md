@@ -15,13 +15,16 @@ status: ready
 AI companies talk about “tokens” and charge by them. A token is smaller than you think.
 
 ## Teach
-A token is a small chunk of text the AI reads and writes, usually a word or part of a word. “Unbelievable” might be split into three tokens.
+A token is a small chunk of text, usually a word or part of a word. “Unbelievable” might be split into three tokens.
 
 ## Teach
 As a rough guide, 100 tokens is about 75 English words. Other languages often use more tokens for the same meaning.
 
 ## Teach
-Tokens matter because AI tools limit and charge by them. Long chats and documents use more.
+What you send counts, and so does what the AI writes back. Any “thinking” it does before it answers counts too.
+
+## Teach
+AI tools limit and charge by tokens, so long chats and documents use more. If a short answer will do, ask for one.
 
 ## Check
 question: Roughly how many English words fit into 100 tokens?
@@ -35,7 +38,7 @@ why:
   C: That's far too many. Tokens are smaller than sentences.
 
 ## Try it
-Search online for a free “token counter” and paste in a paragraph to see the count.
+Search for a free token counter and paste in a paragraph from a news article.
 
 ## Recap
-A token is a small chunk of text; AI tools count and limit them.
+A token is a small chunk of text. Your messages and the AI's answers both use them.

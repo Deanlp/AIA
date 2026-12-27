@@ -1,35 +1,22 @@
-import { useEffect, useId, useRef, useState } from 'react';
-import { Check, ChevronDown, Copy, Download, Gift, MessageCircle, Share2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, ChevronDown, Gift } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { AchievementCard, iconFor } from '../components/AchievementCard.tsx';
 import { BuddyCard } from '../components/BuddyCard.tsx';
-import { ChoiceGroup } from '../components/ChoiceGroup.tsx';
-import { Sheet } from '../components/Sheet.tsx';
+import { ShareBadge } from '../components/ShareBadge.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
 import { BUDDY_BADGES, HABITS, QUESTS, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
 import { courseLessons, courses, shortTitle } from '../lib/course.ts';
 import { formatDate, now, DAY_MS } from '../lib/time.ts';
 import { streakFromDays, learnedDays } from '../lib/streak.ts';
-import {
-  SHARE_FORMATS,
-  canShareImage,
-  copyMessage,
-  renderAchievementPng,
-  saveImage,
-  shareFileName,
-  shareGift,
-  shareImage,
-  shareMessage,
-  whatsAppLink,
-  type ShareFormat,
-} from '../lib/share.ts';
+import { shareGift } from '../lib/share.ts';
 import type { Badge, Progress, Session } from '../lib/types.ts';
 import s from './Rewards.module.css';
 
 export function Rewards() {
-  const { store, settings, saveSettings, award } = useApp();
+  const { store, settings, saveSettings } = useApp();
   const [badges, setBadges] = useState<Badge[]>([]);
   const [progress, setProgress] = useState<Progress[]>([]);
   const [sessions, setSessions] = useState<Session[]>([]);
@@ -112,8 +99,7 @@ export function Rewards() {
     setSharing(null);
     setShared(true);
     setShareNote(note);
-    const fresh = await award(['proud-of-it'], true);
-    if (fresh.length) setBadges(await store.allBadges());
+    setBadges(await store.allBadges());
   };
 
   const sharingBadge = sharing ? earned.get(sharing.id) : undefined;
@@ -220,143 +206,13 @@ export function Rewards() {
         </details>
       </Screen>
       {sharing && (
-        <ShareSheet
+        <ShareBadge
           badge={sharing}
-          dateText={sharingBadge ? formatDate(sharingBadge.earnedAt) : ''}
-          firstName={settings?.firstName}
+          earnedAt={sharingBadge?.earnedAt}
           onClose={() => setSharing(null)}
           onDone={(note) => void afterShare(note)}
         />
       )}
     </>
-  );
-}
-
-interface ShareSheetProps {
-  badge: BadgeDef;
-  dateText: string;
-  firstName?: string;
-  onClose: () => void;
-  onDone: (note: string | null) => void;
-}
-
-/** Share my win: a preview of the image, a size for where it's going, and ways to send it. WhatsApp first. */
-function ShareSheet({ badge, dateText, firstName, onClose, onDone }: ShareSheetProps) {
-  const id = useId();
-  const [format, setFormat] = useState<ShareFormat>('status');
-  const [withName, setWithName] = useState(Boolean(firstName));
-  const [image, setImage] = useState<{ blob: Blob; url: string } | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const canShare = canShareImage();
-  const text = shareMessage(badge);
-  const name = shareFileName(badge, format);
-
-  useEffect(() => {
-    let live = true;
-    let url: string | null = null;
-    setImage(null);
-    renderAchievementPng(badge, { dateText, firstName: withName ? firstName : undefined }, format)
-      .then((blob) => {
-        if (!live) return;
-        url = URL.createObjectURL(blob);
-        setImage({ blob, url });
-      })
-      .catch(() => {
-        if (live) setError("Couldn't make the image on this phone. You can still send the message.");
-      });
-    return () => {
-      live = false;
-      if (url) URL.revokeObjectURL(url);
-    };
-  }, [badge, dateText, firstName, withName, format]);
-
-  const save = () => {
-    if (!image) return;
-    saveImage(image.blob, name);
-    onDone(format === 'status' ? 'Image saved. In WhatsApp, open Updates and add it to your status.' : 'Image saved to your phone.');
-  };
-
-  return (
-    <Sheet
-      title="Share my win"
-      onClose={onClose}
-      actions={
-        <>
-          {canShare ? (
-            <Button
-              full
-              icon={Share2}
-              disabled={!image}
-              onClick={async () => {
-                if (!image) return;
-                const how = await shareImage(image.blob, name, text);
-                if (how === 'shared') onDone(null);
-                else if (how === 'unsupported') save();
-              }}
-            >
-              Share image
-            </Button>
-          ) : (
-            <Button full icon={Download} disabled={!image} onClick={save}>
-              Save image
-            </Button>
-          )}
-          <Button
-            variant="secondary"
-            full
-            icon={MessageCircle}
-            href={whatsAppLink(text)}
-            external
-            // Let the link open before the sheet closes.
-            onClick={() => setTimeout(() => onDone(null), 0)}
-          >
-            Send on WhatsApp
-          </Button>
-          {canShare && (
-            <Button variant="quiet" full icon={Download} disabled={!image} onClick={save}>
-              Save image
-            </Button>
-          )}
-          <Button
-            variant="quiet"
-            full
-            icon={Copy}
-            onClick={async () => {
-              if (await copyMessage(text)) onDone('Message copied. Paste it into any chat or post.');
-              else setError("Couldn't copy on this phone.");
-            }}
-          >
-            Copy message
-          </Button>
-        </>
-      }
-    >
-      <div className={s.preview} data-format={format}>
-        {image ? <img src={image.url} alt={`Your ${badge.name} badge image`} /> : <p className="caption">Making your image…</p>}
-      </div>
-      <p className="caption" id={`${id}-size`}>
-        Size: {SHARE_FORMATS.find((f) => f.key === format)?.hint}
-      </p>
-      <ChoiceGroup
-        labelledBy={`${id}-size`}
-        value={format}
-        onChange={(k) => setFormat(k as ShareFormat)}
-        className={s.chips}
-        itemClassName={s.chip}
-        options={SHARE_FORMATS.map((f) => ({ key: f.key, content: f.label, label: `${f.label}: ${f.hint}` }))}
-      />
-      {firstName && (
-        <label className={`body ${s.check}`}>
-          <input type="checkbox" checked={withName} onChange={(e) => setWithName(e.target.checked)} />
-          Show my name on the image
-        </label>
-      )}
-      <p className="caption">Send on WhatsApp sends the message with a link to {location.host}. Nothing is uploaded: you choose where it goes.</p>
-      {error && (
-        <p className="body" role="status">
-          {error}
-        </p>
-      )}
-    </Sheet>
   );
 }
