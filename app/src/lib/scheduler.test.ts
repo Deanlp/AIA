@@ -63,4 +63,12 @@ describe('review scheduler', () => {
     const item: ReviewItem = { learnerId: 'me', questionId: 'q', intervalDays: 3, nextDue: T0 + DAY_MS, lastResult: 'correct' };
     expect(pickWarmup([item], T0, () => 1)).toEqual([]);
   });
+
+  it('a skipped review brings back only the questions that were not answered', () => {
+    const mk = (id: string): ReviewItem => ({ learnerId: 'me', questionId: id, intervalDays: 3, nextDue: T0 - DAY_MS, lastResult: 'correct' });
+    const [first, ...skipped] = pickWarmup([mk('w1-a'), mk('w1-b'), mk('w1-c')], T0, () => 1);
+    // One answered, then "Skip review": nothing is saved for the rest.
+    const saved = [scheduleAnswer(first, 'me', first!.questionId, 'correct', T0), ...skipped];
+    expect(pickWarmup(saved, T0 + DAY_MS, () => 1).map((i) => i.questionId)).toEqual(['w1-b', 'w1-c']);
+  });
 });

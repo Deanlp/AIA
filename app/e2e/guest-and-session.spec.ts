@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { currentScreen, expectOnePrimary, finishCurrentLesson, onboard, readTable } from './helpers.ts';
 
 test('a guest finishes lesson 1 with no account, cookies or consent wall; one primary per screen', async ({ page, context }) => {
@@ -77,6 +77,71 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
   expect(sessions.filter((s) => s.ended === 'interrupted')).toHaveLength(1);
   const reviews = await readTable<{ intervalDays: number }>(again, 'reviews');
   expect(reviews[0]?.intervalDays).toBe(3);
+});
+
+interface SavedReview {
+  questionId: string;
+  nextDue: number;
+}
+
+/** Finishes the first two lessons, then opens the next session a day later, when both checks are due. */
+async function openDueReview(page: Page) {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Start lesson 1' }).click();
+  await finishCurrentLesson(page);
+  await page.getByRole('button', { name: 'Not now' }).click();
+  await page.getByRole('button', { name: 'Start · 5 min' }).click();
+  await finishCurrentLesson(page);
+  await expect(page.getByText('Session done')).toBeVisible();
+  await page.evaluate(() => localStorage.setItem('aia.dev.timeOffsetMs', String(25 * 3600 * 1000)));
+  await page.goto('/session?course=beginner-ai');
+  await expect(page.getByText('Warm-up: 1 of 2')).toBeVisible();
+}
+
+test('"Skip review" opens the lesson, saves nothing and the questions come back next session', async ({ page }) => {
+  await openDueReview(page);
+  await expectOnePrimary(page, 'quick review');
+  const tables = ['reviews', 'badges', 'settings'];
+  const before = await Promise.all(tables.map((t) => readTable(page, t)));
+
+  await page.getByRole('radio').first().click(); // picked but not checked
+  await page.getByRole('button', { name: 'Skip review' }).click();
+  expect(await currentScreen(page)).toBe(0);
+  await expect(page.getByText('Quick review')).toHaveCount(0);
+  // Skipped questions add nothing to the bar: 4 is its smallest value.
+  await expect(page.getByRole('progressbar', { name: 'Session progress' })).toHaveAttribute('aria-valuenow', '4');
+  expect(await Promise.all(tables.map((t) => readTable(page, t)))).toEqual(before);
+
+  await page.getByRole('button', { name: /^Leave the session/ }).click();
+  await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
+  await page.goto('/session?course=beginner-ai');
+  await expect(page.getByText('Warm-up: 1 of 2')).toBeVisible();
+});
+
+test('skipping part-way keeps the checked answer and leaves the rest due', async ({ page }) => {
+  await openDueReview(page);
+  const before = await readTable<SavedReview>(page, 'reviews');
+  await page.getByRole('radio').first().click();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByText('Warm-up: 2 of 2')).toBeVisible();
+  await page.getByRole('button', { name: 'Skip review' }).click();
+  expect(await currentScreen(page)).toBe(0);
+
+  await expect.poll(async () => (await readTable<SavedReview>(page, 'reviews'))
+    .filter((r) => r.nextDue !== before.find((b) => b.questionId === r.questionId)?.nextDue).length).toBe(1);
+});
+
+test('the last checked review question offers only "Next"', async ({ page }) => {
+  await openDueReview(page);
+  for (const n of [1, 2]) {
+    await expect(page.getByText(`Warm-up: ${n} of 2`)).toBeVisible();
+    await page.getByRole('radio').first().click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await expect(page.getByRole('button', { name: 'Skip review' })).toHaveCount(n === 1 ? 1 : 0);
+    await page.getByRole('button', { name: 'Next' }).click();
+  }
+  expect(await currentScreen(page)).toBe(0);
 });
 
 test('"Stop here" at a block boundary records a finished session', async ({ page }) => {
