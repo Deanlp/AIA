@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import { Award, Share2, X } from 'lucide-react';
-import { iconFor } from './AchievementCard.tsx';
+import { badgeTint, iconFor } from './AchievementCard.tsx';
 import { Button } from './Button.tsx';
 import { useOpenBadge } from './CelebrationToast.tsx';
 import { Fireworks, reducedMotion, type FireworksHandle } from './Fireworks.tsx';
@@ -132,7 +132,7 @@ function BadgeCelebration({ badge, onClose }: Props) {
                 return (
                   <li key={def.id}>
                     <button type="button" className={s.item} onClick={() => setShown(def)}>
-                      <span className={s.small}>
+                      <span className={s.small} {...badgeTint(def)}>
                         <Icon size={32} strokeWidth={2} aria-hidden="true" />
                       </span>
                       {def.name}
@@ -199,7 +199,7 @@ function FloatingBadge({ badge }: { badge: BadgeDef }) {
     </>
   );
   // Nothing moves with reduced motion, so there is nothing to tap for.
-  if (reducedMotion()) return <div className={s.medal}>{face}</div>;
+  if (reducedMotion()) return <div className={s.medal} {...badgeTint(badge)}>{face}</div>;
   const again = (e: MouseEvent<HTMLButtonElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     fireworks.current?.burst({ x: (r.left + r.width / 2) / window.innerWidth, y: (r.top + r.height / 2) / window.innerHeight });
@@ -207,7 +207,7 @@ function FloatingBadge({ badge }: { badge: BadgeDef }) {
   return (
     <>
       <Fireworks kind="badge" className={s.canvas} ref={fireworks} />
-      <button type="button" className={s.medal} onClick={again} aria-label={`${badge.name} badge: more fireworks`}>
+      <button type="button" className={s.medal} {...badgeTint(badge)} onClick={again} aria-label={`${badge.name} badge: more fireworks`}>
         {face}
       </button>
     </>

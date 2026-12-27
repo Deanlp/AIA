@@ -1,4 +1,4 @@
-import type { RawCourse, RawLesson } from './parse.ts';
+import type { RawCheck, RawCourse } from './parse.ts';
 
 /**
  * Quiz fairness: a learner shouldn't be able to pass by picking the longest (or the shortest) option.
@@ -28,18 +28,22 @@ export interface QuizFairness {
   problems: string[];
 }
 
-function optionLengths(lesson: RawLesson): { right: number; wrong: number[] } {
-  const lengths = lesson.check.options.map((o) => o.length);
-  return { right: lengths[lesson.check.correct] ?? 0, wrong: lengths.filter((_, i) => i !== lesson.check.correct) };
+function optionLengths(check: RawCheck): { right: number; wrong: number[] } {
+  const lengths = check.options.map((o) => o.length);
+  return { right: lengths[check.correct] ?? 0, wrong: lengths.filter((_, i) => i !== check.correct) };
 }
 
 export function quizFairness(course: Pick<RawCourse, 'id' | 'weeks'>): QuizFairness {
-  const lessons = course.weeks.flatMap((w) => w.lessons).filter((l) => l.check);
+  return questionFairness(course.id, course.weeks.flatMap((w) => w.lessons).filter((l) => l.check));
+}
+
+/** The same rules for any set of questions that belong together. */
+export function questionFairness(setId: string, lessons: { id: string; check: RawCheck }[]): QuizFairness {
   const problems: string[] = [];
   let longest = 0;
   let shortest = 0;
   for (const l of lessons) {
-    const { right, wrong } = optionLengths(l);
+    const { right, wrong } = optionLengths(l.check);
     const longestWrong = Math.max(...wrong);
     if (right > longestWrong) longest++;
     if (right < Math.min(...wrong)) shortest++;
@@ -53,5 +57,5 @@ export function quizFairness(course: Pick<RawCourse, 'id' | 'weeks'>): QuizFairn
       problems.push(`the right answer is the ${word} option in ${count} of ${quizzes} quizzes (at most ${Math.floor(quizzes * MAX_STANDOUT_SHARE)})`);
     }
   }
-  return { courseId: course.id, quizzes, longest, shortest, problems };
+  return { courseId: setId, quizzes, longest, shortest, problems };
 }

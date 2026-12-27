@@ -7,6 +7,8 @@ import { Journey } from './screens/Journey.tsx';
 import { Learn } from './screens/Learn.tsx';
 import { CourseRoom } from './screens/CourseRoom.tsx';
 import { SessionScreen } from './screens/Session.tsx';
+import { MasterScreen } from './screens/Master.tsx';
+import { MasterStepScreen } from './screens/MasterStep.tsx';
 import { Recap } from './screens/Recap.tsx';
 import { Rewards } from './screens/Rewards.tsx';
 import { Me } from './screens/Me.tsx';
@@ -52,6 +54,8 @@ export function App() {
   if (!ready) return null;
 
   if (path.startsWith('/course/')) return <CourseRoom key={path} id={decodeURIComponent(path.slice('/course/'.length))} />;
+  const master = /^\/master\/([\w-]+)(?:\/(\d+))?\/?$/.exec(path);
+  if (master) return master[2] ? <MasterStepScreen key={path} id={master[1]!} n={Number(master[2])} /> : <MasterScreen key={path} id={master[1]!} />;
   switch (path) {
     case '/':
       return <Welcome />;

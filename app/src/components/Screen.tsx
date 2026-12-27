@@ -9,6 +9,8 @@ interface Props {
   nav?: boolean;
   /** "home" (the dark gallery) or a course id: each course has its own coloured room. */
   room?: string;
+  /** The room's two colours turned around, for Master this. */
+  swap?: boolean;
   className?: string;
 }
 
@@ -24,15 +26,27 @@ const ROOM_COLOURS: Record<string, string> = {
   'everyday-ai': '#f2b8a2',
 };
 
-export function Screen({ children, actions, nav = false, room = 'home', className }: Props) {
+/** Each course's ink, which is the ground when the room is swapped. */
+const SWAPPED_COLOURS: Record<string, string> = {
+  'beginner-ai': '#16204d',
+  'ai-words': '#eeece7',
+  'ai-small-business': '#24210f',
+  'stay-safe': '#f8e4e8',
+  'ai-at-work': '#142c3b',
+  'side-hustle': '#3b2810',
+  'whatsapp-business': '#123a2a',
+  'everyday-ai': '#3d1f14',
+};
+
+export function Screen({ children, actions, nav = false, room = 'home', swap = false, className }: Props) {
   // Paint the page and the browser bar in the room's colour too.
   useEffect(() => {
-    const c = ROOM_COLOURS[room] ?? ROOM_COLOURS.home!;
+    const c = (swap ? SWAPPED_COLOURS[room] : undefined) ?? ROOM_COLOURS[room] ?? ROOM_COLOURS.home!;
     document.body.style.background = c;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', c);
-  }, [room]);
+  }, [room, swap]);
   return (
-    <div className={s.room} data-room={room}>
+    <div className={s.room} data-room={room} data-swap={swap || undefined}>
       <div className={`${s.screen} ${nav ? s.withNav : ''} ${className ?? ''}`}>
         <main className={s.main} id="main">
           {children}

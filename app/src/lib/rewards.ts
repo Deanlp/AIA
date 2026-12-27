@@ -1,5 +1,6 @@
 import { COMEBACK_DAYS, LESSON_STEPS, STREAK_STEPS } from './badges.ts';
 import { courses, courseLessons, lessonMeta } from './course.ts';
+import { isMasterId } from './masters.ts';
 import { streakDays } from './streak.ts';
 import { DAY_MS } from './time.ts';
 import type { Progress, Session } from './types.ts';
@@ -17,7 +18,7 @@ export function habitBadges(sessions: Session[], progress: Progress[], at: numbe
   const streak = streakDays(sessions, at);
   for (const n of STREAK_STEPS) if (streak >= n) out.push(`streak-${n}`);
 
-  const done = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
+  const done = new Set(progress.filter((p) => p.status === 'done' && !isMasterId(p.lessonId)).map((p) => p.lessonId));
   for (const n of LESSON_STEPS) if (done.size >= n) out.push(`lessons-${n}`);
 
   for (const c of courses) {

@@ -7,6 +7,7 @@ import { LessonCard } from '../components/LessonCard.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { Markdown } from '../components/Markdown.tsx';
 import { CopyPrompts } from '../components/CopyPrompt.tsx';
+import { MasterWay } from '../components/MasterWay.tsx';
 import { SwipeHint, SwipeNext } from '../components/SwipeNext.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useProgressButtonLabel } from '../lib/account.ts';
@@ -19,7 +20,8 @@ import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonR
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
 import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
-import { habitBadges } from '../lib/rewards.ts';
+import { awardHabits } from '../lib/finish.ts';
+import { isMasterId, masterTopic, topicOfferedAfter } from '../lib/masters.ts';
 import { syncBuddy } from '../lib/buddy.ts';
 import { newId } from '../lib/progressStore.ts';
 import { followOnCourse } from './onboardingData.ts';
@@ -221,14 +223,7 @@ export function SessionScreen() {
       if (!session) return;
       const at = now();
       await store.updateSession(session.id, { ended: how, endedAt: at, lastActiveAt: at });
-      // Streaks, lesson counts, course finishes and other habits, worked out from the history.
-      const [sessions, progress] = await Promise.all([store.allSessions(), store.allProgress()]);
-      const all = [...fresh];
-      for (const id of habitBadges(sessions, progress, at)) {
-        const def = badgeDef(id);
-        if (def && (await store.addBadge(id, at))) all.push(def);
-      }
-      setEarned(all);
+      setEarned([...fresh, ...(await awardHabits(store, at))]);
       setPhase({ k: 'wrapup' });
       // Let a buddy see today's learning. Works offline too: it simply tries again next time.
       void syncBuddy(store);
@@ -244,7 +239,7 @@ export function SessionScreen() {
     if (!lesson || !session) return;
     const at = now();
     const before = await store.allProgress();
-    const doneIds = new Set(before.filter((p) => p.status === 'done').map((p) => p.lessonId));
+    const doneIds = new Set(before.filter((p) => p.status === 'done' && !isMasterId(p.lessonId)).map((p) => p.lessonId));
     const firstEver = doneIds.size === 0;
     await store.saveProgress({ lessonId: lesson.id, lastScreen: lesson.screenCount, status: 'done', updatedAt: at });
     const weekIds = weekLessons(lesson.courseId, lesson.week).map((l) => l.id);
@@ -371,7 +366,7 @@ export function SessionScreen() {
           {tip}
           <div className={s.cardArea}>
             <LessonCard
-              caption={`Warm-up from week ${q.week}`}
+              caption={`Warm-up from ${masterTopic(q.topicId)?.title ?? `week ${q.week}`}`}
               heading="Quick review"
               question={
                 <>
@@ -647,6 +642,7 @@ export function SessionScreen() {
     navigate(`/session?course=${nextUp.courseId}&lesson=${nextUp.id}`, { replace: true });
   };
   const weekDone = earned.find((b) => b.kind === 'week');
+  const offered = topicOfferedAfter(doneIds);
   const showProgressInfo = isFirstSession;
   return (
     <>
@@ -693,6 +689,7 @@ export function SessionScreen() {
               <p className="heading">{nextUp.title}</p>
             </div>
           )}
+          {offered && <MasterWay topic={offered} onlyNew intro="Or go deeper on what you’ve just finished:" />}
         </div>
       </Screen>
       {signup && (

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useState } from 'react';
 import { Share2 } from 'lucide-react';
 import { createPortal } from 'react-dom';
-import { iconFor } from './AchievementCard.tsx';
+import { badgeTint, iconFor } from './AchievementCard.tsx';
 import { useToast } from './CelebrationToast.tsx';
 import { Fireworks } from './Fireworks.tsx';
 import { ShareBadge } from './ShareBadge.tsx';
@@ -40,7 +40,7 @@ export function EarnedBadges({ badges }: { badges: BadgeDef[] }) {
       {badges.map((b) => {
         const Icon = iconFor(b);
         return (
-          <div key={b.id}>
+          <div key={b.id} className={b.kind === 'master' ? s.topic : undefined} {...badgeTint(b)}>
             <button type="button" className={s.row} onClick={() => open(b)}>
               <span className={s.disc}>
                 <Icon size={32} strokeWidth={2} aria-hidden="true" />

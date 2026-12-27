@@ -3,6 +3,7 @@ import { ArrowLeft, Check, ChevronDown, CircleCheck, Circle, Play } from 'lucide
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { Cover } from '../components/Cover.tsx';
+import { MasterWay } from '../components/MasterWay.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
 import { WeeklyThemeBanner } from '../components/WeeklyThemeBanner.tsx';
 import { useApp } from '../AppState.tsx';
@@ -10,6 +11,7 @@ import { Link, navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, shortTitle, weekLessons, weekProgress } from '../lib/course.ts';
 import { currentLesson, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } from '../lib/sessionPlan.ts';
 import { countLabel, lessonTime } from '../lib/format.ts';
+import { topicsForWeek } from '../lib/masters.ts';
 import { lessonInCourseUrl, recapUrl } from '../lib/recap.ts';
 import type { LengthChoice, Progress } from '../lib/types.ts';
 import s from './CourseRoom.module.css';
@@ -181,6 +183,11 @@ export function CourseRoom({ id }: { id: string }) {
                     `${n}/${ls.length}`
                   )}
                 </span>
+                {topicsForWeek(c.id, w.week).map((t) => (
+                  <div key={t.id} className={s.deeper}>
+                    <MasterWay topic={t} />
+                  </div>
+                ))}
               </li>
             );
           })}

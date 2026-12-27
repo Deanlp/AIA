@@ -58,21 +58,38 @@ export interface RawCourse {
 
 const LETTERS = 'ABCD';
 
+/** A question as the app uses it: options with letter keys. */
+export function toQuestion(id: string, at: { lessonId: string; courseId: string; week: number }, c: RawCheck): LessonQuestion {
+  return {
+    id,
+    lessonId: at.lessonId,
+    courseId: at.courseId,
+    week: at.week,
+    question: c.q,
+    options: (c.options ?? []).map((text, i) => ({ key: LETTERS[i] ?? String(i), text })),
+    correct: LETTERS[c.correct] ?? '?',
+    why: Object.fromEntries(Object.entries(c.why ?? {}).map(([i, s]) => [LETTERS[Number(i)] ?? i, s])),
+  };
+}
+
+/** Rules for every question, in a lesson or a topic. */
+export function validateCheck(c: RawCheck | undefined): string[] {
+  const p: string[] = [];
+  if (!c || !c.q) return ['no Check'];
+  if (!Array.isArray(c.options) || c.options.length < 2 || c.options.length > 4) p.push('Check needs 2 to 4 options');
+  if (!(Number.isInteger(c.correct) && c.correct >= 0 && c.correct < (c.options?.length ?? 0))) p.push('Check: "correct" must point at an option');
+  (c.options ?? []).forEach((_, i) => {
+    if (i !== c.correct && !c.why?.[String(i)]?.trim()) p.push(`Check: wrong option ${LETTERS[i]} has no "why"`);
+  });
+  const qw = countWords(c.q);
+  if (qw > SCREEN_MAX_WORDS) p.push(`Check question has ${qw} words (max ${SCREEN_MAX_WORDS})`);
+  return p;
+}
+
 export function toLesson(courseId: string, week: RawWeek, raw: RawLesson, n: number): Lesson {
   const qid = `${raw.id}-q1`;
   const c = raw.check;
-  const question: LessonQuestion | null = c
-    ? {
-        id: qid,
-        lessonId: raw.id,
-        courseId,
-        week: week.week,
-        question: c.q,
-        options: (c.options ?? []).map((text, i) => ({ key: LETTERS[i] ?? String(i), text })),
-        correct: LETTERS[c.correct] ?? '?',
-        why: Object.fromEntries(Object.entries(c.why ?? {}).map(([i, s]) => [LETTERS[Number(i)] ?? i, s])),
-      }
-    : null;
+  const question: LessonQuestion | null = c ? toQuestion(qid, { lessonId: raw.id, courseId, week: week.week }, c) : null;
   const screens = [{ kind: 'hook' as const, body: raw.hook ?? '' }, ...(raw.teach ?? []).map((body) => ({ kind: 'teach' as const, body }))];
   const tryIt = raw.try?.trim() ? raw.try : null;
   return {
@@ -112,17 +129,7 @@ export function validateLesson(raw: RawLesson): string[] {
     if (w === 0) p.push(`Teach screen ${i + 1} is empty`);
     if (w > SCREEN_MAX_WORDS) p.push(`Teach screen ${i + 1} has ${w} words (max ${SCREEN_MAX_WORDS})`);
   });
-  const c = raw.check;
-  if (!c || !c.q) p.push('no Check');
-  else {
-    if (!Array.isArray(c.options) || c.options.length < 2 || c.options.length > 4) p.push('Check needs 2 to 4 options');
-    if (!(Number.isInteger(c.correct) && c.correct >= 0 && c.correct < (c.options?.length ?? 0))) p.push('Check: "correct" must point at an option');
-    (c.options ?? []).forEach((_, i) => {
-      if (i !== c.correct && !c.why?.[String(i)]?.trim()) p.push(`Check: wrong option ${LETTERS[i]} has no "why"`);
-    });
-    const qw = countWords(c.q);
-    if (qw > SCREEN_MAX_WORDS) p.push(`Check question has ${qw} words (max ${SCREEN_MAX_WORDS})`);
-  }
+  p.push(...validateCheck(raw.check));
   if (raw.try && countWords(raw.try) > SCREEN_MAX_WORDS) p.push(`Try it has ${countWords(raw.try)} words (max ${SCREEN_MAX_WORDS})`);
   if (!raw.recap?.trim()) p.push('no Recap');
   return p;

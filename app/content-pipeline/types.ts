@@ -14,6 +14,10 @@ export interface LessonQuestion {
   options: CheckOption[];
   correct: string;
   why: Record<string, string>; // one kind sentence per wrong option
+  /** Shown after any answer, right or wrong. Master this questions only. */
+  tip?: string;
+  /** The Master this topic it belongs to, when it isn't a lesson's question. */
+  topicId?: string;
 }
 
 export interface TextScreen {
@@ -76,4 +80,54 @@ export interface WeekFile {
 export interface CourseIndex {
   courses: CourseMeta[];
   lessons: LessonMeta[];
+}
+
+/* Master this: in-depth topics (content/masters/<id>.json). */
+
+/** One turn of a request that grows: what is added, what the AI writes back, and what to notice. */
+export interface BuildTurn {
+  add?: string;
+  answer: string;
+  note: string;
+  /** The button that leads to the next turn. */
+  next?: string;
+  good?: boolean;
+}
+
+export type MasterScreen =
+  | { kind: 'build'; heading: string; askLabel: string; ask: string; replyLabel: string; turns: BuildTurn[] }
+  | { kind: 'check'; heading: string; text?: string; replyLabel?: string; answer?: string; question: LessonQuestion }
+  | { kind: 'prompts'; heading: string; text: string; fillHeading: string; fillText: string; jobs: { name: string; prompt: string }[] }
+  | { kind: 'ticks'; heading: string; text: string; items: string[]; all: string; some: string }
+  | { kind: 'task'; heading: string; text: string; hint: string; items: string[] };
+
+export interface MasterStep {
+  /** "master-<topic>-<1 to 4>". Saved as progress, so it never changes. */
+  id: string;
+  title: string;
+  summary: string;
+  minutes: number;
+  screens: MasterScreen[];
+  /** The last check, in the last step only. */
+  final?: { pass: number; questions: LessonQuestion[] };
+}
+
+export interface MasterTopic {
+  id: string;
+  /** The course and week it grows from. */
+  courseId: string;
+  week: number;
+  title: string;
+  promise: string;
+  /** Lessons whose recap offers this topic. */
+  lessons: string[];
+  /** Shown as advice, never a lock. */
+  bestAfter: string[];
+  /** The lesson whose "Session done" offers it. */
+  offerAfter: string;
+  /** The last day a person checked the facts, YYYY-MM-DD. */
+  checkedOn: string;
+  sources: string[];
+  badge: { id: string; name: string; line: string };
+  steps: MasterStep[];
 }

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { toLesson, validateLesson, validateWeek, weekInfo, type RawCourse } from './parse.ts';
-import type { CourseMeta, Lesson, LessonMeta, WeekFile } from './types.ts';
+import { loadMasters } from './masters.ts';
+import type { CourseMeta, Lesson, LessonMeta, MasterTopic, WeekFile } from './types.ts';
 
 interface Catalogue {
   courses: { id: string; title: string; level: string; audience: string; description: string; prerequisites: string[]; file: string }[];
@@ -10,10 +11,13 @@ interface Catalogue {
 export interface CourseBuild {
   courses: CourseMeta[];
   lessons: Lesson[];
+  /** Master this topics. */
+  masters: MasterTopic[];
   errors: string[];
+  warnings: string[];
 }
 
-/** Loads content/catalogue.json and every course file. `dir` is the content folder. */
+/** Loads content/catalogue.json, every course file and every Master this topic. `dir` is the content folder. */
 export function loadCourses(dir: string): CourseBuild {
   const errors: string[] = [];
   const courses: CourseMeta[] = [];
@@ -54,7 +58,8 @@ export function loadCourses(dir: string): CourseBuild {
       weeks: (raw.weeks ?? []).map(weekInfo),
     });
   }
-  return { courses, lessons, errors };
+  const m = loadMasters(dir, courses, lessons);
+  return { courses, lessons, masters: m.masters, errors: [...errors, ...m.errors], warnings: m.warnings };
 }
 
 export function toMeta(l: Lesson): LessonMeta {

@@ -62,3 +62,5 @@ button.medal { cursor: pointer; }
   .medal { width: 128px; height: 128px; margin: var(--space-8) 0; }
   .sparks { inset: -34px; width: 184px; height: 184px; }
 }
+/* A topic badge's edge is its course's other colour. */
+.medal[data-topic], .small[data-topic] { border-color: var(--on-highlight); }

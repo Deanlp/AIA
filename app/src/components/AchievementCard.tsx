@@ -1,6 +1,7 @@
 import { Award, BookOpenCheck, Clock, Lock, MessageSquareText, PencilLine, Send, ShieldCheck, Sparkles, Wrench, FileCheck, Share2, RotateCcw, Flame, Library, GraduationCap, Compass, Brain, Undo2, Sunrise, Moon, Megaphone, Users, HeartHandshake, type LucideIcon } from 'lucide-react';
 import type { BadgeDef } from '../lib/badges.ts';
 import { Button } from './Button.tsx';
+import { PeopleIcon } from './StepPeople.tsx';
 import s from './AchievementCard.module.css';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -29,7 +30,13 @@ export function iconFor(badge: BadgeDef): LucideIcon {
   if (badge.id.startsWith('streak-')) return Flame;
   if (badge.id.startsWith('lessons-')) return Library;
   if (badge.kind === 'course') return GraduationCap;
+  if (badge.kind === 'master') return PeopleIcon;
   return badge.week ? WEEK_ICONS[(badge.week - 1) % WEEK_ICONS.length]! : Award;
+}
+
+/** A topic badge wears its course's colours. Spread on the element around the badge. */
+export function badgeTint(badge: BadgeDef): { 'data-topic'?: string } {
+  return badge.kind === 'master' ? { 'data-topic': badge.courseId } : {};
 }
 
 const WEEK_ICONS: LucideIcon[] = [MessageSquareText, PencilLine, Send, FileCheck, ShieldCheck, Wrench];
@@ -69,7 +76,7 @@ export function AchievementCard({ badge, earned, flipped = false, isNew, onFlip,
     );
   }
   return (
-    <div className={`${s.scene} ${flipped ? s.flipped : ''}`} data-testid={`badge-${badge.id}`}>
+    <div className={`${s.scene} ${flipped ? s.flipped : ''}`} data-testid={`badge-${badge.id}`} {...badgeTint(badge)}>
       {isNew && <span className={s.new} aria-label="New" role="img" />}
       <div className={s.card}>
         <button

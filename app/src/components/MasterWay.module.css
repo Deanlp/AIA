@@ -1,0 +1,11 @@
+.wrap { display: grid; gap: var(--space-2); }
+.wrap .way {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: center;
+  min-height: 48px; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg); color: var(--figure); text-decoration: none;
+}
+.way:active { transform: translateY(2px); }
+.way svg { flex: none; }
+.text { display: grid; gap: 2px; }
+@media (max-width: 359px) { .wrap .way { padding-left: var(--space-4); } }
+@media (prefers-reduced-motion: reduce) { .way:active { transform: none; } }

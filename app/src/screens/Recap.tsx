@@ -4,12 +4,14 @@ import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { CopyPrompts } from '../components/CopyPrompt.tsx';
 import { Markdown } from '../components/Markdown.tsx';
+import { MasterWay } from '../components/MasterWay.tsx';
 import { iconFor } from '../components/AchievementCard.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link, navigate, useLocation } from '../router.tsx';
 import { course, lessonPosition, loadLesson, shortTitle } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
+import { topicForLesson } from '../lib/masters.ts';
 import { lessonInCourseUrl, lessonRecap, mainPoints, type LessonRecap } from '../lib/recap.ts';
 import { formatDate } from '../lib/time.ts';
 import s from './Recap.module.css';
@@ -52,6 +54,7 @@ export function Recap() {
   const room = course(courseId ?? undefined)?.id;
   if (!recap) return <Screen room={room} nav>{null}</Screen>;
   const { lesson } = recap;
+  const topic = topicForLesson(lesson.id);
 
   return (
     <Screen room={room} nav>
@@ -92,8 +95,8 @@ export function Recap() {
             )
           )}
         </section>
-        {/* A button to a deeper lesson belongs here, above this one. */}
         <div className={s.actions}>
+          {topic && <MasterWay topic={topic} />}
           <Button full icon={BookOpen} onClick={() => navigate(`/session?course=${lesson.courseId}&lesson=${lesson.id}`)}>
             Read the lesson again
           </Button>
