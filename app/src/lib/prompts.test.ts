@@ -15,13 +15,21 @@ describe('findPrompts', () => {
 
   it('leaves out short quotes, bad examples and words for people', () => {
     expect(findPrompts('Ask: “Make it shorter.”')).toEqual([]);
-    expect(findPrompts('Before: “Write a message to my landlord.”')).toEqual([]);
+    expect(findPrompts('Bad prompt: “Write a message to my landlord.”')).toEqual([]);
     expect(findPrompts('Then tell one person: “Never install an app because a caller told you to.”')).toEqual([]);
     expect(findPrompts('Read this: “Urgent! Send your code for a badge.”')).toEqual([]);
   });
 
   it('drops the teaching labels from the 4-part example', () => {
-    expect(findPrompts('After: “You help a tenant (who). Write a short message (what).”')).toEqual(['You help a tenant. Write a short message.']);
+    expect(findPrompts('Good prompt: “You help a tenant (who). Write a short message (what).”')).toEqual(['You help a tenant. Write a short message.']);
+  });
+
+  it('offers only the good prompt in The 4-part prompt, never the bad one', () => {
+    const texts = screens.filter((s) => s.id === 'w2-l1').map((s) => s.text);
+    expect(texts.some((t) => t.startsWith('Bad prompt: “') && t.includes('” Good prompt: “'))).toBe(true);
+    const found = texts.flatMap(findPrompts);
+    expect(found.length).toBe(1);
+    expect(found[0]!.startsWith("You're helping a polite tenant. Write a WhatsApp message")).toBe(true);
   });
 
   it('works on the real lessons: many prompts, and none in the scam course', () => {
