@@ -40,6 +40,7 @@ export function loadCourses(dir: string): CourseBuild {
       for (const p of validateWeek(w)) errors.push(`${entry.id} week ${w.week}: ${p}`);
       (w.lessons ?? []).forEach((rl, i) => {
         for (const p of validateLesson(rl)) errors.push(`${entry.id} ${rl.id ?? `week ${w.week} lesson ${i + 1}`}: ${p}`);
+        if (rl.readInFull && !raw.fastTrack) errors.push(`${entry.id} ${rl.id}: "readInFull" only means something in a course with "fastTrack"`);
         if (seen.has(rl.id)) errors.push(`${entry.id}: duplicate lesson id ${rl.id}`);
         seen.add(rl.id);
         lessons.push(toLesson(raw.id, w, rl, i + 1));
@@ -53,6 +54,7 @@ export function loadCourses(dir: string): CourseBuild {
       audience: raw.audience,
       description: raw.description,
       prerequisites: raw.prerequisites ?? [],
+      ...(raw.fastTrack ? { fastTrack: true } : {}),
       weekCount: (raw.weeks ?? []).length,
       lessonCount: count,
       weeks: (raw.weeks ?? []).map(weekInfo),

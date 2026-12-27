@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Check, ChevronDown, CircleCheck, Circle, Play } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown, CircleCheck, Circle, FastForward, Play } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { Cover } from '../components/Cover.tsx';
+import { FastTrackWay } from '../components/FastTrackWay.tsx';
 import { MasterWay } from '../components/MasterWay.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
 import { WeeklyThemeBanner } from '../components/WeeklyThemeBanner.tsx';
@@ -10,10 +11,12 @@ import { useApp } from '../AppState.tsx';
 import { Link, navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, shortTitle, weekLessons, weekProgress } from '../lib/course.ts';
 import { currentLesson, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } from '../lib/sessionPlan.ts';
+import { coveredLessons, skippedLessons } from '../lib/fastTrack.ts';
 import { countLabel, lessonTime } from '../lib/format.ts';
 import { topicsForWeek } from '../lib/masters.ts';
 import { lessonInCourseUrl, recapUrl } from '../lib/recap.ts';
 import type { LengthChoice, Progress } from '../lib/types.ts';
+import { followOnCourse } from './onboardingData.ts';
 import s from './CourseRoom.module.css';
 
 /** A course's own room, in its cover's colours. */
@@ -47,13 +50,18 @@ export function CourseRoom({ id }: { id: string }) {
 
   const lessons = courseLessons(c.id);
   const done = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
+  // For what comes next, a lesson the learner said they know is out of the way too. Counts use `done`.
+  const skipped = skippedLessons(progress, settings?.fastTrack);
+  const covered = coveredLessons(progress, settings?.fastTrack);
   const doneHere = lessons.filter((l) => done.has(l.id)).length;
   const cur = currentLesson(progress.filter((p) => lessons.some((l) => l.id === p.lessonId)));
-  const next = lessons.find((l) => l.id === cur?.lessonId) ?? lessons.find((l) => !done.has(l.id));
+  const next = lessons.find((l) => l.id === cur?.lessonId) ?? lessons.find((l) => !covered.has(l.id));
   const week = c.weeks.find((w) => w.week === (next?.week ?? c.weekCount));
   const weekStats = week ? weekProgress(c.id, week.week, done) : { done: 0, total: 0 };
   const preferred: LengthChoice = settings?.lengthChoice ?? DEFAULT_LENGTH;
-  const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => done.has(l.id)));
+  const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => covered.has(l.id)));
+  // Someone on the fast track has no course badge to look at yet, so the page leads on to the next course.
+  const followOn = !next && lessons.some((l) => skipped.has(l.id)) ? followOnCourse(c.id, settings?.goal) : undefined;
   const start = (k?: LengthChoice) => {
     void saveSettings({ courseId: c.id, ...(k ? { lengthChoice: k } : {}) });
     navigate(`/session?course=${c.id}${k ? `&length=${k}` : ''}`);
@@ -74,6 +82,17 @@ export function CourseRoom({ id }: { id: string }) {
               {`Start · about ${LENGTH_MINUTES[preferred]} min`}
             </Button>
           )
+        ) : followOn ? (
+          <Button
+            full
+            icon={Play}
+            onClick={() => {
+              void saveSettings({ courseId: followOn });
+              navigate(`/course/${followOn}`);
+            }}
+          >
+            {`Open ${shortTitle(followOn)}`}
+          </Button>
         ) : (
           <Button full onClick={() => navigate('/rewards')}>
             See my badges
@@ -105,6 +124,8 @@ export function CourseRoom({ id }: { id: string }) {
           </p>
         )}
       </div>
+
+      <FastTrackWay courseId={c.id} progress={progress} />
 
       {next && week && (
         <WeeklyThemeBanner title={week.theme} overline={`This week: week ${week.week}`}>
@@ -141,6 +162,7 @@ export function CourseRoom({ id }: { id: string }) {
           {c.weeks.map((w) => {
             const ls = weekLessons(c.id, w.week);
             const n = ls.filter((l) => done.has(l.id)).length;
+            const toEarn = ls.filter((l) => skipped.has(l.id)).length;
             return (
               <li key={w.week} className={s.week}>
                 <span className={s.num} aria-hidden="true">
@@ -151,7 +173,10 @@ export function CourseRoom({ id }: { id: string }) {
                     <span className="sr-only">Week {w.week}: </span>
                     {w.theme}
                   </p>
-                  <p className="caption">Badge: {w.badge.name}</p>
+                  <p className="caption">
+                    Badge: {w.badge.name}
+                    {toEarn > 0 && `. Finish the ${toEarn === 1 ? 'one' : toEarn} you skipped to earn it`}
+                  </p>
                   <details open={backTo?.week === w.week || undefined}>
                     <summary className={`caption ${s.toggle}`}>
                       See or open the {countLabel(ls.length, 'lesson')}
@@ -160,14 +185,23 @@ export function CourseRoom({ id }: { id: string }) {
                     <ul className={s.lessons}>
                       {ls.map((l) => (
                         <li key={l.id} ref={l.id === backTo?.id ? backLink : undefined}>
-                          {done.has(l.id) ? <CircleCheck size={18} aria-label="Done" /> : <Circle size={18} aria-label="Not done" />}
+                          {done.has(l.id) ? (
+                            <CircleCheck size={18} aria-label="Done" />
+                          ) : skipped.has(l.id) ? (
+                            <FastForward size={18} aria-label="Skipped" />
+                          ) : (
+                            <Circle size={18} aria-label="Not done" />
+                          )}
                           {done.has(l.id) ? (
                             // The phone's Back button should come back to this lesson too, so its place goes in the history first.
                             <Link href={recapUrl(l)} onClick={() => history.replaceState(null, '', lessonInCourseUrl(l))}>
                               <span className={s.lessonName}>{l.title}</span> <span className={s.recap}>Recap</span>
                             </Link>
                           ) : (
-                            <Link href={`/session?course=${c.id}&lesson=${l.id}`}>{l.title}</Link>
+                            <Link href={`/session?course=${c.id}&lesson=${l.id}`}>
+                              <span className={s.lessonName}>{l.title}</span>
+                              {skipped.has(l.id) && <span className={s.recap}>You know this</span>}
+                            </Link>
                           )}
                         </li>
                       ))}

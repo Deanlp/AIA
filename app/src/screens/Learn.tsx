@@ -6,6 +6,7 @@ import { Cover } from '../components/Cover.tsx';
 import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
 import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE, withKnownLessons } from '../lib/course.ts';
+import { coveredLessons } from '../lib/fastTrack.ts';
 import { countLabel } from '../lib/format.ts';
 import { masterTopics, topicState } from '../lib/masters.ts';
 import { currentLesson } from '../lib/sessionPlan.ts';
@@ -77,6 +78,8 @@ export function Learn() {
   if (!progress) return <Screen nav>{null}</Screen>;
 
   const done = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
+  // For what comes next, a lesson the learner said they know is out of the way too. Counts use `done`.
+  const covered = coveredLessons(progress, settings?.fastTrack);
   const busyTopics = masterTopics.map((topic) => ({ topic, state: topicState(topic, progress) })).filter(({ state }) => state.started && !state.finished);
   const cur = currentLesson(withKnownLessons(progress));
   const curMeta = cur ? lessonMeta(cur.lessonId) : undefined;
@@ -86,7 +89,7 @@ export function Learn() {
   const streak = streakInfo.days >= 2 ? streakInfo.days : null;
   const earnedIds = new Set(badges.map((b) => b.badgeId));
   const askDownload = connectionType() === 'unknown' && !settings?.downloadAsked;
-  const nextWeek = courseLessons(myCourse.id).find((l) => !done.has(l.id))?.week ?? 1;
+  const nextWeek = courseLessons(myCourse.id).find((l) => !covered.has(l.id))?.week ?? 1;
 
   return (
     <Screen
@@ -150,7 +153,7 @@ export function Learn() {
             const total = c.lessonCount;
             const n = courseLessons(c.id).filter((l) => done.has(l.id)).length;
             const [spineBg, spineInk] = SPINE[c.id] ?? ['var(--home)', 'var(--home-ink)'];
-            const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => done.has(l.id)));
+            const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => covered.has(l.id)));
             return (
               <li
                 key={c.id}

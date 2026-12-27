@@ -31,6 +31,32 @@ describe('progress sync merge', () => {
     expect(mergeSnapshots(b, a).reviews[0]?.lastResult).toBe('correct');
   });
 
+  it('takes the newest fast track answers as a whole, whichever phone they came from', () => {
+    const track = (at: number, known: string[]) => snap({ settings: { fastTrack: { courseId: 'beginner-ai', at, known, learn: [] } } });
+    const older = track(10, ['l1', 'l2']);
+    const newer = track(20, []); // went back to the full course
+    expect(mergeSnapshots(older, newer).settings.fastTrack).toEqual(newer.settings.fastTrack);
+    expect(mergeSnapshots(newer, older).settings.fastTrack).toEqual(newer.settings.fastTrack);
+    // A phone from before the fast track sends nothing, and loses nothing.
+    expect(mergeSnapshots(older, snap({ settings: { goal: 'home' } })).settings.fastTrack).toEqual(older.settings.fastTrack);
+  });
+
+  it('keeps how it is going, and an answer over a question that was only shown', () => {
+    const pace = (p: unknown) => cleanSnapshot({ settings: { pace: p } });
+    expect(pace('easy').settings.pace).toBe('easy');
+    expect(pace('great').settings).toEqual({});
+    expect(mergeSnapshots(pace('much'), pace('asked')).settings.pace).toBe('much');
+    expect(mergeSnapshots(pace('asked'), pace('right')).settings.pace).toBe('right');
+    expect(mergeSnapshots(pace('easy'), snap({})).settings.pace).toBe('easy');
+  });
+
+  it('keeps only fast track answers of the right shape', () => {
+    const clean = (fastTrack: unknown) => cleanSnapshot({ settings: { fastTrack } }).settings.fastTrack;
+    expect(clean({ courseId: 'c', at: 5, known: ['a', 'a', 7, 'x'.repeat(200)], learn: ['a', 'b'], finishedAt: 6, extra: 1 })).toEqual({ courseId: 'c', at: 5, known: ['a'], learn: ['b'], finishedAt: 6 });
+    expect(clean({ courseId: 'c', at: 5, known: Array.from({ length: 500 }, (_, i) => `l${i}`), learn: [] })?.known).toHaveLength(100);
+    for (const bad of [null, 'x', [], {}, { courseId: 'c', at: 5 }, { courseId: 'c', at: 'now', known: [], learn: [] }, { at: 5, known: [], learn: [] }]) expect(clean(bad)).toBeUndefined();
+  });
+
   it('lets the phone in hand keep its settings, but never un-onboards', () => {
     const server = snap({ settings: { firstName: 'Thandi', goal: 'business', onboarded: true, rewardsSeenAt: 90 } });
     const phone = snap({ settings: { goal: 'safety', rewardsSeenAt: 10 } });

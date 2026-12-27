@@ -7,8 +7,9 @@ import { BuddyCard } from '../components/BuddyCard.tsx';
 import { ShareBadge } from '../components/ShareBadge.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
-import { BUDDY_BADGES, HABITS, MASTER_BADGES, QUESTS, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
+import { BUDDY_BADGES, HABITS, MASTER_BADGES, QUESTS, TRACK_BADGES, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
 import { courseLessons, courses, shortTitle } from '../lib/course.ts';
+import { onFastTrack } from '../lib/fastTrack.ts';
 import { masterTopics } from '../lib/masters.ts';
 import { dayKey, formatDate, now, DAY_MS } from '../lib/time.ts';
 import { learnedDays, streakFromDays, streakNote } from '../lib/streak.ts';
@@ -72,8 +73,9 @@ export function Rewards() {
     ...(topicBadges.length ? [{ title: 'Topics', defs: topicBadges, started: topicBadges.some((d) => topicStarted.has(d.id) && !earned.has(d.id)) }] : []),
     ...courses.map((c) => ({
       title: shortTitle(c.id),
-      defs: courseBadges(c.id),
-      started: courseLessons(c.id).some((l) => touched.has(l.id)),
+      // Only someone on the fast track sees its badge, and it comes first: it's the one they're closest to.
+      defs: [...TRACK_BADGES.filter((b) => b.courseId === c.id && (earned.has(b.id) || onFastTrack(c.id, settings?.fastTrack))), ...courseBadges(c.id)],
+      started: courseLessons(c.id).some((l) => touched.has(l.id)) || onFastTrack(c.id, settings?.fastTrack),
     })),
   ];
   const allDefs = groups.flatMap((g) => g.defs);
