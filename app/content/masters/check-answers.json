@@ -1,0 +1,268 @@
+{
+  "id": "check-answers",
+  "courseId": "everyday-ai",
+  "week": 3,
+  "title": "Checking AI’s answers",
+  "promise": "By the end you can take an AI answer that you plan to use, and say if it’s right, partly right or wrong.",
+  "lessons": [
+    "w1-l7",
+    "w2-look-it-up",
+    "w5-l2",
+    "w5-agrees",
+    "w5-l8"
+  ],
+  "bestAfter": [
+    "w1-l7",
+    "w2-look-it-up",
+    "w5-l2",
+    "w5-agrees"
+  ],
+  "offerAfter": "w5-l8",
+  "checkedOn": "2026-12-27",
+  "sources": [
+    "https://www.acts.co.za/electronic-communications-and-transactions-act-2002/44__cooling_off_period",
+    "https://www.saflii.org/za/legis/num_act/ecata2002427.pdf",
+    "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm"
+  ],
+  "badge": {
+    "id": "master-check-answers",
+    "name": "Checks first",
+    "line": "I checked what AI told me before I used it"
+  },
+  "steps": [
+    {
+      "id": "master-check-answers-1",
+      "title": "See it done",
+      "summary": "Watch one confident answer change when it’s checked.",
+      "minutes": 4,
+      "screens": [
+        {
+          "kind": "build",
+          "heading": "Can Thandi send the shoes back?",
+          "askLabel": "Thandi asks",
+          "ask": "I bought shoes online and they don’t fit. Can I return them?",
+          "replyLabel": "The AI writes",
+          "turns": [
+            {
+              "answer": "Yes! By law, you have 14 days to return anything that you buy online.",
+              "note": "It sounds sure, and Thandi would love it to be true. That’s a good reason to check it.",
+              "next": "Pick out the facts"
+            },
+            {
+              "add": "List each fact in your answer that I should check.",
+              "answer": "1. There’s a law about this. 2. You have 14 days. 3. It covers anything that you buy online.",
+              "note": "Three facts. If one is wrong, Thandi could be stuck with the shoes.",
+              "next": "Ask whose law it is"
+            },
+            {
+              "add": "Which country’s law is that?",
+              "answer": "That’s the rule in the European Union. You didn’t say where you live.",
+              "note": "A real rule, but for the wrong place. AI often leaves out where a rule comes from.",
+              "next": "Say where she lives"
+            },
+            {
+              "add": "I’m in South Africa. Use only official South African pages, and show me the links.",
+              "answer": "For many online buys, you may cancel within 7 days of getting the goods. You may have to pay to send them back. Here’s the link to the Act.",
+              "note": "7 days, not 14. Thandi opens the link and finds the 7 days on the page herself. Now she can act on it.",
+              "good": true
+            }
+          ]
+        },
+        {
+          "kind": "check",
+          "heading": "Which part matters?",
+          "q": "AI tells Mpho: “You get 15 days’ paid leave a year. Ask for yours early, so that your boss can plan.” What should Mpho check?",
+          "options": [
+            "The advice to ask early, because bosses differ",
+            "The 15 days, because it’s a rule with a number",
+            "Nothing, because it all sounds like good sense"
+          ],
+          "correct": 1,
+          "why": {
+            "0": "Asking early can’t do much harm. A wrong number can.",
+            "2": "Good advice can sit right next to a wrong number."
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-check-answers-2",
+      "title": "Do it with help",
+      "summary": "Check something of your own, with a prompt to fill in.",
+      "minutes": 8,
+      "screens": [
+        {
+          "kind": "prompts",
+          "heading": "Pick something to check",
+          "text": "Choose something that you’d really use this week.",
+          "fillHeading": "Fill the gaps",
+          "fillText": "Paste it into your AI app and swap each [gap] for your own words. Is it a message that asks for money or a code? Then stop. Don’t pay, tap or reply.",
+          "jobs": [
+            {
+              "name": "A rule, a fee or a date",
+              "prompt": "[Your question]. I’m in South Africa. Search the web and use only official pages. For each fact, give me the link and the sentence on the page that says it. If you can’t find one, say so."
+            },
+            {
+              "name": "Something that was sent to me",
+              "prompt": "Someone sent me this: [paste the message, without names or numbers]. List each claim in it that can be checked. For each one, tell me which official place would know. Don’t say that it’s true unless you can show me the page."
+            },
+            {
+              "name": "A sum",
+              "prompt": "Work this out step by step, one line for each step: [your numbers, and what you want to know]. At the end, list the numbers that you used, so that I can check them."
+            }
+          ]
+        },
+        {
+          "kind": "ticks",
+          "heading": "What did you find?",
+          "text": "Open the links, or take out a calculator. Then tick what’s true.",
+          "items": [
+            "I found it on a real page, or did the sum again myself",
+            "It’s about where I live, and it’s up to date",
+            "I could tell someone else how I know"
+          ],
+          "all": "That’s checked. Now you can use it.",
+          "some": "Then part of it is still a guess. Look for one more official page, or phone and ask."
+        }
+      ]
+    },
+    {
+      "id": "master-check-answers-3",
+      "title": "When the check goes wrong",
+      "summary": "Three checks that don’t give you a clear yes.",
+      "minutes": 5,
+      "screens": [
+        {
+          "kind": "check",
+          "heading": "The link doesn’t say it",
+          "text": "You ask when the library closes. You open the link that the AI gave you. It’s the library’s own page, but it doesn’t show any times.",
+          "replyLabel": "The AI writes",
+          "answer": "The library closes at 7pm on Fridays.",
+          "q": "What do you know now?",
+          "options": [
+            "It’s right, because the link is the library’s own",
+            "It’s wrong, because the page doesn’t mention it",
+            "Nothing yet. It’s a guess until a page says so"
+          ],
+          "correct": 2,
+          "why": {
+            "0": "A real page isn’t proof. The fact has to be on it.",
+            "1": "It could still be right. You just can’t tell from this page."
+          },
+          "tip": "Find the page with the times, or phone them."
+        },
+        {
+          "kind": "check",
+          "heading": "Two pages don’t agree",
+          "text": "You’re checking a municipal fee. A news story from last year says R120. The municipality’s own page, dated this month, says R135.",
+          "q": "Which one do you use?",
+          "options": [
+            "R120, because a journalist will have checked it",
+            "R135, from the municipality’s page this month",
+            "R127.50, because it’s halfway between the two"
+          ],
+          "correct": 1,
+          "why": {
+            "0": "It may have been right last year. Fees change.",
+            "2": "Halfway isn’t a source. Nobody charges that."
+          }
+        },
+        {
+          "kind": "check",
+          "heading": "The sum looks right",
+          "text": "You ask for the total of three repairs: R450, R320 and R275.",
+          "replyLabel": "The AI writes",
+          "answer": "The total is R1 145.",
+          "q": "What do you do?",
+          "options": [
+            "Add the three up yourself on a calculator",
+            "Ask the AI if it’s really sure about the total",
+            "Use it, because computers can do sums"
+          ],
+          "correct": 0,
+          "why": {
+            "1": "It can be sure and still be wrong.",
+            "2": "A chat app writes what looks right. That’s not the same as adding up."
+          },
+          "tip": "It’s R1 045. One wrong digit, and you’d pay R100 too much."
+        }
+      ]
+    },
+    {
+      "id": "master-check-answers-4",
+      "title": "On your own",
+      "summary": "Check an answer that you’ll use, then four questions.",
+      "minutes": 10,
+      "screens": [
+        {
+          "kind": "task",
+          "heading": "Check something you’ll use",
+          "text": "Ask your AI app something that you need to know this week. Check the answer before you use it. There’s no prompt this time.",
+          "hint": "Stuck? Start with the fact that would cost you the most if it’s wrong.",
+          "items": [
+            "I picked out the facts that matter",
+            "I found each one on an official page, or I know which ones I couldn’t find",
+            "For health, law or big money, I’ll ask a qualified person too"
+          ]
+        }
+      ],
+      "final": {
+        "pass": 3,
+        "questions": [
+          {
+            "q": "AI gives you a number for your bank’s fraud line. Where do you check it?",
+            "options": [
+              "In a second AI app, to see if it agrees",
+              "On the first website that a search shows",
+              "On the back of your own bank card"
+            ],
+            "correct": 2,
+            "why": {
+              "0": "Two apps can make the same mistake.",
+              "1": "Fake pages can also show up at the top of a search."
+            }
+          },
+          {
+            "q": "Which answer needs the most checking before you use it?",
+            "options": [
+              "What your landlord may take off your deposit",
+              "A birthday message for your favourite aunt",
+              "A friendlier way to say no to an invitation"
+            ],
+            "correct": 0,
+            "why": {
+              "1": "You can see for yourself if you like it.",
+              "2": "There’s no fact in it to get wrong."
+            }
+          },
+          {
+            "q": "AI says: “You have 30 days to change your mind.” What do you ask first?",
+            "options": [
+              "“Can you explain that to me in simpler words?”",
+              "“Which country’s law is that? Show me the page.”",
+              "“Are you really sure? Please check that again.”"
+            ],
+            "correct": 1,
+            "why": {
+              "0": "That makes it clearer, not truer.",
+              "2": "It can say yes and still be wrong."
+            }
+          },
+          {
+            "q": "Your sister needs a rule tonight. You have AI’s answer, but no page that says it. What do you tell her?",
+            "options": [
+              "“This is the rule. I looked it up for you.”",
+              "“AI told me this, but I couldn’t confirm it.”",
+              "“I don’t know. You’ll have to ask around.”"
+            ],
+            "correct": 1,
+            "why": {
+              "0": "She’d act on something that nobody has checked.",
+              "2": "You do know something. Tell her how sure you are."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
