@@ -51,8 +51,9 @@ test('a sitting of several lessons counts through the course too', async ({ page
   await page.goto('/session?course=beginner-ai&length=standard');
   await expectPosition(page, 1, all.length, 1, all[0]!.screenCount);
   await finishCurrentLesson(page);
-  await expect(page.getByText(`1 of ${all.length} lessons done`, { exact: true })).toBeVisible();
-  await expect(page.getByRole('progressbar', { name: 'Session progress' })).toHaveAttribute('aria-valuenow', String(Math.round(100 / all.length)));
+  // The note takes the place of the bar here.
+  await expect(page.getByTestId('progress-note')).toContainText(`1 of ${all.length} lessons done in AI Basics.`);
+  await expect(page.getByRole('progressbar')).toHaveCount(0);
   await page.getByRole('button', { name: 'Keep going' }).click();
   await expectPosition(page, 2, all.length, 1, all[1]!.screenCount);
 });

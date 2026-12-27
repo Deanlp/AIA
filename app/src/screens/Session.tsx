@@ -3,6 +3,7 @@ import { ArrowRight, BellOff, CircleCheck, Gift, Lightbulb, X, Check, Sparkles, 
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
+import { ProgressNote } from '../components/ProgressNote.tsx';
 import { LessonCard } from '../components/LessonCard.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { Markdown } from '../components/Markdown.tsx';
@@ -16,9 +17,9 @@ import { useProgressButtonLabel } from '../lib/account.ts';
 import { useApp } from '../AppState.tsx';
 import { EarnedBadges } from '../components/EarnedBadges.tsx';
 import { navigate, useLocation } from '../router.tsx';
-import { course, courseLessons, courseDone, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
+import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
 import { lessonProblem, type LessonProblem } from '../lib/lessonProblem.ts';
-import { countLabel, lessonTime, TASK_MINUTES } from '../lib/format.ts';
+import { lessonTime, TASK_MINUTES } from '../lib/format.ts';
 import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, reviewApplies, scheduleAnswer } from '../lib/scheduler.ts';
 import { coveredLessons, skippedLessons } from '../lib/fastTrack.ts';
@@ -27,6 +28,7 @@ import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib
 import { openNextLesson } from '../lib/nextLesson.ts';
 import { awardHabits } from '../lib/finish.ts';
 import { isMasterId, masterTopic, topicOfferedAfter } from '../lib/masters.ts';
+import { progressNote } from '../lib/progressNote.ts';
 import { syncBuddy } from '../lib/buddy.ts';
 import { newId } from '../lib/progressStore.ts';
 import { followOnCourse } from './onboardingData.ts';
@@ -73,6 +75,8 @@ export function SessionScreen() {
   /** Lessons the learner said they know: left out when choosing the next one, never counted as done. */
   const [skippedIds, setSkippedIds] = useState<Set<string>>(new Set());
   const [earned, setEarned] = useState<BadgeDef[]>([]);
+  /** Every badge the learner has, for the note after a lesson. */
+  const [badgeIds, setBadgeIds] = useState<Set<string>>(new Set());
   const [showTip, setShowTip] = useState(true);
   const [signup, setSignup] = useState(false);
   const [pace, setPace] = useState<PaceAnswer | null>(null);
@@ -238,17 +242,20 @@ export function SessionScreen() {
     if (run >= SHARP_MIND_RUN) await award(['sharp-mind'], true);
   };
 
+  const loadBadges = useCallback(async () => setBadgeIds(new Set((await store.allBadges()).map((b) => b.badgeId))), [store]);
+
   const endSession = useCallback(
     async (how: 'finished' | 'stopped_at_boundary', fresh: BadgeDef[]) => {
       if (!session) return;
       const at = now();
       await store.updateSession(session.id, { ended: how, endedAt: at, lastActiveAt: at });
       setEarned([...fresh, ...(await awardHabits(store, at))]);
+      await loadBadges();
       setPhase({ k: 'wrapup' });
       // Let a buddy see today's learning. Works offline too: it simply tries again next time.
       void syncBuddy(store);
     },
-    [session, store],
+    [session, store, loadBadges],
   );
 
   const finishBlock = async (triedIt: boolean) => {
@@ -271,6 +278,7 @@ export function SessionScreen() {
     }
     const allEarned = [...earned, ...fresh];
     setEarned(allEarned);
+    await loadBadges();
     const blocksDone = session.blocksDone + 1;
     const nextSession = { ...session, blocksDone, lastActiveAt: at };
     setSession(nextSession);
@@ -305,12 +313,16 @@ export function SessionScreen() {
     navigate(`/course/${courseId}`);
   };
 
+  const closeButton = (
+    <button type="button" className={s.close} onClick={() => void leave()} aria-label={reread ? 'Close the lesson' : 'Leave the session (your place is saved)'}>
+      <X size={24} strokeWidth={2} aria-hidden="true" />
+    </button>
+  );
+
   const header = (caption: string, value: number, ticks?: { total: number; current: number }) => (
     <div className={s.top}>
       <ProgressBar value={value} caption={caption} label="Session progress" ticks={ticks} />
-      <button type="button" className={s.close} onClick={() => void leave()} aria-label={reread ? 'Close the lesson' : 'Leave the session (your place is saved)'}>
-        <X size={24} strokeWidth={2} aria-hidden="true" />
-      </button>
+      {closeButton}
     </div>
   );
 
@@ -467,6 +479,8 @@ export function SessionScreen() {
   // A resumed session can already have completed all its planned blocks.
   // Its wrap-up still works without inventing a last lesson or week.
   if (!lesson && phase.k !== 'wrapup') return null;
+  const track = settings?.fastTrack;
+  const note = lesson && progressNote(lesson, { doneIds: completedIds, badgeIds, skippedIds, trackCourseId: track?.finishedAt ? track.courseId : undefined });
   const position = lesson ? lessonPosition(lesson) : '';
   const caption = lesson ? `${position}, ${shortTitle(lesson.courseId)}, ${lessonTime(lesson)}` : '';
 
@@ -630,7 +644,6 @@ export function SessionScreen() {
   if (phase.k === 'boundary' && lesson) {
     const nextId = plan[blockIdx + 1];
     const nextMeta = nextId ? lessonMeta(nextId) : undefined;
-    const inCourse = courseDone(lesson.courseId, completedIds);
     return (
       <Screen
         room={courseId}
@@ -650,16 +663,19 @@ export function SessionScreen() {
           </>
         }
       >
-        {header(`${inCourse.done} of ${inCourse.total} lessons done`, inCourse.done / inCourse.total)}
+        <div className={`${s.top} ${s.topPlain}`}>
+          <p className="overline">Lesson done</p>
+          {closeButton}
+        </div>
         {/* A swipe works once per key, so each failed try gets a new one. */}
         <SwipeNext key={stuck ? 'stuck' : 'boundary'} className={s.cardArea} onNext={() => void keepGoing()}>
           <div className={s.center}>
             <h1 className="display-lg">{lesson.title}</h1>
-            <p className="overline">Lesson done</p>
             <p className={`body-lg ${s.feedback} ${s.good}`}>
               <CircleCheck size={24} aria-hidden="true" />
               {lesson.recap}
             </p>
+            {note && <ProgressNote note={note} />}
             {nextMeta && (
               <div className={s.next}>
                 <p className="caption">Up next: {lessonTime(nextMeta)}</p>
@@ -732,7 +748,7 @@ export function SessionScreen() {
               ))}
             </div>
           )}
-          {lesson && <WeekProgress courseId={lesson.courseId} week={lesson.week} />}
+          {note && <ProgressNote note={note} />}
           <PaceCheck courseId={courseId} value={pace} onChange={setPace} />
           {weekDone && (
             <Button variant="secondary" full icon={Gift} onClick={() => void shareGift()}>
@@ -753,16 +769,4 @@ export function SessionScreen() {
       )}
     </>
   );
-}
-
-function WeekProgress({ courseId, week }: { courseId: string; week: number }) {
-  const { store } = useApp();
-  const [done, setDone] = useState(0);
-  const ids = weekLessons(courseId, week).map((l) => l.id);
-  useEffect(() => {
-    void store.allProgress().then((ps) => setDone(ps.filter((p) => p.status === 'done' && ids.includes(p.lessonId)).length));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [store, courseId, week]);
-  const theme = weekInfo(courseId, week)?.theme ?? '';
-  return <ProgressBar value={done / Math.max(ids.length, 1)} caption={`Week ${week}, ${theme}: ${done} of ${countLabel(ids.length, 'lesson')}`} label="Week progress" />;
 }
