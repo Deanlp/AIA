@@ -25,13 +25,13 @@ import { pickWarmup, reviewApplies, scheduleAnswer } from '../lib/scheduler.ts';
 import { coveredLessons, skippedLessons } from '../lib/fastTrack.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
 import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
+import { nextCourse } from '../lib/nextCourse.ts';
 import { openNextLesson } from '../lib/nextLesson.ts';
 import { awardHabits } from '../lib/finish.ts';
 import { isMasterId, masterTopic, topicOfferedAfter } from '../lib/masters.ts';
 import { progressNote } from '../lib/progressNote.ts';
 import { syncBuddy } from '../lib/buddy.ts';
 import { newId } from '../lib/progressStore.ts';
-import { followOnCourse } from './onboardingData.ts';
 import { now } from '../lib/time.ts';
 import { shareGift } from '../lib/share.ts';
 import type { LengthChoice, ReviewItem, Session as SessionRow } from '../lib/types.ts';
@@ -108,10 +108,9 @@ export function SessionScreen() {
           course(settings?.courseId)?.id ??
           DEFAULT_COURSE;
         if (!asked && !(open && isResumable(open, at))) {
-          // A finished course hands over to its follow-on (AI Basics -> Everyday Life or Small Business).
+          // A finished course hands over to the next one.
           const doneSet = coveredLessons(progress, settings?.fastTrack);
-          const next = followOnCourse(cid, settings?.goal);
-          if (next && !nextUnfinishedLesson(cid, doneSet) && nextUnfinishedLesson(next, doneSet)) cid = next;
+          if (!nextUnfinishedLesson(cid, doneSet)) cid = nextCourse(cid, settings?.goal, doneSet) ?? cid;
         }
         setCourseId(cid);
         const readyIds = courseLessons(cid).map((l) => l.id);
@@ -366,10 +365,23 @@ export function SessionScreen() {
   }
 
   if (phase.k === 'empty') {
+    const following = nextCourse(courseId, settings?.goal, new Set([...completedIds, ...skippedIds]));
+    const openNext = () => {
+      if (!following) return navigate('/rewards');
+      void saveSettings({ courseId: following });
+      navigate(`/course/${following}`);
+    };
     return (
-      <Screen room={courseId} actions={<Button full onClick={() => navigate('/rewards')}>See my rewards</Button>}>
-        <h1 className="display-lg">You’re up to date</h1>
-        <p className="body-lg">You’ve finished every lesson that’s ready. New lessons are coming soon.</p>
+      <Screen
+        room={courseId}
+        actions={
+          <Button full onClick={openNext}>
+            {following ? `Open ${shortTitle(following)}` : 'See my badges'}
+          </Button>
+        }
+      >
+        <h1 className="display-lg">{following ? `You’ve finished ${shortTitle(courseId)}` : 'You’ve finished every course'}</h1>
+        <p className="body-lg">{following ? `Next is ${shortTitle(following)}.` : 'Open any lesson again to go over it.'}</p>
       </Screen>
     );
   }
@@ -693,8 +705,8 @@ export function SessionScreen() {
   const recaps = doneIds.slice(-2).map((id) => lessonMeta(id)?.recap).filter(Boolean) as string[];
   const covered = new Set([...completedIds, ...skippedIds]);
   const nextId = nextAfter(courseLessons(courseId).map((l) => l.id), covered, lesson?.id);
-  // A finished course carries on in its follow-on, when it has one with lessons left.
-  const followOn = nextId ? undefined : followOnCourse(courseId, settings?.goal);
+  // A finished course carries on in the next one that has lessons left.
+  const followOn = nextId ? undefined : nextCourse(courseId, settings?.goal, covered);
   const nextUp = nextId ? lessonMeta(nextId) : followOn ? nextUnfinishedLesson(followOn, covered) : undefined;
   const newCourse = nextUp && nextUp.courseId !== courseId;
   const carryOn = () => {

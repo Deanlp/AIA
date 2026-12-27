@@ -14,9 +14,9 @@ import { currentLesson, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } f
 import { coveredLessons, skippedLessons } from '../lib/fastTrack.ts';
 import { countLabel, lessonTime } from '../lib/format.ts';
 import { topicsForWeek } from '../lib/masters.ts';
+import { nextCourse } from '../lib/nextCourse.ts';
 import { lessonInCourseUrl, recapUrl } from '../lib/recap.ts';
 import type { LengthChoice, Progress } from '../lib/types.ts';
-import { followOnCourse } from './onboardingData.ts';
 import s from './CourseRoom.module.css';
 
 /** A course's own room, in its cover's colours. */
@@ -60,8 +60,8 @@ export function CourseRoom({ id }: { id: string }) {
   const weekStats = week ? weekProgress(c.id, week.week, done) : { done: 0, total: 0 };
   const preferred: LengthChoice = settings?.lengthChoice ?? DEFAULT_LENGTH;
   const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => covered.has(l.id)));
-  // Someone on the fast track has no course badge to look at yet, so the page leads on to the next course.
-  const followOn = !next && lessons.some((l) => skipped.has(l.id)) ? followOnCourse(c.id, settings?.goal) : undefined;
+  // Nothing left here: the page leads on to the next course.
+  const followOn = next ? undefined : nextCourse(c.id, settings?.goal, covered);
   const start = (k?: LengthChoice) => {
     void saveSettings({ courseId: c.id, ...(k ? { lengthChoice: k } : {}) });
     navigate(`/session?course=${c.id}${k ? `&length=${k}` : ''}`);

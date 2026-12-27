@@ -9,6 +9,7 @@ import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE,
 import { coveredLessons } from '../lib/fastTrack.ts';
 import { countLabel } from '../lib/format.ts';
 import { masterTopics, topicState } from '../lib/masters.ts';
+import { nextCourse } from '../lib/nextCourse.ts';
 import { currentLesson } from '../lib/sessionPlan.ts';
 import { learnedDays, streakFromDays } from '../lib/streak.ts';
 import { QUESTS, badgeDef } from '../lib/badges.ts';
@@ -83,12 +84,17 @@ export function Learn() {
   const busyTopics = masterTopics.map((topic) => ({ topic, state: topicState(topic, progress) })).filter(({ state }) => state.started && !state.finished);
   const cur = currentLesson(withKnownLessons(progress));
   const curMeta = cur ? lessonMeta(cur.lessonId) : undefined;
-  const myCourse = course(settings?.courseId) ?? course(DEFAULT_COURSE)!;
+  const lastCourse = course(settings?.courseId) ?? course(DEFAULT_COURSE)!;
+  const finished = (id: string) => courseLessons(id).every((l) => covered.has(l.id));
+  // Once a course is finished, the page leads on to the next one.
+  const nextId = finished(lastCourse.id) ? nextCourse(lastCourse.id, settings?.goal, covered) : lastCourse.id;
+  const myCourse = course(nextId) ?? lastCourse;
+  const topicLeft = masterTopics.find((topic) => !topicState(topic, progress).finished);
   const streakInfo = streakFromDays(learnedDays(sessions), now());
   // Streaks only show from 2 days: lead with badges, not things to lose.
   const streak = streakInfo.days >= 2 ? streakInfo.days : null;
   const earnedIds = new Set(badges.map((b) => b.badgeId));
-  const askDownload = connectionType() === 'unknown' && !settings?.downloadAsked;
+  const askDownload = nextId !== undefined && connectionType() === 'unknown' && !settings?.downloadAsked;
   const nextWeek = courseLessons(myCourse.id).find((l) => !covered.has(l.id))?.week ?? 1;
 
   return (
@@ -99,9 +105,17 @@ export function Learn() {
           <Button full icon={Play} onClick={() => navigate(`/session?course=${curMeta.courseId}`)}>
             Continue
           </Button>
+        ) : nextId ? (
+          <Button full icon={Play} onClick={() => navigate(`/course/${nextId}`)}>
+            {`Open ${shortTitle(nextId)}`}
+          </Button>
+        ) : topicLeft ? (
+          <Button full icon={Play} onClick={() => navigate(`/master/${topicLeft.id}`)}>
+            {`Master this: ${topicLeft.title}`}
+          </Button>
         ) : (
-          <Button full icon={Play} onClick={() => navigate(`/course/${myCourse.id}`)}>
-            {`Open ${shortTitle(myCourse.id)}`}
+          <Button full onClick={() => navigate('/rewards')}>
+            See my badges
           </Button>
         )
       }
@@ -152,6 +166,8 @@ export function Learn() {
           {courses.map((c, i) => {
             const total = c.lessonCount;
             const n = courseLessons(c.id).filter((l) => done.has(l.id)).length;
+            // Someone on the fast track finishes a course without doing every lesson.
+            const viaTrack = n < total && finished(c.id);
             const [spineBg, spineInk] = SPINE[c.id] ?? ['var(--home)', 'var(--home-ink)'];
             const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => covered.has(l.id)));
             return (
@@ -162,7 +178,7 @@ export function Learn() {
                   books.current[i] = el;
                 }}
               >
-                <Link href={`/course/${c.id}`} className={s.book} aria-label={`${c.title}. ${c.level}, ${countLabel(c.weekCount, 'week')}. ${n} of ${countLabel(total, 'lesson')} done.`}>
+                <Link href={`/course/${c.id}`} className={s.book} aria-label={`${c.title}. ${c.level}, ${countLabel(c.weekCount, 'week')}. ${viaTrack ? 'Fast track done' : `${n} of ${countLabel(total, 'lesson')} done`}.`}>
                   <span className={s.object}>
                     <span className={s.spine} style={{ background: spineBg, color: spineInk }}>
                       {shortTitle(c.id)}
@@ -178,7 +194,7 @@ export function Learn() {
                     )}
                     <hr className="rule" />
                     <span className={s.meta}>
-                      {c.level}, {countLabel(c.weekCount, 'week')}, {n > 0 ? `${n} of ${total} done` : countLabel(total, 'lesson')}
+                      {c.level}, {countLabel(c.weekCount, 'week')}, {viaTrack ? 'fast track done' : n > 0 ? `${n} of ${total} done` : countLabel(total, 'lesson')}
                     </span>
                     {needs.length > 0 && <span className={s.meta}>Best after: {needs.map(shortTitle).join(', ')}</span>}
                   </span>
@@ -189,25 +205,28 @@ export function Learn() {
         </ul>
       </div>
 
-      <section className={s.card} aria-labelledby="quests-h">
-        <h2 className="heading" id="quests-h">
-          First steps
-        </h2>
-        <ul className={s.quests}>
-          {QUESTS.map((q) => {
-            const ok = earnedIds.has(q.id);
-            return (
-              <li key={q.id} className={s.quest}>
-                {ok ? <CircleCheck size={24} aria-hidden="true" /> : <Circle size={24} aria-hidden="true" />}
-                <span className="body">
-                  {q.howToEarn}
-                  <span className="sr-only">{ok ? ' (done)' : ' (to do)'}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      {/* Gone once all of them are done. */}
+      {QUESTS.some((q) => !earnedIds.has(q.id)) && (
+        <section className={s.card} aria-labelledby="quests-h">
+          <h2 className="heading" id="quests-h">
+            First steps
+          </h2>
+          <ul className={s.quests}>
+            {QUESTS.map((q) => {
+              const ok = earnedIds.has(q.id);
+              return (
+                <li key={q.id} className={s.quest}>
+                  {ok ? <CircleCheck size={24} aria-hidden="true" /> : <Circle size={24} aria-hidden="true" />}
+                  <span className="body">
+                    {q.howToEarn}
+                    <span className="sr-only">{ok ? ' (done)' : ' (to do)'}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
 
       {askDownload && (
         <section className={s.card} aria-labelledby="dl-h">
