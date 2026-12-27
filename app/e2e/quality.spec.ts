@@ -140,3 +140,11 @@ test('first load is under 3 seconds on throttled Fast 3G; a lesson uses less tha
   expect(bytes / 8).toBeLessThan(1024 * 1024);
   expect(bytes).toBeLessThan(1024 * 1024);
 });
+
+test('the main button in a pop-up is filled', async ({ page }) => {
+  await onboard(page);
+  await page.goto('/me');
+  await page.getByRole('button', { name: 'About my progress' }).click();
+  const back = page.getByRole('dialog').getByRole('button', { name: 'Back to it' });
+  await expect(back).toHaveCSS('background-color', 'rgb(33, 26, 29)');
+});
