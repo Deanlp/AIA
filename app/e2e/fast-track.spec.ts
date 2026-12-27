@@ -164,3 +164,27 @@ test('"How’s it going?" is asked once after three lessons, and "Too easy" lead
   await expect(page.getByText('Session done')).toBeVisible();
   await expect(check).toHaveCount(0);
 });
+
+test('a skipped lesson’s question comes back the next day, and a wrong answer offers the lesson', async ({ page }) => {
+  await onboard(page);
+  await page.goto('/fast-track?course=beginner-ai');
+  await answerCards(page, /^$/);
+  const reviews = await readTable<{ lastResult: string | null; nextDue: number }>(page, 'reviews');
+  expect(reviews.every((r) => r.lastResult === null)).toBe(true);
+  expect(reviews.filter((r) => r.nextDue <= Date.now() + 86_400_000)).toHaveLength(2);
+
+  // Two lessons are left, so today's session has no quick review.
+  await page.getByRole('button', { name: 'Start my list' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'What never to share' })).toBeVisible();
+  await finishCurrentLesson(page);
+  await page.evaluate(() => localStorage.setItem('aia.dev.timeOffsetMs', String(86_400_000)));
+  await page.goto('/session?course=beginner-ai');
+  await expect(page.getByText('You said you know “What AI is (and isn’t)”')).toBeVisible();
+  await expectOnePrimary(page, 'quick review of a skipped lesson');
+  await page.getByRole('radio', { name: /search engine/ }).click();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await expect(page.getByRole('status')).toContainText('The lesson takes 2 minutes if you want it');
+  await expectOnePrimary(page, 'wrong answer');
+  await page.getByRole('button', { name: 'Read the lesson' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: /What AI is/ })).toBeVisible();
+});

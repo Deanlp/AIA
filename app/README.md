@@ -109,6 +109,7 @@ On the course page, a finished lesson goes to its **recap card** first: `/recap?
 - **Skipped isn't done.** The answers are one optional setting, `fastTrack`, not progress rows. Only what comes *next* looks at them: the next lesson, moving on to the follow-on course, and "Best after …". Use `coveredLessons` for that, and `done` for every count, recap and badge. A skipped lesson opens as a normal lesson, and counts once it's finished.
 - **Finished and started lessons have no card.** Opening a skipped lesson and leaving it halfway puts it back on the list.
 - **The first full run counts as that day's learning.** It's saved as one session that has already ended, with no lessons in it (`blocksPlanned: 0`) and a fixed id, so going through the cards again adds nothing.
+- **Their word, checked later.** The questions of the lessons they know join the quick review, two a day from the next day (`planReviews`), with `lastResult: null` until they're answered. A wrong answer offers the lesson and changes nothing else. After going back to the full course these questions wait until the lesson is finished (`reviewApplies`).
 - **Two phones:** the newest change wins as a whole. Joining the lists would undo going back to the full course.
 - **No swiping on a card:** a swipe means "next" everywhere else, and here it would answer for the learner.
 

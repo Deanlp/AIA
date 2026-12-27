@@ -63,7 +63,9 @@ export function FastTrackScreen() {
       const last = cardsLeft(courseId, progress, next).length === 0;
       await saveSettings({ courseId, fastTrack: last ? { ...next, finishedAt: at } : next });
       if (last) {
-        setEarned(await finishCards(store, courseId, openedAt, at));
+        const known = skippedLessons(progress, next);
+        const questions = cards.flatMap((l) => (known.has(l.id) && l.question ? [l.question.id] : []));
+        setEarned(await finishCards(store, courseId, questions, openedAt, at));
         // The lessons on the list can be in any week.
         if (connectionType() === 'wifi') void autoDownload(courseId, 1);
       }
