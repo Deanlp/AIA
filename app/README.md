@@ -156,6 +156,7 @@ The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is sepa
 9. **Week-1 Try-it tasks** never ask for personal details before Lesson 6 ("What never to share"). Lessons 2–5 say so explicitly.
 10. **Download prompt.** Where the Network Information API is missing (iOS, desktop), Learn asks once whether to save this week and next for offline use.
 11. **Week-2 lesson 1** is the worked example verbatim. The Hook, three Teach screens, Check, Try it and Recap follow the brief.
+12. **Swiping.** A swipe left does the same as the one button that moves on (`src/components/SwipeNext.tsx`, rules in `src/lib/swipe.ts`), and the button always stays. It works on lesson text, a checked question, "Welcome back" and between two lessons. It does nothing on an unchecked question, on a Try-it screen (the learner says whether they did it), in the quick review, or where the button leaves the lesson. Touches near the screen's edge are left to the phone's back gesture.
 
 ## Measured (production build, Playwright, Pixel 7 profile)
 

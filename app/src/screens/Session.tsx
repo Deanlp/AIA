@@ -7,6 +7,7 @@ import { LessonCard } from '../components/LessonCard.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { Markdown } from '../components/Markdown.tsx';
 import { CopyPrompts } from '../components/CopyPrompt.tsx';
+import { SwipeHint, SwipeNext } from '../components/SwipeNext.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useProgressButtonLabel } from '../lib/account.ts';
 import { useApp } from '../AppState.tsx';
@@ -437,17 +438,18 @@ export function SessionScreen() {
   const caption = lesson ? `${lesson.minutes} min, ${lessonPosition(lesson)}, ${shortTitle(lesson.courseId)}` : '';
 
   if (phase.k === 'recap' && lesson) {
+    const carryOn = () => goScreen(phase.screen);
     return (
       <Screen room={courseId}>
         <div className={s.wrap}>
           {header(`Lesson ${blockIdx + 1} of ${totalBlocks}`, (doneUnitsBefore + phase.screen) / totalUnits)}
           {tip}
-          <div className={s.cardArea}>
+          <SwipeNext key="recap" className={s.cardArea} onNext={carryOn}>
             <LessonCard
               caption={caption}
               heading="Welcome back"
               action={
-                <Button full iconAfter={ArrowRight} onClick={() => goScreen(phase.screen)}>
+                <Button full iconAfter={ArrowRight} onClick={carryOn}>
                   Carry on
                 </Button>
               }
@@ -457,7 +459,7 @@ export function SessionScreen() {
               </p>
               <p className="caption">We’ll pick up on the screen where you stopped in “{lesson.title}”.</p>
             </LessonCard>
-          </div>
+          </SwipeNext>
         </div>
       </Screen>
     );
@@ -469,17 +471,24 @@ export function SessionScreen() {
     const sessionValue = (doneUnitsBefore + screen) / totalUnits;
     const sessionCaption = `Lesson ${blockIdx + 1} of ${totalBlocks}, screen ${screen + 1} of ${lesson.screenCount}`;
     let card;
+    /** What a swipe does here: the same as the one button that moves on. Unset where the learner has to choose or answer first. */
+    let onSwipe: (() => void) | undefined;
     if (screen < textCount) {
       const sc = lesson.screens[screen]!;
+      const next = () => goScreen(screen + 1);
+      onSwipe = next;
       card = (
         <LessonCard
           caption={lesson.task && sc.kind === 'teach' ? `Real task, step ${screen} of ${textCount - 1}` : caption}
           heading={lesson.title}
           headingId="lesson-heading"
           action={
-            <Button full iconAfter={ArrowRight} onClick={() => goScreen(screen + 1)}>
-              {sc.kind === 'hook' ? "Let's go" : 'Next'}
-            </Button>
+            <>
+              <Button full iconAfter={ArrowRight} onClick={next}>
+                {sc.kind === 'hook' ? "Let's go" : 'Next'}
+              </Button>
+              {screen === 0 && <SwipeHint />}
+            </>
           }
         >
           <div data-testid="screen" data-screen={screen}>
@@ -491,6 +500,9 @@ export function SessionScreen() {
     } else if (screen === textCount && lesson.question) {
       const q = lesson.question;
       const correct = answer.selected === q.correct;
+      const next = () => (lesson.tryIt ? goScreen(screen + 1) : void finishBlock(false));
+      // Re-reading without a "Try it" ends with "Back to the course", and a swipe never leaves the lesson.
+      if (answer.checked && (lesson.tryIt || !reread)) onSwipe = next;
       card = (
         <LessonCard
           caption={caption}
@@ -520,11 +532,7 @@ export function SessionScreen() {
           }
           action={
             answer.checked ? (
-              <Button
-                full
-                iconAfter={ArrowRight}
-                onClick={() => (lesson.tryIt ? goScreen(screen + 1) : void finishBlock(false))}
-              >
+              <Button full iconAfter={ArrowRight} onClick={next}>
                 {lesson.tryIt ? 'Next' : reread ? 'Back to the course' : 'Finish lesson'}
               </Button>
             ) : (
@@ -578,9 +586,9 @@ export function SessionScreen() {
         <div className={s.wrap}>
           {header(sessionCaption, sessionValue, { total: lesson.screenCount, current: screen })}
           {tip}
-          <div className={`${s.cardArea} enter`} key={`${lesson.id}-${screen}`}>
+          <SwipeNext className={`${s.cardArea} enter`} key={`${lesson.id}-${screen}`} onNext={onSwipe}>
             {card}
-          </div>
+          </SwipeNext>
         </div>
       </Screen>
     );
@@ -604,21 +612,23 @@ export function SessionScreen() {
         }
       >
         {header(`${blockIdx + 1} of ${totalBlocks} lessons done`, (doneUnitsBefore + lesson.screenCount) / totalUnits)}
-        <div className={s.center}>
-          <h1 className="display-lg">{lesson.title}</h1>
-          <p className="overline">Lesson done</p>
-          <p className={`body-lg ${s.feedback} ${s.good}`}>
-            <CircleCheck size={24} aria-hidden="true" />
-            {lesson.recap}
-          </p>
-          {nextMeta && (
-            <div className={s.next}>
-              <p className="caption">Up next: {nextMeta.minutes} min</p>
-              <p className="heading">{nextMeta.title}</p>
-            </div>
-          )}
-          <p className="caption">Stopping now still counts as a finished session.</p>
-        </div>
+        <SwipeNext className={s.cardArea} onNext={() => void keepGoing()}>
+          <div className={s.center}>
+            <h1 className="display-lg">{lesson.title}</h1>
+            <p className="overline">Lesson done</p>
+            <p className={`body-lg ${s.feedback} ${s.good}`}>
+              <CircleCheck size={24} aria-hidden="true" />
+              {lesson.recap}
+            </p>
+            {nextMeta && (
+              <div className={s.next}>
+                <p className="caption">Up next: {nextMeta.minutes} min</p>
+                <p className="heading">{nextMeta.title}</p>
+              </div>
+            )}
+            <p className="caption">Stopping now still counts as a finished session.</p>
+          </div>
+        </SwipeNext>
       </Screen>
     );
   }
