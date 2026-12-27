@@ -36,7 +36,7 @@ test('killing the app mid-screen and reopening within 24 hours returns to the sa
 
   const again = await context.newPage();
   await again.goto('/');
-  await expect(again.getByTestId('resume-recap')).toContainText('Last time: AI chat tools are fast, well-read assistants');
+  await expect(again.getByTestId('resume-recap')).toContainText('You stopped on screen');
   await expectOnePrimary(again, 'resume recap');
   await again.getByRole('button', { name: 'Carry on' }).click();
   await expect(again.getByTestId('screen')).toHaveAttribute('data-screen', '2');

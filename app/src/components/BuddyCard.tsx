@@ -27,7 +27,7 @@ export function BuddyCard({ place }: Props) {
   useEffect(() => {
     let live = true;
     void (async () => {
-      const days = [...learnedDays(await store.allSessions())];
+      const days = [...learnedDays(await store.allSessions(), await store.allProgress())];
       if (live) setMyDays(days);
       const buddy = await syncBuddy(store);
       if (buddy !== undefined) await refresh();

@@ -180,7 +180,7 @@ describe('answering the last card', () => {
     const sessions = await store.allSessions();
     expect(sessions).toHaveLength(1);
     expect(sessions[0]).toMatchObject({ id: fastTrackSessionId(C), ended: 'finished', blocksDone: 0, blocksPlanned: 0 });
-    expect(learnedDays(sessions).size).toBe(1);
+    expect(learnedDays(sessions, []).size).toBe(1);
     expect(openSession(sessions)).toBeUndefined();
     expect(await store.allProgress()).toEqual([]);
   });

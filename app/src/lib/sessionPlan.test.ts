@@ -76,13 +76,12 @@ describe('metrics and streaks', () => {
     expect(m.completionRate).toBe(67);
     expect(m.endedAtBoundary).toBe(1);
     expect(m.interrupted).toBe(1);
-    expect(m.minutesThisWeek).toBe(30);
   });
   it('shows no streak below 2 days', () => {
-    expect(visibleStreak([sess(T, 'finished')], T)).toBeNull();
+    expect(visibleStreak([sess(T, 'finished')], [], T)).toBeNull();
     const two = [sess(T - DAY_MS, 'finished'), sess(T, 'stopped_at_boundary')];
-    expect(streakDays(two, T)).toBe(2);
-    expect(visibleStreak(two, T)).toBe(2);
+    expect(streakDays(two, [], T)).toBe(2);
+    expect(visibleStreak(two, [], T)).toBe(2);
   });
   it('formats rand with a space separator', () => {
     expect(formatRand(1499)).toBe('R1 499');

@@ -56,7 +56,7 @@ describe('finishing a step', () => {
     const [session, ...more] = await store.allSessions();
     expect(more).toEqual([]);
     expect(session).toMatchObject({ endedAt: noon(10), startedAt: noon(10) - HOUR, ended: 'finished', courseId: 'beginner-ai' });
-    expect(streakDays([session!], noon(10))).toBe(1);
+    expect(streakDays([session!], [], noon(10))).toBe(1);
     expect(await store.getProgress('master-ask-well-1')).toMatchObject({ status: 'done' });
   });
   it('gives the topic badge once, after step 4', async () => {

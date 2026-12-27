@@ -1,12 +1,9 @@
 import { COMEBACK_DAYS, LESSON_STEPS, STREAK_STEPS } from './badges.ts';
 import { courses, courseLessons, lessonMeta } from './course.ts';
 import { isMasterId } from './masters.ts';
-import { streakDays } from './streak.ts';
+import { finishedTimes, streakDays } from './streak.ts';
 import { DAY_MS } from './time.ts';
 import type { Progress, Session } from './types.ts';
-
-const finished = (s: Session) => s.ended === 'finished' || s.ended === 'stopped_at_boundary';
-const endOf = (s: Session) => s.endedAt ?? s.startedAt;
 
 /**
  * Habit and course badges that the learner's history qualifies for.
@@ -15,7 +12,7 @@ const endOf = (s: Session) => s.endedAt ?? s.startedAt;
  */
 export function habitBadges(sessions: Session[], progress: Progress[], at: number): string[] {
   const out: string[] = [];
-  const streak = streakDays(sessions, at);
+  const streak = streakDays(sessions, progress, at);
   for (const n of STREAK_STEPS) if (streak >= n) out.push(`streak-${n}`);
 
   const done = new Set(progress.filter((p) => p.status === 'done' && !isMasterId(p.lessonId)).map((p) => p.lessonId));
@@ -29,7 +26,7 @@ export function habitBadges(sessions: Session[], progress: Progress[], at: numbe
   const touched = new Set([...done].map((id) => lessonMeta(id)?.courseId).filter(Boolean));
   if (touched.size >= 3) out.push('explorer');
 
-  const ends = sessions.filter(finished).map(endOf).sort((a, b) => a - b);
+  const ends = finishedTimes(sessions, progress);
   if (ends.some((t, i) => i > 0 && t - ends[i - 1]! >= COMEBACK_DAYS * DAY_MS)) out.push('comeback');
 
   const hours = ends.map((t) => new Date(t).getHours());

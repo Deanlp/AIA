@@ -48,7 +48,7 @@ export function Rewards() {
 
   const earned = new Map(badges.map((b) => [b.badgeId, b]));
   const firstSession = sessions[0]?.startedAt ?? now();
-  const days = learnedDays(sessions);
+  const days = learnedDays(sessions, progress);
   const streak = streakFromDays(days, now());
   const info = (b: Badge) => {
     const def = badgeDef(b.badgeId);

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useApp } from '../AppState.tsx';
 import { Button } from '../components/Button.tsx';
 import { computeMetrics, type Metrics } from '../lib/metrics.ts';
+import { minutesLearned } from '../lib/learningTime.ts';
 import { HOUR_MS, now, setTimeOffset } from '../lib/time.ts';
 
 const fmt = (v: number | null, unit = '%') => (v === null ? '–' : `${v}${unit}`);
@@ -9,9 +10,9 @@ const fmt = (v: number | null, unit = '%') => (v === null ? '–' : `${v}${unit}
 /** Hidden local metrics. Nothing is sent off the device. */
 export function DevMetrics() {
   const { store } = useApp();
-  const [m, setM] = useState<Metrics | null>(null);
+  const [m, setM] = useState<(Metrics & { minutes: number }) | null>(null);
   useEffect(() => {
-    void (async () => setM(computeMetrics(await store.allSessions(), await store.allReviews(), now())))();
+    void (async () => setM({ ...computeMetrics(await store.allSessions(), await store.allReviews(), now()), minutes: minutesLearned(await store.allProgress(), now()) }))();
   }, [store]);
   if (!m) return null;
   const rows: [string, string][] = [
@@ -23,7 +24,7 @@ export function DevMetrics() {
     ['Resumed within 24 hours', String(m.resumedWithin24h)],
     ['Resume rate within 24 hours', fmt(m.resumeRate)],
     ['7-day review accuracy', `${fmt(m.reviewAccuracy7d)} (${m.reviewsAnswered7d} answered)`],
-    ['Minutes on lessons, last 7 days', String(m.minutesThisWeek)],
+    ['Minutes of lessons finished, last 7 days', String(m.minutes)],
   ];
   return (
     <main style={{ maxWidth: 640, margin: '0 auto', padding: 16, display: 'grid', gap: 24 }} data-dev="true">

@@ -32,7 +32,7 @@ export interface Session {
   lengthChoice: LengthChoice;
   blocksDone: number;
   ended?: SessionEnd;
-  /** v1-extension: for minutes-per-week and resume metrics. */
+  /** v1-extension: for resume metrics. */
   lastActiveAt?: number;
   endedAt?: number;
   /** v1-extension: set when the learner came back to this session within 24 hours. */
