@@ -1,0 +1,269 @@
+{
+  "id": "ask-well",
+  "courseId": "beginner-ai",
+  "week": 2,
+  "title": "Asking well",
+  "promise": "By the end you’ll get an answer you’d really use, for a job of your own, with no template.",
+  "lessons": [
+    "w1-l3",
+    "w1-l4",
+    "w2-l1",
+    "w2-l2",
+    "w2-l3",
+    "w2-l4",
+    "w2-l5",
+    "w2-l6",
+    "w2-l7",
+    "w2-l8"
+  ],
+  "bestAfter": [
+    "w1-l3",
+    "w1-l4",
+    "w2-l1",
+    "w2-l6"
+  ],
+  "offerAfter": "w2-l8",
+  "checkedOn": "2026-12-27",
+  "sources": [],
+  "badge": {
+    "id": "master-ask-well",
+    "name": "Asks well",
+    "line": "I got useful answers from AI for my own jobs"
+  },
+  "steps": [
+    {
+      "id": "master-ask-well-1",
+      "title": "See it done",
+      "summary": "Watch one weak request turn into one you could send.",
+      "minutes": 4,
+      "screens": [
+        {
+          "kind": "build",
+          "heading": "Nomsa’s roof is leaking",
+          "askLabel": "Nomsa asks",
+          "ask": "Write a message to my landlord about the roof.",
+          "replyLabel": "The AI writes",
+          "turns": [
+            {
+              "answer": "Dear Sir or Madam, I trust this message finds you well. I wish to bring to your attention a matter concerning the roof. Your prompt response would be appreciated.",
+              "note": "Polite, but it says nothing. Nomsa would never send this.",
+              "next": "Add the facts"
+            },
+            {
+              "add": "My bedroom roof has leaked since Monday and my bed is wet. I’ve phoned twice. I want someone here by Friday.",
+              "answer": "Dear Landlord, I am writing regarding the bedroom roof, which has been leaking since Monday, causing damage to my bed. I have telephoned on two occasions. I kindly request that you arrange for someone to attend to this by Friday.",
+              "note": "The facts did most of the work. It’s still long and stiff.",
+              "next": "Add the length and tone"
+            },
+            {
+              "add": "Under 40 words. Friendly but firm.",
+              "answer": "Hi, my bedroom roof has leaked since Monday and it ruined my bed. I’ve phoned twice. Please send someone by Friday. Thank you.",
+              "note": "Short and clear. But “ruined”? Nomsa only said that the bed was wet.",
+              "next": "Add one last rule"
+            },
+            {
+              "add": "Use only my facts. If something is missing, ask me.",
+              "answer": "Hi, my bedroom roof has leaked since Monday and my bed is wet. I’ve phoned twice. Please send someone by Friday. Thank you.",
+              "note": "True, short and ready to send.",
+              "good": true
+            }
+          ]
+        },
+        {
+          "kind": "check",
+          "heading": "What’s missing?",
+          "q": "Sipho asks: “You’re a friendly helper. Write to my child’s teacher. Under 50 words.” The answer is polite but useless. What should he add?",
+          "options": [
+            "A more respectful role for the AI to play",
+            "What happened, and what Sipho wants",
+            "A shorter limit, such as under 30 words"
+          ],
+          "correct": 1,
+          "why": {
+            "0": "It’s already polite. It just has nothing to say.",
+            "2": "That makes an empty message shorter."
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-ask-well-2",
+      "title": "Do it with help",
+      "summary": "Your own job, with a prompt to fill in.",
+      "minutes": 8,
+      "screens": [
+        {
+          "kind": "prompts",
+          "heading": "Pick one real job",
+          "text": "Something you need to do this week is best.",
+          "fillHeading": "Fill the gaps",
+          "fillText": "Paste it into your AI app and swap each [gap] for your own facts. Leave out ID numbers, account numbers and full names.",
+          "jobs": [
+            {
+              "name": "A message I’ve been putting off",
+              "prompt": "You’re helping a polite [tenant, parent or customer]. Write a WhatsApp message to [who it’s for]. My facts: [what happened, and when]. I want: [what should happen, and by when]. Under 60 words, friendly but firm. Use only my facts. If something is missing, ask me."
+            },
+            {
+              "name": "A plan for something coming up",
+              "prompt": "Help me plan [what] on [date]. My facts: [how many people], [budget in rand], [what’s already sorted]. Give me a list, in the order I should do it. If something is missing, ask me."
+            },
+            {
+              "name": "A letter I don’t understand",
+              "prompt": "Explain this letter in plain English: what it says, what I must do, and by when. For each point, show me the sentence in the letter. If something isn’t in the letter, say so. [Paste the letter. Take out ID and account numbers first.]"
+            }
+          ]
+        },
+        {
+          "kind": "ticks",
+          "heading": "Would you use it?",
+          "text": "Tick what’s true. It’s fine if something isn’t.",
+          "items": [
+            "It uses my facts and adds nothing I didn’t say",
+            "It’s the length and tone that I asked for",
+            "I’d use it with small changes at most"
+          ],
+          "all": "That’s a prompt worth saving.",
+          "some": "Something not right? Tell the AI exactly what, in one line. Step 3 is all about that."
+        }
+      ]
+    },
+    {
+      "id": "master-ask-well-3",
+      "title": "Fix a bad answer",
+      "summary": "Three answers that went wrong, and what to say next.",
+      "minutes": 5,
+      "screens": [
+        {
+          "kind": "check",
+          "heading": "It made something up",
+          "text": "You asked for a complaint about a fridge. You never gave a date.",
+          "replyLabel": "The AI writes",
+          "answer": "I bought the fridge on 3 March and it stopped working within a week.",
+          "q": "What do you say next?",
+          "options": [
+            "“That date is wrong. Use only the facts I gave you.”",
+            "“Please try again, and be more careful this time.”",
+            "“Start again and write it in a nicer way for me.”"
+          ],
+          "correct": 0,
+          "why": {
+            "1": "It doesn’t say what was wrong, so the date may stay.",
+            "2": "That changes the tone. The made-up date can stay."
+          }
+        },
+        {
+          "kind": "check",
+          "heading": "It’s too vague",
+          "text": "You asked for help with a child’s party.",
+          "replyLabel": "The AI writes",
+          "answer": "Choose a fun theme, plan some games and don’t forget the snacks!",
+          "q": "What do you say next?",
+          "options": [
+            "“Make this plan better, with a lot more detail.”",
+            "“Give me a list with times, for 10 kids and R800.”",
+            "“Are you sure that this is the best party plan?”"
+          ],
+          "correct": 1,
+          "why": {
+            "0": "“Better” still leaves the AI guessing.",
+            "2": "It will probably just say yes."
+          }
+        },
+        {
+          "kind": "check",
+          "heading": "You can’t tell if it’s right",
+          "text": "It explained a letter from the municipality.",
+          "replyLabel": "The AI writes",
+          "answer": "You must pay by the 15th.",
+          "q": "What do you say next?",
+          "options": [
+            "“Are you completely sure that the date is right?”",
+            "“Thanks, I’ll pay by then. Make it shorter now.”",
+            "“Show me the sentence in the letter that says so.”"
+          ],
+          "correct": 2,
+          "why": {
+            "0": "AI can sound sure and still be wrong.",
+            "1": "You’d be acting on a date that you haven’t checked."
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-ask-well-4",
+      "title": "On your own",
+      "summary": "A new job with no template, then four questions.",
+      "minutes": 10,
+      "screens": [
+        {
+          "kind": "task",
+          "heading": "A new job, no template",
+          "text": "Pick another job from your week. Open your AI app and write the prompt yourself.",
+          "hint": "Stuck? Think who, what, context, format.",
+          "items": [
+            "I wrote the prompt myself, without the template",
+            "I sent at least one follow-up to improve it",
+            "I used the answer, or I know why I didn’t"
+          ]
+        }
+      ],
+      "final": {
+        "pass": 3,
+        "questions": [
+          {
+            "q": "“Plan a trip to Durban and make it nice.” What would help the AI most?",
+            "options": [
+              "Words like “amazing” and “fun”",
+              "Your dates, budget and who’s going",
+              "Asking it for a much longer answer"
+            ],
+            "correct": 1,
+            "why": {
+              "0": "Nice words give it nothing to plan with.",
+              "2": "A longer guess is still a guess."
+            }
+          },
+          {
+            "q": "AI’s draft of your CV says you have a driver’s licence. You don’t. What do you send?",
+            "options": [
+              "“Remove the licence. Use only what I told you.”",
+              "“Are you sure about that? Please check my CV.”",
+              "“Write the whole CV again, but better this time.”"
+            ],
+            "correct": 0,
+            "why": {
+              "1": "You know that it’s wrong, so say so.",
+              "2": "It may make up something else."
+            }
+          },
+          {
+            "q": "You send the same kind of reminder every month. What’s worth saving?",
+            "options": [
+              "The finished message from this month only",
+              "The whole chat, so that you can scroll back",
+              "The prompt, with gaps for name and date"
+            ],
+            "correct": 2,
+            "why": {
+              "0": "You’d have to rework it every time.",
+              "1": "That’s hard to find again when you need it."
+            }
+          },
+          {
+            "q": "AI has explained a letter from your medical aid. What do you do before you phone them?",
+            "options": [
+              "Find each point in the letter yourself",
+              "Ask the AI if it’s certain about it all",
+              "Ask another AI app and compare the two"
+            ],
+            "correct": 0,
+            "why": {
+              "1": "Sounding sure isn’t proof.",
+              "2": "Two apps can make the same mistake."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

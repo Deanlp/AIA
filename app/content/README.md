@@ -13,6 +13,24 @@ Eight courses, 127 lessons, ready to load into the learning app. Every lesson fo
 | AI for Your Small Business | ai-small-business | Beginner to intermediate | 3 | 24 | beginner-ai |
 | WhatsApp Business for Small Sellers | whatsapp-business | Beginner | 1 | 4 | none |
 
+## Master this: in-depth topics
+
+A topic in `masters/<id>.json` takes one skill further, in four steps that take more and more help away: See it done, Do it with help, Fix a bad answer, On your own. The last step ends in a check of four questions and earns the topic's badge.
+
+```
+topic: id (= file name), title, promise, courseId, week, lessons[] (their recap cards lead here; each lesson leads to one topic),
+       bestAfter[] (lessons to do first), offerAfter (the lesson that offers it), checkedOn (YYYY-MM-DD), sources[], badge {id: master-<id>, name, line}, steps[4]
+step: id (master-<id>-<n>), title, summary, minutes (1 to 15), screens[], final? {pass, questions[]} (step 4 only)
+screens, by kind:
+  build    heading, askLabel, ask, replyLabel, turns[2+] {add?, answer, note, next?, good?}: an answer that gets better
+  check    heading, text?, replyLabel?, answer?, q, options, correct, why, tip? (shown after answering)
+  prompts  heading, text, fillHeading, fillText, jobs[2+] {name, prompt with [gaps]}
+  ticks    heading, text, items[], all, some
+  task     heading, text, hint, items[]
+```
+
+Every text is at most 60 words, and the quiz rules below hold for each topic as they do for a course. Badge lines say what the learner did, not what they know, because the app can't see their work. Facts go stale: put the page each fact came from in `sources` and the day someone checked it in `checkedOn`. The build prints a reminder, without failing, once that is more than 180 days ago.
+
 ## Files
 
 - `catalogue.json`: the course list (id, title, level, audience, description, prerequisites, counts, file path). Build the course picker from this.

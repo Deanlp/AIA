@@ -18,3 +18,4 @@
 .chev { flex-shrink: 0; transition: transform .2s ease; }
 details[open] > .toggle .chev { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+.deeper { grid-column: 1 / -1; }

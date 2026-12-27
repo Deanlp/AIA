@@ -1,5 +1,6 @@
 import { courses as allCourses, lessons as allLessons } from 'virtual:course-index';
 import type { CourseMeta, Lesson, LessonMeta, LessonQuestion, WeekFile, WeekInfo } from '../../content-pipeline/types.ts';
+import { masterTopics } from './masters.ts';
 
 export type { CourseMeta, Lesson, LessonMeta, LessonQuestion, WeekInfo };
 
@@ -34,13 +35,16 @@ export function withKnownLessons<T extends { lessonId: string }>(rows: T[]): T[]
 
 const questions = new Map<string, LessonQuestion>();
 for (const l of allLessons) if (l.question) questions.set(l.question.id, l.question);
+// A Master this topic's last check comes back in the quick review too.
+for (const t of masterTopics) for (const q of t.steps.flatMap((step) => step.final?.questions ?? [])) questions.set(q.id, q);
 export function questionById(id: string): LessonQuestion | undefined {
   return questions.get(id);
 }
 
-/** Warm-up mixing key: course + week. */
+/** Warm-up mixing key: course + week, or the Master this topic. */
 export function weekKeyOfQuestion(id: string): string {
   const q = questions.get(id);
+  if (q?.topicId) return `master:${q.topicId}`;
   return q ? `${q.courseId}:${q.week}` : '';
 }
 

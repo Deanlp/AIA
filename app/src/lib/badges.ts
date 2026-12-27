@@ -1,7 +1,8 @@
 import { courses, shortTitle } from './course.ts';
+import { isMasterId, masterTopics } from './masters.ts';
 import type { Progress } from './types.ts';
 
-export type BadgeKind = 'quest' | 'week' | 'course' | 'habit' | 'buddy';
+export type BadgeKind = 'quest' | 'week' | 'course' | 'habit' | 'buddy' | 'master';
 
 export interface BadgeDef {
   id: string;
@@ -41,6 +42,16 @@ export const COURSE_BADGES: BadgeDef[] = courses.map((c) => ({
   line: `I finished the whole ${shortTitle(c.id)} course`,
   howToEarn: `Finish every lesson of ${shortTitle(c.id)}`,
   courseId: c.id,
+}));
+
+/** One badge per Master this topic. The app can't see the learner's work, so its line says what they did, not what they know. */
+export const MASTER_BADGES: BadgeDef[] = masterTopics.map((t) => ({
+  id: t.badge.id,
+  kind: 'master' as const,
+  name: t.badge.name,
+  line: t.badge.line,
+  howToEarn: `Finish all ${t.steps.length} steps of ${t.title}`,
+  courseId: t.courseId,
 }));
 
 export const STREAK_STEPS = [3, 7, 14, 30] as const;
@@ -93,7 +104,7 @@ export const BUDDY_BADGES: BadgeDef[] = [
   },
 ];
 
-export const BADGES: BadgeDef[] = [...QUESTS, ...WEEK_BADGES, ...COURSE_BADGES, ...HABITS, ...BUDDY_BADGES];
+export const BADGES: BadgeDef[] = [...QUESTS, ...WEEK_BADGES, ...COURSE_BADGES, ...MASTER_BADGES, ...HABITS, ...BUDDY_BADGES];
 
 export function badgeDef(id: string): BadgeDef | undefined {
   return BADGES.find((b) => b.id === id);
@@ -119,5 +130,5 @@ export function badgesForLesson(lessonId: string, doneIds: Set<string>, weekLess
 }
 
 export function lessonsDone(progress: Progress[]): number {
-  return progress.filter((p) => p.status === 'done').length;
+  return progress.filter((p) => p.status === 'done' && !isMasterId(p.lessonId)).length;
 }

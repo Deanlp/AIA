@@ -145,6 +145,8 @@ async function symbolImage(svg: SVGElement | undefined, size: number): Promise<H
     copy.setAttribute('width', String(size));
     copy.setAttribute('height', String(size));
     copy.setAttribute('stroke', C.navy);
+    // Symbols with filled shapes use currentColor.
+    copy.setAttribute('color', C.navy);
     copy.removeAttribute('class');
     const img = new Image();
     img.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`;

@@ -59,3 +59,5 @@
 }
 .backBody { padding-right: 36px; }
 
+/* A topic badge: its course's colours with an edge, so it stands out from the weekly ones. */
+[data-topic] .front { border: 2px solid var(--on-highlight); }

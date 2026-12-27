@@ -3,12 +3,14 @@ import { loadCourses } from '../content-pipeline/load.ts';
 import { FAIR_COURSES, quizFairness } from '../content-pipeline/fairness.ts';
 import type { RawCourse } from '../content-pipeline/parse.ts';
 
-const { courses, lessons, errors } = loadCourses(new URL('../content', import.meta.url).pathname);
+const { courses, lessons, masters, errors, warnings } = loadCourses(new URL('../content', import.meta.url).pathname);
 if (errors.length) {
   console.error(`Lesson validation failed:\n  - ${errors.join('\n  - ')}`);
   process.exit(1);
 }
 console.log(`${courses.length} courses, ${lessons.length} lessons OK.`);
+console.log(`${masters.length} Master this topics OK${masters.length ? `: ${masters.map((m) => m.title).join(', ')}` : ''}.`);
+for (const w of warnings) console.warn(`  Check: ${w}`);
 for (const c of courses) console.log(`  ${c.id}: ${c.weekCount} weeks, ${c.lessonCount} lessons`);
 
 console.log('\nQuiz fairness: how often the right answer stands out by length');

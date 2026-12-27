@@ -1,0 +1,33 @@
+.wrap { display: flex; flex-direction: column; gap: var(--space-4); flex: 1; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: start; }
+.close {
+  width: 48px; height: 48px; border-radius: var(--radius-pill); border: 1px solid var(--line);
+  background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer;
+}
+.cardArea { flex: 1; display: flex; flex-direction: column; }
+.cardArea > .focus { flex: 1; display: grid; }
+.focus:focus, .stage:focus { outline: none; }
+
+.ask { background: var(--surface-300); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); }
+.reply { border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); }
+/* The part that was just added. */
+.new { background: color-mix(in srgb, var(--beginner-bg) 55%, var(--paper)); color: inherit; border-radius: 4px; padding: 0 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.note {
+  background: var(--surface-300); color: var(--paper-ink); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);
+  display: flex; gap: var(--space-2); align-items: flex-start;
+}
+.note svg { flex: none; margin-top: 2px; }
+.good { background: var(--ok-tint); }
+.good svg { color: var(--ok); }
+/* The card sets its paragraphs in the lesson size; these stay at reading size. */
+.ask :global(.body), .reply :global(.body), .note:global(.body) { font: 400 18px/28px var(--font-serif); }
+.ask :global(.caption), .reply :global(.caption) { font: 500 14px/20px var(--font-sans); }
+
+.tick {
+  display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); align-items: start;
+  min-height: 48px; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer;
+}
+.tick input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--paper-ink); }
+.copy { display: grid; gap: var(--space-1); }
+
+.stage { flex: 1; display: grid; gap: var(--space-3); align-content: center; justify-items: center; text-align: center; }

@@ -7,6 +7,7 @@ import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
 import { courses, courseLessons, course, lessonMeta, shortTitle, DEFAULT_COURSE, withKnownLessons } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
+import { masterTopics, topicState } from '../lib/masters.ts';
 import { currentLesson } from '../lib/sessionPlan.ts';
 import { learnedDays, streakFromDays } from '../lib/streak.ts';
 import { QUESTS, badgeDef } from '../lib/badges.ts';
@@ -76,6 +77,7 @@ export function Learn() {
   if (!progress) return <Screen nav>{null}</Screen>;
 
   const done = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
+  const busyTopics = masterTopics.map((topic) => ({ topic, state: topicState(topic, progress) })).filter(({ state }) => state.started && !state.finished);
   const cur = currentLesson(withKnownLessons(progress));
   const curMeta = cur ? lessonMeta(cur.lessonId) : undefined;
   const myCourse = course(settings?.courseId) ?? course(DEFAULT_COURSE)!;
@@ -123,6 +125,18 @@ export function Learn() {
           <p className="overline">Continue where you left off in {shortTitle(curMeta.courseId)}</p>
           <p className="body">{curMeta.recap}</p>
         </section>
+      )}
+
+      {busyTopics.length > 0 && (
+        <ul className={s.topics} aria-label="Topics you’re mastering">
+          {busyTopics.map(({ topic, state }) => (
+            <li key={topic.id}>
+              <Link href={`/master/${topic.id}`} className="body-strong">
+                Carry on: {topic.title}, step {state.next} of {state.total}
+              </Link>
+            </li>
+          ))}
+        </ul>
       )}
 
       <div className={s.layout}>

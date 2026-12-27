@@ -43,32 +43,44 @@
   --surface-300: #efe7dc;
 }
 
-/* A room sets its background and its ink. Everything on the room uses the ink. */
+/* A room sets its background and its ink. Everything on the room uses the ink.
+ * data-swap turns the two around, for Master this: the same room, one door deeper. The contrast stays the same. */
 [data-room] {
-  --surface-100: var(--room-bg);
-  --ink: var(--room-ink);
+  --ground: var(--room-bg);
+  --figure: var(--room-ink);
   --ink-muted: var(--room-muted, var(--room-ink));
-  --line: color-mix(in srgb, var(--room-ink) 28%, var(--room-bg));
-  --track: color-mix(in srgb, var(--room-ink) 18%, var(--room-bg));
-  --progress: var(--room-ink);
-  --brand: var(--room-ink);
-  --on-brand: var(--room-bg);
-  --brand-tint: color-mix(in srgb, var(--room-ink) 10%, var(--room-bg));
-  --focus: var(--room-ink);
-  --press: color-mix(in srgb, var(--room-ink) 45%, var(--room-bg));
+}
+[data-room][data-swap] {
+  --ground: var(--room-ink);
+  --figure: var(--room-bg);
+  --ink-muted: var(--room-bg);
+}
+[data-room] {
+  --surface-100: var(--ground);
+  --ink: var(--figure);
+  --line: color-mix(in srgb, var(--figure) 28%, var(--ground));
+  --track: color-mix(in srgb, var(--figure) 18%, var(--ground));
+  --progress: var(--figure);
+  --brand: var(--figure);
+  --on-brand: var(--ground);
+  --brand-tint: color-mix(in srgb, var(--figure) 10%, var(--ground));
+  --focus: var(--figure);
+  --press: color-mix(in srgb, var(--figure) 45%, var(--ground));
   --shadow-press: 0 4px 0 var(--press);
-  background: var(--room-bg);
-  color: var(--room-ink);
+  background: var(--ground);
+  color: var(--figure);
 }
 [data-room="home"]              { --room-bg: var(--home); --room-ink: var(--home-ink); --room-muted: var(--home-muted); --paper-brand: #211a1d; --on-paper-brand: var(--home-ink); }
-[data-room="beginner-ai"]       { --room-bg: var(--beginner-bg); --room-ink: var(--beginner-ink); --paper-brand: var(--beginner-ink); --on-paper-brand: #fbe3c3; }
-[data-room="ai-words"]          { --room-bg: var(--words-bg); --room-ink: var(--words-ink); --paper-brand: var(--words-bg); --on-paper-brand: var(--words-ink); }
-[data-room="ai-small-business"] { --room-bg: var(--business-bg); --room-ink: var(--business-ink); --paper-brand: var(--business-ink); --on-paper-brand: #f1ecd0; }
-[data-room="stay-safe"]         { --room-bg: var(--safe-bg); --room-ink: var(--safe-ink); --paper-brand: var(--safe-bg); --on-paper-brand: var(--safe-ink); }
-[data-room="ai-at-work"]        { --room-bg: #c5d8e8; --room-ink: #142c3b; --room-muted: #142c3b; --paper-brand: #142c3b; --on-paper-brand: #ffffff; }
-[data-room="side-hustle"]       { --room-bg: #f3d396; --room-ink: #3b2810; --room-muted: #3b2810; --paper-brand: #3b2810; --on-paper-brand: #ffffff; }
-[data-room="whatsapp-business"] { --room-bg: #b8dac6; --room-ink: #123a2a; --room-muted: #123a2a; --paper-brand: #123a2a; --on-paper-brand: #ffffff; }
-[data-room="everyday-ai"]       { --room-bg: #f2b8a2; --room-ink: #3d1f14; --room-muted: #3d1f14; --paper-brand: #3d1f14; --on-paper-brand: #ffffff; }
+[data-room="beginner-ai"], [data-topic="beginner-ai"] { --room-bg: var(--beginner-bg); --room-ink: var(--beginner-ink); --paper-brand: var(--beginner-ink); --on-paper-brand: #fbe3c3; }
+[data-room="ai-words"], [data-topic="ai-words"] { --room-bg: var(--words-bg); --room-ink: var(--words-ink); --paper-brand: var(--words-bg); --on-paper-brand: var(--words-ink); }
+[data-room="ai-small-business"], [data-topic="ai-small-business"] { --room-bg: var(--business-bg); --room-ink: var(--business-ink); --paper-brand: var(--business-ink); --on-paper-brand: #f1ecd0; }
+[data-room="stay-safe"], [data-topic="stay-safe"] { --room-bg: var(--safe-bg); --room-ink: var(--safe-ink); --paper-brand: var(--safe-bg); --on-paper-brand: var(--safe-ink); }
+[data-room="ai-at-work"], [data-topic="ai-at-work"] { --room-bg: #c5d8e8; --room-ink: #142c3b; --room-muted: #142c3b; --paper-brand: #142c3b; --on-paper-brand: #ffffff; }
+[data-room="side-hustle"], [data-topic="side-hustle"] { --room-bg: #f3d396; --room-ink: #3b2810; --room-muted: #3b2810; --paper-brand: #3b2810; --on-paper-brand: #ffffff; }
+[data-room="whatsapp-business"], [data-topic="whatsapp-business"] { --room-bg: #b8dac6; --room-ink: #123a2a; --room-muted: #123a2a; --paper-brand: #123a2a; --on-paper-brand: #ffffff; }
+[data-room="everyday-ai"], [data-topic="everyday-ai"] { --room-bg: #f2b8a2; --room-ink: #3d1f14; --room-muted: #3d1f14; --paper-brand: #3d1f14; --on-paper-brand: #ffffff; }
+/* A Master this badge: its course's two colours, swapped, instead of the rewards' chocolate. */
+[data-topic] { --highlight: var(--room-ink); --on-highlight: var(--room-bg); }
 
 /* Warm paper on any room: lesson cards, quiz options, sheets, toasts, forms. */
 .paper {

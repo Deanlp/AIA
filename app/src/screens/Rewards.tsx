@@ -7,8 +7,9 @@ import { BuddyCard } from '../components/BuddyCard.tsx';
 import { ShareBadge } from '../components/ShareBadge.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
-import { BUDDY_BADGES, HABITS, QUESTS, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
+import { BUDDY_BADGES, HABITS, MASTER_BADGES, QUESTS, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
 import { courseLessons, courses, shortTitle } from '../lib/course.ts';
+import { masterTopics } from '../lib/masters.ts';
 import { formatDate, now, DAY_MS } from '../lib/time.ts';
 import { streakFromDays, learnedDays } from '../lib/streak.ts';
 import { shareGift } from '../lib/share.ts';
@@ -60,10 +61,14 @@ export function Rewards() {
 
   // Badge groups, in the order a new learner meets them. Course groups only once the course is started.
   const touched = new Set(progress.map((p) => p.lessonId));
+  // Topics the learner has started come first, so "Up next" names the one they're busy with.
+  const topicStarted = new Set(masterTopics.filter((t) => t.steps.some((step) => touched.has(step.id))).map((t) => t.badge.id));
+  const topicBadges = [...MASTER_BADGES].sort((x, y) => Number(topicStarted.has(y.id)) - Number(topicStarted.has(x.id)));
   const groups: { title: string; defs: BadgeDef[]; started: boolean }[] = [
     { title: 'First steps', defs: QUESTS, started: true },
     { title: 'Habits', defs: HABITS, started: true },
     { title: 'Learning together', defs: BUDDY_BADGES, started: true },
+    ...(topicBadges.length ? [{ title: 'Topics', defs: topicBadges, started: topicBadges.some((d) => topicStarted.has(d.id) && !earned.has(d.id)) }] : []),
     ...courses.map((c) => ({
       title: shortTitle(c.id),
       defs: courseBadges(c.id),

@@ -3,3 +3,7 @@ declare module 'virtual:course-index' {
   export const courses: CourseMeta[];
   export const lessons: LessonMeta[];
 }
+declare module 'virtual:masters' {
+  import type { MasterTopic } from '../content-pipeline/types.ts';
+  export const masters: MasterTopic[];
+}
