@@ -2,7 +2,7 @@
 
 Lesson a Day was called SMME AI Academy until December 2026, then briefly BetterGetter. Tagline: *Lesson a day keeps the brain fog away.* Brand rules: [`BRAND.md`](BRAND.md).
 
-A mobile-first Progressive Web App (PWA) for the Lesson a Day courses (the SMME AI Academy course pack): 8 courses, 127 lessons. Learners use it one short lesson at a time (about 2 minutes), or up to three in a session, often on mid-range Android phones and paid mobile data.
+A mobile-first Progressive Web App (PWA) for the Lesson a Day courses (the SMME AI Academy course pack): 8 courses, 128 lessons. Learners use it one short lesson at a time (about 2 minutes), or up to three in a session, often on mid-range Android phones and paid mobile data.
 
 This folder is **separate from the live Life AI Academy website** (`../public`, `../src`, `../wrangler.jsonc`). Nothing here changes or deploys the live site.
 
@@ -39,7 +39,7 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 | Path | What it is |
 |---|---|
-| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (8 courses, 127 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
+| `content/catalogue.json`, `content/courses/*.json` | The course pack: **source of truth** (8 courses, 128 lessons). `content/lessons/` holds the same lessons as Markdown, for reading only. |
 | `content-pipeline/` | Loader, validator and the Vite plugin that turns the pack into `virtual:course-index` + `/lessons/<course>/week-N.json` |
 | `src/components/` | Button, ProgressBar, WeeklyThemeBanner, LessonCard, QuizOption, AchievementCard, CelebrationToast, PermissionPrompt (+ Sheet, Screen, BottomNav) |
 | `src/screens/` | Welcome, Onboarding, Journey, Learn, Session, Rewards, Me, Privacy, dev pages |
