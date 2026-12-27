@@ -20,7 +20,8 @@ vi.mock('virtual:course-index', () => {
 
 import { courseLessons, nextUnfinishedLesson } from './course.ts';
 import { AcademyDB } from './db.ts';
-import { answerCard, asksPace, cardMinutes, cardsLeft, clearedTrack, coveredLessons, fastTrackCards, fastTrackState, hasFastTrack, lessonsLeft, marksFor, skippedLessons } from './fastTrack.ts';
+import { answerCard, asksPace, cardMinutes, cardsLeft, clearedTrack, coveredLessons, fastTrackCards, fastTrackFinished, fastTrackState, hasFastTrack, lessonsLeft, marksFor, skippedLessons } from './fastTrack.ts';
+import { awardHabits } from './finish.ts';
 import { fastTrackSessionId, finishCards } from './fastTrackProgress.ts';
 import { DexieProgressStore } from './progressStore.ts';
 import { habitBadges } from './rewards.ts';
@@ -132,6 +133,21 @@ describe('the panel on the course page', () => {
   });
 });
 
+describe('the badge', () => {
+  const known = ['b1', 'b3', 'b4', 'b5'];
+  it('needs every card answered and nothing left', () => {
+    expect(fastTrackFinished(done('b2', 'b6', 'b7'), track(known, ['b6', 'b7'], 9))).toBe(true);
+    expect(fastTrackFinished(done('b2', 'b6', 'b7'), track(known, ['b6', 'b7']))).toBe(false);
+    expect(fastTrackFinished(done('b2', 'b6'), track(known, ['b6', 'b7'], 9))).toBe(false);
+  });
+  it('is not for the cards alone, for knowing nothing, or for the full course', () => {
+    expect(fastTrackFinished([], track(['b1', 'b3', 'b4', 'b5', 'b6', 'b7'], [], 9))).toBe(false);
+    expect(fastTrackFinished(done(...all), track([], ['b1', 'b3', 'b4', 'b5', 'b6', 'b7'], 9))).toBe(false);
+    expect(fastTrackFinished(done(...all), undefined)).toBe(false);
+    expect(fastTrackFinished(done(...all), clearedTrack(C, 9))).toBe(false);
+  });
+});
+
 describe('"How\'s it going?"', () => {
   it('is asked once three lessons of the course are finished', () => {
     expect(asksPace(C, done('b1', 'b2'), undefined)).toBe(false);
@@ -167,6 +183,18 @@ describe('answering the last card', () => {
     expect(learnedDays(sessions).size).toBe(1);
     expect(openSession(sessions)).toBeUndefined();
     expect(await store.allProgress()).toEqual([]);
+  });
+
+  it('awards Gaps filled once, when the last lesson on the list is finished, and keeps it', async () => {
+    const at = 1_000_000;
+    await store.saveSettings({ fastTrack: track(['b1', 'b3', 'b4', 'b5', 'b6', 'b7'], [], at) });
+    expect((await finishCards(store, C, [], at, at)).map((b) => b.id)).not.toContain('fast-track-beginner-ai');
+    await store.saveProgress({ lessonId: 'b2', lastScreen: 4, status: 'done', updatedAt: at });
+    expect((await awardHabits(store, at)).map((b) => b.id)).toContain('fast-track-beginner-ai');
+    expect((await awardHabits(store, at)).map((b) => b.id)).not.toContain('fast-track-beginner-ai');
+    await store.saveSettings({ fastTrack: clearedTrack(C, at + 1) });
+    expect((await store.allBadges()).map((b) => b.badgeId)).toContain('fast-track-beginner-ai');
+    expect((await store.allBadges()).map((b) => b.badgeId)).not.toContain('course-beginner-ai');
   });
 
   it('plans the questions of known lessons, and leaves an answered one alone when the cards are done again', async () => {

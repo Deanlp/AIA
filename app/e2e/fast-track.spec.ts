@@ -84,6 +84,8 @@ test('someone who uses AI often skips what they know, and nothing they skipped c
   await expect(page.getByText('Next course: AI for Everyday Life')).toBeVisible();
   expect((await readTable<{ status: string }>(page, 'progress')).filter((p) => p.status === 'done')).toHaveLength(4);
   const badges = (await readTable<{ badgeId: string }>(page, 'badges')).map((b) => b.badgeId);
+  expect(badges).toContain('fast-track-beginner-ai');
+  await expect(page.getByTestId('earned-badges')).toContainText('Gaps filled');
   expect(badges).not.toContain('first-conversation');
   expect(badges).not.toContain('course-beginner-ai');
 

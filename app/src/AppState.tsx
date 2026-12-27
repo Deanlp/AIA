@@ -3,7 +3,7 @@ import { getStore, type ProgressStore } from './lib/progressStore.ts';
 import type { Settings } from './lib/types.ts';
 import { badgeDef, type BadgeDef } from './lib/badges.ts';
 import { now } from './lib/time.ts';
-import { habitBadges } from './lib/rewards.ts';
+import { awardHabits } from './lib/finish.ts';
 import { useToast } from './components/CelebrationToast.tsx';
 import { currentAccount, syncAccount } from './lib/account.ts';
 
@@ -39,9 +39,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     void (async () => {
       // Learners from before the habit badges get the ones their history already earns (shown as new in Rewards).
       try {
-        const [sessions, progress] = await Promise.all([store.allSessions(), store.allProgress()]);
-        const at = now();
-        for (const id of habitBadges(sessions, progress, at)) await store.addBadge(id, at);
+        await awardHabits(store, now());
       } catch {
         /* never block start-up */
       }

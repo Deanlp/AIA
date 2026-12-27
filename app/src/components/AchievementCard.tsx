@@ -1,4 +1,4 @@
-import { Award, BookOpenCheck, Clock, Lock, MessageSquareText, PencilLine, Send, ShieldCheck, Sparkles, Wrench, FileCheck, Share2, RotateCcw, Flame, Library, GraduationCap, Compass, Brain, Undo2, Sunrise, Moon, Megaphone, Users, HeartHandshake, type LucideIcon } from 'lucide-react';
+import { Award, BookOpenCheck, Clock, Lock, MessageSquareText, PencilLine, Send, ShieldCheck, Sparkles, Wrench, FileCheck, Share2, RotateCcw, Flame, Library, GraduationCap, Compass, Brain, Undo2, Sunrise, Moon, Megaphone, Users, HeartHandshake, ListChecks, type LucideIcon } from 'lucide-react';
 import type { BadgeDef } from '../lib/badges.ts';
 import { Button } from './Button.tsx';
 import { PeopleIcon } from './StepPeople.tsx';
@@ -31,6 +31,7 @@ export function iconFor(badge: BadgeDef): LucideIcon {
   if (badge.id.startsWith('lessons-')) return Library;
   if (badge.kind === 'course') return GraduationCap;
   if (badge.kind === 'master') return PeopleIcon;
+  if (badge.kind === 'track') return ListChecks;
   return badge.week ? WEEK_ICONS[(badge.week - 1) % WEEK_ICONS.length]! : Award;
 }
 
