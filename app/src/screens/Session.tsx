@@ -15,6 +15,7 @@ import { useApp } from '../AppState.tsx';
 import { EarnedBadges } from '../components/EarnedBadges.tsx';
 import { navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
+import { lessonProblem, type LessonProblem } from '../lib/lessonProblem.ts';
 import { countLabel, lessonTime, TASK_MINUTES } from '../lib/format.ts';
 import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
@@ -34,7 +35,7 @@ import s from './Session.module.css';
 type Phase =
   | { k: 'loading' }
   | { k: 'empty' }
-  | { k: 'error'; msg: string }
+  | { k: 'error'; problem: LessonProblem }
   | { k: 'warmup'; i: number }
   | { k: 'recap'; screen: number }
   | { k: 'lesson'; screen: number }
@@ -186,7 +187,7 @@ export function SessionScreen() {
           setPhase({ k: 'lesson', screen: rp.screen });
         }
       } catch (e) {
-        setPhase({ k: 'error', msg: (e as Error).message });
+        setPhase({ k: 'error', problem: lessonProblem((e as Error).message, navigator.onLine) });
       }
     })();
   }, [store, settings, search]);
@@ -318,10 +319,20 @@ export function SessionScreen() {
   }
 
   if (phase.k === 'error') {
+    const { title, body, retry } = phase.problem;
     return (
-      <Screen room={courseId} actions={<Button full onClick={() => navigate('/learn')}>Back to my shelf</Button>}>
-        <h1 className="title">This lesson isn’t on your phone yet</h1>
-        <p className="body-lg">{phase.msg} Connect to the internet once and it will download.</p>
+      <Screen
+        room={courseId}
+        actions={
+          <>
+            {/* A reload also picks up an update that has arrived since this page opened. */}
+            {retry && <Button full onClick={() => window.location.reload()}>Try again</Button>}
+            <Button full variant={retry ? 'quiet' : 'primary'} onClick={() => navigate('/learn')}>Back to my shelf</Button>
+          </>
+        }
+      >
+        <h1 className="title">{title}</h1>
+        <p className="body-lg">{body}</p>
       </Screen>
     );
   }

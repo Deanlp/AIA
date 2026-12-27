@@ -1,10 +1,10 @@
 # Lesson a Day: course content pack
 
-Eight courses, 127 lessons, ready to load into the learning app. Every lesson follows the same template, so the app's lesson player works for all of them.
+Eight courses, 128 lessons, ready to load into the learning app. Every lesson follows the same template, so the app's lesson player works for all of them.
 
 | Course | id | Level | Weeks | Lessons | Needs first |
 |---|---|---|---|---|---|
-| AI Basics | beginner-ai | Beginner | 2 | 18 | none |
+| AI Basics | beginner-ai | Beginner | 2 | 19 | none |
 | AI for Everyday Life | everyday-ai | Beginner | 4 | 32 | beginner-ai |
 | Stay Safe from AI Scams | stay-safe | Beginner | 2 | 17 | none |
 | AI Words in Plain English | ai-words | Beginner | 3 | 24 | none |
@@ -41,7 +41,7 @@ Every text is at most 60 words, and the quiz rules below hold for each topic as 
 
 ```
 course: id, title, level, audience, description, prerequisites[], fastTrack? (true: learners can skip what they know), weeks[]
-week: week, theme, intro, badge {id, name, line}, lessons[4 to 9]
+week: week, theme, intro, badge {id, name, line}, lessons[4 to 10]
 lesson: id, title, minutes (reading time, 2 for a normal lesson), outcome, hook, teach[2 to 4], check, try, recap, task? (true on real tasks), readInFull? (never on a fast track card)
 check: q, options[2 to 4], correct (0-based index), why {"<wrong index>": "one kind sentence"}
 ```
@@ -64,7 +64,7 @@ In a course with `fastTrack: true`, every lesson gets a card with its `title`, i
 
 ## Before publishing: check these
 
-- **Menu paths and app features** change often. Recheck any lesson that names where something sits in an app, such as WhatsApp Business quick replies (ai-small-business w1-l2), Meta AI in WhatsApp (beginner-ai w1-l2) and memory settings (ai-words w2-l3).
+- **Menu paths and app features** change often. Recheck any lesson that names where something sits in an app, such as WhatsApp Business quick replies (ai-small-business w1-l2), Meta AI in WhatsApp (beginner-ai w1-l2), where to save instructions (beginner-ai w2-about-you, checked on 27 December 2026) and memory settings (ai-words w2-l3).
 - **Stay Safe** (w2-l5): keep the advice to contact the bank's fraud line and the police general. Add specific reporting numbers only after checking them with official sources.
 
 ## Design tokens (current palette: black, grey, navy, chocolate)

@@ -16,6 +16,28 @@ export function createWeekCache(
   let refreshRequested = false;
   const open = () => storage.open(LESSON_CACHE);
 
+  /**
+   * Straight after an update, the worker from before it can still be in charge. The site
+   * already has the new week, so it fails the old digest. With no saved copy, show that week
+   * once, and don't save it: only the worker that knows its digest may do that.
+   */
+  async function openUnchecked(url: string): Promise<Response> {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), networkTimeout);
+    try {
+      const res = await request(url, { cache: 'no-store', signal: controller.signal });
+      if (res.status !== 200) throw new Error('Week unavailable');
+      const body = await res.text();
+      // An unknown address gets the home page with status 200, which isn't a week.
+      JSON.parse(body);
+      return new Response(body, { headers: { 'Content-Type': 'application/json' } });
+    } catch {
+      return new Response(null, { status: 503 });
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
   async function load(url: string, integrity: string, existingCache?: Cache): Promise<Response> {
     const cache = existingCache ?? await open().catch(() => undefined);
     const saved = await cache?.match(url).catch(() => undefined);
@@ -23,10 +45,12 @@ export function createWeekCache(
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), networkTimeout);
+    let answered = false;
     try {
       // Bypass the HTTP cache; do not stamp a stale CDN response, a SPA fallback,
       // or a partial download as current. Fetch checks integrity before resolving.
       const res = await request(url, { cache: 'no-store', integrity, signal: controller.signal });
+      answered = true;
       if (res.status !== 200) throw new Error('Week unavailable');
       const body = await res.arrayBuffer();
       const next = new Response(body, {
@@ -37,7 +61,11 @@ export function createWeekCache(
       await cache?.put(url, next.clone()).catch(() => undefined);
       return next;
     } catch {
-      return saved ?? new Response(null, { status: 503 });
+      if (saved) return saved;
+      // A failed digest looks the same as no connection, so ask once more to find out.
+      // An error page or a slow connection already gave its answer.
+      if (answered || controller.signal.aborted) return new Response(null, { status: 503 });
+      return await openUnchecked(url);
     } finally {
       clearTimeout(timeout);
     }

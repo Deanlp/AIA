@@ -32,6 +32,14 @@ describe('findPrompts', () => {
     expect(found[0]!.startsWith("You're helping a polite tenant. Write a WhatsApp message")).toBe(true);
   });
 
+  it('copies the whole note in Tell AI about yourself once, with its lines and [gaps]', () => {
+    const found = screens.filter((s) => s.id === 'w2-about-you').flatMap((s) => findPrompts(s.text));
+    expect(found.length).toBe(1);
+    expect(found[0]!.split('\n\n').map((line) => line.split(':')[0])).toEqual(['About me', 'How to answer', 'Be honest']);
+    expect(found[0]).toContain('[town]');
+    expect(found[0]).toMatch(/agree with me\.$/);
+  });
+
   it('works on the real lessons: many prompts, and none in the scam course', () => {
     const found = screens.flatMap((s) => findPrompts(s.text).map((prompt) => ({ ...s, prompt })));
     expect(found.length).toBeGreaterThan(45);
