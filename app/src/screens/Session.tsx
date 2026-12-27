@@ -15,7 +15,7 @@ import { useToast } from '../components/CelebrationToast.tsx';
 import { navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
 import { countLabel } from '../lib/format.ts';
-import { BLOCKS, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
+import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
 import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
@@ -46,7 +46,7 @@ interface Answer {
 }
 
 export function SessionScreen() {
-  const { store, settings, award } = useApp();
+  const { store, settings, saveSettings, award } = useApp();
   const toast = useToast();
   const { search } = useLocation();
   const qid = useId();
@@ -83,6 +83,7 @@ export function SessionScreen() {
         const explicit = search.get('length') as LengthChoice | null;
         const first = search.get('first') === '1';
         const open = openSession(sessions);
+        if (carryingOn(sessions, at)) setShowTip(false);
         const asked = search.get('course');
         const inProgress = currentLesson(withKnownLessons(progress));
         let cid =
@@ -634,7 +635,20 @@ export function SessionScreen() {
 
   // ---------- wrap-up ----------
   const recaps = doneIds.slice(-2).map((id) => lessonMeta(id)?.recap).filter(Boolean) as string[];
-  const nextUp = nextUnfinishedLesson(courseId, completedIds);
+  const nextId = nextAfter(courseLessons(courseId).map((l) => l.id), completedIds, lesson?.id);
+  // A finished course carries on in its follow-on, when it has one with lessons left.
+  const followOn = nextId ? undefined : followOnCourse(courseId, settings?.goal);
+  const nextUp = nextId ? lessonMeta(nextId) : followOn ? nextUnfinishedLesson(followOn, completedIds) : undefined;
+  const newCourse = nextUp && nextUp.courseId !== courseId;
+  const carryOn = () => {
+    if (!nextUp) {
+      navigate('/learn');
+      return;
+    }
+    if (newCourse) void saveSettings({ courseId: nextUp.courseId });
+    // This session is already saved. The next one takes its place in the history, so Back doesn't reopen it.
+    navigate(`/session?course=${nextUp.courseId}&lesson=${nextUp.id}`, { replace: true });
+  };
   const reward = earned[0];
   const weekDone = earned.find((b) => b.kind === 'week');
   const showProgressInfo = isFirstSession;
@@ -643,20 +657,19 @@ export function SessionScreen() {
       <Screen
         room={courseId}
         actions={
-          showProgressInfo ? (
-            <>
-              <Button full icon={Save} onClick={() => setSignup(true)}>
+          <>
+            <Button full iconAfter={ArrowRight} onClick={carryOn}>
+              {!nextUp ? 'Choose a course' : newCourse ? 'Next course' : 'Next lesson'}
+            </Button>
+            {showProgressInfo && (
+              <Button variant="secondary" full icon={Save} onClick={() => setSignup(true)}>
                 {progressLabel}
               </Button>
-              <Button variant="quiet" full onClick={() => navigate(`/course/${courseId}`)}>
-                Not now
-              </Button>
-            </>
-          ) : (
-            <Button full onClick={() => navigate(`/course/${courseId}`)}>
+            )}
+            <Button variant="quiet" full onClick={() => navigate(`/course/${courseId}`)}>
               Done for now
             </Button>
-          )
+          </>
         }
       >
         <div className={s.center}>
@@ -686,7 +699,7 @@ export function SessionScreen() {
           )}
           {nextUp && (
             <div className={s.next}>
-              <p className="caption">Next time: {nextUp.minutes} min</p>
+              <p className="caption">{newCourse ? `Next course: ${shortTitle(nextUp.courseId)}` : `Up next: ${nextUp.minutes} min`}</p>
               <p className="heading">{nextUp.title}</p>
             </div>
           )}

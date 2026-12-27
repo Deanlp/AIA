@@ -49,7 +49,7 @@ test('no streak shows below 2 days, and no rating prompt before a week badge', a
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
-  await page.getByRole('button', { name: 'Not now' }).click();
+  await page.getByRole('button', { name: 'Done for now' }).click();
   await page.goto('/learn');
   await expect(page.getByRole('heading', { name: 'Lesson a Day' })).toBeVisible();
   await expect(page.getByText(/day streak/)).toHaveCount(0);
@@ -70,7 +70,7 @@ test('rating prompt waits for a week badge and a store link, and shows at most o
   // Finish all of week 1 (9 lessons), in sessions.
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
-  await page.getByRole('button', { name: 'Not now' }).click();
+  await page.getByRole('button', { name: 'Done for now' }).click();
   for (let n = 0; n < 3; n++) {
     await page.goto('/session?course=beginner-ai&length=long');
     for (;;) {
