@@ -28,10 +28,4 @@
   border-radius: var(--radius-lg);
   padding: var(--space-6); box-shadow: var(--shadow-card); display: grid; gap: var(--space-3);
 }
-.reward {
-  background: var(--highlight); color: var(--on-highlight); border: 0;
-  border-radius: var(--radius-lg); box-shadow: var(--shadow-book); padding: var(--space-6);
-  display: grid; gap: var(--space-2); animation: pop 1.2s var(--spring) 1 both;
-}
-@keyframes pop { 0% { transform: translateY(16px) rotate(-2deg); opacity: 0; } 50%, 100% { transform: none; opacity: 1; } }
 .next { display: grid; gap: var(--space-1); }
