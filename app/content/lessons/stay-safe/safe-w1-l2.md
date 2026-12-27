@@ -4,7 +4,7 @@ course: stay-safe
 week: 1
 theme: How the scams work
 title: Voice clones
-minutes: 4
+minutes: 2
 outcome: Recognise and respond to a voice-clone call
 reviewQuestionIds: [safe-w1-l2-q1]
 task: false

@@ -22,5 +22,8 @@
 .toast svg { color: var(--on-highlight); }
 .title { font: 600 20px/26px var(--font-serif); margin: 0; }
 .body { font: 500 14px/20px var(--font-sans); margin: 0; }
+.hint { font: 600 14px/20px var(--font-sans); margin: 4px 0 0; text-decoration: underline; text-underline-offset: 3px; }
+/* Behind the message, over the page. Touches go through it. */
+.fireworks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 45; pointer-events: none; }
 @keyframes drop-in { from { opacity: 0; transform: translateY(-120%); } to { opacity: 1; transform: none; } }
 @keyframes lift-out { from { opacity: 1; } to { opacity: 0; transform: translateY(-40%); } }

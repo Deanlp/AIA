@@ -4,7 +4,7 @@ course: ai-words
 week: 1
 theme: The basics
 title: Hallucination
-minutes: 3
+minutes: 2
 outcome: Recognise an AI hallucination
 reviewQuestionIds: [words-w1-l7-q1]
 task: false

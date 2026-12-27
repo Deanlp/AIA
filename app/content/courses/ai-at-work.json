@@ -19,7 +19,7 @@
         {
           "id": "ai-at-work-w1-l1",
           "title": "Check your workplace’s rules first",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Know which AI apps and uses your workplace allows",
           "hook": "A busy receptionist wants AI to draft appointment reminders. First step: check the workplace rules.",
           "teach": [
@@ -46,7 +46,7 @@
         {
           "id": "ai-at-work-w1-l2",
           "title": "Protect people’s details",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Get a reminder template without sharing anyone's details",
           "hook": "A reminder can work well without AI knowing who the customer is or why they're coming in.",
           "teach": [
@@ -73,7 +73,7 @@
         {
           "id": "ai-at-work-w1-l3",
           "title": "POPIA basics and mistakes",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Know the POPIA basics and what to do after a mistake",
           "hook": "A colleague pastes a customer list into an AI app by mistake. The right next step isn't hiding it.",
           "teach": [
@@ -100,7 +100,7 @@
         {
           "id": "ai-at-work-w1-l4",
           "title": "Useful tasks and owning the result",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Pick a safe first task and check AI's work before sharing",
           "hook": "AI drafts a notice fast. If it promises something your business can't deliver, you fix it.",
           "teach": [

@@ -4,7 +4,7 @@ course: ai-words
 week: 2
 theme: How it works
 title: Memory
-minutes: 3
+minutes: 2
 outcome: Tell the difference between chat context and memory
 reviewQuestionIds: [words-w2-l3-q1]
 task: false

@@ -4,7 +4,7 @@ course: ai-words
 week: 3
 theme: The buzzwords
 title: Bias
-minutes: 3
+minutes: 2
 outcome: Explain how AI can be biased
 reviewQuestionIds: [words-w3-l6-q1]
 task: false

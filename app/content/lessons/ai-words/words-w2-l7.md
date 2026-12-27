@@ -4,7 +4,7 @@ course: ai-words
 week: 2
 theme: How it works
 title: Deepfake
-minutes: 3
+minutes: 2
 outcome: Explain what a deepfake is and why it matters
 reviewQuestionIds: [words-w2-l7-q1]
 task: false

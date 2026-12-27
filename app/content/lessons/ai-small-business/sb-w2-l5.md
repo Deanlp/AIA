@@ -4,7 +4,7 @@ course: ai-small-business
 week: 2
 theme: Quotes, money and admin
 title: A simple cash-flow check
-minutes: 4
+minutes: 2
 outcome: Get a plain-English summary of money in and out
 reviewQuestionIds: [sb-w2-l5-q1]
 task: false

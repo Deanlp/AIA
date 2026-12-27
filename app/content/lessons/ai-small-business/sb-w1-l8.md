@@ -4,7 +4,7 @@ course: ai-small-business
 week: 1
 theme: Customers and messages
 title: Real task: five reply templates
-minutes: 5
+minutes: 2
 outcome: Build five reply templates you'll actually use
 reviewQuestionIds: [sb-w1-l8-q1]
 task: true

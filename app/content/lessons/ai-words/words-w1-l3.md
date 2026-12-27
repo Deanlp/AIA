@@ -4,7 +4,7 @@ course: ai-words
 week: 1
 theme: The basics
 title: Prompt
-minutes: 3
+minutes: 2
 outcome: Use the word “prompt” correctly
 reviewQuestionIds: [words-w1-l3-q1]
 task: false

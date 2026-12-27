@@ -2,12 +2,22 @@ import type { Lesson, LessonQuestion, WeekInfo } from './types.ts';
 
 export const HOOK_MAX_WORDS = 40;
 export const SCREEN_MAX_WORDS = 60;
+/** A slow, careful reader. Most people finish sooner than the time a lesson shows. */
+export const WORDS_PER_MINUTE = 100;
+export const LEAST_MINUTES = 2;
 
 /** Count words the learner reads: strips Markdown markers first. */
 export function countWords(text: string): number {
   const plain = text.replace(/[*_`#>]/g, ' ').replace(/\[(.*?)\]\(.*?\)/g, '$1').trim();
   if (!plain) return 0;
   return plain.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+}
+
+/** The most minutes a lesson may claim: its text, question and answers at a slow pace. "Try it" is optional and timed apart. */
+export function mostMinutes(raw: Pick<RawLesson, 'hook' | 'teach' | 'check'>): number {
+  const read = [raw.hook, ...(raw.teach ?? []), raw.check?.q, ...(raw.check?.options ?? [])];
+  const words = read.reduce((sum, text) => sum + countWords(text ?? ''), 0);
+  return Math.max(LEAST_MINUTES, Math.ceil(words / WORDS_PER_MINUTE));
 }
 
 /* Raw shapes of the course pack JSON (content/courses/<id>.json). */
@@ -91,6 +101,7 @@ export function validateLesson(raw: RawLesson): string[] {
   if (!raw.title) p.push('missing title');
   if (!raw.outcome) p.push('missing outcome');
   if (!(raw.minutes >= 1 && raw.minutes <= 10)) p.push('minutes should be 1 to 10');
+  else if (raw.minutes > mostMinutes(raw)) p.push(`says ${raw.minutes} minutes, but its words take about ${mostMinutes(raw)}`);
   const hw = countWords(raw.hook ?? '');
   if (!hw) p.push('no Hook');
   if (hw > HOOK_MAX_WORDS) p.push(`Hook has ${hw} words (max ${HOOK_MAX_WORDS})`);

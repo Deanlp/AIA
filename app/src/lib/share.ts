@@ -281,7 +281,7 @@ export async function renderAchievementPng(badge: BadgeDef, details: ShareDetail
   ctx.textAlign = 'center';
   ctx.fillStyle = C.homeMuted;
   ctx.font = `500 ${L.wide ? 22 : L.meta}px ${SANS}`;
-  ctx.fillText(`Learn AI 10 minutes a day · ${location.host}`, L.W / 2, L.footerY);
+  ctx.fillText(`Learn AI ${config.dailyTime} · ${location.host}`, L.W / 2, L.footerY);
 
   return new Promise((resolve, reject) =>
     canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not make image'))), 'image/png'),
@@ -290,7 +290,7 @@ export async function renderAchievementPng(badge: BadgeDef, details: ShareDetail
 
 /** The words that go with a shared badge, ending with the site's address. */
 export function shareMessage(badge: BadgeDef): string {
-  return `${badge.line}! I'm learning AI 10 minutes a day with ${config.appName}. Try it free: ${location.origin}`;
+  return `${badge.line}! I'm learning AI ${config.dailyTime} with ${config.appName}. Try it free: ${location.origin}`;
 }
 
 export function shareFileName(badge: BadgeDef, format: ShareFormat): string {
@@ -358,7 +358,7 @@ export async function shareAchievement(badge: BadgeDef, dateText: string, format
 /** Referral framed as a gift. */
 export async function shareGift(): Promise<'shared' | 'copied' | 'cancelled'> {
   const url = `${location.origin}${config.referralPath}`;
-  const text = `I'm learning with Lesson a Day in 10-minute sessions. Lesson a day keeps the brain fog away! Here's free access to week 1 for you:`;
+  const text = `I'm learning AI with Lesson a Day, ${config.dailyTime}. Lesson a day keeps the brain fog away! Here's free access to week 1 for you:`;
   if (navigator.share) {
     try {
       await navigator.share({ text, url });

@@ -4,7 +4,7 @@ course: ai-small-business
 week: 2
 theme: Quotes, money and admin
 title: Quotes from your notes
-minutes: 5
+minutes: 2
 outcome: Turn rough job notes into a clear quote
 reviewQuestionIds: [sb-w2-l1-q1]
 task: false

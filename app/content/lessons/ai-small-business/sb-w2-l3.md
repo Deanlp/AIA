@@ -4,7 +4,7 @@ course: ai-small-business
 week: 2
 theme: Quotes, money and admin
 title: Clear invoice wording
-minutes: 3
+minutes: 2
 outcome: Write invoice descriptions customers understand
 reviewQuestionIds: [sb-w2-l3-q1]
 task: false

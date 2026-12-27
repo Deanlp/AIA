@@ -24,7 +24,7 @@ Eight courses, 127 lessons, ready to load into the learning app. Every lesson fo
 ```
 course: id, title, level, audience, description, prerequisites[], weeks[]
 week: week, theme, intro, badge {id, name, line}, lessons[4 to 9]
-lesson: id, title, minutes (3 to 5), outcome, hook, teach[2 to 4], check, try, recap, task? (true on real tasks)
+lesson: id, title, minutes (reading time, 2 for a normal lesson), outcome, hook, teach[2 to 4], check, try, recap, task? (true on real tasks)
 check: q, options[2 to 4], correct (0-based index), why {"<wrong index>": "one kind sentence"}
 ```
 

@@ -4,7 +4,7 @@ course: ai-small-business
 week: 3
 theme: Marketing and growth
 title: Real task: a week of marketing
-minutes: 5
+minutes: 2
 outcome: Plan and write a week of marketing posts
 reviewQuestionIds: [sb-w3-l8-q1]
 task: true

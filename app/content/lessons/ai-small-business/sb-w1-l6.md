@@ -3,8 +3,8 @@ id: sb-w1-l6
 course: ai-small-business
 week: 1
 theme: Customers and messages
-title: Your FAQ page in 10 minutes
-minutes: 4
+title: Your FAQ page
+minutes: 2
 outcome: Create a simple FAQ for your website or WhatsApp catalogue
 reviewQuestionIds: [sb-w1-l6-q1]
 task: false

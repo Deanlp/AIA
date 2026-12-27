@@ -4,7 +4,7 @@ course: ai-small-business
 week: 3
 theme: Marketing and growth
 title: Your Google Business profile
-minutes: 4
+minutes: 2
 outcome: Write a strong Google Business profile description
 reviewQuestionIds: [sb-w3-l4-q1]
 task: false

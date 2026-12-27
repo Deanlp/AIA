@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { countWords, toLesson, validateLesson, type RawLesson, type RawWeek } from './parse.ts';
+import { countWords, mostMinutes, toLesson, validateLesson, type RawLesson, type RawWeek } from './parse.ts';
 
 const good: RawLesson = {
   id: 'w2-l1',
   title: 'The 4-part prompt',
-  minutes: 4,
+  minutes: 2,
   outcome: 'Write a prompt',
   hook: 'A short hook.',
   teach: ['One idea.', 'Another idea.'],
@@ -36,6 +36,14 @@ describe('course JSON validator', () => {
     expect(validateLesson({ ...good, check: undefined as never }).join()).toMatch(/no Check/);
     expect(validateLesson({ ...good, recap: '' }).join()).toMatch(/no Recap/);
     expect(validateLesson({ ...good, check: { ...good.check, why: {} } }).join()).toMatch(/wrong option A has no "why"/);
+  });
+  it('fails a lesson that claims more time than its words take', () => {
+    const lesson = { ...good, hook: words(30), teach: [words(50), words(50)], check: { ...good.check, q: words(18) } }; // 150 words
+    expect(mostMinutes(lesson)).toBe(2);
+    expect(validateLesson({ ...lesson, minutes: 2 })).toEqual([]);
+    expect(validateLesson({ ...lesson, minutes: 5 }).join()).toMatch(/says 5 minutes, but its words take about 2/);
+    // A longer lesson may say 3.
+    expect(validateLesson({ ...lesson, teach: [words(60), words(60), words(60)], minutes: 3 })).toEqual([]);
   });
   it('counts words without markdown', () => {
     expect(countWords('**who** the AI should be')).toBe(5);

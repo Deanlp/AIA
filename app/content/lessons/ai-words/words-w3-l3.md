@@ -4,7 +4,7 @@ course: ai-words
 week: 3
 theme: The buzzwords
 title: Fine-tuning
-minutes: 3
+minutes: 2
 outcome: Explain what fine-tuning is
 reviewQuestionIds: [words-w3-l3-q1]
 task: false

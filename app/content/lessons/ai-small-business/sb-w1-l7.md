@@ -4,7 +4,7 @@ course: ai-small-business
 week: 1
 theme: Customers and messages
 title: Your business tone guide
-minutes: 3
+minutes: 2
 outcome: Write a short tone guide so AI sounds like your business
 reviewQuestionIds: [sb-w1-l7-q1]
 task: false

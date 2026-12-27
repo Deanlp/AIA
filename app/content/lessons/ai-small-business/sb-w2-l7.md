@@ -4,7 +4,7 @@ course: ai-small-business
 week: 2
 theme: Quotes, money and admin
 title: Contracts and terms, explained
-minutes: 4
+minutes: 2
 outcome: Understand a supplier or lease agreement before signing
 reviewQuestionIds: [sb-w2-l7-q1]
 task: false

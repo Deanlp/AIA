@@ -4,7 +4,7 @@ course: stay-safe
 week: 2
 theme: Protect yourself and others
 title: Checking links safely
-minutes: 3
+minutes: 2
 outcome: Check a link before clicking
 reviewQuestionIds: [safe-w2-l3-q1]
 task: false

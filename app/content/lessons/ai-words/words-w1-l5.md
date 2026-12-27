@@ -4,7 +4,7 @@ course: ai-words
 week: 1
 theme: The basics
 title: LLM (large language model)
-minutes: 4
+minutes: 2
 outcome: Explain what an LLM is in one sentence
 reviewQuestionIds: [words-w1-l5-q1]
 task: false

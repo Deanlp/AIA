@@ -19,7 +19,7 @@ export default defineConfig({
       manifest: {
         name: 'Lesson a Day',
         short_name: 'Lesson a Day',
-        description: 'Lesson a day keeps the brain fog away. Short lessons for work, money and life, in 10 minutes wherever you wait.',
+        description: 'Lesson a day keeps the brain fog away. Short lessons for work, money and life, in a few minutes wherever you wait.',
         lang: 'en-ZA',
         start_url: '/',
         display: 'standalone',

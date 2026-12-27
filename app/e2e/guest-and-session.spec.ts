@@ -50,7 +50,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
   await finishCurrentLesson(page, { answer: /search engine/ }); // wrong on purpose
   await page.getByRole('button', { name: 'Done for now' }).click();
   await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Start · 5 min' }).click();
+  await page.getByRole('button', { name: 'Start · about 2 min' }).click();
   await page.getByRole('button', { name: "Let's go" }).click();
   await page.getByRole('button', { name: 'Next' }).click();
   expect(await currentScreen(page)).toBe(2);
@@ -90,7 +90,7 @@ async function openDueReview(page: Page) {
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
   await page.getByRole('button', { name: 'Done for now' }).click();
-  await page.getByRole('button', { name: 'Start · 5 min' }).click();
+  await page.getByRole('button', { name: 'Start · about 2 min' }).click();
   await finishCurrentLesson(page);
   await expect(page.getByText('Session done')).toBeVisible();
   await page.evaluate(() => localStorage.setItem('aia.dev.timeOffsetMs', String(25 * 3600 * 1000)));

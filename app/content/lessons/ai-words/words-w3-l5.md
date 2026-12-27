@@ -4,7 +4,7 @@ course: ai-words
 week: 3
 theme: The buzzwords
 title: AGI
-minutes: 3
+minutes: 2
 outcome: Explain what AGI means and why people argue about it
 reviewQuestionIds: [words-w3-l5-q1]
 task: false

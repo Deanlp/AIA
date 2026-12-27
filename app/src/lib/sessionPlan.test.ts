@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BLOCKS, carryingOn, DEFAULT_LENGTH, isResumable, lessonRequest, MUTE_TIP_MS, nextAfter, planBlocks, resumePoint } from './sessionPlan.ts';
+import { BLOCKS, carryingOn, DEFAULT_LENGTH, isResumable, LENGTH_MINUTES, lessonRequest, MUTE_TIP_MS, nextAfter, planBlocks, resumePoint } from './sessionPlan.ts';
 import { computeMetrics } from './metrics.ts';
 import { streakDays, visibleStreak } from './streak.ts';
 import { DAY_MS, HOUR_MS, formatRand } from './time.ts';
@@ -24,6 +24,9 @@ describe('session planning and resume', () => {
   });
   it('a new learner gets one lesson a session', () => {
     expect(BLOCKS[DEFAULT_LENGTH]).toBe(1);
+  });
+  it('a session takes about 2 minutes a lesson', () => {
+    expect(LENGTH_MINUTES).toEqual({ quick: 2, standard: 4, long: 6 });
   });
   it('opening one lesson: a finished one is only read again, others make a session of one', () => {
     const done = new Set(['w1-l1']);

@@ -4,7 +4,7 @@ course: ai-small-business
 week: 3
 theme: Marketing and growth
 title: Never run out of post ideas
-minutes: 3
+minutes: 2
 outcome: Generate social post ideas that suit your business
 reviewQuestionIds: [sb-w3-l1-q1]
 task: false

@@ -11,10 +11,10 @@ import { SwipeHint, SwipeNext } from '../components/SwipeNext.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useProgressButtonLabel } from '../lib/account.ts';
 import { useApp } from '../AppState.tsx';
-import { useToast } from '../components/CelebrationToast.tsx';
+import { EarnedBadges } from '../components/EarnedBadges.tsx';
 import { navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
-import { countLabel } from '../lib/format.ts';
+import { countLabel, lessonTime, TASK_MINUTES } from '../lib/format.ts';
 import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
@@ -47,7 +47,6 @@ interface Answer {
 
 export function SessionScreen() {
   const { store, settings, saveSettings, award } = useApp();
-  const toast = useToast();
   const { search } = useLocation();
   const qid = useId();
 
@@ -231,12 +230,10 @@ export function SessionScreen() {
       }
       setEarned(all);
       setPhase({ k: 'wrapup' });
-      // At most one reward on the wrap-up; the rest go to the global queue, one at a time.
-      for (const b of all.slice(1)) toast.celebrate({ title: `You also earned “${b.name}”`, body: b.line });
       // Let a buddy see today's learning. Works offline too: it simply tries again next time.
       void syncBuddy(store);
     },
-    [session, store, toast],
+    [session, store],
   );
 
   const finishBlock = async (triedIt: boolean) => {
@@ -435,7 +432,7 @@ export function SessionScreen() {
   // A resumed session can already have completed all its planned blocks.
   // Its wrap-up still works without inventing a last lesson or week.
   if (!lesson && phase.k !== 'wrapup') return null;
-  const caption = lesson ? `${lesson.minutes} min, ${lessonPosition(lesson)}, ${shortTitle(lesson.courseId)}` : '';
+  const caption = lesson ? `${lessonPosition(lesson)}, ${shortTitle(lesson.courseId)}, ${lessonTime(lesson)}` : '';
 
   if (phase.k === 'recap' && lesson) {
     const carryOn = () => goScreen(phase.screen);
@@ -554,7 +551,7 @@ export function SessionScreen() {
     } else {
       card = (
         <LessonCard
-          caption={lesson.task ? 'Real task, about 10 minutes' : 'Optional, about 1 minute'}
+          caption={lesson.task ? `Real task, about ${TASK_MINUTES} minutes` : 'Optional, a few minutes'}
           heading={lesson.task ? 'Do it now' : 'Try it now'}
           headingId="lesson-heading"
           action={
@@ -622,7 +619,7 @@ export function SessionScreen() {
             </p>
             {nextMeta && (
               <div className={s.next}>
-                <p className="caption">Up next: {nextMeta.minutes} min</p>
+                <p className="caption">Up next: {lessonTime(nextMeta)}</p>
                 <p className="heading">{nextMeta.title}</p>
               </div>
             )}
@@ -649,7 +646,6 @@ export function SessionScreen() {
     // This session is already saved. The next one takes its place in the history, so Back doesn't reopen it.
     navigate(`/session?course=${nextUp.courseId}&lesson=${nextUp.id}`, { replace: true });
   };
-  const reward = earned[0];
   const weekDone = earned.find((b) => b.kind === 'week');
   const showProgressInfo = isFirstSession;
   return (
@@ -675,6 +671,7 @@ export function SessionScreen() {
         <div className={s.center}>
           <h1 className="display-lg">{settings?.firstName ? `Well done, ${settings.firstName}` : 'Well done'}</h1>
           <p className="overline">Session done</p>
+          {earned.length > 0 && <EarnedBadges badges={earned} />}
           {recaps.length > 0 && (
             <div className={`paper ${s.recapBox}`}>
               {recaps.map((r, i) => (
@@ -685,13 +682,6 @@ export function SessionScreen() {
             </div>
           )}
           {lesson && <WeekProgress courseId={lesson.courseId} week={lesson.week} />}
-          {reward && (
-            <div className={s.reward} role="status">
-              <p className="overline">Earned</p>
-              <p className="title">{reward.name}</p>
-              <p className="body">“{reward.line}”</p>
-            </div>
-          )}
           {weekDone && (
             <Button variant="secondary" full icon={Gift} onClick={() => void shareGift()}>
               Give a friend week 1
@@ -699,7 +689,7 @@ export function SessionScreen() {
           )}
           {nextUp && (
             <div className={s.next}>
-              <p className="caption">{newCourse ? `Next course: ${shortTitle(nextUp.courseId)}` : `Up next: ${nextUp.minutes} min`}</p>
+              <p className="caption">{newCourse ? `Next course: ${shortTitle(nextUp.courseId)}` : `Up next: ${lessonTime(nextUp)}`}</p>
               <p className="heading">{nextUp.title}</p>
             </div>
           )}

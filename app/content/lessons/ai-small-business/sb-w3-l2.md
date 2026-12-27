@@ -4,7 +4,7 @@ course: ai-small-business
 week: 3
 theme: Marketing and growth
 title: A 30-day content plan
-minutes: 4
+minutes: 2
 outcome: Create a simple monthly posting plan
 reviewQuestionIds: [sb-w3-l2-q1]
 task: false

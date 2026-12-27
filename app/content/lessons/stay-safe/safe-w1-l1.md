@@ -4,7 +4,7 @@ course: stay-safe
 week: 1
 theme: How the scams work
 title: Why AI makes scams better
-minutes: 3
+minutes: 2
 outcome: Explain how AI changes scams
 reviewQuestionIds: [safe-w1-l1-q1]
 task: false

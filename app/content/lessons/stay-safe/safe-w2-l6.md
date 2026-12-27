@@ -4,7 +4,7 @@ course: stay-safe
 week: 2
 theme: Protect yourself and others
 title: Helping older relatives
-minutes: 3
+minutes: 2
 outcome: Help older family members stay safe without scaring them
 reviewQuestionIds: [safe-w2-l6-q1]
 task: false

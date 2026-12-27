@@ -4,7 +4,7 @@ course: stay-safe
 week: 2
 theme: Protect yourself and others
 title: What you post can be used
-minutes: 3
+minutes: 2
 outcome: Reduce what scammers can copy from your social media
 reviewQuestionIds: [safe-w2-l4-q1]
 task: false
