@@ -1,0 +1,64 @@
+/* A night sky over the whole screen. The browser's own dialog, so focus stays inside. */
+.sky {
+  position: fixed; inset: 0; z-index: 60;
+  width: 100%; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  animation: fade-in 250ms ease both;
+}
+.sky:focus, .name:focus { outline: none; }
+.sky::backdrop { background: var(--home); }
+.canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.inner {
+  position: relative; min-height: 100%;
+  max-width: 640px; margin: 0 auto;
+  padding: var(--space-4) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: var(--space-6);
+}
+/* Above the fireworks, which stay behind the badge and the words. */
+.close, .words, .actions { position: relative; }
+.close {
+  align-self: flex-end;
+  width: 48px; height: 48px; border-radius: var(--radius-pill); border: 1px solid var(--line);
+  background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer;
+}
+.stage { flex: 1; display: grid; gap: var(--space-3); align-content: center; justify-items: center; text-align: center; }
+
+/* The badge: rises, floats twice, then rests. It all ends within 5 seconds. */
+.medal {
+  position: relative; width: 176px; height: 176px; padding: 0;
+  margin: var(--space-12) 0 var(--space-12);
+  border: 6px solid var(--beginner-bg); border-radius: var(--radius-pill);
+  background: var(--highlight); color: var(--on-highlight);
+  display: grid; place-items: center;
+  box-shadow: var(--shadow-book);
+  animation: badge-rise 700ms var(--spring) both, badge-float 2s ease-in-out 700ms 2;
+}
+button.medal { cursor: pointer; }
+.sparks { position: absolute; inset: -46px; width: 256px; height: 256px; color: var(--beginner-bg); pointer-events: none; animation: fade-in 500ms ease 500ms both; }
+.words { display: grid; gap: var(--space-2); justify-items: center; animation: fade-in 400ms ease 350ms both; }
+@keyframes badge-rise { from { opacity: 0; transform: translateY(40vh) scale(.5); } to { opacity: 1; transform: none; } }
+@keyframes badge-float { 0%, 100% { transform: none; } 50% { transform: translateY(-14px) rotate(2deg); } }
+
+.actions { display: grid; gap: var(--space-2); }
+
+.shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-4) var(--space-2); }
+.item {
+  width: 100%; height: 100%; padding: var(--space-2) var(--space-1); border: 0; border-radius: var(--radius-md);
+  background: transparent; color: var(--ink); cursor: pointer;
+  display: grid; gap: var(--space-2); justify-items: center; align-content: start; text-align: center;
+  font: 600 14px/18px var(--font-sans);
+}
+.small {
+  width: 72px; height: 72px; border-radius: var(--radius-pill); border: 3px solid var(--beginner-bg);
+  background: var(--highlight); color: var(--on-highlight); display: grid; place-items: center;
+}
+.grow { flex: 1; display: grid; gap: var(--space-4); align-content: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .medal { animation: fade-in 300ms ease both; }
+}
+@media (max-height: 620px) {
+  .medal { width: 128px; height: 128px; margin: var(--space-8) 0; }
+  .sparks { inset: -34px; width: 184px; height: 184px; }
+}

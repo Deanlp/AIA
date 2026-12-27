@@ -41,8 +41,13 @@ test('axe passes (WCAG 2.2 AA incl. contrast and target size) on every screen', 
   await scan(page, 'lesson hook');
   await finishCurrentLesson(page);
   await expect(page.getByText('Session done')).toBeVisible();
-  await page.waitForTimeout(1300); // the reward animation runs once for 1.2s
+  await expect(page.getByTestId('fireworks')).toHaveCount(0); // they take themselves away
   await scan(page, 'wrap-up');
+  await page.getByTestId('earned-badges').getByRole('button', { name: /First lesson/ }).click();
+  await scan(page, 'floating badge');
+  await page.getByRole('button', { name: 'See my other badges' }).click();
+  await scan(page, 'badge shelf');
+  await page.getByRole('button', { name: 'Close' }).click();
   for (const r of routes) {
     await page.goto(r);
     await page.waitForLoadState('networkidle');
