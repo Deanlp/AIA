@@ -76,13 +76,24 @@ export function cardMinutes(cards: number): number {
   return Math.max(1, Math.ceil((cards * CARD_SECONDS) / 60));
 }
 
+/** Every card answered, something known, and nothing left to do. The lessons everyone reads can't be known, so they're finished. */
+export function fastTrackFinished(progress: Progress[], track: Marks): boolean {
+  if (!track?.finishedAt || !hasFastTrack(track.courseId)) return false;
+  return track.known.some((id) => lessonMeta(id)?.courseId === track.courseId && !lessonMeta(id)?.readInFull) && lessonsLeft(track.courseId, progress, track).length === 0;
+}
+
+/** Whether this learner has answered any card of the course. */
+export function onFastTrack(courseId: string, track: Marks): boolean {
+  return answered(marksFor(courseId, track)).size > 0;
+}
+
 /** "How's it going?" is asked once, to someone who has tried the course and still has enough cards left to save time. */
 export function asksPace(courseId: string, progress: Progress[], settings: Pick<Settings, 'pace' | 'fastTrack'> | undefined): boolean {
   if (!hasFastTrack(courseId) || settings?.pace) return false;
   const done = idsWith(progress, 'done');
   return (
     courseLessons(courseId).filter((l) => done.has(l.id)).length >= PACE_AFTER &&
-    answered(marksFor(courseId, settings?.fastTrack)).size === 0 &&
+    !onFastTrack(courseId, settings?.fastTrack) &&
     fastTrackCards(courseId, progress).length >= LEAST_CARDS
   );
 }
@@ -94,7 +105,7 @@ export function asksPace(courseId: string, progress: Progress[], settings: Pick<
 export function fastTrackState(courseId: string, progress: Progress[], track: Marks): 'offer' | 'busy' | 'on' | null {
   if (!hasFastTrack(courseId)) return null;
   const mine = marksFor(courseId, track);
-  if (answered(mine).size === 0) return fastTrackCards(courseId, progress).length >= LEAST_CARDS ? 'offer' : null;
+  if (!onFastTrack(courseId, mine)) return fastTrackCards(courseId, progress).length >= LEAST_CARDS ? 'offer' : null;
   if (!mine?.finishedAt && cardsLeft(courseId, progress, mine).length > 0) return 'busy';
   return skippedLessons(progress, mine).size > 0 ? 'on' : null;
 }
