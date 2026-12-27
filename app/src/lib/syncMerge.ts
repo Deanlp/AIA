@@ -6,7 +6,7 @@
  * The merge never loses work: a lesson keeps its furthest status, a badge keeps its first date,
  * and sessions from every phone are kept.
  */
-import type { Badge, FastTrack, LengthChoice, Progress, ProgressStatus, ReviewItem, Session, SessionEnd, Settings } from './types.ts';
+import type { Badge, FastTrack, LengthChoice, Pace, Progress, ProgressStatus, ReviewItem, Session, SessionEnd, Settings } from './types.ts';
 
 /** Settings that follow the learner to another phone. Theme, reminders and notification answers stay per phone. */
 export const SYNCED_SETTINGS = [
@@ -22,6 +22,7 @@ export const SYNCED_SETTINGS = [
   'buddyDays',
   'buddyCheckedAt',
   'fastTrack',
+  'pace',
 ] as const;
 export type SyncedSettings = Partial<Pick<Settings, (typeof SYNCED_SETTINGS)[number]>>;
 
@@ -52,6 +53,7 @@ const oneOf = <T extends string>(v: unknown, ok: readonly T[]): T | undefined =>
 const STATUSES: readonly ProgressStatus[] = ['not_started', 'in_progress', 'done'];
 const LENGTHS: readonly LengthChoice[] = ['quick', 'standard', 'long'];
 const ENDS: readonly SessionEnd[] = ['finished', 'stopped_at_boundary', 'interrupted'];
+const PACES: readonly Pace[] = ['asked', 'easy', 'right', 'much'];
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function cleanFastTrack(raw: unknown): FastTrack | undefined {
@@ -92,6 +94,8 @@ function cleanSettings(raw: unknown): SyncedSettings {
   if (buddyCheckedAt !== undefined) out.buddyCheckedAt = buddyCheckedAt;
   const fastTrack = cleanFastTrack(raw.fastTrack);
   if (fastTrack) out.fastTrack = fastTrack;
+  const pace = oneOf(raw.pace, PACES);
+  if (pace) out.pace = pace;
   return out;
 }
 
@@ -187,6 +191,8 @@ export function mergeSnapshots(base: SyncSnapshot, incoming: SyncSnapshot): Sync
   // The newest change wins as a whole. Joining the lists would undo going back to the full course.
   const older = base.settings.fastTrack;
   if (older && older.at > (incoming.settings.fastTrack?.at ?? 0)) settings.fastTrack = older;
+  // An answer beats "asked", so a phone that only showed the question doesn't wipe it.
+  if (settings.pace === 'asked' && base.settings.pace) settings.pace = base.settings.pace;
 
   return {
     v: 1,

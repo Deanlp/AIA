@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ArrowRight, BellOff, CircleCheck, Gift, Lightbulb, X, Check, Sparkles, Save } from 'lucide-react';
+import { ArrowRight, BellOff, CircleCheck, Gift, Lightbulb, X, Check, Sparkles, Save, FastForward } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
@@ -8,6 +8,8 @@ import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { Markdown } from '../components/Markdown.tsx';
 import { CopyPrompts } from '../components/CopyPrompt.tsx';
 import { MasterWay } from '../components/MasterWay.tsx';
+import { PaceCheck, type PaceAnswer } from '../components/PaceCheck.tsx';
+import { fastTrackUrl } from '../components/FastTrackWay.tsx';
 import { SwipeHint, SwipeNext } from '../components/SwipeNext.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useProgressButtonLabel } from '../lib/account.ts';
@@ -70,6 +72,7 @@ export function SessionScreen() {
   const [earned, setEarned] = useState<BadgeDef[]>([]);
   const [showTip, setShowTip] = useState(true);
   const [signup, setSignup] = useState(false);
+  const [pace, setPace] = useState<PaceAnswer | null>(null);
   const progressLabel = useProgressButtonLabel();
   const [isFirstSession, setFirstSession] = useState(false);
   const [courseId, setCourseId] = useState<string>(DEFAULT_COURSE);
@@ -661,14 +664,20 @@ export function SessionScreen() {
   };
   const weekDone = earned.find((b) => b.kind === 'week');
   const offered = topicOfferedAfter(doneIds);
-  const showProgressInfo = isFirstSession;
+  const tooEasy = pace === 'easy';
+  const showProgressInfo = isFirstSession && !tooEasy;
   return (
     <>
       <Screen
         room={courseId}
         actions={
           <>
-            <Button full iconAfter={ArrowRight} onClick={carryOn}>
+            {tooEasy && (
+              <Button full icon={FastForward} onClick={() => navigate(fastTrackUrl(courseId))}>
+                Take the fast track
+              </Button>
+            )}
+            <Button full variant={tooEasy ? 'secondary' : 'primary'} iconAfter={ArrowRight} onClick={carryOn}>
               {!nextUp ? 'Choose a course' : newCourse ? 'Next course' : 'Next lesson'}
             </Button>
             {showProgressInfo && (
@@ -696,6 +705,7 @@ export function SessionScreen() {
             </div>
           )}
           {lesson && <WeekProgress courseId={lesson.courseId} week={lesson.week} />}
+          <PaceCheck courseId={courseId} value={pace} onChange={setPace} />
           {weekDone && (
             <Button variant="secondary" full icon={Gift} onClick={() => void shareGift()}>
               Give a friend week 1

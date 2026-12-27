@@ -41,6 +41,15 @@ describe('progress sync merge', () => {
     expect(mergeSnapshots(older, snap({ settings: { goal: 'home' } })).settings.fastTrack).toEqual(older.settings.fastTrack);
   });
 
+  it('keeps how it is going, and an answer over a question that was only shown', () => {
+    const pace = (p: unknown) => cleanSnapshot({ settings: { pace: p } });
+    expect(pace('easy').settings.pace).toBe('easy');
+    expect(pace('great').settings).toEqual({});
+    expect(mergeSnapshots(pace('much'), pace('asked')).settings.pace).toBe('much');
+    expect(mergeSnapshots(pace('asked'), pace('right')).settings.pace).toBe('right');
+    expect(mergeSnapshots(pace('easy'), snap({})).settings.pace).toBe('easy');
+  });
+
   it('keeps only fast track answers of the right shape', () => {
     const clean = (fastTrack: unknown) => cleanSnapshot({ settings: { fastTrack } }).settings.fastTrack;
     expect(clean({ courseId: 'c', at: 5, known: ['a', 'a', 7, 'x'.repeat(200)], learn: ['a', 'b'], finishedAt: 6, extra: 1 })).toEqual({ courseId: 'c', at: 5, known: ['a'], learn: ['b'], finishedAt: 6 });

@@ -1,10 +1,13 @@
 import { course, courseLessons, lessonMeta, type LessonMeta } from './course.ts';
-import type { FastTrack, Progress } from './types.ts';
+import type { FastTrack, Progress, Settings } from './types.ts';
 
 /** How long one card takes: a title, one line and a tap. An estimate until real people have tried it. */
 export const CARD_SECONDS = 10;
 /** With fewer cards than this left, the fast track saves nothing worth offering. */
 export const LEAST_CARDS = 4;
+
+/** Lessons finished in the course before we ask "How's it going?". */
+export const PACE_AFTER = 3;
 
 type Marks = FastTrack | undefined;
 
@@ -71,6 +74,17 @@ export function answerCard(courseId: string, track: Marks, lessonId: string, ans
 
 export function cardMinutes(cards: number): number {
   return Math.max(1, Math.ceil((cards * CARD_SECONDS) / 60));
+}
+
+/** "How's it going?" is asked once, to someone who has tried the course and still has enough cards left to save time. */
+export function asksPace(courseId: string, progress: Progress[], settings: Pick<Settings, 'pace' | 'fastTrack'> | undefined): boolean {
+  if (!hasFastTrack(courseId) || settings?.pace) return false;
+  const done = idsWith(progress, 'done');
+  return (
+    courseLessons(courseId).filter((l) => done.has(l.id)).length >= PACE_AFTER &&
+    answered(marksFor(courseId, settings?.fastTrack)).size === 0 &&
+    fastTrackCards(courseId, progress).length >= LEAST_CARDS
+  );
 }
 
 /**

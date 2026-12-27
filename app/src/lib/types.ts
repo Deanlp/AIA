@@ -61,6 +61,9 @@ export interface FastTrack {
   finishedAt?: number;
 }
 
+/** "How's it going?", asked once: 'asked' until it's answered. */
+export type Pace = 'asked' | 'easy' | 'right' | 'much';
+
 export interface Settings {
   learnerId: string;
   firstName?: string;
@@ -90,4 +93,5 @@ export interface Settings {
   buddyDays?: string[];
   buddyCheckedAt?: number;
   fastTrack?: FastTrack;
+  pace?: Pace;
 }

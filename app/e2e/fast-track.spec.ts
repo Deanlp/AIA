@@ -136,3 +136,31 @@ test('the cards and the list work with no internet', async ({ page, context }) =
   await answerCards(page, /^$/);
   await expect(page.getByTestId('fast-track-list')).toContainText('What never to share');
 });
+
+test('"How’s it going?" is asked once after three lessons, and "Too easy" leads to the cards', async ({ page }) => {
+  await onboard(page);
+  await page.getByRole('button', { name: 'Start lesson 1' }).click();
+  const check = page.getByTestId('pace-check');
+  for (const n of [1, 2, 3]) {
+    await finishCurrentLesson(page);
+    await expect(page.getByText('Session done')).toBeVisible();
+    if (n === 3) break;
+    await expect(check).toHaveCount(0);
+    await page.getByRole('button', { name: 'Next lesson' }).click();
+  }
+  await expect(check).toBeVisible();
+  await expectOnePrimary(page, 'wrap-up with the question');
+  await check.getByRole('radio', { name: 'Too much' }).click();
+  await expect(check.getByRole('status')).toContainText('one lesson a day');
+  await check.getByRole('radio', { name: 'Too easy' }).click();
+  await expect(check.getByRole('status')).toContainText('skip what you know');
+  await expectOnePrimary(page, 'wrap-up, too easy');
+  await page.getByRole('button', { name: 'Take the fast track' }).click();
+  await expect(card(page)).toBeFocused();
+  // Leaving without answering a card: the question doesn't come back.
+  await page.getByRole('button', { name: /Leave the fast track/ }).click();
+  await page.getByRole('button', { name: /^Start/ }).first().click();
+  await finishCurrentLesson(page);
+  await expect(page.getByText('Session done')).toBeVisible();
+  await expect(check).toHaveCount(0);
+});

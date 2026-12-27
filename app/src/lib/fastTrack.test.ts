@@ -20,7 +20,7 @@ vi.mock('virtual:course-index', () => {
 
 import { courseLessons, nextUnfinishedLesson } from './course.ts';
 import { AcademyDB } from './db.ts';
-import { answerCard, cardMinutes, cardsLeft, clearedTrack, coveredLessons, fastTrackCards, fastTrackState, hasFastTrack, lessonsLeft, marksFor, skippedLessons } from './fastTrack.ts';
+import { answerCard, asksPace, cardMinutes, cardsLeft, clearedTrack, coveredLessons, fastTrackCards, fastTrackState, hasFastTrack, lessonsLeft, marksFor, skippedLessons } from './fastTrack.ts';
 import { fastTrackSessionId, finishCards } from './fastTrackProgress.ts';
 import { DexieProgressStore } from './progressStore.ts';
 import { habitBadges } from './rewards.ts';
@@ -127,6 +127,24 @@ describe('the panel on the course page', () => {
     const cleared = clearedTrack(C, 20);
     expect(fastTrackState(C, done('b2'), cleared)).toBe('offer');
     expect(ids(lessonsLeft(C, done('b2'), cleared))).toEqual(all.filter((id) => id !== 'b2'));
+  });
+});
+
+describe('"How\'s it going?"', () => {
+  it('is asked once three lessons of the course are finished', () => {
+    expect(asksPace(C, done('b1', 'b2'), undefined)).toBe(false);
+    expect(asksPace(C, [...done('b1', 'b2'), ...rows('in_progress', 'b3')], undefined)).toBe(false);
+    expect(asksPace(C, done('b1', 'b2', 'b3'), undefined)).toBe(true);
+    expect(asksPace(C, done('b1', 'e1', 'e2'), undefined)).toBe(false);
+    expect(asksPace('everyday-ai', done('b1', 'b2', 'b3', 'e1'), undefined)).toBe(false);
+  });
+  it('is asked once, also when it was left unanswered', () => {
+    for (const pace of ['asked', 'easy', 'right', 'much'] as const) expect(asksPace(C, done('b1', 'b2', 'b3'), { pace })).toBe(false);
+  });
+  it('is not asked on the fast track, or with too few cards left to save time', () => {
+    expect(asksPace(C, done('b1', 'b2', 'b3'), { fastTrack: track(['b4']) })).toBe(false);
+    expect(asksPace(C, done('b1', 'b2', 'b3'), { fastTrack: clearedTrack(C, 1) })).toBe(true);
+    expect(asksPace(C, done('b1', 'b2', 'b3', 'b4'), undefined)).toBe(false);
   });
 });
 
