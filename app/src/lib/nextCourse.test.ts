@@ -17,6 +17,7 @@ const did = (...ids: string[]) => new Set(ids.map((id) => `${id}-1`));
 describe('the course after this one', () => {
   it('follows AI Basics with the course the goal points to', () => {
     expect(nextCourse('beginner-ai', 'business', did('beginner-ai'))).toBe('ai-small-business');
+    expect(nextCourse('beginner-ai', 'work', did('beginner-ai'))).toBe('ai-at-work');
     expect(nextCourse('beginner-ai', 'home', did('beginner-ai'))).toBe('everyday-ai');
     expect(nextCourse('beginner-ai', undefined, did('beginner-ai'))).toBe('everyday-ai');
   });
@@ -29,7 +30,7 @@ describe('the course after this one', () => {
     expect(nextCourse('whatsapp-business', 'business', did('beginner-ai', 'ai-small-business', 'whatsapp-business'))).toBe('everyday-ai');
   });
   it('leads through every course, one after the other, and then stops', () => {
-    for (const goal of ['home', 'business', 'safe', 'words']) {
+    for (const goal of ['home', 'business', 'work', 'safe', 'words']) {
       let id: string | undefined = 'beginner-ai';
       const seen: string[] = [];
       while (id) {

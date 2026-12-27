@@ -18,18 +18,21 @@ test('a lesson that earns badges ends in fireworks, and the buttons work through
 test('tapping a badge floats it up, shows the others, and comes back to the same place', async ({ page }) => {
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
+  // Lesson 1 only asks for a thought. Lesson 2 has something to try, which earns First try.
   await finishCurrentLesson(page);
-  await page.getByTestId('earned-badges').getByRole('button', { name: /^First lesson/ }).click();
-  const sky = page.getByRole('dialog', { name: 'First lesson' });
+  await page.getByRole('button', { name: 'Next lesson' }).click();
+  await finishCurrentLesson(page);
+  await page.getByTestId('earned-badges').getByRole('button', { name: /^First try/ }).click();
+  const sky = page.getByRole('dialog', { name: 'First try' });
   await expect(sky).toBeVisible();
-  await expect(sky.getByRole('heading', { name: 'First lesson' })).toBeFocused();
+  await expect(sky.getByRole('heading', { name: 'First try' })).toBeFocused();
   expect(await primaryCount(page)).toBe(1);
   await sky.getByRole('button', { name: /more fireworks/ }).click();
 
   await sky.getByRole('button', { name: 'See my other badges' }).click();
   const shelf = page.getByRole('dialog', { name: 'Your badges' });
-  await shelf.getByRole('button', { name: 'First try' }).click();
-  await expect(page.getByRole('dialog', { name: 'First try' })).toBeVisible();
+  await shelf.getByRole('button', { name: 'First lesson' }).click();
+  await expect(page.getByRole('dialog', { name: 'First lesson' })).toBeVisible();
 
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -40,8 +43,10 @@ test('tapping a badge floats it up, shows the others, and comes back to the same
 test('a lesson that earns nothing ends without fireworks', async ({ page }) => {
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
-  await finishCurrentLesson(page);
-  await page.getByRole('button', { name: 'Next lesson' }).click();
+  for (let n = 0; n < 2; n++) {
+    await finishCurrentLesson(page);
+    await page.getByRole('button', { name: 'Next lesson' }).click();
+  }
   await finishCurrentLesson(page);
   await expect(page.getByText('Session done')).toBeVisible();
   await expect(page.getByTestId('earned-badges')).toHaveCount(0);
@@ -110,6 +115,6 @@ test('each new badge on "Session done" has its own share button', async ({ page 
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
-  await page.getByRole('button', { name: 'Share “First try”' }).click();
-  await expect(page.getByRole('img', { name: 'Your First try badge image' })).toBeVisible();
+  await page.getByRole('button', { name: 'Share “First lesson”' }).click();
+  await expect(page.getByRole('img', { name: 'Your First lesson badge image' })).toBeVisible();
 });

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ArrowRight, BellOff, CircleCheck, Gift, Lightbulb, X, Check, Sparkles, Save, FastForward, BookOpen } from 'lucide-react';
+import { ArrowRight, BellOff, CircleCheck, Lightbulb, X, Check, Sparkles, Save, FastForward, BookOpen } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
@@ -13,7 +13,7 @@ import { PaceCheck, type PaceAnswer } from '../components/PaceCheck.tsx';
 import { fastTrackUrl } from '../components/FastTrackWay.tsx';
 import { SwipeHint, SwipeNext } from '../components/SwipeNext.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
-import { useProgressButtonLabel } from '../lib/account.ts';
+import { signInAvailable, useProgressButtonLabel, useSignInOptions } from '../lib/account.ts';
 import { useApp } from '../AppState.tsx';
 import { EarnedBadges } from '../components/EarnedBadges.tsx';
 import { navigate, useLocation } from '../router.tsx';
@@ -26,6 +26,7 @@ import { coveredLessons, skippedLessons } from '../lib/fastTrack.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
 import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
 import { nextCourse } from '../lib/nextCourse.ts';
+import { isOnlyThinking } from '../lib/tryIt.ts';
 import { openNextLesson } from '../lib/nextLesson.ts';
 import { awardHabits } from '../lib/finish.ts';
 import { isMasterId, masterTopic, topicOfferedAfter } from '../lib/masters.ts';
@@ -33,7 +34,7 @@ import { progressNote } from '../lib/progressNote.ts';
 import { syncBuddy } from '../lib/buddy.ts';
 import { newId } from '../lib/progressStore.ts';
 import { now } from '../lib/time.ts';
-import { shareGift } from '../lib/share.ts';
+import { ShareApp } from '../components/ShareApp.tsx';
 import type { LengthChoice, ReviewItem, Session as SessionRow } from '../lib/types.ts';
 import s from './Session.module.css';
 
@@ -81,6 +82,7 @@ export function SessionScreen() {
   const [signup, setSignup] = useState(false);
   const [pace, setPace] = useState<PaceAnswer | null>(null);
   const progressLabel = useProgressButtonLabel();
+  const canSignIn = signInAvailable(useSignInOptions());
   const [isFirstSession, setFirstSession] = useState(false);
   const [courseId, setCourseId] = useState<string>(DEFAULT_COURSE);
   /** Reading a finished lesson again: nothing is saved. */
@@ -269,7 +271,7 @@ export function SessionScreen() {
     const firstEver = doneIds.size === 0;
     await store.saveProgress({ lessonId: lesson.id, lastScreen: lesson.screenCount, status: 'done', updatedAt: at });
     const weekIds = weekLessons(lesson.courseId, lesson.week).map((l) => l.id);
-    const ids = [...badgesForLesson(lesson.id, doneIds, weekIds, lesson.courseId, lesson.week, firstEver), ...(triedIt ? ['quest-first-prompt'] : [])];
+    const ids = [...badgesForLesson(lesson.id, doneIds, weekIds, lesson.courseId, lesson.week, firstEver), ...(triedIt && !isOnlyThinking(lesson.tryIt ?? '') ? ['quest-first-prompt'] : [])];
     const fresh: BadgeDef[] = [];
     for (const id of ids) {
       const def = badgeDef(id);
@@ -729,7 +731,8 @@ export function SessionScreen() {
   const weekDone = earned.find((b) => b.kind === 'week');
   const offered = topicOfferedAfter(doneIds);
   const tooEasy = pace === 'easy';
-  const showProgressInfo = isFirstSession && !tooEasy;
+  // Only where it can save something: without sign-in it would only warn, and Me says that.
+  const showProgressInfo = isFirstSession && !tooEasy && canSignIn;
   return (
     <>
       <Screen
@@ -758,6 +761,7 @@ export function SessionScreen() {
         <div className={s.center}>
           <h1 className="display-lg">{settings?.firstName ? `Well done, ${settings.firstName}` : 'Well done'}</h1>
           <p className="overline">Session done</p>
+          {note && <ProgressNote note={note} />}
           {earned.length > 0 && <EarnedBadges badges={earned} />}
           {recaps.length > 0 && (
             <div className={`paper ${s.recapBox}`}>
@@ -768,19 +772,14 @@ export function SessionScreen() {
               ))}
             </div>
           )}
-          {note && <ProgressNote note={note} />}
-          <PaceCheck courseId={courseId} value={pace} onChange={setPace} />
-          {weekDone && (
-            <Button variant="secondary" full icon={Gift} onClick={() => void shareGift()}>
-              Give a friend week 1
-            </Button>
-          )}
           {nextUp && (
             <div className={s.next}>
               <p className="caption">{newCourse ? `Next course: ${shortTitle(nextUp.courseId)}` : `Up next: ${lessonTime(nextUp)}`}</p>
               <p className="heading">{nextUp.title}</p>
             </div>
           )}
+          <PaceCheck courseId={courseId} value={pace} onChange={setPace} />
+          {weekDone && <ShareApp />}
           {offered && <MasterWay topic={offered} onlyNew intro="Or go deeper on what you’ve just finished:" />}
         </div>
       </Screen>

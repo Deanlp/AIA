@@ -7,7 +7,7 @@
    "title": "AI Basics",
    "level": "Beginner",
    "audience": "Everyone new to AI: start here",
-   "description": "Two weeks of short lessons: what AI is, which free tools to use, what never to share, and how to ask so you get useful answers.",
+   "description": "Short lessons on the basics: what AI is, which free tools to use, what never to share, and how to ask so you get useful answers.",
    "prerequisites": [],
    "weeks": 2,
    "lessons": 19,
@@ -18,7 +18,7 @@
    "title": "AI for Everyday Life",
    "level": "Beginner",
    "audience": "People who want AI to help at home and in daily life",
-   "description": "Four weeks of short lessons: everyday writing, life admin and money, checking what AI tells you, and building your own AI toolkit.",
+   "description": "Short lessons on everyday writing, life admin and money, checking what AI tells you, and building your own AI toolkit.",
    "prerequisites": [
     "beginner-ai"
    ],
@@ -42,7 +42,7 @@
    "title": "AI Words in Plain English",
    "level": "Beginner",
    "audience": "Anyone who hears AI words on the news or at work and wants to know what they mean",
-   "description": "24 AI terms, one per lesson, each explained in plain words with a South African example. Good as a free taster or a companion to AI Basics.",
+   "description": "24 AI terms, one per lesson, each explained in plain words with a South African example. A good companion to AI Basics.",
    "prerequisites": [],
    "weeks": 3,
    "lessons": 24,

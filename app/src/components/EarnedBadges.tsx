@@ -35,25 +35,23 @@ export function EarnedBadges({ badges }: { badges: BadgeDef[] }) {
   return (
     <section className={s.earned} aria-labelledby={id} data-testid="earned-badges">
       <h2 className={`overline ${s.head}`} id={id}>
-        {badges.length === 1 ? 'You earned a badge' : `You earned ${badges.length} badges`}
+        {badges.length === 1 ? 'You earned a badge. Tap it to celebrate' : `You earned ${badges.length} badges. Tap one to celebrate`}
       </h2>
       {badges.map((b) => {
         const Icon = iconFor(b);
         return (
-          <div key={b.id} className={b.kind === 'master' ? s.topic : undefined} {...badgeTint(b)}>
+          <div key={b.id} className={`${s.item} ${b.kind === 'master' ? s.topic : ''}`} {...badgeTint(b)}>
             <button type="button" className={s.row} onClick={() => open(b)}>
               <span className={s.disc}>
-                <Icon size={32} strokeWidth={2} aria-hidden="true" />
+                <Icon size={24} strokeWidth={2} aria-hidden="true" />
               </span>
               <span className={s.text}>
-                <span className="title">{b.name}</span>
-                <span className="body">“{b.line}”</span>
-                <span className={s.hint}>Tap to celebrate</span>
+                <span className="body-strong">{b.name}</span>
+                <span className="caption">{b.line}</span>
               </span>
             </button>
             <button type="button" className={s.share} onClick={() => setSharing(b)} aria-label={`Share “${b.name}”`}>
               <Share2 size={20} strokeWidth={2} aria-hidden="true" />
-              Share
             </button>
           </div>
         );

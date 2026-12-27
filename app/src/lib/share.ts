@@ -402,10 +402,10 @@ export async function shareAchievement(badge: BadgeDef, dateText: string, format
   return 'downloaded';
 }
 
-/** Referral framed as a gift. */
-export async function shareGift(): Promise<'shared' | 'copied' | 'cancelled'> {
-  const url = `${location.origin}${config.referralPath}`;
-  const text = `I'm learning AI with Lesson a Day, ${config.dailyTime}. Lesson a day keeps the brain fog away! Here's free access to week 1 for you:`;
+/** Tells a friend about the app. Everything in it is free, so the link is just its address. */
+export async function shareApp(): Promise<'shared' | 'copied' | 'cancelled' | 'failed'> {
+  const url = location.origin;
+  const text = `I'm learning AI with ${config.appName}, ${config.dailyTime}. Lesson a day keeps the brain fog away! It's free:`;
   if (navigator.share) {
     try {
       await navigator.share({ text, url });
@@ -414,6 +414,5 @@ export async function shareGift(): Promise<'shared' | 'copied' | 'cancelled'> {
       return 'cancelled';
     }
   }
-  await navigator.clipboard?.writeText(`${text} ${url}`);
-  return 'copied';
+  return (await copyMessage(`${text} ${url}`)) ? 'copied' : 'failed';
 }

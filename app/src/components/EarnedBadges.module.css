@@ -4,24 +4,22 @@
   display: grid; gap: var(--space-2); animation: pop 1.2s var(--spring) 1 both;
 }
 .head { padding-inline: var(--space-2); }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; }
 .row {
-  width: 100%; min-height: 48px; padding: var(--space-2); border: 0; border-radius: var(--radius-md);
+  width: 100%; min-height: 48px; padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--radius-md);
   background: transparent; color: inherit; text-align: left; cursor: pointer;
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: center;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); align-items: center;
 }
 .row:active, .others:active { background: color-mix(in srgb, var(--on-highlight) 12%, transparent); }
 .disc {
-  width: 72px; height: 72px; border-radius: var(--radius-pill);
+  width: 48px; height: 48px; border-radius: var(--radius-pill);
   background: var(--paper); color: var(--paper-ink); display: grid; place-items: center;
 }
-.text { display: grid; gap: 2px; }
-.hint { font: 600 14px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; }
-/* Lined up with the badge's words, past its symbol. */
+.text { display: grid; }
+.text :global(.caption) { color: inherit; }
 .share {
-  min-height: 48px; margin: var(--space-1) 0 var(--space-2) 96px; padding: 0 var(--space-6);
-  display: inline-flex; align-items: center; gap: var(--space-2);
-  border: 0; border-radius: var(--radius-pill); background: var(--paper); color: var(--paper-ink);
-  cursor: pointer; font: 600 16px/20px var(--font-sans);
+  width: 48px; height: 48px; padding: 0; display: grid; place-items: center;
+  border: 0; border-radius: var(--radius-pill); background: var(--paper); color: var(--paper-ink); cursor: pointer;
 }
 .others {
   min-height: 48px; border: 2px solid currentColor; border-radius: var(--radius-pill);

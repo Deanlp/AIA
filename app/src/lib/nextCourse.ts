@@ -14,7 +14,8 @@ const AFTER: Record<string, string> = {
   'whatsapp-business': 'ai-small-business',
 };
 
-const afterBasics = (goal: string | undefined) => (goal === 'business' ? 'ai-small-business' : 'everyday-ai');
+const FOR_GOAL: Record<string, string> = { business: 'ai-small-business', work: 'ai-at-work' };
+const afterBasics = (goal: string | undefined) => FOR_GOAL[goal ?? ''] ?? 'everyday-ai';
 
 /**
  * The course to carry on with after `courseId`: never one with nothing left to do.

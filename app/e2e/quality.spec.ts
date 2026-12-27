@@ -45,12 +45,15 @@ test('axe passes (WCAG 2.2 AA incl. contrast and target size) on every screen', 
   await expect(page.getByText('Session done')).toBeVisible();
   await expect(page.getByTestId('fireworks')).toHaveCount(0); // they take themselves away
   await scan(page, 'wrap-up');
-  await page.getByTestId('earned-badges').getByRole('button', { name: /^First lesson/ }).click();
+  // Lesson 2 earns the second badge, so there are others to look at.
+  await page.getByRole('button', { name: 'Next lesson' }).click();
+  await finishCurrentLesson(page);
+  await page.getByTestId('earned-badges').getByRole('button', { name: /^First try/ }).click();
   await scan(page, 'floating badge');
   await page.getByRole('button', { name: 'Share my win' }).click();
   await scan(page, 'share sheet over a badge');
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'See my other badges' }).click();
+  await page.getByTestId('celebration').getByRole('button', { name: 'See my other badges' }).click();
   await scan(page, 'badge shelf');
   await page.getByRole('button', { name: 'Close' }).click();
   for (const r of routes) {

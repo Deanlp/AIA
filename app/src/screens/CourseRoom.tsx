@@ -11,7 +11,7 @@ import { useApp } from '../AppState.tsx';
 import { Link, navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, shortTitle, weekLessons, weekProgress } from '../lib/course.ts';
 import { currentLesson, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } from '../lib/sessionPlan.ts';
-import { coveredLessons, skippedLessons } from '../lib/fastTrack.ts';
+import { coveredLessons, fastTrackState, skippedLessons } from '../lib/fastTrack.ts';
 import { countLabel, lessonTime } from '../lib/format.ts';
 import { topicsForWeek } from '../lib/masters.ts';
 import { nextCourse } from '../lib/nextCourse.ts';
@@ -62,6 +62,8 @@ export function CourseRoom({ id }: { id: string }) {
   const needs = c.prerequisites.filter((p) => !courseLessons(p).every((l) => covered.has(l.id)));
   // Nothing left here: the page leads on to the next course.
   const followOn = next ? undefined : nextCourse(c.id, settings?.goal, covered);
+  // Someone who has never used AI needs lesson 1 first, not a way to skip lessons.
+  const trackLater = settings?.comfort === 'new' && fastTrackState(c.id, progress, settings.fastTrack) === 'offer';
   const start = (k?: LengthChoice) => {
     void saveSettings({ courseId: c.id, ...(k ? { lengthChoice: k } : {}) });
     navigate(`/session?course=${c.id}${k ? `&length=${k}` : ''}`);
@@ -109,7 +111,7 @@ export function CourseRoom({ id }: { id: string }) {
           <div>
             <h1 className="display-xl">{shortTitle(c.id)}</h1>
             <p className="caption">
-              {c.level}, {countLabel(c.weekCount, 'week')}, {countLabel(c.lessonCount, 'lesson')}
+              {c.level}, {countLabel(c.lessonCount, 'short lesson')}
             </p>
           </div>
           <Cover courseId={c.id} width={96} />
@@ -125,7 +127,7 @@ export function CourseRoom({ id }: { id: string }) {
         )}
       </div>
 
-      <FastTrackWay courseId={c.id} progress={progress} />
+      {!trackLater && <FastTrackWay courseId={c.id} progress={progress} />}
 
       {next && week && (
         <WeeklyThemeBanner title={week.theme} overline={`This week: week ${week.week}`}>
@@ -153,6 +155,8 @@ export function CourseRoom({ id }: { id: string }) {
           </div>
         </section>
       )}
+
+      {trackLater && <FastTrackWay courseId={c.id} progress={progress} />}
 
       <section aria-labelledby="weeks-h">
         <h2 className="title" id="weeks-h">

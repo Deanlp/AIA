@@ -31,7 +31,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe('short and uneven courses', () => {
   it('renders a single-week journey with the actual first-week lesson count', () => {
     const html = renderToStaticMarkup(createElement(Journey));
-    expect(html).toContain('You in 1 week');
+    expect(html).toContain('Here’s your plan');
     expect(html).toContain('Lesson 1 of 1');
     expect(html).not.toContain('1 weeks');
   });

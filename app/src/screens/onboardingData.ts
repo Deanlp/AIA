@@ -4,6 +4,7 @@ export const ONBOARDING_STEPS = 4;
 export const GOALS = [
   { key: 'home', label: 'Everyday life and home', course: 'beginner-ai', feedback: "We'll start with AI Basics, then AI for Everyday Life: short lessons for the queue, the taxi or the waiting room." },
   { key: 'business', label: 'My small business', course: 'beginner-ai', feedback: "We'll start with AI Basics, then AI for Your Small Business: quotes, customers and admin." },
+  { key: 'work', label: 'My job', course: 'beginner-ai', feedback: "We'll start with AI Basics, then AI at Work: your workplace's rules, and checking before you share." },
   { key: 'safe', label: 'Staying safe from scams', course: 'stay-safe', feedback: "We'll start with Stay Safe from AI Scams: habits that protect your money and family." },
   { key: 'words', label: 'Understanding the AI words I hear', course: 'ai-words', feedback: "We'll start with AI Words in Plain English: one word a lesson, with local examples." },
 ] as const;

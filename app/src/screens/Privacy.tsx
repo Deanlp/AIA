@@ -17,7 +17,7 @@ export function Privacy() {
         <p className="body-lg">Only what the app needs to teach you:</p>
         <ul className="body-lg">
           <li>your first name, if you chose to give it</li>
-          <li>your answers to the setup questions (your goal, how you feel about AI, session length and theme) and how you said it’s going</li>
+          <li>your answers to the setup questions (your goal, how much you’ve used AI, session length and theme) and how you said it’s going</li>
           <li>which lessons you’ve done or said you already know, where you stopped, and your quiz results for reviews</li>
           <li>when your sessions started and ended, and the badges you’ve earned</li>
         </ul>
