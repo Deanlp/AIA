@@ -15,13 +15,16 @@ status: ready
 Ever noticed AI forgetting something you said at the start of a long chat? That's the context window.
 
 ## Teach
-The context window is how much text the AI can “see” at once: your messages, its replies and any documents, measured in tokens.
+The context window is how much the AI can “see” at once, measured in tokens: your messages, its replies and any documents.
 
 ## Teach
-If a chat gets longer than the window, the earliest parts fall out of view and the AI may forget them.
+Some apps add more: facts saved about you (memory), and skills, which are saved instructions for a type of job. A skill's full instructions usually load only when they're needed.
 
 ## Teach
-Fix: for long tasks, start a fresh chat with a short summary of the key details, or remind the AI of what matters.
+When the window fills up, the app may drop or summarise the earliest parts, so details get lost.
+
+## Teach
+For long tasks, start a fresh chat with a short summary of the key details.
 
 ## Check
 question: The AI forgot your budget from the start of a very long chat. Why?
@@ -38,4 +41,4 @@ why:
 Next long task, start with a 3-line summary of the key details at the top.
 
 ## Recap
-The context window is how much the AI can see at once; long chats push early details out.
+The context window is what AI can see at once, including any memory and skills in use. Long chats push details out.
