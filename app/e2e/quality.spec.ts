@@ -16,6 +16,7 @@ const routes = [
   '/course/ai-words',
   '/course/ai-small-business',
   '/course/stay-safe',
+  '/recap?course=beginner-ai&lesson=w1-l1',
 ];
 const COURSES = ['beginner-ai', 'ai-words', 'ai-small-business', 'stay-safe'];
 
@@ -85,7 +86,7 @@ test('all tap targets are at least 48x48px', async ({ page }) => {
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
-  for (const r of ['/', '/learn', '/rewards', '/me', '/onboarding?step=2', '/onboarding?step=4', '/journey', '/course/beginner-ai']) {
+  for (const r of ['/', '/learn', '/rewards', '/me', '/onboarding?step=2', '/onboarding?step=4', '/journey', '/course/beginner-ai', '/recap?course=beginner-ai&lesson=w1-l1']) {
     await page.goto(r);
     await page.waitForLoadState('networkidle');
     const small = await page.evaluate(() =>

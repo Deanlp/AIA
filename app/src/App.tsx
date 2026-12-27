@@ -7,6 +7,7 @@ import { Journey } from './screens/Journey.tsx';
 import { Learn } from './screens/Learn.tsx';
 import { CourseRoom } from './screens/CourseRoom.tsx';
 import { SessionScreen } from './screens/Session.tsx';
+import { Recap } from './screens/Recap.tsx';
 import { Rewards } from './screens/Rewards.tsx';
 import { Me } from './screens/Me.tsx';
 import { Privacy } from './screens/Privacy.tsx';
@@ -62,6 +63,8 @@ export function App() {
       return <Learn />;
     case '/session':
       return <SessionScreen key={location.search} />;
+    case '/recap':
+      return <Recap key={location.search} />;
     case '/rewards':
       return <Rewards />;
     case '/me':
