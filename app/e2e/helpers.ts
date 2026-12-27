@@ -108,3 +108,15 @@ export async function readTable<T>(page: Page, table: string): Promise<T[]> {
 export async function currentScreen(page: Page): Promise<number> {
   return Number(await page.getByTestId('screen').getAttribute('data-screen'));
 }
+
+/** One finger across the screen, as real touch input, so the browser's own scrolling rules apply. */
+export async function swipe(page: Page, by: { dx?: number; dy?: number } = {}, from = { x: 320, y: 400 }) {
+  const { dx = -200, dy = 0 } = by;
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [from] });
+  for (let i = 1; i <= 8; i++) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x + (dx * i) / 8, y: from.y + (dy * i) / 8 }] });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach();
+}
