@@ -16,6 +16,7 @@ import { EarnedBadges } from '../components/EarnedBadges.tsx';
 import { navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, courseDone, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
 import { lessonProblem, type LessonProblem } from '../lib/lessonProblem.ts';
+import { openNextLesson } from '../lib/nextLesson.ts';
 import { countLabel, lessonTime, TASK_MINUTES } from '../lib/format.ts';
 import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
@@ -58,6 +59,8 @@ export function SessionScreen() {
   const [plan, setPlan] = useState<string[]>([]);
   const [blockIdx, setBlockIdx] = useState(0);
   const [lesson, setLesson] = useState<Lesson | null>(null);
+  /** Why "Keep going" couldn't open the next lesson. */
+  const [stuck, setStuck] = useState<string | null>(null);
   const [warmup, setWarmup] = useState<ReviewItem[]>([]);
   const [answer, setAnswer] = useState<Answer>({ selected: null, checked: false });
   // One random order per question, kept while this session is open.
@@ -268,12 +271,16 @@ export function SessionScreen() {
   };
 
   const keepGoing = async () => {
-    const nextIdx = blockIdx + 1;
-    const id = plan[nextIdx];
-    if (!id) return;
-    setBlockIdx(nextIdx);
-    setLesson(await loadLesson(id));
-    goScreen(0, id);
+    setStuck(null);
+    const next = await openNextLesson(plan, blockIdx, loadLesson, () => navigator.onLine);
+    if (!next) return;
+    if (next.kind === 'stuck') {
+      setStuck(next.message);
+      return;
+    }
+    setBlockIdx(next.index);
+    setLesson(next.lesson);
+    goScreen(0, next.lesson.id);
   };
 
   // ---------- render ----------
@@ -606,8 +613,13 @@ export function SessionScreen() {
         room={courseId}
         actions={
           <>
+            {stuck && (
+              <p className={`paper body ${s.feedback}`} role="alert">
+                {stuck}
+              </p>
+            )}
             <Button full iconAfter={ArrowRight} onClick={() => void keepGoing()}>
-              Keep going
+              {stuck ? 'Try again' : 'Keep going'}
             </Button>
             <Button variant="quiet" full onClick={() => void endSession('stopped_at_boundary', earned)}>
               Stop here
@@ -616,7 +628,8 @@ export function SessionScreen() {
         }
       >
         {header(`${inCourse.done} of ${inCourse.total} lessons done`, inCourse.done / inCourse.total)}
-        <SwipeNext className={s.cardArea} onNext={() => void keepGoing()}>
+        {/* A swipe works once per key, so each failed try gets a new one. */}
+        <SwipeNext key={stuck ? 'stuck' : 'boundary'} className={s.cardArea} onNext={() => void keepGoing()}>
           <div className={s.center}>
             <h1 className="display-lg">{lesson.title}</h1>
             <p className="overline">Lesson done</p>
