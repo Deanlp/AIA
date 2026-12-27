@@ -181,6 +181,34 @@
      "recap": "AI makes your work sound strong. You make sure it's true."
     },
     {
+     "id": "w3-practise",
+     "title": "Practise a hard conversation",
+     "minutes": 2,
+     "outcome": "Practise a hard conversation with AI before you have it",
+     "hook": "Asking for an increase, telling your landlord about the damp, a job interview. The words come easier the second time. So have the first try with AI playing the other person.",
+     "teach": [
+      "Set the scene. Prompt: “Let's practise a conversation. You play [who, like my manager]. I want [what you want]. Be realistic, and a bit difficult. Say one thing at a time, then wait for my answer.”",
+      "Answer the way you'd really talk. Type it, or speak if your app has a voice mode. Leave out real names and private details. Stuck? Ask for two ways to answer, then carry on.",
+      "Afterwards, ask: “Stop playing now. What did I say well, what was unclear, and what could they ask that I'm not ready for?” Then practise the hard part again.",
+      "This is practice, not a script. AI is only guessing what the person will say. Go in with your main point and one fact to back it up. If you think the person might hurt you, talk to someone you trust first."
+     ],
+     "check": {
+      "q": "You practise asking for an increase, and the AI “manager” says yes straight away. What should you do next?",
+      "options": [
+       "Go in now, because your manager will say yes too",
+       "Ask it to be more difficult, then practise again",
+       "Copy your words out and read them to your manager"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "The AI was only playing a part. It can't know what your manager will say.",
+       "2": "Reading from a page sounds stiff, and it won't help when they ask you something."
+      }
+     },
+     "try": "Pick a conversation you've been putting off. Practise it for five minutes, then write down your opening line.",
+     "recap": "Let AI play the other person, practise the hard part twice, and go in with your main point."
+    },
+    {
      "id": "w3-l7",
      "title": "Keep your own voice",
      "minutes": 2,
@@ -300,6 +328,34 @@
      },
      "try": "Next time you get two quotes, ask AI to compare them and list questions for each supplier.",
      "recap": "Line quotes up side by side, spot what's missing, ask the supplier."
+    },
+    {
+     "id": "w4-buy-big",
+     "title": "Before you buy something big",
+     "minutes": 2,
+     "outcome": "Get a list of questions to ask before you buy something big",
+     "hook": "A used car, a phone, a fridge. The price on the sign is only part of what you'll pay. AI can help you work out what to ask before you hand over any money.",
+     "teach": [
+      "Say what you need it for. Prompt: “I want to buy [what] for [what you'll use it for]. My limit is R[amount]. What should I check, what should I ask the seller, and what will it cost me later?”",
+      "AI's prices can be old, so compare prices yourself at two or three real sellers. Buying on credit? Ask for the full amount you'll pay, with interest and fees, in writing. That's the real price.",
+      "Ask who's selling. You can take a faulty item back to a shop or dealer within six months of getting it, for a repair, a replacement or your money back, unless they told you about the fault first. That law doesn't cover a private sale, so check extra carefully.",
+      "See it working before you pay. For a used car, check that the papers match the car and that no loan on it is still unpaid. If a seller rushes you, walk away. AI isn't a financial adviser, so talk to a qualified person before you take a big loan."
+     ],
+     "check": {
+      "q": "A private seller wants a deposit today for a used car you haven't seen. What should you do?",
+      "options": [
+       "Pay the deposit now, so nobody else gets the car first",
+       "Pay nothing until you've seen the car and its papers",
+       "Ask AI if the price is fair, then pay the deposit"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Rushing you is a common trick. The car may not even exist.",
+       "2": "AI can't see the car or check the seller. A fair price proves nothing."
+      }
+     },
+     "try": "Think of the next big thing you need to buy. Ask AI for five questions for the seller, and save them on your phone.",
+     "recap": "Let AI list the questions, compare real prices yourself, and see it before you pay."
     },
     {
      "id": "w4-l3",
@@ -816,6 +872,33 @@
      },
      "try": "Open two apps you use daily and look for a sparkle icon or “Help me write”.",
      "recap": "Look for the sparkle: AI is already inside many of your apps."
+    },
+    {
+     "id": "w6-learn",
+     "title": "Learn anything with AI",
+     "minutes": 2,
+     "outcome": "Get AI to teach you a topic and quiz you on it",
+     "hook": "Your learner's test, a new course, or the maths your child brings home. AI can explain it as many times as you need. The trick is to let it ask you questions too.",
+     "teach": [
+      "Pick one small topic, not the whole subject. Prompt: “Teach me [topic] in small steps. I already know [what you know]. Use plain words and everyday examples. After each step, stop until I say I'm ready.”",
+      "Reading feels like learning, but answering questions shows what you really know. Then ask: “Quiz me on this, one question at a time. Wait for my answer, then tell me what I got wrong and why.”",
+      "AI can teach you a wrong rule and still sound sure. For a test, learn from the official book or your own notes. Paste in a part and ask: “Quiz me using only these notes. Tell me if the answer isn't in them.”"
+     ],
+     "check": {
+      "q": "You've read the AI's explanation of fractions twice, and it makes sense. What's the best next step?",
+      "options": [
+       "Read it a third time, but more slowly",
+       "Ask for a longer explanation with more detail",
+       "Ask it to quiz you, one question at a time"
+      ],
+      "correct": 2,
+      "why": {
+       "0": "Reading again feels easy, but it doesn't show you what you've missed.",
+       "1": "More to read isn't more learned. First find out what stuck."
+      }
+     },
+     "try": "Pick one thing you'd like to understand. Ask AI to teach it in small steps, then answer five quiz questions.",
+     "recap": "Learn in small steps, let AI quiz you, and check it against your book or notes."
     },
     {
      "id": "w6-l5",
