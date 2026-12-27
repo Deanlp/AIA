@@ -19,7 +19,7 @@ vi.mock('virtual:course-index', () => {
 });
 vi.mock('../AppState.tsx', () => ({ useApp: () => ({ settings: { courseId: 'single' } }) }));
 
-import { lessonMeta, lessonPosition, loadLesson, nextUnfinishedLesson, weekProgress } from './course.ts';
+import { courseDone, lessonMeta, lessonPosition, loadLesson, nextUnfinishedLesson, weekProgress } from './course.ts';
 import { badgesForLesson } from './badges.ts';
 import { countLabel } from './format.ts';
 import { autoDownload, isWeekDownloaded } from './offline.ts';
@@ -36,9 +36,17 @@ describe('short and uneven courses', () => {
     expect(html).not.toContain('1 weeks');
   });
 
-  it('uses each week’s actual lesson count for positions and progress', () => {
+  it('numbers a lesson through the whole course, not within its week', () => {
     expect(lessonPosition(lessonMeta('s1')!)).toBe('Lesson 1 of 1');
-    expect(lessonPosition(lessonMeta('m3')!)).toBe('Lesson 2 of 3');
+    expect(['m1', 'm2', 'm3', 'm4'].map((id) => lessonPosition(lessonMeta(id)!))).toEqual(['Lesson 1 of 4', 'Lesson 2 of 4', 'Lesson 3 of 4', 'Lesson 4 of 4']);
+  });
+
+  it('counts finished lessons in the whole course, leaving out other courses', () => {
+    expect(courseDone('mixed', new Set(['m1', 'm3', 's1']))).toEqual({ done: 2, total: 4 });
+    expect(courseDone('single', new Set())).toEqual({ done: 0, total: 1 });
+  });
+
+  it('uses each week’s actual lesson count for week progress', () => {
     expect(weekProgress('mixed', 2, new Set(['m2', 'm3', 's1']))).toEqual({ done: 2, total: 3 });
     expect(weekProgress('single', 1, new Set(['s1']))).toEqual({ done: 1, total: 1 });
     expect(countLabel(1, 'lesson')).toBe('1 lesson');
