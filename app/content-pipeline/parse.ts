@@ -38,6 +38,8 @@ export interface RawLesson {
   try?: string | null;
   recap: string;
   task?: boolean;
+  /** Never offered as a fast track card: everyone reads it. */
+  readInFull?: boolean;
 }
 export interface RawWeek {
   week: number;
@@ -53,6 +55,8 @@ export interface RawCourse {
   audience: string;
   description: string;
   prerequisites: string[];
+  /** Learners can go through a card per lesson and skip what they know. */
+  fastTrack?: boolean;
   weeks: RawWeek[];
 }
 
@@ -102,6 +106,7 @@ export function toLesson(courseId: string, week: RawWeek, raw: RawLesson, n: num
     minutes: raw.minutes,
     outcome: raw.outcome,
     task: Boolean(raw.task),
+    ...(raw.readInFull ? { readInFull: true } : {}),
     recap: raw.recap ?? '',
     reviewQuestionIds: question ? [qid] : [],
     question,

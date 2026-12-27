@@ -1,13 +1,16 @@
-import { Play } from 'lucide-react';
+import { FastForward, Play } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { AchievementCard } from '../components/AchievementCard.tsx';
 import { Cover } from '../components/Cover.tsx';
+import { FastTrackPitch, fastTrackUrl } from '../components/FastTrackWay.tsx';
+import way from '../components/FastTrackWay.module.css';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
 import { course, courseLessons, DEFAULT_COURSE, lessonPosition, shortTitle } from '../lib/course.ts';
 import { countLabel, lessonTime } from '../lib/format.ts';
 import { courseBadges } from '../lib/badges.ts';
+import { fastTrackCards } from '../lib/fastTrack.ts';
 import { goalFeedback } from './onboardingData.ts';
 import s from './Journey.module.css';
 
@@ -17,12 +20,19 @@ export function Journey() {
   const c = course(settings?.courseId) ?? course(DEFAULT_COURSE)!;
   const first = courseLessons(c.id)[0];
   const name = settings?.firstName;
+  // Someone who uses AI often is offered the quicker way beside lesson 1.
+  const cards = settings?.comfort === 'often' ? fastTrackCards(c.id, []).length : 0;
   return (
     <Screen
       room={c.id}
       actions={
         <>
-          <Button full icon={Play} onClick={() => navigate(`/session?course=${c.id}&first=1`)}>
+          {cards > 0 && (
+            <Button full icon={FastForward} onClick={() => navigate(fastTrackUrl(c.id))}>
+              Take the fast track
+            </Button>
+          )}
+          <Button full variant={cards > 0 ? 'secondary' : 'primary'} icon={Play} onClick={() => navigate(`/session?course=${c.id}&first=1`)}>
             Start lesson 1
           </Button>
           <Button variant="quiet" full onClick={() => navigate('/learn')}>
@@ -42,6 +52,15 @@ export function Journey() {
         <hr className="rule" />
         <p className="body-lg">{goalFeedback(settings?.goal) || c.description}</p>
       </div>
+
+      {cards > 0 && (
+        <section className={`paper ${way.way}`} aria-labelledby="fast-track-h">
+          <h2 className="title" id="fast-track-h">
+            Know some of this already?
+          </h2>
+          <FastTrackPitch cards={cards} />
+        </section>
+      )}
 
       <section className="stack" aria-labelledby="weeks-h">
         <h2 className="title" id="weeks-h">

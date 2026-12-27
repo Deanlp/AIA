@@ -11,8 +11,14 @@ export const GOALS = [
 export const COMFORT = [
   { key: 'new', label: 'Never used it', feedback: "We'll start gently, with no jargon." },
   { key: 'some', label: 'Tried it a bit', feedback: "We'll build on what you've tried." },
-  { key: 'often', label: 'I use it often', feedback: "We'll move quickly through the basics." },
+  { key: 'often', label: 'I use it often', feedback: 'Good. You can open any lesson, in any order.' },
 ] as const;
+
+/** Someone who uses AI often can take the fast track, when their first course has one. */
+export function comfortFeedback(comfort: string, fastTrack: boolean): string {
+  if (comfort === 'often' && fastTrack) return 'Good. You can skip the basics you already know.';
+  return COMFORT.find((c) => c.key === comfort)?.feedback ?? '';
+}
 
 export const REMINDER_TIMES = ['07:00', '12:30', '17:30', '20:00', '21:00'] as const;
 

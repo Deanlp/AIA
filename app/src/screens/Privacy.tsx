@@ -18,7 +18,7 @@ export function Privacy() {
         <ul className="body-lg">
           <li>your first name, if you chose to give it</li>
           <li>your answers to the setup questions (your goal, how you feel about AI, session length, reminder time and theme)</li>
-          <li>which lessons you’ve done, where you stopped, and your quiz results for reviews</li>
+          <li>which lessons you’ve done or said you already know, where you stopped, and your quiz results for reviews</li>
           <li>when your sessions started and ended, and the badges you’ve earned</li>
         </ul>
 

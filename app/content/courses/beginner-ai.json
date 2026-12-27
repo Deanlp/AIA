@@ -5,6 +5,7 @@
  "audience": "Everyone new to AI: start here",
  "description": "Two weeks of short lessons: what AI is, which free tools to use, what never to share, and how to ask so you get useful answers.",
  "prerequisites": [],
+ "fastTrack": true,
  "weeks": [
   {
    "week": 1,
@@ -45,6 +46,7 @@
     },
     {
      "id": "w1-l6",
+     "readInFull": true,
      "title": "What never to share",
      "minutes": 2,
      "outcome": "Know which details to keep out of AI chats",
@@ -74,7 +76,7 @@
      "id": "w1-l2",
      "title": "The free tools you can use today",
      "minutes": 2,
-     "outcome": "Pick one free AI chat tool to use for this course",
+     "outcome": "Pick one free AI chat tool and stick with it",
      "hook": "You don't need to pay anything to start. You may already have an AI tool on your phone without knowing it.",
      "teach": [
       "The best-known free AI chat tools are ChatGPT, Claude and Gemini. Each has a free app and a website. They all work in a similar way: you type or speak, and they answer.",
@@ -208,6 +210,7 @@
     },
     {
      "id": "w1-l7",
+     "readInFull": true,
      "title": "When AI gets it wrong",
      "minutes": 2,
      "outcome": "Spot the signs that an AI answer needs checking",
