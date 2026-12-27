@@ -62,8 +62,16 @@ export function weekProgress(courseId: string, week: number, doneIds: Set<string
   return { done: items.filter((l) => doneIds.has(l.id)).length, total: items.length };
 }
 
-export function lessonPosition(lesson: Pick<LessonMeta, 'courseId' | 'week' | 'n'>): string {
-  return `Lesson ${lesson.n} of ${weekLessons(lesson.courseId, lesson.week).length}`;
+/** Where a lesson is in its whole course, so it has the same number wherever it shows and however it was opened. */
+export function lessonPosition(lesson: Pick<LessonMeta, 'id' | 'courseId'>): string {
+  const ids = courseLessons(lesson.courseId).map((l) => l.id);
+  return `Lesson ${ids.indexOf(lesson.id) + 1} of ${ids.length}`;
+}
+
+/** Count the finished lessons in a whole course. */
+export function courseDone(courseId: string, doneIds: Set<string>): { done: number; total: number } {
+  const items = courseLessons(courseId);
+  return { done: items.filter((l) => doneIds.has(l.id)).length, total: items.length };
 }
 
 export function weekUrl(courseId: string, week: number): string {
