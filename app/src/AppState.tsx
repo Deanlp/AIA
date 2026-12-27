@@ -81,7 +81,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
         if (def && (await store.addBadge(id, now()))) fresh.push(def);
       }
       if (fresh.length) setUnseen((n) => n + fresh.length);
-      if (celebrate) for (const b of fresh) toast.celebrate({ title: `You earned “${b.name}”`, body: b.line });
+      if (celebrate) for (const b of fresh) toast.celebrate({ title: `You earned “${b.name}”`, body: b.line, badge: b });
       return fresh;
     },
     [store, toast],

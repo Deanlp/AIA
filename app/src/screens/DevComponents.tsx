@@ -7,10 +7,13 @@ import { LessonCard } from '../components/LessonCard.tsx';
 import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { AchievementCard } from '../components/AchievementCard.tsx';
 import { PermissionPrompt } from '../components/PermissionPrompt.tsx';
+import { EarnedBadges } from '../components/EarnedBadges.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
-import { BADGES } from '../lib/badges.ts';
+import { BADGES, QUESTS } from '../lib/badges.ts';
 import { courses } from '../lib/course.ts';
 import { shareAchievement } from '../lib/share.ts';
+
+const WON = QUESTS.slice(1, 3);
 
 /** Dev-only demo of the 8 components in every state. (Exempt from the one-primary rule.) */
 export function DevComponents() {
@@ -18,6 +21,7 @@ export function DevComponents() {
   const q = useId();
   const [sel, setSel] = useState<string | null>('A');
   const [flip, setFlip] = useState(false);
+  const [finished, setFinished] = useState(0);
   const [prompt, setPrompt] = useState(false);
   const [room, setRoom] = useState('beginner-ai');
   const badge = BADGES[4]!;
@@ -128,6 +132,18 @@ export function DevComponents() {
         >
           Queue two toasts
         </Button>
+        <Button
+          variant="secondary"
+          onClick={() => {
+            for (const b of WON) toast.celebrate({ title: `You earned “${b.name}”`, body: b.line, badge: b });
+          }}
+        >
+          Queue two badges
+        </Button>
+        <Button variant="secondary" onClick={() => setFinished((n) => n + 1)}>
+          Finish a lesson with two badges
+        </Button>
+        {finished > 0 && <EarnedBadges key={finished} badges={WON} />}
       </section>
 
       <section className="stack">
