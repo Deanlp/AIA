@@ -343,16 +343,22 @@ export function SessionScreen() {
   if (phase.k === 'warmup') {
     const item = warmup[phase.i];
     const q = item ? questionById(item.questionId) : undefined;
-    const next = async () => {
-      resetAnswer();
+    const answered = phase.i + (answer.checked ? 1 : 0);
+    const startLesson = async () => {
+      const p = await store.getProgress(plan[0]!);
+      const rp = resumePoint(p, now());
       setShowTip(false);
-      if (phase.i + 1 < warmup.length) setPhase({ k: 'warmup', i: phase.i + 1 });
-      else {
-        const p = await store.getProgress(plan[0]!);
-        const rp = resumePoint(p, now());
-        if (rp.showRecap && rp.screen > 0) setPhase({ k: 'recap', screen: rp.screen });
-        else goScreen(rp.screen, plan[0]);
-      }
+      // The bar counts only answered questions, so a skip doesn't look like progress.
+      setWarmup(warmup.slice(0, answered));
+      if (rp.showRecap && rp.screen > 0) setPhase({ k: 'recap', screen: rp.screen });
+      else goScreen(rp.screen, plan[0]);
+    };
+    const next = async () => {
+      if (phase.i + 1 < warmup.length) {
+        resetAnswer();
+        setShowTip(false);
+        setPhase({ k: 'warmup', i: phase.i + 1 });
+      } else await startLesson();
     };
     if (!q) {
       void next();
@@ -362,7 +368,7 @@ export function SessionScreen() {
     return (
       <Screen room={courseId}>
         <div className={s.wrap}>
-          {header(`Warm-up: ${phase.i + 1} of ${warmup.length}`, (phase.i + (answer.checked ? 1 : 0)) / totalUnits)}
+          {header(`Warm-up: ${phase.i + 1} of ${warmup.length}`, answered / totalUnits)}
           {tip}
           <div className={s.cardArea}>
             <LessonCard
@@ -390,24 +396,32 @@ export function SessionScreen() {
                 </>
               }
               action={
-                answer.checked ? (
-                  <Button full iconAfter={ArrowRight} onClick={() => void next()}>
-                    Next
-                  </Button>
-                ) : (
-                  <Button
-                    full
-                    icon={Check}
-                    disabled={!answer.selected}
-                    onClick={async () => {
-                      const right = answer.selected === q.correct;
-                      setAnswer((a) => ({ ...a, checked: true }));
-                      await recordAnswer(q, right);
-                    }}
-                  >
-                    Check answer
-                  </Button>
-                )
+                <>
+                  {answer.checked ? (
+                    <Button full iconAfter={ArrowRight} onClick={() => void next()}>
+                      Next
+                    </Button>
+                  ) : (
+                    <Button
+                      full
+                      icon={Check}
+                      disabled={!answer.selected}
+                      onClick={async () => {
+                        const right = answer.selected === q.correct;
+                        setAnswer((a) => ({ ...a, checked: true }));
+                        await recordAnswer(q, right);
+                      }}
+                    >
+                      Check answer
+                    </Button>
+                  )}
+                  {/* Skipping saves nothing, so unanswered questions stay due and come back in the next new session. */}
+                  {answered < warmup.length && (
+                    <Button variant="quiet" full onClick={() => void startLesson()}>
+                      Skip review
+                    </Button>
+                  )}
+                </>
               }
             />
           </div>
