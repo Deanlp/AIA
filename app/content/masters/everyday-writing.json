@@ -1,0 +1,266 @@
+{
+  "id": "everyday-writing",
+  "courseId": "everyday-ai",
+  "week": 1,
+  "title": "Everyday writing",
+  "promise": "By the end you can say something hard, kindly and in your own words, and deal with the reply.",
+  "lessons": [
+    "w3-l1",
+    "w3-l2",
+    "w3-l3",
+    "w3-l4",
+    "w3-l7",
+    "w3-l8"
+  ],
+  "bestAfter": [
+    "w3-l1",
+    "w3-l2",
+    "w3-l7",
+    "w2-l2"
+  ],
+  "offerAfter": "w3-l8",
+  "checkedOn": "2026-12-27",
+  "sources": [],
+  "badge": {
+    "id": "master-everyday-writing",
+    "name": "Says it well",
+    "line": "I said something hard, kindly and in my own words"
+  },
+  "steps": [
+    {
+      "id": "master-everyday-writing-1",
+      "title": "See it done",
+      "summary": "Watch a hard message to a neighbour get clear and kind.",
+      "minutes": 4,
+      "screens": [
+        {
+          "kind": "build",
+          "heading": "Max barks at night",
+          "askLabel": "Pieter asks",
+          "ask": "Write to my neighbour Sam. Max, the dog, must stop barking.",
+          "replyLabel": "The AI writes",
+          "turns": [
+            {
+              "answer": "Your dog’s barking is unacceptable. Sort it out now, or I will take this further.",
+              "note": "It’s clear, but Pieter still has to live next door. This starts a fight.",
+              "next": "Make it kinder"
+            },
+            {
+              "add": "We get along well, so keep it kind.",
+              "answer": "Hi Sam! Hope you’re all well. Max is such a sweet dog! Maybe you’ve noticed a little noise now and then? No stress at all!",
+              "note": "Now it’s so soft that Sam won’t know there’s a problem.",
+              "next": "Put the point first"
+            },
+            {
+              "add": "Start with the problem: Max barks from about 1am most nights, and we can’t sleep. Ask if Max can sleep inside.",
+              "answer": "Hi Sam. Max barks from about 1am most nights, and we can’t sleep. Would you please let Max sleep inside?",
+              "note": "The problem, then one request. It just doesn’t sound like Pieter yet.",
+              "next": "Make it sound like him"
+            },
+            {
+              "add": "Write it the way I do: “Howzit, quick one. Are you around on Saturday?”",
+              "answer": "Howzit Sam, quick one about Max. He barks from about 1am most nights, and we can’t sleep. Can he sleep inside? Thanks, hey.",
+              "note": "Kind, clear, and in Pieter’s own words. Ready to send.",
+              "good": true
+            }
+          ]
+        },
+        {
+          "kind": "check",
+          "heading": "Where’s the point?",
+          "q": "Zanele writes ten lines to her manager about a busy week. In the last line, she asks for Friday off. What should she change?",
+          "options": [
+            "Ask for Friday off in the very first line",
+            "Add more about why the week was so busy",
+            "Start by saying sorry for having to ask"
+          ],
+          "correct": 0,
+          "why": {
+            "1": "That makes the request even harder to find.",
+            "2": "A long apology hides the request too."
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-everyday-writing-2",
+      "title": "Do it with help",
+      "summary": "Your own message, with a prompt to fill in.",
+      "minutes": 8,
+      "screens": [
+        {
+          "kind": "prompts",
+          "heading": "What do you need to say?",
+          "text": "Everyday trouble is best. If the person frightens you, talk to someone you trust before you write.",
+          "fillHeading": "Fill the gaps",
+          "fillText": "Paste it into your AI app and swap each [gap] for your own words. Take out names and private details first, yours and theirs.",
+          "jobs": [
+            {
+              "name": "Ask for something",
+              "prompt": "Help me write a message to [who it’s for]. I’m asking for [one thing] by [when], because [why]. Put the request in the first line. Here’s how I write: [paste a message that you’ve sent, without names]. Under 60 words. Don’t add anything that I didn’t say."
+            },
+            {
+              "name": "Say no",
+              "prompt": "Help me say no to [who it’s for] about [what they asked]. Be kind, but make it a clear no: no “maybe”, and no promises for later. Here’s how I write: [paste a message that you’ve sent, without names]. Under 50 words. Don’t make up a reason."
+            },
+            {
+              "name": "Raise a problem",
+              "prompt": "Help me tell [who it’s for] about a problem: [what happens, and since when]. I’d like [one change]. Put the problem in the first line, with no blame and no threats. Here’s how I write: [paste a message that you’ve sent, without names]. Under 60 words."
+            }
+          ]
+        },
+        {
+          "kind": "ticks",
+          "heading": "Read it as if you got it",
+          "text": "Pretend that it landed on your own phone. Tick what’s true.",
+          "items": [
+            "I know what it’s about from the first line",
+            "It asks for one thing, or gives one clear answer",
+            "It sounds like me, and I agree with every word"
+          ],
+          "all": "It’s ready, if you want to send it.",
+          "some": "Tell the AI which part is wrong, or change the words yourself. Your own words often work best."
+        }
+      ]
+    },
+    {
+      "id": "master-everyday-writing-3",
+      "title": "Handle the reply",
+      "summary": "Three answers that are hard to answer.",
+      "minutes": 5,
+      "screens": [
+        {
+          "kind": "check",
+          "heading": "They’re angry",
+          "text": "You asked your cousin to pay back the R300 that you lent them.",
+          "replyLabel": "Your cousin answers",
+          "answer": "Wow. After everything that I’ve done for you?",
+          "q": "What do you do first?",
+          "options": [
+            "Send a list of all the things that you’ve done",
+            "Say sorry, and tell them to forget the money",
+            "Wait a bit, then go back to the R300 only"
+          ],
+          "correct": 2,
+          "why": {
+            "0": "Now it’s about who did more, not about the R300.",
+            "1": "Only say that if you really don’t want it back."
+          },
+          "tip": "You could say: “I know, and I’m grateful. I still need the R300 by Friday.”"
+        },
+        {
+          "kind": "check",
+          "heading": "It’s a yes, but when?",
+          "text": "You asked a friend to bring back your drill.",
+          "replyLabel": "Your friend answers",
+          "answer": "Sure, will sort it out sometime!",
+          "q": "What do you send?",
+          "options": [
+            "“Thanks so much, I really appreciate that!”",
+            "“Great! Can I fetch it on Saturday at 10?”",
+            "“You said that last time, remember that?”"
+          ],
+          "correct": 1,
+          "why": {
+            "0": "“Sometime” can still mean never.",
+            "2": "It may be true, but now you’re arguing."
+          }
+        },
+        {
+          "kind": "check",
+          "heading": "The AI gives too much away",
+          "text": "Someone bought your old fridge, and now it’s noisy. You asked AI for a polite reply that says you’ll come and look.",
+          "replyLabel": "The AI writes",
+          "answer": "So sorry to hear that! I’ll come and look, and I’ll refund your R2 000 today.",
+          "q": "What do you do?",
+          "options": [
+            "Take out the refund, and say only what you meant",
+            "Send it, because it’s polite and it sounds helpful",
+            "Ask for a warmer version that says the same thing"
+          ],
+          "correct": 0,
+          "why": {
+            "1": "You’d be promising R2 000 that you never agreed to.",
+            "2": "The tone isn’t the problem. The promise is."
+          }
+        }
+      ]
+    },
+    {
+      "id": "master-everyday-writing-4",
+      "title": "On your own",
+      "summary": "A message you’ve been avoiding, then four questions.",
+      "minutes": 10,
+      "screens": [
+        {
+          "kind": "task",
+          "heading": "The one you’ve been avoiding",
+          "text": "Pick a message that you’ve put off. Before you open your AI app, write the first line yourself: what must they know, or do? Then let the AI help with the rest.",
+          "hint": "Stuck? Finish this sentence: “I’m writing because…”",
+          "items": [
+            "I wrote the first line myself",
+            "I read it as if I’d just received it",
+            "I sent it, or I decided not to"
+          ]
+        }
+      ],
+      "final": {
+        "pass": 3,
+        "questions": [
+          {
+            "q": "Aya will be two hours late for lunch at her mother’s. Which first line is best?",
+            "options": [
+              "“Hi Ma, how are you? How’s the garden doing?”",
+              "“Sorry Ma, I’ll only be there at 3, not at 1.”",
+              "“You won’t believe the morning that I’ve had!”"
+            ],
+            "correct": 1,
+            "why": {
+              "0": "It’s friendly, but Ma has already put the food on.",
+              "2": "Ma still doesn’t know that lunch must wait."
+            }
+          },
+          {
+            "q": "How do you get AI to write the way that you do?",
+            "options": [
+              "Paste in two messages that you wrote yourself",
+              "Ask it to sound more human and more natural",
+              "Tell it your age, your job and where you live"
+            ],
+            "correct": 0,
+            "why": {
+              "1": "It doesn’t know how you sound, so it guesses.",
+              "2": "That’s private, and it still doesn’t show how you write."
+            }
+          },
+          {
+            "q": "You can’t help at the school fair. Which message is a clear no?",
+            "options": [
+              "“I’ll see how my week goes and let you know.”",
+              "“I’m not sure, it’s such a busy month for us.”",
+              "“I can’t help this time. I hope it goes well!”"
+            ],
+            "correct": 2,
+            "why": {
+              "0": "They’ll keep a place open for you.",
+              "1": "They’ll ask you again next week."
+            }
+          },
+          {
+            "q": "It’s 11pm, and you’ve just written an angry message. What now?",
+            "options": [
+              "Send it now, while you still feel brave",
+              "Save it, and read it again in the morning",
+              "Ask the AI to make it sound even stronger"
+            ],
+            "correct": 1,
+            "why": {
+              "0": "You can’t take back what they’ve read.",
+              "2": "It says what you feel tonight, only louder."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
