@@ -9,13 +9,13 @@ import { useApp } from '../AppState.tsx';
 import { navigate, useLocation } from '../router.tsx';
 import type { BadgeDef } from '../lib/badges.ts';
 import { course, shortTitle } from '../lib/course.ts';
-import { answerCard, cardsLeft, fastTrackCards, hasFastTrack, lessonsLeft, marksFor, skippedLessons } from '../lib/fastTrack.ts';
+import { answerCard, cardsLeft, coveredLessons, fastTrackCards, hasFastTrack, lessonsLeft, marksFor, skippedLessons } from '../lib/fastTrack.ts';
 import { finishCards } from '../lib/fastTrackProgress.ts';
 import { countLabel, lessonTime } from '../lib/format.ts';
 import { autoDownload, connectionType } from '../lib/offline.ts';
+import { nextCourse } from '../lib/nextCourse.ts';
 import { now } from '../lib/time.ts';
 import type { Progress } from '../lib/types.ts';
-import { followOnCourse } from './onboardingData.ts';
 import s from './FastTrack.module.css';
 
 /**
@@ -129,7 +129,7 @@ export function FastTrackScreen() {
   const list = lessonsLeft(courseId, progress, track);
   const skipped = skippedLessons(progress, track);
   const known = cards.filter((l) => skipped.has(l.id)).length;
-  const followOn = followOnCourse(courseId, settings?.goal);
+  const followOn = nextCourse(courseId, settings?.goal, coveredLessons(progress, track));
   const name = shortTitle(courseId);
   const goOn = () => {
     if (!followOn) return navigate('/learn');

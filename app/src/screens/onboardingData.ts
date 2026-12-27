@@ -25,14 +25,6 @@ export const REMINDER_TIMES = ['07:00', '12:30', '17:30', '20:00', '21:00'] as c
 export function goalCourse(goal: string | undefined): string {
   return GOALS.find((g) => g.key === goal)?.course ?? 'beginner-ai';
 }
-/**
- * AI Basics is the first step for most learners. Once it's finished, carry on with the course their goal
- * points to, so people who started the old six-week beginner course land on its later weeks.
- */
-export function followOnCourse(courseId: string, goal: string | undefined): string | undefined {
-  if (courseId !== 'beginner-ai') return undefined;
-  return goal === 'business' ? 'ai-small-business' : 'everyday-ai';
-}
 export function goalFeedback(goal: string | undefined): string {
   return GOALS.find((g) => g.key === goal)?.feedback ?? '';
 }

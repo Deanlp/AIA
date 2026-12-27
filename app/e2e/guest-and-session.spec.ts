@@ -214,8 +214,12 @@ test('the end of a course with nothing after it offers the shelf', async ({ page
   await finishCurrentLesson(page);
   await expect(page.getByText('Session done')).toBeVisible();
   await expect(page.getByText('Up next', { exact: false })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Choose a course' }).click();
-  await expect(page.getByRole('heading', { name: 'Lesson a Day' })).toBeVisible();
+  // AI Basics is still to do, so that's next, here and on the shelf.
+  await expect(page.getByText('Next course: AI Basics')).toBeVisible();
+  await page.getByRole('button', { name: 'Done for now' }).click();
+  await expect(page.getByRole('button', { name: 'Open AI Basics' })).toBeVisible();
+  await page.goto('/learn');
+  await expect(page.getByRole('button', { name: 'Open AI Basics' })).toBeVisible();
 });
 
 test('"Stop here" at a block boundary records a finished session', async ({ page }) => {
