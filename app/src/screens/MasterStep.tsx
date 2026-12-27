@@ -371,7 +371,7 @@ function Card({ frame: f, step, job, onJob, question, action, pass }: { frame: F
   }
 }
 
-/** For the learner's own eyes: nothing has to be ticked, and nothing is saved. */
+/** For the learner's own eyes: nothing has to be ticked, and nothing is saved. What goes under the list waits for the first tick. */
 function Ticks({ items, children }: { items: string[]; children?: (all: boolean) => ReactNode }) {
   const [on, setOn] = useState<Set<number>>(new Set());
   return (
@@ -393,7 +393,7 @@ function Ticks({ items, children }: { items: string[]; children?: (all: boolean)
           </label>
         ))}
       </div>
-      {children?.(on.size === items.length)}
+      {on.size > 0 && children?.(on.size === items.length)}
     </>
   );
 }

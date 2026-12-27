@@ -10,8 +10,8 @@ import { navigate } from '../router.tsx';
 import { BUDDY_BADGES, HABITS, MASTER_BADGES, QUESTS, courseBadges, badgeDef, lessonsDone, type BadgeDef } from '../lib/badges.ts';
 import { courseLessons, courses, shortTitle } from '../lib/course.ts';
 import { masterTopics } from '../lib/masters.ts';
-import { formatDate, now, DAY_MS } from '../lib/time.ts';
-import { streakFromDays, learnedDays } from '../lib/streak.ts';
+import { dayKey, formatDate, now, DAY_MS } from '../lib/time.ts';
+import { learnedDays, streakFromDays, streakNote } from '../lib/streak.ts';
 import { shareGift } from '../lib/share.ts';
 import type { Badge, Progress, Session } from '../lib/types.ts';
 import s from './Rewards.module.css';
@@ -47,7 +47,8 @@ export function Rewards() {
 
   const earned = new Map(badges.map((b) => [b.badgeId, b]));
   const firstSession = sessions[0]?.startedAt ?? now();
-  const streak = streakFromDays(learnedDays(sessions), now());
+  const days = learnedDays(sessions);
+  const streak = streakFromDays(days, now());
   const info = (b: Badge) => {
     const def = badgeDef(b.badgeId);
     const week = def?.week ?? Math.min(6, Math.floor((b.earnedAt - firstSession) / (7 * DAY_MS)) + 1);
@@ -127,8 +128,7 @@ export function Rewards() {
           </p>
           {streak.days >= 2 && (
             <p className="caption">
-              {streak.days}-day streak.{' '}
-              {streak.restUsed ? "You've had this week's rest day, so learn today to keep it going." : "One rest day a week won't break it."}
+              {streak.days}-day streak. {streakNote(streak, days.has(dayKey(now())))}
             </p>
           )}
         </div>

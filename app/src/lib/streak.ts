@@ -50,6 +50,12 @@ export function streakFromDays(days: Set<string>, at: number): StreakInfo {
   return { days: n, restUsed: n > 0 && restUsed };
 }
 
+/** The words after "N-day streak." on Rewards. Only someone who hasn't learned today yet is asked to. */
+export function streakNote({ restUsed }: StreakInfo, learnedToday: boolean): string {
+  if (!restUsed) return "One rest day a week won't break it.";
+  return learnedToday ? "You've had this week's rest day, and you've learned today." : "You've had this week's rest day, so learn today to keep it going.";
+}
+
 /** Consecutive days (ending today or yesterday) with a finished session, allowing a weekly rest day. */
 export function streakDays(sessions: Session[], at: number): number {
   return streakFromDays(learnedDays(sessions), at).days;

@@ -13,7 +13,7 @@ vi.mock('virtual:course-index', () => {
   };
 });
 
-import { sharedStreak, streakDays, streakFromDays } from './streak.ts';
+import { sharedStreak, streakDays, streakFromDays, streakNote } from './streak.ts';
 import { habitBadges } from './rewards.ts';
 import { badgeDef, BADGES, courseBadges } from './badges.ts';
 import { dayKey } from './time.ts';
@@ -53,6 +53,13 @@ describe('streak with a weekly rest day', () => {
   });
   it('an old rest day is not reported as used', () => {
     expect(streakFromDays(days(1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12), day(12)).restUsed).toBe(false);
+  });
+  it('asks for learning today only when there has been none yet', () => {
+    const note = (learned: Set<string>, d: number) => streakNote(streakFromDays(learned, day(d)), learned.has(dayKey(day(d))));
+    // Rest on the 10th: learned today, then the morning after.
+    expect(note(days(8, 9, 11, 12), 12)).toBe("You've had this week's rest day, and you've learned today.");
+    expect(note(days(8, 9, 11, 12), 13)).toContain('learn today to keep it going');
+    expect(note(days(11, 12), 12)).toBe("One rest day a week won't break it.");
   });
   it('no learning, no streak', () => {
     expect(streakFromDays(new Set(), day(12))).toEqual({ days: 0, restUsed: false });
