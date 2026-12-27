@@ -59,7 +59,7 @@ test('after more than 24 hours the current block restarts at screen 1 and finish
 
   const again = await context.newPage();
   await again.goto('/');
-  await expect(again.getByRole('heading', { name: 'Lesson a Day' })).toBeVisible();
+  await expect(again.getByRole('heading', { name: 'Practical AI' })).toBeVisible();
   await again.getByRole('button', { name: 'Continue' }).click();
   // Lesson 1's review is now due, so a warm-up comes first.
   await expect(again.getByText('Quick review')).toBeVisible();
@@ -215,7 +215,7 @@ test('the end of a course with nothing after it offers the shelf', async ({ page
   await expect(page.getByText('Session done')).toBeVisible();
   await expect(page.getByText('Up next', { exact: false })).toHaveCount(0);
   await page.getByRole('button', { name: 'Choose a course' }).click();
-  await expect(page.getByRole('heading', { name: 'Lesson a Day' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Practical AI' })).toBeVisible();
 });
 
 test('"Stop here" at a block boundary records a finished session', async ({ page }) => {

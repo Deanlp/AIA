@@ -51,7 +51,7 @@ test('no streak shows below 2 days, and no rating prompt before a week badge', a
   await finishCurrentLesson(page);
   await page.getByRole('button', { name: 'Done for now' }).click();
   await page.goto('/learn');
-  await expect(page.getByRole('heading', { name: 'Lesson a Day' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Practical AI' })).toBeVisible();
   await expect(page.getByText(/day streak/)).toHaveCount(0);
   await expect(page.getByText('Enjoying the course?')).toHaveCount(0);
 });
@@ -87,7 +87,7 @@ test('rating prompt waits for a week badge and a store link, and shows at most o
     await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
   }
   await page.goto('/learn');
-  await expect(page.getByRole('heading', { name: 'Lesson a Day' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Practical AI' })).toBeVisible();
   // Without a store listing there is nowhere to rate, so the app doesn't ask.
   await expect(page.getByText('Enjoying the course?')).toHaveCount(config.ratingUrl ? 1 : 0);
   await page.goto('/rewards');

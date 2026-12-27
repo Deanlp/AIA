@@ -2,7 +2,7 @@ import type { BadgeDef } from './badges.ts';
 import { config } from '../config.ts';
 
 /**
- * Sharing a badge. The image is drawn on the phone in the Lesson a Day look (dark gallery, paper card,
+ * Sharing a badge. The image is drawn on the phone in the Practical AI look (dark gallery, paper card,
  * Newsreader + Instrument Sans) and nothing is uploaded: the learner picks where it goes.
  */
 export type ShareFormat = 'status' | 'square' | 'wide';
@@ -26,6 +26,9 @@ const C = {
   olive: '#b8ad6b',
   burgundy: '#6f2338',
 };
+/** The logo mark's shapes, the same as in public/brand/practicalai-mark.svg (64-unit grid). */
+const MARK_BUBBLE = 'M18 7H46A12 12 0 0 1 58 19V36A12 12 0 0 1 46 48H31L20.2 58.2A2.5 2.5 0 0 1 16 56.4V47.8A12 12 0 0 1 6 36V19A12 12 0 0 1 18 7Z';
+const MARK_TICK = 'M20 28.5 28.5 37 44.5 18.5';
 const SERIF = 'Newsreader, Georgia, serif';
 const SANS = '"Instrument Sans", system-ui, sans-serif';
 
@@ -73,18 +76,13 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, max
   return lines;
 }
 
-/** The day page (calendar page, sun rising out of the fog) and the name with an italic "a", as on the logo. */
+/** The mark (a speech bubble with a tick) and the name with an italic "AI", as on the logo. */
 function drawMark(ctx: CanvasRenderingContext2D, cx: number, y: number, scale: number) {
   ctx.save();
   const size = Math.round(44 * scale);
-  const roman = `600 ${size}px ${SERIF}`;
-  const italic = `italic 500 ${size}px ${SERIF}`;
   const parts: [string, string, string][] = [
-    ['Lesson', roman, C.homeInk],
-    [' ', roman, C.homeInk],
-    ['a', italic, C.apricot],
-    [' ', roman, C.homeInk],
-    ['Day', roman, C.homeInk],
+    ['Practical ', `600 ${size}px ${SERIF}`, C.homeInk],
+    ['AI', `italic 600 ${size}px ${SERIF}`, C.apricot],
   ];
   const widths = parts.map(([t, f]) => {
     ctx.font = f;
@@ -93,41 +91,23 @@ function drawMark(ctx: CanvasRenderingContext2D, cx: number, y: number, scale: n
   const wordW = widths.reduce((a, b) => a + b, 0);
   const u = (54 * scale) / 64; // the mark is drawn on a 64-unit grid, 54px tall at scale 1
   const markW = 64 * u;
-  const total = markW + 16 * scale + wordW;
-  const ox = cx - total / 2;
-  const oy = y - 60 * u; // page bottom sits on the text baseline
-  const box = (x: number, yy: number, w: number, h: number, r: number, colour: string) => {
-    ctx.fillStyle = colour;
-    ctx.beginPath();
-    ctx.roundRect(ox + x * u, oy + yy * u, w * u, h * u, r * u);
-    ctx.fill();
-  };
-  box(6, 11, 52, 47, 9, C.paper);
+  const ox = cx - (markW + 12 * scale + wordW) / 2;
+
   ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(ox + 6 * u, oy + 11 * u, 52 * u, 47 * u, 9 * u);
-  ctx.clip();
-  ctx.fillStyle = C.navy;
-  ctx.fillRect(ox + 6 * u, oy + 11 * u, 52 * u, 15 * u);
-  ctx.beginPath();
-  ctx.rect(ox + 6 * u, oy + 26 * u, 52 * u, 21 * u);
-  ctx.clip();
+  ctx.translate(ox, y - 48 * u); // the bubble sits on the text baseline, its tail hangs below
+  ctx.scale(u, u);
   ctx.fillStyle = C.apricot;
-  ctx.beginPath();
-  ctx.arc(ox + 32 * u, oy + 47 * u, 16 * u, 0, Math.PI * 2);
-  ctx.fill();
+  ctx.fill(new Path2D(MARK_BUBBLE));
+  ctx.strokeStyle = C.navy;
+  ctx.lineWidth = 6.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke(new Path2D(MARK_TICK));
   ctx.restore();
-  box(17, 5, 6, 13, 3, C.apricot);
-  box(41, 5, 6, 13, 3, C.apricot);
-  ctx.fillStyle = C.paper;
-  ctx.fillRect(ox + 12 * u, oy + 38.6 * u, 40 * u, 2.8 * u);
-  box(12, 46, 40, 3.6, 1.8, C.navy);
-  ctx.globalAlpha = 0.45;
-  box(20, 51.6, 24, 3.6, 1.8, C.navy);
-  ctx.globalAlpha = 1;
+
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-  let x = ox + markW + 16 * scale;
+  let x = ox + markW + 12 * scale;
   parts.forEach(([t, f, colour], i) => {
     ctx.font = f;
     ctx.fillStyle = colour;
@@ -341,7 +321,7 @@ export function shareMessage(badge: BadgeDef): string {
 }
 
 export function shareFileName(badge: BadgeDef, format: ShareFormat): string {
-  return `${config.appName.toLowerCase()}-${badge.id}-${format}.png`;
+  return `${config.appName.toLowerCase().replace(/\s+/g, '-')}-${badge.id}-${format}.png`;
 }
 
 /** True when this phone's share sheet can take an image (most Android and iPhone browsers). */
@@ -405,7 +385,7 @@ export async function shareAchievement(badge: BadgeDef, dateText: string, format
 /** Referral framed as a gift. */
 export async function shareGift(): Promise<'shared' | 'copied' | 'cancelled'> {
   const url = `${location.origin}${config.referralPath}`;
-  const text = `I'm learning AI with Lesson a Day, ${config.dailyTime}. Lesson a day keeps the brain fog away! Here's free access to week 1 for you:`;
+  const text = `I'm learning to use AI with ${config.appName}, ${config.dailyTime}. Here's free access to week 1 for you:`;
   if (navigator.share) {
     try {
       await navigator.share({ text, url });

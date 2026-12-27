@@ -1,6 +1,6 @@
 /** App-wide configuration. Change these before launch. */
 export const config = {
-  appName: 'Lesson a Day',
+  appName: 'Practical AI',
   /** How long learning takes, in share pictures, messages and invites. */
   dailyTime: 'a few minutes a day',
   /** WhatsApp community invite link (no in-app chat). While this is empty, the app hides the button. */

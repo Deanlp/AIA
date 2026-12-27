@@ -1,4 +1,4 @@
-# Lesson a Day: course content pack
+# Practical AI: course content pack
 
 Eight courses, 127 lessons, ready to load into the learning app. Every lesson follows the same template, so the app's lesson player works for all of them.
 

@@ -43,7 +43,7 @@ describe('the time in messages and descriptions', () => {
   });
   it('gives no number of minutes in the page and app descriptions', () => {
     for (const file of ['index.html', 'vite.config.ts']) {
-      const line = readFileSync(join(app, file), 'utf8').split('\n').find((l) => l.includes('brain fog away'));
+      const line = readFileSync(join(app, file), 'utf8').split('\n').find((l) => l.includes('Learn AI by using it'));
       expect(line).toContain('in a few minutes wherever you wait');
     }
   });

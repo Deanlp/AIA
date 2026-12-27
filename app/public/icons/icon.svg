@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Lesson a Day"><title>Lesson a Day</title><rect width="64" height="64" rx="14" fill="#16204d"/><g>
-<rect x="10.06" y="15.55" width="43.88" height="39.66" rx="7.59" fill="#fbf8f3"/>
-<path d="M10.06 28.2V23.14a7.59 7.59 0 0 1 7.59 -7.59h28.69a7.59 7.59 0 0 1 7.59 7.59V28.2Z" fill="#211a1d"/>
-<rect x="19.34" y="10.48" width="5.06" height="10.97" rx="2.53" fill="#fbb162"/>
-<rect x="39.59" y="10.48" width="5.06" height="10.97" rx="2.53" fill="#fbb162"/>
-<clipPath id="c568"><rect x="10.06" y="28.2" width="43.88" height="17.72"/></clipPath>
-<circle cx="32" cy="45.92" r="13.5" fill="#fbb162" clip-path="url(#c568)"/>
-<rect x="15.12" y="38.83" width="33.75" height="2.36" fill="#fbf8f3"/>
-<rect x="15.12" y="45.08" width="33.75" height="3.04" rx="1.52" fill="#16204d"/>
-<rect x="21.88" y="49.8" width="20.25" height="3.04" rx="1.52" fill="#16204d" opacity=".45"/>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Practical AI"><title>Practical AI</title><rect width="64" height="64" rx="14" fill="#16204d"/><g transform="translate(8.96 9) scale(0.72)"><path d="M18 7H46A12 12 0 0 1 58 19V36A12 12 0 0 1 46 48H31L20.2 58.2A2.5 2.5 0 0 1 16 56.4V47.8A12 12 0 0 1 6 36V19A12 12 0 0 1 18 7Z" fill="#fbb162"/><path d="M20 28.5 28.5 37 44.5 18.5" fill="none" stroke="#16204d" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>

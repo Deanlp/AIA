@@ -6,7 +6,7 @@ describe('the web address on a shared badge', () => {
   const widthOf = (text: string) => (size: number) => text.length * size * 0.5;
 
   it('keeps its size when it fits', () => {
-    expect(fitSize(48, 900, widthOf('lessonaday.co.za'))).toBe(48);
+    expect(fitSize(48, 900, widthOf('a-short-name.co.za'))).toBe(48);
   });
 
   it('shrinks to fit when it is long, so no letter is cut off', () => {
