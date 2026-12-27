@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ArrowRight, BellOff, CircleCheck, Gift, Lightbulb, X, Check, Sparkles, Save, FastForward } from 'lucide-react';
+import { ArrowRight, BellOff, CircleCheck, Gift, Lightbulb, X, Check, Sparkles, Save, FastForward, BookOpen } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
@@ -20,7 +20,7 @@ import { course, courseLessons, courseDone, DEFAULT_COURSE, loadLesson, lessonMe
 import { lessonProblem, type LessonProblem } from '../lib/lessonProblem.ts';
 import { countLabel, lessonTime, TASK_MINUTES } from '../lib/format.ts';
 import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
-import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
+import { pickWarmup, reviewApplies, scheduleAnswer } from '../lib/scheduler.ts';
 import { coveredLessons, skippedLessons } from '../lib/fastTrack.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
 import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
@@ -112,6 +112,7 @@ export function SessionScreen() {
         const doneAlready = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
         setCompletedIds(doneAlready);
         const skipped = skippedLessons(progress, settings?.fastTrack);
+        const covered = coveredLessons(progress, settings?.fastTrack);
         setSkippedIds(skipped);
         const request = lessonRequest(search.get('lesson'), readyIds, doneAlready);
         if (request.kind === 'unknown') {
@@ -177,7 +178,11 @@ export function SessionScreen() {
         // Warm-up: never in the very first session, never when nothing is due, and not when
         // we're reopening the exact screen of an interrupted lesson.
         const priorSessions = sessions.filter((x) => x.id !== row.id).length;
-        const items = !single && !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews.filter((r) => questionById(r.questionId)), at, weekKeyOfQuestion) : [];
+        const applies = reviews.filter((r) => {
+          const q = questionById(r.questionId);
+          return q && reviewApplies(r, q.lessonId, covered);
+        });
+        const items = !single && !resuming && !midLesson && priorSessions > 0 ? pickWarmup(applies, at, weekKeyOfQuestion) : [];
         const l = await loadLesson(firstLesson);
         setLesson(l);
         if (items.length > 0) {
@@ -220,7 +225,9 @@ export function SessionScreen() {
 
   const recordAnswer = async (q: LessonQuestion, correct: boolean) => {
     if (reread) return;
-    const existing = await store.getReview(q.id);
+    const saved = await store.getReview(q.id);
+    // Answered in its lesson for the first time, although it was planned for the quick review: start as after any lesson.
+    const existing = phase.k === 'lesson' && saved?.lastResult === null ? undefined : saved;
     await store.saveReview(scheduleAnswer(existing, store.learnerId, q.id, correct ? 'correct' : 'wrong', now()));
     // Sharp mind: answers right in a row, across lesson checks and quick reviews.
     const run = correct ? ((await store.getSettings())?.answerRun ?? 0) + 1 : 0;
@@ -378,6 +385,8 @@ export function SessionScreen() {
       return null;
     }
     const correct = answer.selected === q.correct;
+    // Planned for a lesson they skipped, and never answered before.
+    const skippedLesson = item?.lastResult === null ? lessonMeta(q.lessonId) : undefined;
     return (
       <Screen room={courseId}>
         <div className={s.wrap}>
@@ -385,7 +394,7 @@ export function SessionScreen() {
           {tip}
           <div className={s.cardArea}>
             <LessonCard
-              caption={`Warm-up from ${masterTopic(q.topicId)?.title ?? `week ${q.week}`}`}
+              caption={skippedLesson ? `You said you know “${skippedLesson.title}”` : `Warm-up from ${masterTopic(q.topicId)?.title ?? `week ${q.week}`}`}
               heading="Quick review"
               question={
                 <>
@@ -403,7 +412,7 @@ export function SessionScreen() {
                   {answer.checked && (
                     <p className={`body ${s.feedback} ${correct ? s.good : s.soft}`} role="status">
                       {correct ? <CircleCheck size={24} aria-hidden="true" /> : <Lightbulb size={24} aria-hidden="true" />}
-                      {correct ? "You remembered. We'll ask again in a few days." : "No stress. We'll bring this one back tomorrow."}
+                      {correct ? "You remembered. We'll ask again in a few days." : `No stress. We'll bring this one back tomorrow.${skippedLesson ? ` The lesson takes ${skippedLesson.minutes} minutes if you want it.` : ''}`}
                     </p>
                   )}
                 </>
@@ -426,6 +435,11 @@ export function SessionScreen() {
                       }}
                     >
                       Check answer
+                    </Button>
+                  )}
+                  {answer.checked && !correct && skippedLesson && (
+                    <Button variant="secondary" full icon={BookOpen} onClick={() => navigate(`/session?course=${skippedLesson.courseId}&lesson=${skippedLesson.id}`)}>
+                      Read the lesson
                     </Button>
                   )}
                   {/* Skipping saves nothing, so unanswered questions stay due and come back in the next new session. */}

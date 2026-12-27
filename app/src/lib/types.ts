@@ -19,6 +19,7 @@ export interface ReviewItem {
   questionId: string;
   nextDue: number;
   intervalDays: number;
+  /** null until it's answered: planned for a lesson the learner skipped on the fast track. */
   lastResult: AnswerResult | null;
   /** v1-extension: when it was last answered, for 7-day accuracy. */
   lastReviewedAt?: number;

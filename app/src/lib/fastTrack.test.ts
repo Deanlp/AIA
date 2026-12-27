@@ -25,6 +25,8 @@ import { fastTrackSessionId, finishCards } from './fastTrackProgress.ts';
 import { DexieProgressStore } from './progressStore.ts';
 import { habitBadges } from './rewards.ts';
 import { lessonsDone } from './badges.ts';
+import { scheduleAnswer } from './scheduler.ts';
+import { DAY_MS } from './time.ts';
 import { nextAfter, openSession, planBlocks } from './sessionPlan.ts';
 import { learnedDays } from './streak.ts';
 import type { FastTrack, Progress } from './types.ts';
@@ -157,13 +159,24 @@ describe('answering the last card', () => {
 
   it('counts for one learning day, once, and leaves no session open', async () => {
     const day1 = new Date(2026, 11, 1, 12).getTime();
-    await finishCards(store, C, day1 - 60_000, day1);
-    await finishCards(store, C, day1, day1 + 86_400_000);
+    await finishCards(store, C, [], day1 - 60_000, day1);
+    await finishCards(store, C, [], day1, day1 + 86_400_000);
     const sessions = await store.allSessions();
     expect(sessions).toHaveLength(1);
     expect(sessions[0]).toMatchObject({ id: fastTrackSessionId(C), ended: 'finished', blocksDone: 0, blocksPlanned: 0 });
     expect(learnedDays(sessions).size).toBe(1);
     expect(openSession(sessions)).toBeUndefined();
     expect(await store.allProgress()).toEqual([]);
+  });
+
+  it('plans the questions of known lessons, and leaves an answered one alone when the cards are done again', async () => {
+    const at = 1_000_000;
+    await finishCards(store, C, ['b1-q1', 'b3-q1'], at, at);
+    expect((await store.allReviews()).map((r) => [r.questionId, r.lastResult])).toEqual([['b1-q1', null], ['b3-q1', null]]);
+    await store.saveReview(scheduleAnswer(await store.getReview('b1-q1'), 'me', 'b1-q1', 'wrong', at + DAY_MS));
+    await finishCards(store, C, ['b1-q1', 'b3-q1', 'b4-q1'], at, at + 5 * DAY_MS);
+    expect(await store.getReview('b1-q1')).toMatchObject({ lastResult: 'wrong', nextDue: at + 2 * DAY_MS });
+    expect(await store.getReview('b3-q1')).toMatchObject({ nextDue: at + DAY_MS });
+    expect(await store.getReview('b4-q1')).toMatchObject({ lastResult: null, nextDue: at + 6 * DAY_MS });
   });
 });
