@@ -18,7 +18,7 @@ LLM sounds like a qualification. It's actually the type of AI behind most chatbo
 LLM stands for large language model. It's a model trained on a huge amount of text, so it can read and write language.
 
 ## Teach
-It works by predicting the next word, over and over, based on patterns it learned. That's why it writes so fluently.
+It works by predicting the next word, over and over, based on patterns it learned. That's why it writes so fluently. Newer models can also plan ahead and work through a problem first, but they can still be wrong.
 
 ## Teach
 Because it predicts rather than looks up facts, an LLM can sound sure and still be wrong. Fluent isn't the same as correct.

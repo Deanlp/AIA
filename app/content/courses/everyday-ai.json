@@ -538,7 +538,7 @@
      "outcome": "Get an honest view from AI, not just a yes",
      "hook": "Tell AI that your plan is brilliant and it will often say yes. That feels good, but it isn't a check.",
      "teach": [
-      "AI tends to go along with the way you ask. “Isn't this a great idea?” invites a yes.",
+      "AI can be a bit of a yes-man: it tends to go along with the way you ask. “Isn't this a great idea?” invites a yes.",
       "Ask a neutral question instead: “What are the good and bad points of this plan?” Don't say which answer you want.",
       "Then ask for the other side: “Give me three reasons this could go wrong.” For big money, health or legal choices, ask a qualified person too."
      ],
