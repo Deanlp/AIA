@@ -7,7 +7,8 @@ import { ChoiceGroup } from '../components/ChoiceGroup.tsx';
 import { PermissionPrompt } from '../components/PermissionPrompt.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate, useLocation } from '../router.tsx';
-import { COMFORT, ONBOARDING_STEPS, REMINDER_TIMES } from './onboardingData.ts';
+import { COMFORT, ONBOARDING_STEPS, REMINDER_TIMES, comfortFeedback, goalCourse } from './onboardingData.ts';
+import { hasFastTrack } from '../lib/fastTrack.ts';
 import { countLabel } from '../lib/format.ts';
 import { BLOCKS, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES } from '../lib/sessionPlan.ts';
 import type { LengthChoice } from '../lib/types.ts';
@@ -111,7 +112,7 @@ export function Onboarding() {
             };
           })}
         />
-        {picked && <Feedback>{picked.feedback}</Feedback>}
+        {picked && <Feedback>{comfortFeedback(picked.key, hasFastTrack(goalCourse(settings?.goal)))}</Feedback>}
       </>
     );
     action = (

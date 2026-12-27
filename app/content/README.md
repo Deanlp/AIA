@@ -40,15 +40,19 @@ Every text is at most 60 words, and the quiz rules below hold for each topic as 
 ## Course JSON shape
 
 ```
-course: id, title, level, audience, description, prerequisites[], weeks[]
+course: id, title, level, audience, description, prerequisites[], fastTrack? (true: learners can skip what they know), weeks[]
 week: week, theme, intro, badge {id, name, line}, lessons[4 to 10]
-lesson: id, title, minutes (reading time, 2 for a normal lesson), outcome, hook, teach[2 to 4], check, try, recap, task? (true on real tasks)
+lesson: id, title, minutes (reading time, 2 for a normal lesson), outcome, hook, teach[2 to 4], check, try, recap, task? (true on real tasks), readInFull? (never on a fast track card)
 check: q, options[2 to 4], correct (0-based index), why {"<wrong index>": "one kind sentence"}
 ```
 
 ## How the player uses a lesson
 
 Screens in order: Hook → each Teach → Check (select, then a Check button; wrong answers show “Not quite” + the why, and the right answer) → Try it (with a Skip option) → Recap. The last lesson of most weeks is a real task (`task: true`): show the teach screens as “Step 1 of 3”. Finishing every lesson of a week earns that week's `badge`. Each lesson's check question goes into the spaced-review warm-up (1, 3, 7, 14, 30 days; a wrong answer resets to 1 day).
+
+## The fast track
+
+In a course with `fastTrack: true`, every lesson gets a card with its `title`, its `recap` and "Can you already do this?" with its `outcome`. So write an outcome as something the learner can do ("Write a clear first request to an AI tool"), with no full stop, and a recap that makes sense to someone who hasn't read the lesson. A real task's card leaves out the recap. Mark a lesson `readInFull: true` when it protects people: it gets no card, and waits on the learner's list. Today that's "What never to share" and "When AI gets it wrong" in AI Basics.
 
 ## Content rules already applied (keep them when editing)
 

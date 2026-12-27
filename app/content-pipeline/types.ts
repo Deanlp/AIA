@@ -39,6 +39,8 @@ export interface CourseMeta {
   audience: string;
   description: string;
   prerequisites: string[];
+  /** Learners can go through a card per lesson and skip what they know. */
+  fastTrack?: boolean;
   weekCount: number;
   lessonCount: number;
   weeks: WeekInfo[];
@@ -58,6 +60,8 @@ export interface LessonMeta {
   outcome: string;
   /** A real task; teach screens show as steps. */
   task: boolean;
+  /** Never offered as a fast track card: everyone reads it. */
+  readInFull?: boolean;
   recap: string;
   reviewQuestionIds: string[];
   question: LessonQuestion | null;

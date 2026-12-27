@@ -19,6 +19,7 @@ import { lessonProblem, type LessonProblem } from '../lib/lessonProblem.ts';
 import { countLabel, lessonTime, TASK_MINUTES } from '../lib/format.ts';
 import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
+import { coveredLessons, skippedLessons } from '../lib/fastTrack.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
 import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
 import { awardHabits } from '../lib/finish.ts';
@@ -64,6 +65,8 @@ export function SessionScreen() {
   const [optionsFor] = useState(() => optionOrders());
   const [doneIds, setDoneIds] = useState<string[]>([]);
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
+  /** Lessons the learner said they know: left out when choosing the next one, never counted as done. */
+  const [skippedIds, setSkippedIds] = useState<Set<string>>(new Set());
   const [earned, setEarned] = useState<BadgeDef[]>([]);
   const [showTip, setShowTip] = useState(true);
   const [signup, setSignup] = useState(false);
@@ -96,7 +99,7 @@ export function SessionScreen() {
           DEFAULT_COURSE;
         if (!asked && !(open && isResumable(open, at))) {
           // A finished course hands over to its follow-on (AI Basics -> Everyday Life or Small Business).
-          const doneSet = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
+          const doneSet = coveredLessons(progress, settings?.fastTrack);
           const next = followOnCourse(cid, settings?.goal);
           if (next && !nextUnfinishedLesson(cid, doneSet) && nextUnfinishedLesson(next, doneSet)) cid = next;
         }
@@ -105,6 +108,8 @@ export function SessionScreen() {
         const courseProgress = progress.filter((p) => readyIds.includes(p.lessonId));
         const doneAlready = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
         setCompletedIds(doneAlready);
+        const skipped = skippedLessons(progress, settings?.fastTrack);
+        setSkippedIds(skipped);
         const request = lessonRequest(search.get('lesson'), readyIds, doneAlready);
         if (request.kind === 'unknown') {
           navigate(`/course/${cid}`, { replace: true });
@@ -145,10 +150,11 @@ export function SessionScreen() {
         }
         await store.saveSession(row);
         setSession(row);
-        setFirstSession(sessions.filter((x) => x.id !== row.id).length === 0);
+        // The fast track's cards are saved as a session with no lessons planned. The first lesson comes after them.
+        setFirstSession(sessions.filter((x) => x.id !== row.id && x.blocksPlanned !== 0).length === 0);
 
         const remaining = (row.blocksPlanned ?? BLOCKS[row.lengthChoice]) - row.blocksDone;
-        const lessons = single ? [single] : planBlocks(readyIds, courseProgress, Math.max(remaining, 0));
+        const lessons = single ? [single] : planBlocks(readyIds.filter((id) => !skipped.has(id)), courseProgress, Math.max(remaining, 0));
         setPlan(lessons);
         if (lessons.length === 0) {
           if (row.blocksDone > 0) {
@@ -639,10 +645,11 @@ export function SessionScreen() {
 
   // ---------- wrap-up ----------
   const recaps = doneIds.slice(-2).map((id) => lessonMeta(id)?.recap).filter(Boolean) as string[];
-  const nextId = nextAfter(courseLessons(courseId).map((l) => l.id), completedIds, lesson?.id);
+  const covered = new Set([...completedIds, ...skippedIds]);
+  const nextId = nextAfter(courseLessons(courseId).map((l) => l.id), covered, lesson?.id);
   // A finished course carries on in its follow-on, when it has one with lessons left.
   const followOn = nextId ? undefined : followOnCourse(courseId, settings?.goal);
-  const nextUp = nextId ? lessonMeta(nextId) : followOn ? nextUnfinishedLesson(followOn, completedIds) : undefined;
+  const nextUp = nextId ? lessonMeta(nextId) : followOn ? nextUnfinishedLesson(followOn, covered) : undefined;
   const newCourse = nextUp && nextUp.courseId !== courseId;
   const carryOn = () => {
     if (!nextUp) {
