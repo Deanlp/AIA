@@ -4,7 +4,7 @@ course: ai-small-business
 week: 3
 theme: Marketing and growth
 title: Simple automations
-minutes: 4
+minutes: 2
 outcome: Spot tasks you could automate
 reviewQuestionIds: [sb-w3-l6-q1]
 task: false

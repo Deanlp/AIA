@@ -14,7 +14,7 @@ import { useApp } from '../AppState.tsx';
 import { useToast } from '../components/CelebrationToast.tsx';
 import { navigate, useLocation } from '../router.tsx';
 import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPosition, nextUnfinishedLesson, questionById, shortTitle, weekInfo, weekKeyOfQuestion, weekLessons, withKnownLessons, type Lesson, type LessonQuestion } from '../lib/course.ts';
-import { countLabel } from '../lib/format.ts';
+import { countLabel, lessonTime, TASK_MINUTES } from '../lib/format.ts';
 import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
 import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
@@ -435,7 +435,7 @@ export function SessionScreen() {
   // A resumed session can already have completed all its planned blocks.
   // Its wrap-up still works without inventing a last lesson or week.
   if (!lesson && phase.k !== 'wrapup') return null;
-  const caption = lesson ? `${lesson.minutes} min, ${lessonPosition(lesson)}, ${shortTitle(lesson.courseId)}` : '';
+  const caption = lesson ? `${lessonPosition(lesson)}, ${shortTitle(lesson.courseId)}, ${lessonTime(lesson)}` : '';
 
   if (phase.k === 'recap' && lesson) {
     const carryOn = () => goScreen(phase.screen);
@@ -554,7 +554,7 @@ export function SessionScreen() {
     } else {
       card = (
         <LessonCard
-          caption={lesson.task ? 'Real task, about 10 minutes' : 'Optional, about 1 minute'}
+          caption={lesson.task ? `Real task, about ${TASK_MINUTES} minutes` : 'Optional, a few minutes'}
           heading={lesson.task ? 'Do it now' : 'Try it now'}
           headingId="lesson-heading"
           action={
@@ -622,7 +622,7 @@ export function SessionScreen() {
             </p>
             {nextMeta && (
               <div className={s.next}>
-                <p className="caption">Up next: {nextMeta.minutes} min</p>
+                <p className="caption">Up next: {lessonTime(nextMeta)}</p>
                 <p className="heading">{nextMeta.title}</p>
               </div>
             )}
@@ -699,7 +699,7 @@ export function SessionScreen() {
           )}
           {nextUp && (
             <div className={s.next}>
-              <p className="caption">{newCourse ? `Next course: ${shortTitle(nextUp.courseId)}` : `Up next: ${nextUp.minutes} min`}</p>
+              <p className="caption">{newCourse ? `Next course: ${shortTitle(nextUp.courseId)}` : `Up next: ${lessonTime(nextUp)}`}</p>
               <p className="heading">{nextUp.title}</p>
             </div>
           )}

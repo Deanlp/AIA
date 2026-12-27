@@ -4,7 +4,7 @@ course: ai-words
 week: 2
 theme: How it works
 title: Voice mode
-minutes: 3
+minutes: 2
 outcome: Know when voice mode is useful
 reviewQuestionIds: [words-w2-l5-q1]
 task: false

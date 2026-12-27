@@ -4,7 +4,7 @@ course: ai-small-business
 week: 3
 theme: Marketing and growth
 title: Customer data and POPIA
-minutes: 4
+minutes: 2
 outcome: Handle customer information responsibly when using AI
 reviewQuestionIds: [sb-w3-l7-q1]
 task: false

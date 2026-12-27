@@ -4,7 +4,7 @@ course: ai-small-business
 week: 2
 theme: Quotes, money and admin
 title: Quote from a voice note
-minutes: 4
+minutes: 2
 outcome: Describe a job by voice and get a written quote
 reviewQuestionIds: [sb-w2-l2-q1]
 task: false

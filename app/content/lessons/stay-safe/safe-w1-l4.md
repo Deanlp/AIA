@@ -4,7 +4,7 @@ course: stay-safe
 week: 1
 theme: How the scams work
 title: Fake proof of payment
-minutes: 3
+minutes: 2
 outcome: Avoid fake proof-of-payment scams
 reviewQuestionIds: [safe-w1-l4-q1]
 task: false

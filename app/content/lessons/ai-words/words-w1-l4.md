@@ -4,7 +4,7 @@ course: ai-words
 week: 1
 theme: The basics
 title: Model
-minutes: 3
+minutes: 2
 outcome: Explain what an AI “model” is
 reviewQuestionIds: [words-w1-l4-q1]
 task: false

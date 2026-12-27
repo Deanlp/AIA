@@ -4,7 +4,7 @@ course: ai-words
 week: 3
 theme: The buzzwords
 title: Guardrails
-minutes: 3
+minutes: 2
 outcome: Explain why AI sometimes refuses requests
 reviewQuestionIds: [words-w3-l7-q1]
 task: false

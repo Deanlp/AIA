@@ -4,7 +4,7 @@ course: ai-small-business
 week: 2
 theme: Quotes, money and admin
 title: Comparing suppliers
-minutes: 3
+minutes: 2
 outcome: Compare supplier prices and terms side by side
 reviewQuestionIds: [sb-w2-l6-q1]
 task: false

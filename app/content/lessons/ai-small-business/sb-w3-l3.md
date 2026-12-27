@@ -4,7 +4,7 @@ course: ai-small-business
 week: 3
 theme: Marketing and growth
 title: Flyers and adverts that work
-minutes: 4
+minutes: 2
 outcome: Write flyer or advert text with a clear offer
 reviewQuestionIds: [sb-w3-l3-q1]
 task: false

@@ -4,7 +4,7 @@ course: ai-words
 week: 1
 theme: The basics
 title: Training data
-minutes: 3
+minutes: 2
 outcome: Explain what training data is and why it matters
 reviewQuestionIds: [words-w1-l6-q1]
 task: false

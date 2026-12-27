@@ -4,7 +4,7 @@ course: stay-safe
 week: 1
 theme: How the scams work
 title: Deepfake videos and adverts
-minutes: 3
+minutes: 2
 outcome: Spot deepfake investment and celebrity adverts
 reviewQuestionIds: [safe-w1-l3-q1]
 task: false

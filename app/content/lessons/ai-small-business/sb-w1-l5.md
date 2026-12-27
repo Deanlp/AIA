@@ -4,7 +4,7 @@ course: ai-small-business
 week: 1
 theme: Customers and messages
 title: Replying to reviews
-minutes: 3
+minutes: 2
 outcome: Reply well to good and bad online reviews
 reviewQuestionIds: [sb-w1-l5-q1]
 task: false

@@ -19,7 +19,7 @@
     {
      "id": "w1-l1",
      "title": "What AI is (and isn’t)",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Explain in one sentence what an AI chat tool does",
      "hook": "Everyone's talking about AI, but nobody explains it simply. Here's the short version, in plain words, before your number is called.",
      "teach": [
@@ -46,7 +46,7 @@
     {
      "id": "w1-l6",
      "title": "What never to share",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Know which details to keep out of AI chats",
      "hook": "AI tools are helpful, but what you type may be stored and used to improve the tool. Some things should never go in.",
      "teach": [
@@ -73,7 +73,7 @@
     {
      "id": "w1-l2",
      "title": "The free tools you can use today",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Pick one free AI chat tool to use for this course",
      "hook": "You don't need to pay anything to start. You may already have an AI tool on your phone without knowing it.",
      "teach": [
@@ -100,7 +100,7 @@
     {
      "id": "w1-real-app",
      "title": "Get the real app and set it up",
-     "minutes": 5,
+     "minutes": 2,
      "outcome": "Install a real AI app and set its privacy",
      "hook": "Search for an AI app and you'll find copycats with almost the same name and logo. Here's how to get the real one, safely.",
      "teach": [
@@ -128,7 +128,7 @@
     {
      "id": "w1-l3",
      "title": "Your first prompt",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Write a clear first request to an AI tool",
      "hook": "What you type into an AI tool is called a prompt. A vague prompt gets a vague answer. A clear one gets something you can actually use.",
      "teach": [
@@ -155,7 +155,7 @@
     {
      "id": "w1-l4",
      "title": "Don’t stop at the first answer",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Use follow-up messages to improve an answer",
      "hook": "Most people read the first answer, shrug and close the app. The real magic happens in the second and third message.",
      "teach": [
@@ -182,7 +182,7 @@
     {
      "id": "w1-l5",
      "title": "Talking instead of typing",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Choose between voice and typing for a task",
      "hook": "Typing on a small screen in a queue is slow. Most AI apps let you just talk, like sending a voice note.",
      "teach": [
@@ -209,7 +209,7 @@
     {
      "id": "w1-l7",
      "title": "When AI gets it wrong",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Spot the signs that an AI answer needs checking",
      "hook": "AI can be wrong while sounding completely sure of itself. Knowing when to double-check is the most important AI skill there is.",
      "teach": [
@@ -236,7 +236,7 @@
     {
      "id": "w1-l8",
      "title": "Real task: plan your week",
-     "minutes": 5,
+     "minutes": 2,
      "task": true,
      "outcome": "Use AI to plan your week, then fix one thing it got wrong",
      "hook": "Time to use everything from this week on something real. You'll plan your week with AI and correct it like a boss.",
@@ -276,7 +276,7 @@
     {
      "id": "w2-l1",
      "title": "The 4-part prompt",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Write a prompt with who, what, context and format",
      "hook": "You asked AI to “write a message to my landlord” and got something stiff and too long. The problem isn't the AI. It's the question.",
      "teach": [
@@ -303,7 +303,7 @@
     {
      "id": "w2-l2",
      "title": "Show it an example",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Use an example to get the style you want",
      "hook": "Describing a style is hard. Showing one is easy. AI copies examples very well.",
      "teach": [
@@ -329,7 +329,7 @@
     {
      "id": "w2-l3",
      "title": "Ask for options",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Ask for several options and pick the best",
      "hook": "One answer is a guess. Three answers give you a choice.",
      "teach": [
@@ -356,7 +356,7 @@
     {
      "id": "w2-l4",
      "title": "Change the tone",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Adjust the tone of an answer to suit who will read it",
      "hook": "The same message can sound rude, cold or kind. Tone decides how people react to it.",
      "teach": [
@@ -383,7 +383,7 @@
     {
      "id": "w2-l5",
      "title": "Shorter, longer, simpler",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Control the length and reading level of an answer",
      "hook": "AI loves long answers. You're reading on a phone in a queue. Here's how to get exactly the length you need.",
      "teach": [
@@ -410,7 +410,7 @@
     {
      "id": "w2-l6",
      "title": "Let the AI ask you questions",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Get the AI to ask for the details it needs",
      "hook": "Not sure what details to give? Flip it around and let the AI interview you.",
      "teach": [
@@ -436,7 +436,7 @@
     {
      "id": "w2-look-it-up",
      "title": "Ask AI to look it up",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Get a current answer with a link you can check",
      "hook": "What an AI learned stops at a certain date. For today's prices, dates and rules, ask it to search the web.",
      "teach": [
@@ -463,7 +463,7 @@
     {
      "id": "w2-l7",
      "title": "Save your best prompts",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Keep good prompts so you can reuse them",
      "hook": "When a prompt works well, don't lose it. Good prompts are like good recipes: write them down.",
      "teach": [
@@ -490,7 +490,7 @@
     {
      "id": "w2-l8",
      "title": "Real task: fix a weak prompt",
-     "minutes": 5,
+     "minutes": 2,
      "task": true,
      "outcome": "Rewrite a weak prompt into a strong one and compare the results",
      "hook": "This week's real task: see with your own eyes how much better a strong prompt is.",

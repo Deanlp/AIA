@@ -4,7 +4,7 @@ course: ai-small-business
 week: 1
 theme: Customers and messages
 title: Answering enquiries fast
-minutes: 4
+minutes: 2
 outcome: Draft a quick, helpful reply to a customer enquiry
 reviewQuestionIds: [sb-w1-l1-q1]
 task: false

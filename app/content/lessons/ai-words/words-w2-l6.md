@@ -4,7 +4,7 @@ course: ai-words
 week: 2
 theme: How it works
 title: Image generation
-minutes: 3
+minutes: 2
 outcome: Explain how AI makes images from words
 reviewQuestionIds: [words-w2-l6-q1]
 task: false

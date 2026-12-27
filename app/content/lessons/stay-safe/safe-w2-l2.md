@@ -4,7 +4,7 @@ course: stay-safe
 week: 2
 theme: Protect yourself and others
 title: OTPs and SIM swaps
-minutes: 4
+minutes: 2
 outcome: Protect your OTPs and your SIM
 reviewQuestionIds: [safe-w2-l2-q1]
 task: false

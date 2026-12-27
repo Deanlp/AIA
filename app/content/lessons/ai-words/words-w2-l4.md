@@ -4,7 +4,7 @@ course: ai-words
 week: 2
 theme: How it works
 title: Multimodal
-minutes: 3
+minutes: 2
 outcome: Explain what “multimodal” means
 reviewQuestionIds: [words-w2-l4-q1]
 task: false

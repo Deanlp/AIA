@@ -4,7 +4,7 @@ course: ai-words
 week: 2
 theme: How it works
 title: Real task: spot the words
-minutes: 4
+minutes: 2
 outcome: Find this week's words in a real AI app
 reviewQuestionIds: [words-w2-l8-q1]
 task: true

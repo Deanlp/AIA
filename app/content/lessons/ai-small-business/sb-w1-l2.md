@@ -4,7 +4,7 @@ course: ai-small-business
 week: 1
 theme: Customers and messages
 title: WhatsApp Business quick replies
-minutes: 4
+minutes: 2
 outcome: Turn your best answers into saved quick replies
 reviewQuestionIds: [sb-w1-l2-q1]
 task: false

@@ -4,7 +4,7 @@ course: ai-words
 week: 3
 theme: The buzzwords
 title: Real task: decode a headline
-minutes: 4
+minutes: 2
 outcome: Decode an AI news headline using this course's words
 reviewQuestionIds: [words-w3-l8-q1]
 task: true
