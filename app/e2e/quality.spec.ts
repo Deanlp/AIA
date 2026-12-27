@@ -17,6 +17,7 @@ const routes = [
   '/course/ai-small-business',
   '/course/stay-safe',
   '/recap?course=beginner-ai&lesson=w1-l1',
+  '/fast-track?course=beginner-ai',
 ];
 const COURSES = ['beginner-ai', 'ai-words', 'ai-small-business', 'stay-safe'];
 

@@ -9,7 +9,7 @@ vi.mock('virtual:course-index', () => {
   });
   return {
     courses: [
-      { id: 'one', title: 'AI Basics: start here', level: 'Beginner', audience: 'All', description: '', prerequisites: [], weekCount: 2, lessonCount: 5, weeks: [week(1, 'one-1', 'First conversation'), week(2, 'one-2', 'Prompt builder')] },
+      { id: 'one', title: 'AI Basics: start here', level: 'Beginner', audience: 'All', description: '', prerequisites: [], weekCount: 2, lessonCount: 5, fastTrack: true, weeks: [week(1, 'one-1', 'First conversation'), week(2, 'one-2', 'Prompt builder')] },
       { id: 'two', title: 'Short', level: 'Beginner', audience: 'All', description: '', prerequisites: [], weekCount: 1, lessonCount: 2, weeks: [week(1, 'two-1', 'Idea tester')] },
     ],
     lessons: [meta('a', 'one', 1, 1), meta('b', 'one', 1, 2), meta('c', 'one', 1, 3), meta('d', 'one', 2, 1), meta('e', 'one', 2, 2), meta('x', 'two', 1, 1), meta('y', 'two', 1, 2)],
@@ -19,8 +19,10 @@ vi.mock('virtual:course-index', () => {
 import { lessonMeta } from './course.ts';
 import { progressNote } from './progressNote.ts';
 
-const after = (lessonId: string, done: string[], badges: string[] = []) => {
-  const { main, detail } = progressNote(lessonMeta(lessonId)!, new Set(done), new Set(badges));
+const note = (lessonId: string, done: string[], badges: string[] = [], skipped: string[] = [], trackCourseId?: string) =>
+  progressNote(lessonMeta(lessonId)!, { doneIds: new Set(done), badgeIds: new Set(badges), skippedIds: new Set(skipped), trackCourseId });
+const after = (...args: Parameters<typeof note>) => {
+  const { main, detail } = note(...args);
   return [main, detail];
 };
 
@@ -50,5 +52,28 @@ describe('the note after a lesson', () => {
 
   it('leaves out other courses and Master this steps', () => {
     expect(after('a', ['a', 'x', 'y', 'master-ask-well-1'], ['two-1'])[0]).toBe('1 of 5 lessons done in AI Basics.');
+  });
+});
+
+describe('the note for someone who skipped lessons on the fast track', () => {
+  it('counts what is left on their own list, and names no week badge', () => {
+    expect(after('a', ['a'], [], ['b', 'd'], 'one')).toEqual(['2 lessons left on your AI Basics list.', 'Finish them for your “Gaps filled” badge.']);
+    expect(after('c', ['a', 'c'], [], ['b', 'd'], 'one')).toEqual(['1 lesson left on your AI Basics list.', 'Finish it for your “Gaps filled” badge.']);
+    expect(note('a', ['a'], [], ['b', 'd'], 'one').value).toBeCloseTo(1 / 3);
+  });
+
+  it('celebrates the end of the list with its badge', () => {
+    expect(after('e', ['a', 'c', 'e'], ['fast-track-one'], ['b', 'd'], 'one')).toEqual(['You’ve finished your AI Basics list.', 'The “Gaps filled” badge is yours.']);
+    expect(note('e', ['a', 'c', 'e'], [], ['b', 'd'], 'one').value).toBe(1);
+  });
+
+  it('promises no badge while cards are unanswered, or once they have it', () => {
+    expect(after('a', ['a'], [], ['b'])).toEqual(['3 lessons left on your AI Basics list.', 'You’ve done 1 lesson so far.']);
+    expect(after('c', ['a', 'c'], ['fast-track-one'], ['b', 'd'], 'one')).toEqual(['1 lesson left on your AI Basics list.', 'You’ve done 2 lessons so far.']);
+  });
+
+  it('goes back to the course once they have done every lesson they skipped, and in other courses', () => {
+    expect(after('b', ['a', 'b'], [], ['b'], 'one')[0]).toBe('2 of 5 lessons done in AI Basics.');
+    expect(after('x', ['x'], [], ['b', 'd'], 'one')[0]).toBe('1 of 2 lessons done in Short.');
   });
 });

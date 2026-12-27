@@ -2,7 +2,7 @@ import { courses, shortTitle } from './course.ts';
 import { isMasterId, masterTopics } from './masters.ts';
 import type { Progress } from './types.ts';
 
-export type BadgeKind = 'quest' | 'week' | 'course' | 'habit' | 'buddy' | 'master';
+export type BadgeKind = 'quest' | 'week' | 'course' | 'habit' | 'buddy' | 'master' | 'track';
 
 export interface BadgeDef {
   id: string;
@@ -43,6 +43,18 @@ export const COURSE_BADGES: BadgeDef[] = courses.map((c) => ({
   howToEarn: `Finish every lesson of ${shortTitle(c.id)}`,
   courseId: c.id,
 }));
+
+/** One badge per fast track. The week and course badges stay for people who finish every lesson. */
+export const TRACK_BADGES: BadgeDef[] = courses
+  .filter((c) => c.fastTrack)
+  .map((c) => ({
+    id: `fast-track-${c.id}`,
+    kind: 'track' as const,
+    name: 'Gaps filled',
+    line: 'I checked what I knew about AI, and learned the rest',
+    howToEarn: `Finish the fast track through ${shortTitle(c.id)}`,
+    courseId: c.id,
+  }));
 
 /** One badge per Master this topic. The app can't see the learner's work, so its line says what they did, not what they know. */
 export const MASTER_BADGES: BadgeDef[] = masterTopics.map((t) => ({
@@ -104,7 +116,7 @@ export const BUDDY_BADGES: BadgeDef[] = [
   },
 ];
 
-export const BADGES: BadgeDef[] = [...QUESTS, ...WEEK_BADGES, ...COURSE_BADGES, ...MASTER_BADGES, ...HABITS, ...BUDDY_BADGES];
+export const BADGES: BadgeDef[] = [...QUESTS, ...WEEK_BADGES, ...COURSE_BADGES, ...TRACK_BADGES, ...MASTER_BADGES, ...HABITS, ...BUDDY_BADGES];
 
 export function badgeDef(id: string): BadgeDef | undefined {
   return BADGES.find((b) => b.id === id);

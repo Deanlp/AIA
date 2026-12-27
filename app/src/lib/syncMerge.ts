@@ -6,7 +6,7 @@
  * The merge never loses work: a lesson keeps its furthest status, a badge keeps its first date,
  * and sessions from every phone are kept.
  */
-import type { Badge, LengthChoice, Progress, ProgressStatus, ReviewItem, Session, SessionEnd, Settings } from './types.ts';
+import type { Badge, FastTrack, LengthChoice, Pace, Progress, ProgressStatus, ReviewItem, Session, SessionEnd, Settings } from './types.ts';
 
 /** Settings that follow the learner to another phone. Theme, reminders and notification answers stay per phone. */
 export const SYNCED_SETTINGS = [
@@ -21,6 +21,8 @@ export const SYNCED_SETTINGS = [
   'buddyName',
   'buddyDays',
   'buddyCheckedAt',
+  'fastTrack',
+  'pace',
 ] as const;
 export type SyncedSettings = Partial<Pick<Settings, (typeof SYNCED_SETTINGS)[number]>>;
 
@@ -38,7 +40,7 @@ export interface SyncSnapshot {
 export const EMPTY_SNAPSHOT: SyncSnapshot = { v: 1, settings: {}, progress: [], reviews: [], sessions: [], badges: [] };
 
 /** Caps that keep one account's saved progress well under 1 MB. */
-export const LIMITS = { progress: 3000, reviews: 6000, sessions: 10000, badges: 500, id: 120, text: 200 } as const;
+export const LIMITS = { progress: 3000, reviews: 6000, sessions: 10000, badges: 500, cards: 100, id: 120, text: 200 } as const;
 
 // ---------- input checks (the server never trusts what a phone sends) ----------
 
@@ -51,7 +53,21 @@ const oneOf = <T extends string>(v: unknown, ok: readonly T[]): T | undefined =>
 const STATUSES: readonly ProgressStatus[] = ['not_started', 'in_progress', 'done'];
 const LENGTHS: readonly LengthChoice[] = ['quick', 'standard', 'long'];
 const ENDS: readonly SessionEnd[] = ['finished', 'stopped_at_boundary', 'interrupted'];
+const PACES: readonly Pace[] = ['asked', 'easy', 'right', 'much'];
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function cleanFastTrack(raw: unknown): FastTrack | undefined {
+  if (!isObj(raw)) return undefined;
+  const courseId = str(raw.courseId, LIMITS.id);
+  const at = num(raw.at);
+  if (!courseId || at === undefined || !Array.isArray(raw.known) || !Array.isArray(raw.learn)) return undefined;
+  const ids = (list: unknown[]) => [...new Set(list.filter((id): id is string => str(id, LIMITS.id) !== undefined))].slice(0, LIMITS.cards);
+  const known = ids(raw.known);
+  const track: FastTrack = { courseId, at, known, learn: ids(raw.learn).filter((id) => !known.includes(id)) };
+  const finishedAt = num(raw.finishedAt);
+  if (finishedAt !== undefined) track.finishedAt = finishedAt;
+  return track;
+}
 
 function cleanSettings(raw: unknown): SyncedSettings {
   if (!isObj(raw)) return {};
@@ -76,6 +92,10 @@ function cleanSettings(raw: unknown): SyncedSettings {
   if (Array.isArray(raw.buddyDays)) out.buddyDays = raw.buddyDays.filter((d): d is string => typeof d === 'string' && DAY_RE.test(d)).slice(-60);
   const buddyCheckedAt = num(raw.buddyCheckedAt);
   if (buddyCheckedAt !== undefined) out.buddyCheckedAt = buddyCheckedAt;
+  const fastTrack = cleanFastTrack(raw.fastTrack);
+  if (fastTrack) out.fastTrack = fastTrack;
+  const pace = oneOf(raw.pace, PACES);
+  if (pace) out.pace = pace;
   return out;
 }
 
@@ -168,6 +188,11 @@ export function mergeSnapshots(base: SyncSnapshot, incoming: SyncSnapshot): Sync
   if (base.settings.onboarded || incoming.settings.onboarded) settings.onboarded = true;
   const seen = Math.max(base.settings.rewardsSeenAt ?? 0, incoming.settings.rewardsSeenAt ?? 0);
   if (seen) settings.rewardsSeenAt = seen;
+  // The newest change wins as a whole. Joining the lists would undo going back to the full course.
+  const older = base.settings.fastTrack;
+  if (older && older.at > (incoming.settings.fastTrack?.at ?? 0)) settings.fastTrack = older;
+  // An answer beats "asked", so a phone that only showed the question doesn't wipe it.
+  if (settings.pace === 'asked' && base.settings.pace) settings.pace = base.settings.pace;
 
   return {
     v: 1,

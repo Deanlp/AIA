@@ -8,7 +8,7 @@ export function ProgressNote({ note }: { note: Note }) {
     <section className={`paper ${s.note}`} aria-label="Your progress" data-testid="progress-note">
       <p className="heading">{note.main}</p>
       <div className={bar.track} aria-hidden="true">
-        <div className={bar.fill} style={{ transform: `translateX(${(note.done / note.total) * 100 - 100}%)` }} />
+        <div className={bar.fill} style={{ transform: `translateX(${note.value * 100 - 100}%)` }} />
       </div>
       <p className="body">{note.detail}</p>
     </section>

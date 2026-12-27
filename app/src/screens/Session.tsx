@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { ArrowRight, BellOff, CircleCheck, Gift, Lightbulb, X, Check, Sparkles, Save } from 'lucide-react';
+import { ArrowRight, BellOff, CircleCheck, Gift, Lightbulb, X, Check, Sparkles, Save, FastForward, BookOpen } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
@@ -9,6 +9,8 @@ import { QuizOptionGroup } from '../components/QuizOption.tsx';
 import { Markdown } from '../components/Markdown.tsx';
 import { CopyPrompts } from '../components/CopyPrompt.tsx';
 import { MasterWay } from '../components/MasterWay.tsx';
+import { PaceCheck, type PaceAnswer } from '../components/PaceCheck.tsx';
+import { fastTrackUrl } from '../components/FastTrackWay.tsx';
 import { SwipeHint, SwipeNext } from '../components/SwipeNext.tsx';
 import { ProgressInfoSheet } from '../components/SignupStubSheet.tsx';
 import { useProgressButtonLabel } from '../lib/account.ts';
@@ -19,7 +21,8 @@ import { course, courseLessons, DEFAULT_COURSE, loadLesson, lessonMeta, lessonPo
 import { lessonProblem, type LessonProblem } from '../lib/lessonProblem.ts';
 import { lessonTime, TASK_MINUTES } from '../lib/format.ts';
 import { BLOCKS, carryingOn, currentLesson, DEFAULT_LENGTH, isResumable, lessonRequest, nextAfter, openSession, planBlocks, resumePoint } from '../lib/sessionPlan.ts';
-import { pickWarmup, scheduleAnswer } from '../lib/scheduler.ts';
+import { pickWarmup, reviewApplies, scheduleAnswer } from '../lib/scheduler.ts';
+import { coveredLessons, skippedLessons } from '../lib/fastTrack.ts';
 import { optionOrders } from '../lib/optionOrder.ts';
 import { badgeDef, badgesForLesson, SHARP_MIND_RUN, type BadgeDef } from '../lib/badges.ts';
 import { awardHabits } from '../lib/finish.ts';
@@ -66,11 +69,14 @@ export function SessionScreen() {
   const [optionsFor] = useState(() => optionOrders());
   const [doneIds, setDoneIds] = useState<string[]>([]);
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
+  /** Lessons the learner said they know: left out when choosing the next one, never counted as done. */
+  const [skippedIds, setSkippedIds] = useState<Set<string>>(new Set());
   const [earned, setEarned] = useState<BadgeDef[]>([]);
   /** Every badge the learner has, for the note after a lesson. */
   const [badgeIds, setBadgeIds] = useState<Set<string>>(new Set());
   const [showTip, setShowTip] = useState(true);
   const [signup, setSignup] = useState(false);
+  const [pace, setPace] = useState<PaceAnswer | null>(null);
   const progressLabel = useProgressButtonLabel();
   const [isFirstSession, setFirstSession] = useState(false);
   const [courseId, setCourseId] = useState<string>(DEFAULT_COURSE);
@@ -100,7 +106,7 @@ export function SessionScreen() {
           DEFAULT_COURSE;
         if (!asked && !(open && isResumable(open, at))) {
           // A finished course hands over to its follow-on (AI Basics -> Everyday Life or Small Business).
-          const doneSet = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
+          const doneSet = coveredLessons(progress, settings?.fastTrack);
           const next = followOnCourse(cid, settings?.goal);
           if (next && !nextUnfinishedLesson(cid, doneSet) && nextUnfinishedLesson(next, doneSet)) cid = next;
         }
@@ -109,6 +115,9 @@ export function SessionScreen() {
         const courseProgress = progress.filter((p) => readyIds.includes(p.lessonId));
         const doneAlready = new Set(progress.filter((p) => p.status === 'done').map((p) => p.lessonId));
         setCompletedIds(doneAlready);
+        const skipped = skippedLessons(progress, settings?.fastTrack);
+        const covered = coveredLessons(progress, settings?.fastTrack);
+        setSkippedIds(skipped);
         const request = lessonRequest(search.get('lesson'), readyIds, doneAlready);
         if (request.kind === 'unknown') {
           navigate(`/course/${cid}`, { replace: true });
@@ -149,10 +158,11 @@ export function SessionScreen() {
         }
         await store.saveSession(row);
         setSession(row);
-        setFirstSession(sessions.filter((x) => x.id !== row.id).length === 0);
+        // The fast track's cards are saved as a session with no lessons planned. The first lesson comes after them.
+        setFirstSession(sessions.filter((x) => x.id !== row.id && x.blocksPlanned !== 0).length === 0);
 
         const remaining = (row.blocksPlanned ?? BLOCKS[row.lengthChoice]) - row.blocksDone;
-        const lessons = single ? [single] : planBlocks(readyIds, courseProgress, Math.max(remaining, 0));
+        const lessons = single ? [single] : planBlocks(readyIds.filter((id) => !skipped.has(id)), courseProgress, Math.max(remaining, 0));
         setPlan(lessons);
         if (lessons.length === 0) {
           if (row.blocksDone > 0) {
@@ -172,7 +182,11 @@ export function SessionScreen() {
         // Warm-up: never in the very first session, never when nothing is due, and not when
         // we're reopening the exact screen of an interrupted lesson.
         const priorSessions = sessions.filter((x) => x.id !== row.id).length;
-        const items = !single && !resuming && !midLesson && priorSessions > 0 ? pickWarmup(reviews.filter((r) => questionById(r.questionId)), at, weekKeyOfQuestion) : [];
+        const applies = reviews.filter((r) => {
+          const q = questionById(r.questionId);
+          return q && reviewApplies(r, q.lessonId, covered);
+        });
+        const items = !single && !resuming && !midLesson && priorSessions > 0 ? pickWarmup(applies, at, weekKeyOfQuestion) : [];
         const l = await loadLesson(firstLesson);
         setLesson(l);
         if (items.length > 0) {
@@ -215,7 +229,9 @@ export function SessionScreen() {
 
   const recordAnswer = async (q: LessonQuestion, correct: boolean) => {
     if (reread) return;
-    const existing = await store.getReview(q.id);
+    const saved = await store.getReview(q.id);
+    // Answered in its lesson for the first time, although it was planned for the quick review: start as after any lesson.
+    const existing = phase.k === 'lesson' && saved?.lastResult === null ? undefined : saved;
     await store.saveReview(scheduleAnswer(existing, store.learnerId, q.id, correct ? 'correct' : 'wrong', now()));
     // Sharp mind: answers right in a row, across lesson checks and quick reviews.
     const run = correct ? ((await store.getSettings())?.answerRun ?? 0) + 1 : 0;
@@ -223,17 +239,20 @@ export function SessionScreen() {
     if (run >= SHARP_MIND_RUN) await award(['sharp-mind'], true);
   };
 
+  const loadBadges = useCallback(async () => setBadgeIds(new Set((await store.allBadges()).map((b) => b.badgeId))), [store]);
+
   const endSession = useCallback(
     async (how: 'finished' | 'stopped_at_boundary', fresh: BadgeDef[]) => {
       if (!session) return;
       const at = now();
       await store.updateSession(session.id, { ended: how, endedAt: at, lastActiveAt: at });
       setEarned([...fresh, ...(await awardHabits(store, at))]);
+      await loadBadges();
       setPhase({ k: 'wrapup' });
       // Let a buddy see today's learning. Works offline too: it simply tries again next time.
       void syncBuddy(store);
     },
-    [session, store],
+    [session, store, loadBadges],
   );
 
   const finishBlock = async (triedIt: boolean) => {
@@ -256,7 +275,7 @@ export function SessionScreen() {
     }
     const allEarned = [...earned, ...fresh];
     setEarned(allEarned);
-    setBadgeIds(new Set((await store.allBadges()).map((b) => b.badgeId)));
+    await loadBadges();
     const blocksDone = session.blocksDone + 1;
     const nextSession = { ...session, blocksDone, lastActiveAt: at };
     setSession(nextSession);
@@ -378,6 +397,8 @@ export function SessionScreen() {
       return null;
     }
     const correct = answer.selected === q.correct;
+    // Planned for a lesson they skipped, and never answered before.
+    const skippedLesson = item?.lastResult === null ? lessonMeta(q.lessonId) : undefined;
     return (
       <Screen room={courseId}>
         <div className={s.wrap}>
@@ -385,7 +406,7 @@ export function SessionScreen() {
           {tip}
           <div className={s.cardArea}>
             <LessonCard
-              caption={`Warm-up from ${masterTopic(q.topicId)?.title ?? `week ${q.week}`}`}
+              caption={skippedLesson ? `You said you know “${skippedLesson.title}”` : `Warm-up from ${masterTopic(q.topicId)?.title ?? `week ${q.week}`}`}
               heading="Quick review"
               question={
                 <>
@@ -403,7 +424,7 @@ export function SessionScreen() {
                   {answer.checked && (
                     <p className={`body ${s.feedback} ${correct ? s.good : s.soft}`} role="status">
                       {correct ? <CircleCheck size={24} aria-hidden="true" /> : <Lightbulb size={24} aria-hidden="true" />}
-                      {correct ? "You remembered. We'll ask again in a few days." : "No stress. We'll bring this one back tomorrow."}
+                      {correct ? "You remembered. We'll ask again in a few days." : `No stress. We'll bring this one back tomorrow.${skippedLesson ? ` The lesson takes ${skippedLesson.minutes} minutes if you want it.` : ''}`}
                     </p>
                   )}
                 </>
@@ -428,6 +449,11 @@ export function SessionScreen() {
                       Check answer
                     </Button>
                   )}
+                  {answer.checked && !correct && skippedLesson && (
+                    <Button variant="secondary" full icon={BookOpen} onClick={() => navigate(`/session?course=${skippedLesson.courseId}&lesson=${skippedLesson.id}`)}>
+                      Read the lesson
+                    </Button>
+                  )}
                   {/* Skipping saves nothing, so unanswered questions stay due and come back in the next new session. */}
                   {answered < warmup.length && (
                     <Button variant="quiet" full onClick={() => void startLesson()}>
@@ -446,6 +472,8 @@ export function SessionScreen() {
   // A resumed session can already have completed all its planned blocks.
   // Its wrap-up still works without inventing a last lesson or week.
   if (!lesson && phase.k !== 'wrapup') return null;
+  const track = settings?.fastTrack;
+  const note = lesson && progressNote(lesson, { doneIds: completedIds, badgeIds, skippedIds, trackCourseId: track?.finishedAt ? track.courseId : undefined });
   const position = lesson ? lessonPosition(lesson) : '';
   const caption = lesson ? `${position}, ${shortTitle(lesson.courseId)}, ${lessonTime(lesson)}` : '';
 
@@ -634,7 +662,7 @@ export function SessionScreen() {
               <CircleCheck size={24} aria-hidden="true" />
               {lesson.recap}
             </p>
-            <ProgressNote note={progressNote(lesson, completedIds, badgeIds)} />
+            {note && <ProgressNote note={note} />}
             {nextMeta && (
               <div className={s.next}>
                 <p className="caption">Up next: {lessonTime(nextMeta)}</p>
@@ -650,10 +678,11 @@ export function SessionScreen() {
 
   // ---------- wrap-up ----------
   const recaps = doneIds.slice(-2).map((id) => lessonMeta(id)?.recap).filter(Boolean) as string[];
-  const nextId = nextAfter(courseLessons(courseId).map((l) => l.id), completedIds, lesson?.id);
+  const covered = new Set([...completedIds, ...skippedIds]);
+  const nextId = nextAfter(courseLessons(courseId).map((l) => l.id), covered, lesson?.id);
   // A finished course carries on in its follow-on, when it has one with lessons left.
   const followOn = nextId ? undefined : followOnCourse(courseId, settings?.goal);
-  const nextUp = nextId ? lessonMeta(nextId) : followOn ? nextUnfinishedLesson(followOn, completedIds) : undefined;
+  const nextUp = nextId ? lessonMeta(nextId) : followOn ? nextUnfinishedLesson(followOn, covered) : undefined;
   const newCourse = nextUp && nextUp.courseId !== courseId;
   const carryOn = () => {
     if (!nextUp) {
@@ -666,14 +695,20 @@ export function SessionScreen() {
   };
   const weekDone = earned.find((b) => b.kind === 'week');
   const offered = topicOfferedAfter(doneIds);
-  const showProgressInfo = isFirstSession;
+  const tooEasy = pace === 'easy';
+  const showProgressInfo = isFirstSession && !tooEasy;
   return (
     <>
       <Screen
         room={courseId}
         actions={
           <>
-            <Button full iconAfter={ArrowRight} onClick={carryOn}>
+            {tooEasy && (
+              <Button full icon={FastForward} onClick={() => navigate(fastTrackUrl(courseId))}>
+                Take the fast track
+              </Button>
+            )}
+            <Button full variant={tooEasy ? 'secondary' : 'primary'} iconAfter={ArrowRight} onClick={carryOn}>
               {!nextUp ? 'Choose a course' : newCourse ? 'Next course' : 'Next lesson'}
             </Button>
             {showProgressInfo && (
@@ -700,7 +735,8 @@ export function SessionScreen() {
               ))}
             </div>
           )}
-          {lesson && <ProgressNote note={progressNote(lesson, completedIds, badgeIds)} />}
+          {note && <ProgressNote note={note} />}
+          <PaceCheck courseId={courseId} value={pace} onChange={setPace} />
           {weekDone && (
             <Button variant="secondary" full icon={Gift} onClick={() => void shareGift()}>
               Give a friend week 1

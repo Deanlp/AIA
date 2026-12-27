@@ -9,6 +9,7 @@ import { CourseRoom } from './screens/CourseRoom.tsx';
 import { SessionScreen } from './screens/Session.tsx';
 import { MasterScreen } from './screens/Master.tsx';
 import { MasterStepScreen } from './screens/MasterStep.tsx';
+import { FastTrackScreen } from './screens/FastTrack.tsx';
 import { Recap } from './screens/Recap.tsx';
 import { Rewards } from './screens/Rewards.tsx';
 import { Me } from './screens/Me.tsx';
@@ -67,6 +68,8 @@ export function App() {
       return <Learn />;
     case '/session':
       return <SessionScreen key={location.search} />;
+    case '/fast-track':
+      return <FastTrackScreen key={location.search} />;
     case '/recap':
       return <Recap key={location.search} />;
     case '/rewards':

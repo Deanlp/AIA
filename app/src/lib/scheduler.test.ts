@@ -1,9 +1,35 @@
 import { describe, expect, it } from 'vitest';
-import { INTERVALS, nextInterval, pickWarmup, scheduleAnswer } from './scheduler.ts';
+import { INTERVALS, nextInterval, pickWarmup, planReviews, reviewApplies, scheduleAnswer } from './scheduler.ts';
 import { DAY_MS } from './time.ts';
 import type { ReviewItem } from './types.ts';
 
 const T0 = Date.UTC(2026, 11, 1, 18, 0);
+
+describe('questions of skipped lessons', () => {
+  const ids = Array.from({ length: 5 }, (_, i) => `q${i}`);
+  const planned = planReviews('me', ids, [], T0);
+  const due = (days: number) => planned.filter((r) => r.nextDue <= T0 + days * DAY_MS).length;
+
+  it('come two a day, from the next day', () => {
+    expect([0, 1, 2, 3].map(due)).toEqual([0, 2, 4, 5]);
+    expect(pickWarmup(planned, T0 + 10 * DAY_MS, () => 1)).toHaveLength(5);
+  });
+  it('leave a question that is already in the reviews alone', () => {
+    const answered = scheduleAnswer(undefined, 'me', 'q0', 'correct', T0);
+    expect(planReviews('me', ids, [answered], T0).map((r) => r.questionId)).toEqual(['q1', 'q2', 'q3', 'q4']);
+  });
+  it('wait while the lesson still has to be read', () => {
+    const [q] = planned;
+    expect(reviewApplies(q!, 'l1', new Set(['l1']))).toBe(true);
+    expect(reviewApplies(q!, 'l1', new Set())).toBe(false);
+    expect(reviewApplies(scheduleAnswer(q, 'me', 'q0', 'wrong', T0), 'l1', new Set())).toBe(true);
+  });
+  it('come back in a few days when right, and the next day when wrong', () => {
+    const [q] = planned;
+    expect(scheduleAnswer(q, 'me', 'q0', 'correct', T0).intervalDays).toBe(3);
+    expect(scheduleAnswer(q, 'me', 'q0', 'wrong', T0).intervalDays).toBe(1);
+  });
+});
 
 describe('review scheduler', () => {
   it('first meeting schedules the question for tomorrow', () => {

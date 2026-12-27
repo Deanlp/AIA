@@ -1,0 +1,9 @@
+.check { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: var(--space-6); display: grid; gap: var(--space-3); }
+.reply {
+  background: var(--surface-300); color: var(--paper-ink);
+  border-radius: var(--radius-md); padding: var(--space-3) var(--space-4);
+  display: flex; gap: var(--space-2); align-items: flex-start;
+}
+.reply svg { flex: none; }
+.good { background: var(--ok-tint); }
+.good svg { color: var(--ok); }

@@ -19,6 +19,7 @@ export interface ReviewItem {
   questionId: string;
   nextDue: number;
   intervalDays: number;
+  /** null until it's answered: planned for a lesson the learner skipped on the fast track. */
   lastResult: AnswerResult | null;
   /** v1-extension: when it was last answered, for 7-day accuracy. */
   lastReviewedAt?: number;
@@ -48,6 +49,22 @@ export interface Badge {
   earnedAt: number;
 }
 
+/** The fast track: what the learner said about each card. A skipped lesson is never counted as done. */
+export interface FastTrack {
+  courseId: string;
+  /** When it last changed. Between two phones, the newest one wins as a whole. */
+  at: number;
+  /** "I know this" */
+  known: string[];
+  /** "Teach me this" */
+  learn: string[];
+  /** Every card answered. */
+  finishedAt?: number;
+}
+
+/** "How's it going?", asked once: 'asked' until it's answered. */
+export type Pace = 'asked' | 'easy' | 'right' | 'much';
+
 export interface Settings {
   learnerId: string;
   firstName?: string;
@@ -76,4 +93,6 @@ export interface Settings {
   buddyName?: string;
   buddyDays?: string[];
   buddyCheckedAt?: number;
+  fastTrack?: FastTrack;
+  pace?: Pace;
 }
