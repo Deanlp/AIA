@@ -37,7 +37,7 @@
           "kind": "build",
           "heading": "Max barks at night",
           "askLabel": "Pieter asks",
-          "ask": "Write to my neighbour Sam. Max, the dog, must stop barking.",
+          "ask": "Write to my neighbour. Max, the dog, must stop barking.",
           "replyLabel": "The AI writes",
           "turns": [
             {
@@ -47,20 +47,20 @@
             },
             {
               "add": "We get along well, so keep it kind.",
-              "answer": "Hi Sam! Hope you’re all well. Max is such a sweet dog! Maybe you’ve noticed a little noise now and then? No stress at all!",
-              "note": "Now it’s so soft that Sam won’t know there’s a problem.",
+              "answer": "Hi [name]! Hope you’re all well. Max is such a sweet dog! Maybe you’ve noticed a little noise now and then? No stress at all!",
+              "note": "Now it’s so soft that your neighbour won’t know there’s a problem.",
               "next": "Put the point first"
             },
             {
               "add": "Start with the problem: Max barks from about 1am most nights, and we can’t sleep. Ask if Max can sleep inside.",
-              "answer": "Hi Sam. Max barks from about 1am most nights, and we can’t sleep. Would you please let Max sleep inside?",
+              "answer": "Hi [name]. Max barks from about 1am most nights, and we can’t sleep. Would you please let Max sleep inside?",
               "note": "The problem, then one request. It just doesn’t sound like Pieter yet.",
               "next": "Make it sound like him"
             },
             {
               "add": "Write it the way I do: “Howzit, quick one. Are you around on Saturday?”",
-              "answer": "Howzit Sam, quick one about Max. He barks from about 1am most nights, and we can’t sleep. Can he sleep inside? Thanks, hey.",
-              "note": "Kind, clear, and in Pieter’s own words. Ready to send.",
+              "answer": "Howzit [name], quick one about Max. He barks from about 1am most nights, and we can’t sleep. Can he sleep inside? Thanks, hey.",
+              "note": "Kind, clear, and in Pieter’s own words. Add the name, and it’s ready to send.",
               "good": true
             }
           ]

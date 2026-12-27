@@ -472,7 +472,7 @@
      "teach": [
       "Copy prompts that worked into your phone's notes app, or send them to yourself on WhatsApp. Give each a short name, like “Late payment reminder”.",
       "Leave [gaps] for the details that change: “Write a friendly reminder about [amount] due on [date].”",
-      "Over time you'll build a personal prompt kit: messages, budgets, meal plans, summaries. Later, in AI for Everyday Life, you'll turn it into your own toolkit."
+      "Over time you'll build a personal prompt kit: messages, budgets, meal plans, summaries. The more you save, the less you type next time."
      ],
      "check": {
       "q": "What makes a saved prompt easy to reuse?",

@@ -51,7 +51,7 @@
           "hook": "A reminder can work well without AI knowing who the customer is or why they're coming in.",
           "teach": [
             "Don't put a customer's or colleague's details into AI: names, ID or phone numbers, addresses, health or pay.",
-            "Ask for a template with gaps: “Reminder for [NAME] on [DAY] at [TIME].” Fill in the details in your work system.",
+            "Ask for a template with gaps: “Write a short, friendly reminder for [NAME] about an appointment on [DAY] at [TIME]. Don't mention a reason for the visit.” Fill in the details in your work system.",
             "Leave the reason for a visit out of reminders. For staff matters, let HR check the wording."
           ],
           "check": {

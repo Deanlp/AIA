@@ -30,16 +30,16 @@
       "Always read it aloud in your head. If it doesn't sound like you, follow up: “Make it sound more like me: relaxed, a bit of humour.”"
      ],
      "check": {
-      "q": "The AI's draft starts with “Dear Thabo, I hope this message finds you well.” For WhatsApp, what should you ask?",
+      "q": "The AI's draft for a relative starts with “Good day, I hope this message finds you well.” For WhatsApp, what should you ask?",
       "options": [
        "“Make it more formal, and add a proper greeting.”",
-       "“Make it casual and short, start with ‘Hey Thabo’.”",
+       "“Make it casual and short, and start with ‘Hey’.”",
        "“It's perfect, now make it a little bit longer.”"
       ],
       "correct": 1,
       "why": {
        "0": "It's already too formal for WhatsApp.",
-       "2": "Your cousin will wonder who's writing. Match how you usually talk."
+       "2": "Your relative will wonder who's writing. Match how you usually talk."
       }
      },
      "try": "Draft a message you need to send this week. Add names yourself before you send.",
@@ -510,7 +510,7 @@
      "outcome": "Use a simple 2-source check on AI facts",
      "hook": "AI doesn't lie on purpose, but it can sound sure and still be wrong. You don't need to be an expert to check. You need a habit: two real sources.",
      "teach": [
-      "AI predicts what a good answer looks like. When it doesn't know, it can still write something that sounds right. This is called a “hallucination”: a confident answer that's made up.",
+      "Remember hallucinations? AI predicts what a good answer looks like. When it doesn't know, it can still sound sure and give you something made up.",
       "The 2-source rule: before relying on an AI fact, find it in two trustworthy places. Think official websites (ending in .gov.za), the company itself, or a known news site.",
       "Some tools show sources (see “Ask AI to look it up” in AI Basics). Open the link and check it says what the AI claims. For numbers, ask the AI to show its working, then check the sums with a calculator.",
       "If you can't confirm it, treat it as a guess. Say so if you pass it on: “AI says this, but I haven't checked.”"
@@ -610,7 +610,7 @@
        "2": "Never send your ID number to unsubscribe."
       }
      },
-     "try": "Open your AI app's settings and look for privacy or data controls. Turn off training on your chats if the option exists.",
+     "try": "Open your AI app's settings and check that training on your chats is still off. Not every app has this setting.",
      "recap": "POPIA lets you ask, correct and object; check your AI app's privacy settings."
     },
     {
@@ -878,7 +878,7 @@
      "outcome": "Choose a next step for your AI skills",
      "hook": "You've learned the basics most people never do. Here's where you can go from here.",
      "teach": [
-      "Go deeper on what helped most: writing, money, documents or images. Practise one area each week.",
+      "Go deeper on what helped most: writing, money, documents or images. Look for “Master this” on the course pages: it takes asking well, checking answers and everyday writing further.",
       "Run a business? Try AI for Your Small Business, then WhatsApp Business for Small Sellers. Got an idea that isn't a business yet? Try Test a Side Hustle with AI.",
       "For everyone: Stay Safe from AI Scams protects your family, and AI Words in Plain English explains the terms in the news. Using AI in your job? Try AI at Work: Start Safely.",
       "Teach someone else. Showing a friend or family member how to write a 4-part prompt is the best way to lock in what you know."
@@ -907,8 +907,8 @@
      "outcome": "Build your own 5-prompt toolkit and share your favourite",
      "hook": "Final task. You'll leave with a toolkit you built yourself and can use any day, anywhere.",
      "teach": [
-      "Step 1: Open your “My AI prompts” note. Make sure you have 5 prompts you've tested, one for each group you use most.",
-      "Step 2: Test each prompt on something real this week. Fix any that need it.",
+      "Step 1: Open your “My AI prompts” note. Make sure it has 5 prompts, one for each group you use most.",
+      "Step 2: Test one of them now on something real, and fix it if it needs it. Test the others when you next need them.",
       "Step 3: Share your favourite prompt with a friend or family group, with a one-line tip on how to use it."
      ],
      "check": {
@@ -924,7 +924,7 @@
        "2": "The tip helps them use it well. Keep it."
       }
      },
-     "try": "Do it now: 5 tested prompts, one shared with someone who'd find it useful.",
+     "try": "Do it now: 5 prompts saved, one tested, and one shared with someone who'd find it useful.",
      "recap": "You built a 5-prompt toolkit and shared it: you've finished the course."
     }
    ]
