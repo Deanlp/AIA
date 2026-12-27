@@ -407,7 +407,7 @@
               "2": "Scammers often pretend to be lawyers. Ask your bank or the police for help."
             }
           },
-          "try": "Save your bank's fraud number in your phone today, from the back of your card.",
+          "try": "Check that your bank's fraud number is saved in your phone, under a name you'd find in a hurry. It's on the back of your card.",
           "recap": "Call the bank, change passwords, report it, ignore “recovery” offers."
         },
         {
@@ -472,7 +472,7 @@
           "outcome": "Complete a personal and family safety check-up",
           "hook": "Final task: a short check-up that makes you and your family much harder targets.",
           "teach": [
-            "Step 1: Save your bank's fraud number from your card and turn on notifications.",
+            "Step 1: Check that your bank's fraud number is in your phone and that notifications are on.",
             "Step 2: Check one social media account's privacy and agree the call-back rule.",
             "Step 3: Share this course or one rule with someone who might need it."
           ],
@@ -489,7 +489,7 @@
               "2": "You could lose real messages, and scams can come from numbers you know."
             }
           },
-          "try": "Do it now: fraud number saved, notifications on, privacy checked, rule shared.",
+          "try": "Do it now: fraud number and notifications checked, privacy checked, rule shared.",
           "recap": "You completed a safety check-up for yourself and your family."
         }
       ]

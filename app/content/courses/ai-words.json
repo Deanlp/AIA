@@ -45,7 +45,7 @@
           "hook": "AI learns from examples. What it learns from shapes what it knows, and what it gets wrong.",
           "teach": ["Training data is the information an AI model learned from: books, websites, articles and other text, images or audio.", "If something wasn't in the training data, the model may not know it. That includes recent news, local slang and small South African businesses.", "Training data has a cut-off date. Unless the tool can search the web, it may not know about things that happened after that."],
           "check": { "q": "Why might an AI not know about last month's news?", "options": ["News is blocked in most AI apps", "Its training stopped before then", "It only learns from what you tell it"], "correct": 1, "why": { "0": "News is fine. It's about when the training data was collected.", "2": "It learned from lots of text before you ever used it." } },
-          "try": "Ask your AI tool: “What's your knowledge cut-off date?”",
+          "try": "Ask your AI tool about something that was in the news last week. Does it know, does it search the web, or does it guess?",
           "recap": "Training data is what the model learned from, and it has a cut-off date." },
         { "id": "words-w1-l7", "title": "Hallucination", "minutes": 2, "outcome": "Recognise an AI hallucination",
           "hook": "When AI makes something up and says it confidently, there's a name for it.",
@@ -110,7 +110,7 @@
           "recap": "Deepfakes are AI fakes of real people; verify anything asking for money." },
         { "id": "words-w2-l8", "title": "Real task: spot the words", "minutes": 2, "task": true, "outcome": "Find this week's words in a real AI app",
           "hook": "Time to find these words in the wild, inside the AI app on your phone.",
-          "teach": ["Step 1: Open your AI app's settings. Look for model, memory and voice options.", "Step 2: Try one multimodal action: photograph a household object and ask about it.", "Step 3: Write down which of this week's words you found, and one thing you changed in settings."],
+          "teach": ["Step 1: Open your AI app's settings. Look for model, memory and voice options.", "Step 2: Try one multimodal action: photograph a household object and ask about it.", "Step 3: Write down which of this week's words you found, and where you found each one."],
           "check": { "q": "Where are you most likely to find memory and model options?", "options": ["The app's settings", "Your phone's camera", "Your contacts list"], "correct": 0, "why": { "1": "The camera takes photos; it doesn't control the AI.", "2": "Contacts aren't related to AI settings." } },
           "try": "Do it now: explore settings, try a photo, note what you found.",
           "recap": "You found the words from this week inside a real AI app." }

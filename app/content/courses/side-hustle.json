@@ -28,7 +28,7 @@
             "Pause before you pay for any course or tool. Start with free ones."
           ],
           "check": {
-            "q": "An advert promises R1,000 a day with no skills and wants R999 upfront. What do you do?",
+            "q": "An advert promises R1 000 a day with no skills and wants R999 upfront. What do you do?",
             "options": [
               "Pay before the offer ends",
               "Treat it as a likely scam and don't pay",
@@ -40,7 +40,7 @@
               "2": "AI can't check the seller or promise the income."
             }
           },
-          "try": "Think of a skill you have, like baking. Name one way AI could help you use it, and two warning signs in the advert above.",
+          "try": "Name two warning signs in this advert: “Earn R1 000 a day with AI. No skills needed. Starter pack R999, today only.” Then name one way AI could help with a skill you have, like baking.",
           "recap": "AI helps you think and draft. It can't promise income."
         },
         {
