@@ -51,4 +51,7 @@ test('"Delete everything" removes all local data', async ({ page }) => {
   for (const t of ['progress', 'badges', 'sessions', 'reviews', 'settings']) {
     expect(await readTable(page, t), t).toEqual([]);
   }
+  // The app itself still opens on any page.
+  await page.goto('/course/beginner-ai');
+  await expect(page.getByRole('heading', { name: 'AI Basics', exact: true })).toBeVisible();
 });
