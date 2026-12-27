@@ -4,7 +4,7 @@ course: ai-small-business
 week: 3
 theme: Marketing and growth
 title: Photos and images for marketing
-minutes: 3
+minutes: 2
 outcome: Use real photos and AI images the right way
 reviewQuestionIds: [sb-w3-l5-q1]
 task: false

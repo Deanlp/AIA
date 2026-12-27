@@ -4,7 +4,7 @@ course: stay-safe
 week: 2
 theme: Protect yourself and others
 title: Pause, check, call back
-minutes: 3
+minutes: 2
 outcome: Use a simple three-step habit for any money request
 reviewQuestionIds: [safe-w2-l1-q1]
 task: false

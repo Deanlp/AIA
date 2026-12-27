@@ -19,7 +19,7 @@
         {
           "id": "safe-w1-l1",
           "title": "Why AI makes scams better",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Explain how AI changes scams",
           "hook": "Scams used to be easy to spot: bad spelling, strange stories. AI has changed that.",
           "teach": [
@@ -46,7 +46,7 @@
         {
           "id": "safe-w2-l1",
           "title": "Pause, check, call back",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Use a simple three-step habit for any money request",
           "hook": "One habit stops most scams. You'll use it in every lesson after this one: pause, check, call back.",
           "teach": [
@@ -73,7 +73,7 @@
         {
           "id": "safe-w1-l2",
           "title": "Voice clones",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Recognise and respond to a voice-clone call",
           "hook": "Your daughter calls, crying, saying she's in trouble and needs money now. It sounds exactly like her. It might not be.",
           "teach": [
@@ -100,7 +100,7 @@
         {
           "id": "safe-w1-l3",
           "title": "Deepfake videos and adverts",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Spot deepfake investment and celebrity adverts",
           "hook": "A famous South African on video promising you'll double your money. It looks real. It's probably fake.",
           "teach": [
@@ -127,7 +127,7 @@
         {
           "id": "safe-w1-l4",
           "title": "Fake proof of payment",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Avoid fake proof-of-payment scams",
           "hook": "Selling online? A buyer sends a payment screenshot and wants to collect now. Wait.",
           "teach": [
@@ -154,7 +154,7 @@
         {
           "id": "safe-w1-l5",
           "title": "Phishing messages and links",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Recognise phishing messages and stay away from their links",
           "hook": "“Your account has been suspended. Click here to verify.” Perfect grammar, real-looking logo, fake link.",
           "teach": [
@@ -181,7 +181,7 @@
         {
           "id": "safe-w1-l6",
           "title": "Fake jobs and investments",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Spot fake job offers and investment schemes",
           "hook": "A great job offer on WhatsApp, a fee to start. Or a group where everyone is making money. Too good to be true usually is.",
           "teach": [
@@ -208,7 +208,7 @@
         {
           "id": "safe-w1-l7",
           "title": "Romance and friendship scams",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Recognise online relationship scams",
           "hook": "Someone kind and attentive online. They always have a reason not to meet, and eventually they need money.",
           "teach": [
@@ -235,10 +235,10 @@
         {
           "id": "safe-w1-l8",
           "title": "Real task: your call-back rule",
-          "minutes": 4,
+          "minutes": 2,
           "task": true,
           "outcome": "Set up a call-back rule with your family",
-          "hook": "This week's real task takes five minutes and could save your family thousands.",
+          "hook": "This week's real task takes about ten minutes and could save your family thousands.",
           "teach": [
             "Step 1: Save the real numbers of the people who might ask you for money in an emergency: family, your boss, your bank.",
             "Step 2: If you'd like a family code word too, choose one only close family knows and share it in person, not in a group chat.",
@@ -275,7 +275,7 @@
         {
           "id": "safe-w2-l2",
           "title": "OTPs and SIM swaps",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Protect your OTPs and your SIM",
           "hook": "Your OTP is the last lock on your bank account. Scammers will try anything to get it.",
           "teach": [
@@ -302,7 +302,7 @@
         {
           "id": "safe-w2-calls-qr",
           "title": "Fake bank calls and QR codes",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Handle a bank call or QR code that could be fake",
           "hook": "Your phone shows your bank's real number. The caller knows your name and sounds professional. It can still be a scammer.",
           "teach": [
@@ -330,7 +330,7 @@
         {
           "id": "safe-w2-supplier-bank-details",
           "title": "The bank details have changed",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Check new bank details before you pay anyone",
           "hook": "A message from your child's school: same logo, same name, same amount. One line says the bank details have changed. That one line is the scam.",
           "teach": [
@@ -358,7 +358,7 @@
         {
           "id": "safe-w2-l4",
           "title": "What you post can be used",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Reduce what scammers can copy from your social media",
           "hook": "Your voice notes, videos and family photos online can be raw material for scammers.",
           "teach": [
@@ -385,7 +385,7 @@
         {
           "id": "safe-w2-l5",
           "title": "If you’ve been scammed",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Know what to do immediately after a scam",
           "hook": "If it happens, speed matters. Shame doesn't help; acting fast does.",
           "teach": [
@@ -413,7 +413,7 @@
         {
           "id": "safe-w2-l6",
           "title": "Helping older relatives",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Help older family members stay safe without scaring them",
           "hook": "Older relatives are often targeted. A kind, practical chat helps more than a lecture.",
           "teach": [
@@ -440,7 +440,7 @@
         {
           "id": "safe-w2-l7",
           "title": "Fake news and AI images",
-          "minutes": 3,
+          "minutes": 2,
           "outcome": "Check shocking news before sharing",
           "hook": "A shocking photo spreads through every WhatsApp group by lunchtime. Many are AI-made or old images.",
           "teach": [
@@ -467,7 +467,7 @@
         {
           "id": "safe-w2-l8",
           "title": "Real task: safety check-up",
-          "minutes": 5,
+          "minutes": 2,
           "task": true,
           "outcome": "Complete a personal and family safety check-up",
           "hook": "Final task: a short check-up that makes you and your family much harder targets.",

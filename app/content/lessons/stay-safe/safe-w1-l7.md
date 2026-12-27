@@ -4,7 +4,7 @@ course: stay-safe
 week: 1
 theme: How the scams work
 title: Romance and friendship scams
-minutes: 3
+minutes: 2
 outcome: Recognise online relationship scams
 reviewQuestionIds: [safe-w1-l7-q1]
 task: false

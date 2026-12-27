@@ -137,7 +137,7 @@ export function Onboarding() {
           }}
           options={(['quick', 'standard', 'long'] as const).map((k) => ({
             key: k,
-            label: `${LENGTH_LABEL[k]}, ${LENGTH_MINUTES[k]} minutes`,
+            label: `${LENGTH_LABEL[k]}, about ${LENGTH_MINUTES[k]} minutes`,
             content: (
               <>
                 <span className={s.minutes}>{LENGTH_MINUTES[k]}</span>
@@ -154,7 +154,7 @@ export function Onboarding() {
           }))}
         />
         <Feedback>
-          That’s {countLabel(BLOCKS[length], 'lesson')} a session, about {LENGTH_MINUTES[length]} minutes.{BLOCKS[length] > 1 ? ' You can stop after any lesson.' : ''}
+          That’s {countLabel(BLOCKS[length], 'lesson')} a session, about {LENGTH_MINUTES[length]} minutes.{BLOCKS[length] > 1 ? ' You can stop after any lesson.' : ''} Trying it yourself is optional, and takes a little longer.
         </Feedback>
       </>
     );

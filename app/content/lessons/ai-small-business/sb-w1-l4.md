@@ -4,7 +4,7 @@ course: ai-small-business
 week: 1
 theme: Customers and messages
 title: Chasing payment politely
-minutes: 4
+minutes: 2
 outcome: Write a three-step payment reminder sequence
 reviewQuestionIds: [sb-w1-l4-q1]
 task: false

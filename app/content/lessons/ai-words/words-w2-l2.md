@@ -4,7 +4,7 @@ course: ai-words
 week: 2
 theme: How it works
 title: Context window
-minutes: 4
+minutes: 2
 outcome: Explain why long chats can “forget” earlier details
 reviewQuestionIds: [words-w2-l2-q1]
 task: false

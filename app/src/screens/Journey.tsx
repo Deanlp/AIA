@@ -6,7 +6,7 @@ import { Cover } from '../components/Cover.tsx';
 import { useApp } from '../AppState.tsx';
 import { navigate } from '../router.tsx';
 import { course, courseLessons, DEFAULT_COURSE, lessonPosition, shortTitle } from '../lib/course.ts';
-import { countLabel } from '../lib/format.ts';
+import { countLabel, lessonTime } from '../lib/format.ts';
 import { courseBadges } from '../lib/badges.ts';
 import { goalFeedback } from './onboardingData.ts';
 import s from './Journey.module.css';
@@ -81,7 +81,7 @@ export function Journey() {
           <h2 className="title" id="tonight-h">
             {first.title}
           </h2>
-          <p className="caption">First lesson, {first.minutes} min, {lessonPosition(first)}, no account needed</p>
+          <p className="caption">First lesson, {lessonTime(first)}, {lessonPosition(first)}, no account needed</p>
         </section>
       )}
     </Screen>

@@ -92,7 +92,7 @@ export async function createInviteLink(store: ProgressStore, settings: Settings 
 /** Shares the invite link; falls back to copying it. */
 export async function shareInvite(link: string, firstName: string): Promise<'shared' | 'copied' | 'cancelled'> {
   const from = firstName ? `${firstName} here. ` : '';
-  const text = `${from}Learn AI with me on ${config.appName}: 10 minutes a day, and we can keep a streak going together.`;
+  const text = `${from}Learn AI with me on ${config.appName}: ${config.dailyTime}, and we can keep a streak going together.`;
   if (navigator.share) {
     try {
       await navigator.share({ text, url: link });

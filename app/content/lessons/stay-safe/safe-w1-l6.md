@@ -4,7 +4,7 @@ course: stay-safe
 week: 1
 theme: How the scams work
 title: Fake jobs and investments
-minutes: 4
+minutes: 2
 outcome: Spot fake job offers and investment schemes
 reviewQuestionIds: [safe-w1-l6-q1]
 task: false

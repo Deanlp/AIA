@@ -4,7 +4,7 @@ course: ai-words
 week: 3
 theme: The buzzwords
 title: Open source vs closed
-minutes: 3
+minutes: 2
 outcome: Explain open and closed AI models
 reviewQuestionIds: [words-w3-l4-q1]
 task: false

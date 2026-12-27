@@ -17,7 +17,7 @@ function project(teach: string[]) {
     join(dir, 'content/catalogue.json'),
     JSON.stringify({ courses: [{ id: 't', title: 'T', level: 'Beginner', audience: 'a', description: 'd', prerequisites: [], file: 'courses/t.json' }] }),
   );
-  const lesson = { id: 't-w1-l1', title: 'Test', minutes: 4, outcome: 'o', hook: 'Hook.', teach, check: { q: 'Q?', options: ['One', 'Two'], correct: 0, why: { '1': 'Because.' } }, try: null, recap: 'Done.' };
+  const lesson = { id: 't-w1-l1', title: 'Test', minutes: 2, outcome: 'o', hook: 'Hook.', teach, check: { q: 'Q?', options: ['One', 'Two'], correct: 0, why: { '1': 'Because.' } }, try: null, recap: 'Done.' };
   writeFileSync(
     join(dir, 'content/courses/t.json'),
     JSON.stringify({ id: 't', title: 'T', level: 'Beginner', audience: 'a', description: 'd', prerequisites: [], weeks: [{ week: 1, theme: 'W', intro: 'i', badge: { id: 'b', name: 'B', line: 'l' }, lessons: [lesson] }] }),

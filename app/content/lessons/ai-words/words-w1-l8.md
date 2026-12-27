@@ -4,7 +4,7 @@ course: ai-words
 week: 1
 theme: The basics
 title: Real task: explain it to a friend
-minutes: 4
+minutes: 2
 outcome: Explain three AI words to someone else
 reviewQuestionIds: [words-w1-l8-q1]
 task: true

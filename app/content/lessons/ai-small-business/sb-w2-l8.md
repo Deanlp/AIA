@@ -4,7 +4,7 @@ course: ai-small-business
 week: 2
 theme: Quotes, money and admin
 title: Real task: voice note to quote
-minutes: 5
+minutes: 2
 outcome: Turn a voice description into a quote you'd send
 reviewQuestionIds: [sb-w2-l8-q1]
 task: true
@@ -12,7 +12,7 @@ status: ready
 ---
 
 ## Hook
-This week's real task: go from talking about a job to a ready-to-send quote in five minutes.
+This week's real task: go from talking about a job to a ready-to-send quote in about ten minutes.
 
 ## Teach
 Step 1: Describe a real or recent job by voice: problem, work, parts, time.

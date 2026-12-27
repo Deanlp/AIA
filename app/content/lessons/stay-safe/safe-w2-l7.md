@@ -4,7 +4,7 @@ course: stay-safe
 week: 2
 theme: Protect yourself and others
 title: Fake news and AI images
-minutes: 3
+minutes: 2
 outcome: Check shocking news before sharing
 reviewQuestionIds: [safe-w2-l7-q1]
 task: false

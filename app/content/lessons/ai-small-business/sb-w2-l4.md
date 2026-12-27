@@ -4,7 +4,7 @@ course: ai-small-business
 week: 2
 theme: Quotes, money and admin
 title: Thinking about your prices
-minutes: 4
+minutes: 2
 outcome: Use AI to think through your pricing
 reviewQuestionIds: [sb-w2-l4-q1]
 task: false

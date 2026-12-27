@@ -19,7 +19,7 @@
         {
           "id": "whatsapp-business-w1-l1-setup",
           "title": "Set up WhatsApp Business safely",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Set up a clear business profile and protect your account",
           "hook": "Bongani's spaza orders get lost among family chats. A business profile shows his hours and what he sells.",
           "teach": [
@@ -47,7 +47,7 @@
         {
           "id": "whatsapp-business-w1-l2-catalogue",
           "title": "Show products and set expectations",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Plan a catalogue item and an honest away message",
           "hook": "Bongani wants customers to see what he sells, even when the shop is closed.",
           "teach": [
@@ -74,7 +74,7 @@
         {
           "id": "whatsapp-business-w1-l3-respect",
           "title": "Organise orders and respect customers",
-          "minutes": 4,
+          "minutes": 2,
           "outcome": "Sort orders with labels and send specials only with permission",
           "hook": "Bongani wants to find orders fast and share specials without annoying customers.",
           "teach": [
@@ -102,7 +102,7 @@
         {
           "id": "whatsapp-business-w1-l4-scams",
           "title": "Spot scams aimed at sellers",
-          "minutes": 5,
+          "minutes": 2,
           "outcome": "Spot account scams and know what to do",
           "hook": "A message threatens to delete Bongani's account unless he pays for a badge today. Urgency means pause, not pay.",
           "teach": [

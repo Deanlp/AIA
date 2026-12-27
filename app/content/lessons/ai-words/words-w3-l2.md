@@ -4,7 +4,7 @@ course: ai-words
 week: 3
 theme: The buzzwords
 title: RAG
-minutes: 4
+minutes: 2
 outcome: Explain RAG with an everyday example
 reviewQuestionIds: [words-w3-l2-q1]
 task: false

@@ -4,7 +4,7 @@ course: stay-safe
 week: 1
 theme: How the scams work
 title: Real task: family code word
-minutes: 4
+minutes: 2
 outcome: Set up a family code word and call-back rule
 reviewQuestionIds: [safe-w1-l8-q1]
 task: true
@@ -12,7 +12,7 @@ status: ready
 ---
 
 ## Hook
-This week's real task takes five minutes and could save your family thousands.
+This week's real task takes about ten minutes and could save your family thousands.
 
 ## Teach
 Step 1: Choose a code word only your close family knows. Not a pet's name or anything on social media.

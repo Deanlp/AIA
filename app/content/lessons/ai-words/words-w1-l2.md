@@ -4,7 +4,7 @@ course: ai-words
 week: 1
 theme: The basics
 title: Chatbot
-minutes: 3
+minutes: 2
 outcome: Explain what a chatbot is and isn't
 reviewQuestionIds: [words-w1-l2-q1]
 task: false

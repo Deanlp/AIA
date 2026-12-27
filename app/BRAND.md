@@ -4,7 +4,7 @@
 
 **Tagline:** Lesson a day keeps the brain fog away.
 
-**Promise:** one short, useful lesson every day: 3–5 minutes, on your phone, on little data. Small wins add up.
+**Promise:** one short, useful lesson every day: about 2 minutes, on your phone, on little data. Small wins add up.
 
 ## Logo
 

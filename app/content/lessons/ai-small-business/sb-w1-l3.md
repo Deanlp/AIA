@@ -4,7 +4,7 @@ course: ai-small-business
 week: 1
 theme: Customers and messages
 title: Handling complaints calmly
-minutes: 4
+minutes: 2
 outcome: Reply to an unhappy customer without making it worse
 reviewQuestionIds: [sb-w1-l3-q1]
 task: false

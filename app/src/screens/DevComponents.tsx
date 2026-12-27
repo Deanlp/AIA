@@ -83,7 +83,7 @@ export function DevComponents() {
       <section className="stack">
         <h2 className="title">4. LessonCard + 5. QuizOption</h2>
         <LessonCard
-          caption="4 min · Lesson 1 of 8"
+          caption="Lesson 1 of 8, about 2 min"
           heading="The 4-part prompt"
           question={
             <>

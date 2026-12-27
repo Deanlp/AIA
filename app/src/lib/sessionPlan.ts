@@ -5,7 +5,13 @@ export const BLOCKS: Record<LengthChoice, number> = { quick: 1, standard: 2, lon
 /** One lesson a day, unless the learner picks more. */
 export const DEFAULT_LENGTH: LengthChoice = 'quick';
 export const LENGTH_LABEL: Record<LengthChoice, string> = { quick: 'Quick', standard: 'Standard', long: 'Long' };
-export const LENGTH_MINUTES: Record<LengthChoice, number> = { quick: 5, standard: 10, long: 15 };
+/** Reading time of a lesson and its question. The content check keeps every lesson's own `minutes` honest. */
+export const LESSON_MINUTES = 2;
+export const LENGTH_MINUTES: Record<LengthChoice, number> = {
+  quick: BLOCKS.quick * LESSON_MINUTES,
+  standard: BLOCKS.standard * LESSON_MINUTES,
+  long: BLOCKS.long * LESSON_MINUTES,
+};
 
 export const RESUME_WINDOW_MS = DAY_MS;
 

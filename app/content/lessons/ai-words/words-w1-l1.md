@@ -4,7 +4,7 @@ course: ai-words
 week: 1
 theme: The basics
 title: AI (artificial intelligence)
-minutes: 3
+minutes: 2
 outcome: Explain what people mean by AI
 reviewQuestionIds: [words-w1-l1-q1]
 task: false

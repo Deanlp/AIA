@@ -4,7 +4,7 @@ import { FAIR_COURSES, quizFairness } from './fairness.ts';
 import type { RawCourse, RawLesson } from './parse.ts';
 
 const quiz = (id: string, correct: number, ...options: string[]): RawLesson => ({
-  id, title: id, minutes: 3, outcome: 'o', hook: 'h', teach: ['a', 'b'], recap: 'r',
+  id, title: id, minutes: 2, outcome: 'o', hook: 'h', teach: ['a', 'b'], recap: 'r',
   check: { q: 'Q?', options, correct, why: {} },
 });
 const courseOf = (...lessons: RawLesson[]): Pick<RawCourse, 'id' | 'weeks'> => ({

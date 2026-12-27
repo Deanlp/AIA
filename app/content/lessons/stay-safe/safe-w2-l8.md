@@ -4,7 +4,7 @@ course: stay-safe
 week: 2
 theme: Protect yourself and others
 title: Real task: safety check-up
-minutes: 5
+minutes: 2
 outcome: Complete a personal and family safety check-up
 reviewQuestionIds: [safe-w2-l8-q1]
 task: true

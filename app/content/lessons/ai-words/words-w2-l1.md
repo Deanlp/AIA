@@ -4,7 +4,7 @@ course: ai-words
 week: 2
 theme: How it works
 title: Token
-minutes: 3
+minutes: 2
 outcome: Explain what a token is
 reviewQuestionIds: [words-w2-l1-q1]
 task: false

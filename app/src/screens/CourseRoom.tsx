@@ -9,7 +9,7 @@ import { useApp } from '../AppState.tsx';
 import { Link, navigate } from '../router.tsx';
 import { course, courseLessons, shortTitle, weekLessons, weekProgress } from '../lib/course.ts';
 import { currentLesson, DEFAULT_LENGTH, LENGTH_LABEL, LENGTH_MINUTES, BLOCKS } from '../lib/sessionPlan.ts';
-import { countLabel } from '../lib/format.ts';
+import { countLabel, lessonTime } from '../lib/format.ts';
 import type { LengthChoice, Progress } from '../lib/types.ts';
 import s from './CourseRoom.module.css';
 
@@ -58,7 +58,7 @@ export function CourseRoom({ id }: { id: string }) {
             </Button>
           ) : (
             <Button full icon={Play} onClick={() => start(preferred)}>
-              {`Start · ${LENGTH_MINUTES[preferred]} min`}
+              {`Start · about ${LENGTH_MINUTES[preferred]} min`}
             </Button>
           )
         ) : (
@@ -106,14 +106,14 @@ export function CourseRoom({ id }: { id: string }) {
             {cur ? 'Or start a new session' : 'Pick a session length'}
           </h2>
           <p className="caption">
-            Next: {next.title}, {next.minutes} min
+            Next: {next.title}, {lessonTime(next)}
           </p>
           <div className={s.lengths}>
             {(['quick', 'standard', 'long'] as const)
               .filter((k) => cur || k !== preferred)
               .map((k) => (
                 <Button key={k} full variant="secondary" onClick={() => start(k)}>
-                  {`${LENGTH_LABEL[k]}: ${LENGTH_MINUTES[k]} min, ${countLabel(BLOCKS[k], 'lesson')}`}
+                  {`${LENGTH_LABEL[k]}: about ${LENGTH_MINUTES[k]} min, ${countLabel(BLOCKS[k], 'lesson')}`}
                 </Button>
               ))}
           </div>

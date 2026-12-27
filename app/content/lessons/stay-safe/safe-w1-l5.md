@@ -4,7 +4,7 @@ course: stay-safe
 week: 1
 theme: How the scams work
 title: Perfect phishing messages
-minutes: 3
+minutes: 2
 outcome: Recognise AI-written phishing SMSs and emails
 reviewQuestionIds: [safe-w1-l5-q1]
 task: false

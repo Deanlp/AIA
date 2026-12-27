@@ -21,7 +21,7 @@
     {
      "id": "w3-l1",
      "title": "WhatsApp messages that land",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Draft a clear WhatsApp message with AI",
      "hook": "Some messages are hard to write: a reminder, a no, a sorry. AI can give you a first draft in seconds.",
      "teach": [
@@ -48,7 +48,7 @@
     {
      "id": "w3-l2",
      "title": "Emails without the stress",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Draft a clear, polite email with a subject line",
      "hook": "Formal emails make many people freeze. AI is great at structure, so you can focus on what you need to say.",
      "teach": [
@@ -75,7 +75,7 @@
     {
      "id": "w3-l3",
      "title": "Complaint letters that get results",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Write a firm, fair complaint with a clear request",
      "hook": "Angry complaints get ignored. Calm, clear ones get fixed. AI helps you sound firm without losing your cool.",
      "teach": [
@@ -102,7 +102,7 @@
     {
      "id": "w3-l4",
      "title": "Thank-you and kind words",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Write a warm, personal thank-you or condolence message",
      "hook": "Sometimes the hardest messages are the kind ones. Finding the right words for thanks or sympathy is hard.",
      "teach": [
@@ -129,7 +129,7 @@
     {
      "id": "w3-l5",
      "title": "Translating, and checking it",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Translate a message and check it makes sense",
      "hook": "AI can translate between English, Afrikaans, isiZulu, isiXhosa and more. It's useful, but not perfect.",
      "teach": [
@@ -156,7 +156,7 @@
     {
      "id": "w3-l6",
      "title": "CV bullet points",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Turn your experience into strong CV bullet points",
      "hook": "Many people undersell themselves on a CV. AI is good at turning “I helped customers” into something that shows your value.",
      "teach": [
@@ -183,7 +183,7 @@
     {
      "id": "w3-l7",
      "title": "Keep your own voice",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Make AI drafts sound like you, not a robot",
      "hook": "People can often tell when a message was written by AI. Here's how to keep your writing sounding like you.",
      "teach": [
@@ -210,7 +210,7 @@
     {
      "id": "w3-l8",
      "title": "Real task: done and sent",
-     "minutes": 5,
+     "minutes": 2,
      "task": true,
      "outcome": "Draft and send one real message you've been putting off",
      "hook": "Everyone has a message they keep avoiding. Today you'll get it done, with AI doing the hard first draft.",
@@ -250,7 +250,7 @@
     {
      "id": "w4-l1",
      "title": "A budget from your notes",
-     "minutes": 5,
+     "minutes": 2,
      "outcome": "Turn rough money notes into a simple monthly budget",
      "hook": "Budgets feel like hard work. But if you can list what comes in and goes out, AI can organise it in seconds.",
      "teach": [
@@ -277,7 +277,7 @@
     {
      "id": "w4-l2",
      "title": "Comparing two quotes",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Use AI to compare two quotes side by side",
      "hook": "Two quotes for the same job rarely list things the same way. AI can line them up so you compare like with like.",
      "teach": [
@@ -304,7 +304,7 @@
     {
      "id": "w4-l3",
      "title": "Contracts in plain language",
-     "minutes": 5,
+     "minutes": 2,
      "outcome": "Get a plain-language summary of a contract or policy",
      "hook": "Legal language can be hard to read. AI can explain a contract in everyday words, so you know what to ask.",
      "teach": [
@@ -331,7 +331,7 @@
     {
      "id": "w6-l2",
      "title": "Reading long documents",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Get the key points from a long document fast",
      "hook": "A 20-page document and 10 minutes in a queue? AI can pull out what matters to you.",
      "teach": [
@@ -358,7 +358,7 @@
     {
      "id": "w4-l4",
      "title": "Meal plans on a budget",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Plan a week of meals around your budget and what's in the cupboard",
      "hook": "“What's for supper?” every single night. AI can plan the week and the shopping list in one go.",
      "teach": [
@@ -385,7 +385,7 @@
     {
      "id": "w4-l5",
      "title": "Planning a trip or outing",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Use AI to plan a trip and a packing list",
      "hook": "Visiting family for the holidays or planning a day out? AI can sort the plan, the budget and the packing list.",
      "teach": [
@@ -412,7 +412,7 @@
     {
      "id": "w4-l6",
      "title": "Sorting your documents",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Use AI to make a simple system for your paperwork",
      "hook": "Lost a slip you needed? AI can help you set up a simple filing system, on paper or on your phone.",
      "teach": [
@@ -439,7 +439,7 @@
     {
      "id": "w4-l7",
      "title": "Lists and reminders",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Turn a messy brain-dump into an ordered to-do list",
      "hook": "When your head is full of to-dos, getting them out and in order is half the battle.",
      "teach": [
@@ -466,7 +466,7 @@
     {
      "id": "w4-l8",
      "title": "Real task: admin sorted",
-     "minutes": 5,
+     "minutes": 2,
      "task": true,
      "outcome": "Turn a confusing letter or policy into a 5-point summary",
      "hook": "There's probably a letter, policy or bill you don't fully understand. Today you'll make it clear.",
@@ -506,7 +506,7 @@
     {
      "id": "w5-l2",
      "title": "Checking facts and numbers",
-     "minutes": 5,
+     "minutes": 2,
      "outcome": "Use a simple 2-source check on AI facts",
      "hook": "AI doesn't lie on purpose, but it can sound sure and still be wrong. You don't need to be an expert to check. You need a habit: two real sources.",
      "teach": [
@@ -534,7 +534,7 @@
     {
      "id": "w5-agrees",
      "title": "AI likes to agree with you",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Get an honest view from AI, not just a yes",
      "hook": "Tell AI that your plan is brilliant and it will often say yes. That feels good, but it isn't a check.",
      "teach": [
@@ -561,7 +561,7 @@
     {
      "id": "w5-l3",
      "title": "Scams: one habit that protects you",
-     "minutes": 5,
+     "minutes": 2,
      "outcome": "Use one habit to stop an AI-powered scam before money moves",
      "hook": "Scammers now use AI to copy voices and fake photos and screenshots. The old “bad spelling” clue doesn't work anymore. One simple habit still does.",
      "teach": [
@@ -589,7 +589,7 @@
     {
      "id": "w5-l5",
      "title": "Privacy and POPIA basics",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Understand your basic rights over your personal information",
      "hook": "South Africa has a law protecting your personal information: POPIA. Here's what it means for you, in plain words.",
      "teach": [
@@ -616,7 +616,7 @@
     {
      "id": "w5-l6",
      "title": "AI and your kids",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Set simple, sensible rules for children using AI",
      "hook": "Kids pick up new tech faster than adults. A few simple family rules help them use AI well and safely.",
      "teach": [
@@ -644,7 +644,7 @@
     {
      "id": "w5-friend",
      "title": "When AI feels like a friend",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Know what AI can and cannot do on a hard day",
      "hook": "AI is kind, patient and awake at 2am. That can help on a hard day, but it isn't a person who knows you.",
      "teach": [
@@ -672,7 +672,7 @@
     {
      "id": "w5-l7",
      "title": "When to ask a person instead",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Know which decisions need a qualified person",
      "hook": "AI is a great helper, but some decisions need a real, qualified person who's responsible for their advice.",
      "teach": [
@@ -699,7 +699,7 @@
     {
      "id": "w5-l8",
      "title": "Real task: fact-check an answer",
-     "minutes": 5,
+     "minutes": 2,
      "task": true,
      "outcome": "Fact-check one AI answer against two real sources",
      "hook": "This week's real task turns checking into a habit. You'll catch the AI in the act, or confirm it got it right.",
@@ -739,7 +739,7 @@
     {
      "id": "w6-l1",
      "title": "Photos to text",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Use a photo to get help with what's written on it",
      "hook": "Many AI apps can read photos. Snap a notice, a label or a handwritten list, and ask about it.",
      "teach": [
@@ -766,7 +766,7 @@
     {
      "id": "w6-l3",
      "title": "Making simple images",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Create a simple image for a poster or post",
      "hook": "Need a picture for a kids party invite, a church notice or a stall sign? Many AI tools can make one from a description.",
      "teach": [
@@ -793,7 +793,7 @@
     {
      "id": "w6-l4",
      "title": "AI in apps you already use",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Find AI features inside the apps on your phone",
      "hook": "AI is quietly showing up in apps you already have. You might not need a new app at all.",
      "teach": [
@@ -820,7 +820,7 @@
     {
      "id": "w6-l5",
      "title": "Your personal prompt library",
-     "minutes": 4,
+     "minutes": 2,
      "outcome": "Organise your saved prompts into a reusable library",
      "hook": "Remember saving good prompts in AI Basics? Now you'll turn them into a library you can reach for in any queue.",
      "teach": [
@@ -847,7 +847,7 @@
     {
      "id": "w6-l6",
      "title": "Habits that stick",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Choose one AI habit to keep after the course",
      "hook": "Skills fade if you don't use them. One small weekly habit keeps them sharp.",
      "teach": [
@@ -874,7 +874,7 @@
     {
      "id": "w6-l7",
      "title": "What to learn next",
-     "minutes": 3,
+     "minutes": 2,
      "outcome": "Choose a next step for your AI skills",
      "hook": "You've learned the basics most people never do. Here's where you can go from here.",
      "teach": [
@@ -902,7 +902,7 @@
     {
      "id": "w6-l8",
      "title": "Real task: your toolkit",
-     "minutes": 5,
+     "minutes": 2,
      "task": true,
      "outcome": "Build your own 5-prompt toolkit and share your favourite",
      "hook": "Final task. You'll leave with a toolkit you built yourself and can use any day, anywhere.",

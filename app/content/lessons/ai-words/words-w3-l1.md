@@ -4,7 +4,7 @@ course: ai-words
 week: 3
 theme: The buzzwords
 title: AI agent
-minutes: 4
+minutes: 2
 outcome: Explain the difference between a chatbot and an agent
 reviewQuestionIds: [words-w3-l1-q1]
 task: false
