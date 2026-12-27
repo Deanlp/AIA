@@ -14,7 +14,18 @@ describe('ProgressStore (IndexedDB)', () => {
     expect(await store.getSettings()).toBeUndefined();
     await store.saveSettings({ goal: 'home' });
     const s = await store.saveSettings({ firstName: 'Thandi' });
-    expect(s).toMatchObject({ learnerId: 'guest-1', goal: 'home', firstName: 'Thandi', theme: 'system', notificationsAsked: false });
+    expect(s).toMatchObject({ learnerId: 'guest-1', goal: 'home', firstName: 'Thandi', theme: 'system' });
+  });
+
+  it('opens settings from when the app had a daily reminder, and leaves those parts out', async () => {
+    const old = { learnerId: 'guest-1', goal: 'home', comfort: 'some', theme: 'dark', onboarded: true, reminderTime: '20:00', notificationsAsked: true, notificationsDenied: true, lastReminderDay: '2026-12-26' };
+    const db = new AcademyDB(`test-${n++}`);
+    await db.settings.put(old as never);
+    const onPhone = new DexieProgressStore('guest-1', db);
+    const kept = { learnerId: 'guest-1', goal: 'home', comfort: 'some', theme: 'dark', onboarded: true };
+    expect(await onPhone.getSettings()).toEqual(kept);
+    await onPhone.saveSettings({ goal: 'business' });
+    expect(await db.settings.get('guest-1')).toEqual({ ...kept, goal: 'business' });
   });
 
   it('saves progress after every screen and overwrites by lesson', async () => {

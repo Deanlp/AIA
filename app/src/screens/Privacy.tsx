@@ -17,7 +17,7 @@ export function Privacy() {
         <p className="body-lg">Only what the app needs to teach you:</p>
         <ul className="body-lg">
           <li>your first name, if you chose to give it</li>
-          <li>your answers to the setup questions (your goal, how you feel about AI, session length, reminder time and theme) and how you said it’s going</li>
+          <li>your answers to the setup questions (your goal, how you feel about AI, session length and theme) and how you said it’s going</li>
           <li>which lessons you’ve done or said you already know, where you stopped, and your quiz results for reviews</li>
           <li>when your sessions started and ended, and the badges you’ve earned</li>
         </ul>
@@ -37,7 +37,7 @@ export function Privacy() {
         <ul className="body-lg">
           <li>your email address, and your first name if you gave one or your Google account shares it</li>
           <li>if you use Google, Google’s ID for your account (not your Google password)</li>
-          <li>a copy of the learning data listed above (except your theme and reminder settings), combined from every phone you sign in on</li>
+          <li>a copy of the learning data listed above (except your theme), combined from every phone you sign in on</li>
           <li>a sign-in cookie, used only to keep you signed in on that phone</li>
         </ul>
         <p className="body-lg">

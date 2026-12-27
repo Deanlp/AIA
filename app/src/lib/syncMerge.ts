@@ -8,7 +8,7 @@
  */
 import type { Badge, FastTrack, LengthChoice, Pace, Progress, ProgressStatus, ReviewItem, Session, SessionEnd, Settings } from './types.ts';
 
-/** Settings that follow the learner to another phone. Theme, reminders and notification answers stay per phone. */
+/** Settings that follow the learner to another phone. Theme stays per phone. */
 export const SYNCED_SETTINGS = [
   'firstName',
   'goal',

@@ -19,7 +19,6 @@ import { DevComponents } from './screens/DevComponents.tsx';
 import { DevMetrics } from './screens/DevMetrics.tsx';
 import { isResumable, openSession, currentLesson } from './lib/sessionPlan.ts';
 import { now } from './lib/time.ts';
-import { checkReminder } from './lib/notifications.ts';
 import { autoDownload, connectionType } from './lib/offline.ts';
 import { lessonMeta, withKnownLessons } from './lib/course.ts';
 
@@ -28,7 +27,7 @@ export function App() {
   const { ready, settings, store } = useApp();
   const booted = useRef(false);
 
-  // On open: resume an interrupted session (within 24h), reminders, Wi-Fi downloads.
+  // On open: resume an interrupted session (within 24h), Wi-Fi downloads.
   useEffect(() => {
     if (!ready || booted.current) return;
     booted.current = true;
@@ -43,7 +42,6 @@ export function App() {
         if (entry && open && isResumable(open, now()) && cur) navigate('/session', { replace: true });
         else if (location.pathname === '/' && onboarded) navigate('/learn', { replace: true });
       }
-      void checkReminder(store);
       if (connectionType() === 'wifi') {
         const cur = currentLesson(withKnownLessons(progress));
         const meta = cur ? lessonMeta(cur.lessonId) : undefined;

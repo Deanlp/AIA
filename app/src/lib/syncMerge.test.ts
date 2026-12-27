@@ -80,7 +80,7 @@ describe('progress sync merge', () => {
 
   it('builds a snapshot from the phone without learner ids or per-phone settings', () => {
     const s = toSnapshot({
-      settings: { learnerId: 'guest-1', goal: 'g', comfort: 'c', theme: 'dark', notificationsAsked: true, reminderTime: '07:00', firstName: 'Lee' },
+      settings: { learnerId: 'guest-1', goal: 'g', comfort: 'c', theme: 'dark', firstName: 'Lee' },
       progress: [{ learnerId: 'guest-1', lessonId: 'l', status: 'done', lastScreen: 1, updatedAt: 2 }],
       reviews: [],
       sessions: [],
