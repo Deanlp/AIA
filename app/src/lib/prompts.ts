@@ -2,7 +2,7 @@ const MIN_WORDS = 6;
 /** Words before the colon that hand over a prompt: "Ask:", "Prompt:", "Then ask for the other side:". */
 const ASKS = /\b(ask|prompt|follow up|your question)\b/i;
 /** Other lead-ins the lessons use for a prompt. */
-const LEADS = /^(clear|after|example|say what you need|then mix and match|describe what you want clearly|leave \[gaps\].*|.*\bvoice (mode|request)|.*say what's wrong|AI can still help you prepare)$/i;
+const LEADS = /^(clear|after|example|say what you need|then mix and match|describe what you want clearly|leave \[gaps\].*|.*\bvoice (mode|request)|.*say what's wrong|AI can still help you prepare|copy this note\b.*)$/i;
 /** The label on an example of what not to write. */
 const BAD = /\bbad prompt$/i;
 /** Teaching labels inside the 4-part example, not part of the prompt. */
