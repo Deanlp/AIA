@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Gift } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { Screen } from '../components/Screen.tsx';
 import { Button } from '../components/Button.tsx';
 import { AchievementCard, iconFor } from '../components/AchievementCard.tsx';
@@ -13,7 +13,7 @@ import { onFastTrack } from '../lib/fastTrack.ts';
 import { masterTopics } from '../lib/masters.ts';
 import { dayKey, formatDate, now, DAY_MS } from '../lib/time.ts';
 import { learnedDays, streakFromDays, streakNote } from '../lib/streak.ts';
-import { shareGift } from '../lib/share.ts';
+import { ShareApp } from '../components/ShareApp.tsx';
 import type { Badge, Progress, Session } from '../lib/types.ts';
 import s from './Rewards.module.css';
 
@@ -142,12 +142,10 @@ export function Rewards() {
         {shared && (
           <section className={`paper ${s.gift}`} aria-labelledby="gift-h">
             <h2 className="heading" id="gift-h">
-              Give a friend week 1, free
+              Know someone who’d like this?
             </h2>
-            <p className="body">Know someone who’d like this? Send them free access to the first week.</p>
-            <Button variant="secondary" full icon={Gift} onClick={() => void shareGift()}>
-              Send the gift
-            </Button>
+            <p className="body">Every lesson is free, and nobody needs an account.</p>
+            <ShareApp />
           </section>
         )}
         <BuddyCard place="rewards" />

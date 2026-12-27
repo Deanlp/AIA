@@ -14,7 +14,7 @@ async function expectProgressInformation(page: Page) {
   await expect(sheet).toHaveCount(0);
 }
 
-test('first-lesson and Me explanations do not collect a number or alter existing progress', async ({ page, context }) => {
+test('the explanation on Me does not collect a number or alter existing progress', async ({ page, context }) => {
   await onboard(page);
   await page.getByRole('button', { name: 'Start lesson 1' }).click();
   await finishCurrentLesson(page);
@@ -22,10 +22,8 @@ test('first-lesson and Me explanations do not collect a number or alter existing
   const progressBefore = await readTable(page, 'progress');
   const badgesBefore = await readTable(page, 'badges');
   expect(progressBefore.length).toBeGreaterThan(0);
-  await page.getByRole('button', { name: 'About my progress' }).click();
-  await expectProgressInformation(page);
-  expect(await readTable(page, 'progress')).toEqual(progressBefore);
-  expect(await readTable(page, 'badges')).toEqual(badgesBefore);
+  // Without sign-in the button could only warn, so the end of the lesson leaves it out.
+  await expect(page.getByRole('button', { name: 'About my progress' })).toHaveCount(0);
 
   // A learner who previously saw the fake success must still see the truthful explanation.
   await page.evaluate(() => new Promise<void>((resolve, reject) => {

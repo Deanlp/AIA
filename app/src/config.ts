@@ -7,6 +7,4 @@ export const config = {
   whatsappCommunityUrl: '' as string,
   /** The app's own store listing. While this is empty, the app never asks for a rating. */
   ratingUrl: '' as string,
-  /** Referral link: a friend gets week 1 free. Accounts/backend will honour the code later. */
-  referralPath: '/?gift=week1',
 } as const;

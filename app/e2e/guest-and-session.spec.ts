@@ -8,7 +8,6 @@ test('a guest finishes lesson 1 with no account, cookies or consent wall; one pr
   await finishCurrentLesson(page, { checkPrimaries: true });
   await expect(page.getByText('Session done')).toBeVisible();
   await expectOnePrimary(page, 'wrap-up');
-  await expect(page.getByRole('button', { name: 'About my progress' })).toBeVisible();
   expect(await context.cookies()).toEqual([]);
   const progress = await readTable<{ lessonId: string; status: string }>(page, 'progress');
   expect(progress.find((p) => p.lessonId === 'w1-l1')?.status).toBe('done');
@@ -156,7 +155,6 @@ test('"Next lesson" on the wrap-up carries on, and both lessons count as finishe
   await expect(page.getByText(/^Mute message notifications/)).toBeVisible();
   await finishCurrentLesson(page);
   await expectOnePrimary(page, 'first wrap-up');
-  await expect(page.getByRole('button', { name: 'About my progress' })).toBeVisible();
   await expect(page.getByText('Up next', { exact: false })).toBeVisible();
   await page.getByRole('button', { name: 'Next lesson' }).click();
 
@@ -166,7 +164,6 @@ test('"Next lesson" on the wrap-up carries on, and both lessons count as finishe
   await finishCurrentLesson(page);
   await expect(page.getByText('Session done')).toBeVisible();
   await expectOnePrimary(page, 'second wrap-up');
-  await expect(page.getByRole('button', { name: 'About my progress' })).toHaveCount(0);
   const sessions = await readTable<SavedSession>(page, 'sessions');
   expect(sessions).toHaveLength(2);
   for (const s of sessions) expect(s).toMatchObject({ ended: 'finished', blocksDone: 1, courseId: 'beginner-ai' });

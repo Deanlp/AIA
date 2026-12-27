@@ -17,7 +17,7 @@ export interface BadgeDef {
 
 export const QUESTS: BadgeDef[] = [
   { id: 'quest-lesson-1', kind: 'quest', name: 'First lesson', line: 'I finished my first lesson', howToEarn: 'Finish your first lesson' },
-  { id: 'quest-first-prompt', kind: 'quest', name: 'First try', line: 'I tried it for real, not just read about it', howToEarn: 'Do a "Try it now" task' },
+  { id: 'quest-first-prompt', kind: 'quest', name: 'First try', line: 'I tried it for real, not just read about it', howToEarn: 'Try something out in a "Try it now" task' },
 ];
 
 /** Can't be earned any more. Someone who has one keeps it, and nobody else sees it. */

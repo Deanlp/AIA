@@ -5,7 +5,7 @@ import { loadCourses } from '../../content-pipeline/load.ts';
 import { shareInvite } from './buddy.ts';
 import { lessonTime } from './format.ts';
 import { LESSON_MINUTES } from './sessionPlan.ts';
-import { shareGift, shareMessage } from './share.ts';
+import { shareApp, shareMessage } from './share.ts';
 
 const app = join(import.meta.dirname, '../..');
 const { lessons, errors } = loadCourses(join(app, 'content'));
@@ -28,18 +28,27 @@ describe('lesson times', () => {
 });
 
 describe('the time in messages and descriptions', () => {
-  it('says a few minutes a day in badge messages, invites and gifts', async () => {
+  it('says a few minutes a day in badge messages and invites', async () => {
     const sent: string[] = [];
     vi.stubGlobal('location', { origin: 'https://example.test', host: 'example.test' });
     vi.stubGlobal('navigator', { share: async (d: { text: string }) => void sent.push(d.text) });
     sent.push(shareMessage({ line: 'I did it' } as Parameters<typeof shareMessage>[0]));
     await shareInvite('https://example.test/?buddy=x', 'Thandi');
-    await shareGift();
+    await shareApp();
     expect(sent).toHaveLength(3);
     for (const text of sent) {
       expect(text).toContain('a few minutes a day');
       expect(text).not.toMatch(/\d+[- ]min/);
     }
+  });
+  it('shares the app as free, at its own address, and says when it could only copy or failed', async () => {
+    const copied: string[] = [];
+    vi.stubGlobal('location', { origin: 'https://example.test', host: 'example.test' });
+    vi.stubGlobal('navigator', { clipboard: { writeText: async (text: string) => void copied.push(text) } });
+    expect(await shareApp()).toBe('copied');
+    expect(copied[0]).toMatch(/It's free: https:\/\/example\.test$/);
+    vi.stubGlobal('navigator', {});
+    expect(await shareApp()).toBe('failed');
   });
   it('gives no number of minutes in the page and app descriptions', () => {
     for (const file of ['index.html', 'vite.config.ts']) {

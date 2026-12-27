@@ -14,7 +14,7 @@ import { fastTrackCards } from '../lib/fastTrack.ts';
 import { goalFeedback } from './onboardingData.ts';
 import s from './Journey.module.css';
 
-/** "You in N weeks": the chosen course's weekly themes, its badges and the first lesson tonight. */
+/** The learner's plan: the chosen course's weekly themes, its badges and the first lesson tonight. */
 export function Journey() {
   const { settings } = useApp();
   const c = course(settings?.courseId) ?? course(DEFAULT_COURSE)!;
@@ -44,11 +44,13 @@ export function Journey() {
       <div className="stack">
         <div className={s.head}>
           <div>
-            <h1 className="display-xl">{name ? `${name}, in ${countLabel(c.weekCount, 'week')}` : `You in ${countLabel(c.weekCount, 'week')}`}</h1>
+            <h1 className="display-xl">{name ? `${name}, here’s your plan` : 'Here’s your plan'}</h1>
           </div>
           <Cover courseId={c.id} width={84} />
         </div>
-        <p className="subtitle">{shortTitle(c.id)}</p>
+        <p className="subtitle">
+          {shortTitle(c.id)}, {countLabel(c.lessonCount, 'short lesson')}
+        </p>
         <hr className="rule" />
         <p className="body-lg">{goalFeedback(settings?.goal) || c.description}</p>
       </div>

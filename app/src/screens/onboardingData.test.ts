@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { comfortFeedback, goalCourse } from './onboardingData.ts';
 
-describe('the words after "How do you feel about AI?"', () => {
+describe('the words after "How much have you used AI?"', () => {
   it('promise a quicker way only where there is one', () => {
     expect(comfortFeedback('often', true)).toBe('Good. You can skip the basics you already know.');
     expect(comfortFeedback('often', false)).toBe('Good. You can open any lesson, in any order.');
@@ -15,8 +15,9 @@ describe('the words after "How do you feel about AI?"', () => {
 });
 
 describe('course order', () => {
-  it('starts everyday and business learners on AI Basics', () => {
+  it('starts everyday, business and work learners on AI Basics', () => {
     expect(goalCourse('home')).toBe('beginner-ai');
     expect(goalCourse('business')).toBe('beginner-ai');
+    expect(goalCourse('work')).toBe('beginner-ai');
   });
 });

@@ -178,7 +178,7 @@ export function Learn() {
                   books.current[i] = el;
                 }}
               >
-                <Link href={`/course/${c.id}`} className={s.book} aria-label={`${c.title}. ${c.level}, ${countLabel(c.weekCount, 'week')}. ${viaTrack ? 'Fast track done' : `${n} of ${countLabel(total, 'lesson')} done`}.`}>
+                <Link href={`/course/${c.id}`} className={s.book} aria-label={`${c.title}. ${c.level}. ${viaTrack ? 'Fast track done' : `${n} of ${countLabel(total, 'lesson')} done`}.`}>
                   <span className={s.object}>
                     <span className={s.spine} style={{ background: spineBg, color: spineInk }}>
                       {shortTitle(c.id)}
@@ -194,7 +194,7 @@ export function Learn() {
                     )}
                     <hr className="rule" />
                     <span className={s.meta}>
-                      {c.level}, {countLabel(c.weekCount, 'week')}, {viaTrack ? 'fast track done' : n > 0 ? `${n} of ${total} done` : countLabel(total, 'lesson')}
+                      {c.level}, {viaTrack ? 'fast track done' : n > 0 ? `${n} of ${total} done` : countLabel(total, 'short lesson')}
                     </span>
                     {needs.length > 0 && <span className={s.meta}>Best after: {needs.map(shortTitle).join(', ')}</span>}
                   </span>

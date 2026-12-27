@@ -49,7 +49,7 @@ export function Onboarding() {
     body = (
       <>
         <h1 className="display-lg" id={id}>
-          How do you feel about AI right now?
+          How much have you used AI?
         </h1>
         <ChoiceGroup
           labelledBy={id}
