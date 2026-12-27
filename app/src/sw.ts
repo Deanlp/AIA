@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 import { precacheAndRoute, cleanupOutdatedCaches, createHandlerBoundToURL } from 'workbox-precaching';
 import { registerRoute, NavigationRoute } from 'workbox-routing';
+import { keepPreviousBuild, previousBuildFile } from './lib/previousBuild.ts';
 import { createWeekCache, REFRESH_SAVED_WEEKS } from './lib/week-cache.ts';
 
 declare const self: ServiceWorkerGlobalScope & {
@@ -23,6 +24,15 @@ cleanupOutdatedCaches();
 registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html')));
 
 registerRoute(({ url }) => releases.has(url.href), ({ url }) => weekCache.read(url.href));
+// Files of the current build are answered above, from the precache.
+const appFiles = new Set(manifest.map(({ url }) => new URL(url, self.location.href).href));
+registerRoute(
+  ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/assets/'),
+  ({ request }) => previousBuildFile(self.caches, request, self.fetch.bind(self)),
+);
+// If the old files can't be kept (no space, for example), the update still goes ahead.
+self.addEventListener('install', (e) => e.waitUntil(keepPreviousBuild(self.caches, appFiles).catch(() => undefined)));
+
 self.addEventListener('message', (event) => {
   if (event.data === REFRESH_SAVED_WEEKS) event.waitUntil(weekCache.refreshSaved());
 });
