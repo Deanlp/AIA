@@ -55,7 +55,7 @@ interface Answer {
 }
 
 export function SessionScreen() {
-  const { store, settings, saveSettings, award } = useApp();
+  const { store, settings, saveSettings, award, refresh } = useApp();
   const { search } = useLocation();
   const qid = useId();
 
@@ -308,7 +308,15 @@ export function SessionScreen() {
 
   // ---------- render ----------
   const leave = async () => {
-    if (session) await store.updateSession(session.id, { ended: 'interrupted', endedAt: now() });
+    const at = now();
+    // Closing the page after a finished lesson is the same as "Stop here".
+    if (session) await store.updateSession(session.id, { ended: phase.k === 'boundary' ? 'stopped_at_boundary' : 'interrupted', endedAt: at });
+    if (doneIds.length > 0) {
+      // The day counts, so its badges and a buddy's view of it do too.
+      await awardHabits(store, at);
+      await refresh();
+      void syncBuddy(store);
+    }
     navigate(`/course/${courseId}`);
   };
 
@@ -513,10 +521,10 @@ export function SessionScreen() {
                 </Button>
               }
             >
+              {/* Not the lesson's takeaway: they haven't got to it yet, and it can give away the answer. */}
               <p className="body-lg" data-testid="resume-recap">
-                Last time: {lesson.recap}
+                You stopped on screen {phase.screen + 1} of {lesson.screenCount} in “{lesson.title}”.
               </p>
-              <p className="caption">We’ll pick up on the screen where you stopped in “{lesson.title}”.</p>
             </LessonCard>
           </SwipeNext>
         </div>

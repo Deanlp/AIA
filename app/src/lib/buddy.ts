@@ -76,9 +76,9 @@ async function ensureAuth(store: ProgressStore, settings: Settings | null, first
   return auth;
 }
 
-/** The days this learner finished a session, newest 60. */
+/** The days this learner finished a session or a lesson, newest 60. */
 async function myDays(store: ProgressStore): Promise<string[]> {
-  return [...learnedDays(await store.allSessions())].sort().slice(-60);
+  return [...learnedDays(await store.allSessions(), await store.allProgress())].sort().slice(-60);
 }
 
 /** Makes an invite and returns the link to share. */

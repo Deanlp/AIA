@@ -1,16 +1,20 @@
-import type { Session } from './types.ts';
+import type { Progress, Session } from './types.ts';
 import { DAY_MS, dayKey } from './time.ts';
 
 /** A rest day keeps a streak alive. One is allowed in any 7 days in a row. */
 export const REST_DAY_EVERY = 7;
 
-/** Local dates (YYYY-MM-DD) with a finished session. */
-export function learnedDays(sessions: Session[]): Set<string> {
-  return new Set(
-    sessions
-      .filter((s) => s.ended === 'finished' || s.ended === 'stopped_at_boundary')
-      .map((s) => dayKey(s.endedAt ?? s.startedAt)),
-  );
+/** Each time the learner finished a session or a lesson. A finished lesson counts however its session was closed. */
+export function finishedTimes(sessions: Session[], progress: Progress[]): number[] {
+  return [
+    ...sessions.filter((s) => s.ended === 'finished' || s.ended === 'stopped_at_boundary').map((s) => s.endedAt ?? s.startedAt),
+    ...progress.filter((p) => p.status === 'done' && p.updatedAt > 0).map((p) => p.updatedAt),
+  ].sort((a, b) => a - b);
+}
+
+/** Local dates (YYYY-MM-DD) with a finished session or lesson. */
+export function learnedDays(sessions: Session[], progress: Progress[]): Set<string> {
+  return new Set(finishedTimes(sessions, progress).map(dayKey));
 }
 
 export interface StreakInfo {
@@ -56,14 +60,14 @@ export function streakNote({ restUsed }: StreakInfo, learnedToday: boolean): str
   return learnedToday ? "You've had this week's rest day, and you've learned today." : "You've had this week's rest day, so learn today to keep it going.";
 }
 
-/** Consecutive days (ending today or yesterday) with a finished session, allowing a weekly rest day. */
-export function streakDays(sessions: Session[], at: number): number {
-  return streakFromDays(learnedDays(sessions), at).days;
+/** Consecutive days (ending today or yesterday) with a finished session or lesson, allowing a weekly rest day. */
+export function streakDays(sessions: Session[], progress: Progress[], at: number): number {
+  return streakFromDays(learnedDays(sessions, progress), at).days;
 }
 
 /** Streaks only show from 2 days: lead with badges, not things to lose. */
-export function visibleStreak(sessions: Session[], at: number): number | null {
-  const n = streakDays(sessions, at);
+export function visibleStreak(sessions: Session[], progress: Progress[], at: number): number | null {
+  const n = streakDays(sessions, progress, at);
   return n >= 2 ? n : null;
 }
 

@@ -53,7 +53,7 @@ export function Privacy() {
         </p>
         <ul className="body-lg">
           <li>the first name you give</li>
-          <li>the dates you finished a session, for the last 60 days</li>
+          <li>the dates you finished a session or a lesson, for the last 60 days</li>
           <li>a random code that links your phone to your buddy (not your phone number or email)</li>
         </ul>
         <p className="body-lg">

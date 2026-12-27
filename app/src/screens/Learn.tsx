@@ -90,7 +90,7 @@ export function Learn() {
   const nextId = finished(lastCourse.id) ? nextCourse(lastCourse.id, settings?.goal, covered) : lastCourse.id;
   const myCourse = course(nextId) ?? lastCourse;
   const topicLeft = masterTopics.find((topic) => !topicState(topic, progress).finished);
-  const streakInfo = streakFromDays(learnedDays(sessions), now());
+  const streakInfo = streakFromDays(learnedDays(sessions, progress), now());
   // Streaks only show from 2 days: lead with badges, not things to lose.
   const streak = streakInfo.days >= 2 ? streakInfo.days : null;
   const earnedIds = new Set(badges.map((b) => b.badgeId));
@@ -140,7 +140,7 @@ export function Learn() {
             {curMeta.title}
           </h2>
           <p className="overline">Continue where you left off in {shortTitle(curMeta.courseId)}</p>
-          <p className="body">{curMeta.recap}</p>
+          <p className="body">You were on screen {Math.min(cur!.lastScreen + 1, curMeta.screenCount)} of {curMeta.screenCount}.</p>
         </section>
       )}
 

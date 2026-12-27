@@ -64,8 +64,15 @@ describe('streak with a weekly rest day', () => {
   it('no learning, no streak', () => {
     expect(streakFromDays(new Set(), day(12))).toEqual({ days: 0, restUsed: false });
   });
-  it('counts only finished sessions', () => {
-    expect(streakDays([sess(day(11)), sess(day(12), 'interrupted')], day(12))).toBe(1);
+  it('leaves out a session that was closed before a lesson was finished', () => {
+    const halfway: Progress = { learnerId: 'me', lessonId: 'a1', status: 'in_progress', lastScreen: 2, updatedAt: day(12) };
+    expect(streakDays([sess(day(11)), sess(day(12), 'interrupted')], [halfway], day(12))).toBe(1);
+  });
+  it('counts a finished lesson, however its session was closed', () => {
+    const lesson = (lessonId: string, d: number): Progress => ({ learnerId: 'me', lessonId, status: 'done', lastScreen: 4, updatedAt: day(d) });
+    // Closed with the X on the 11th. On the 12th the app was closed after a lesson and never opened again.
+    const sessions = [sess(day(10)), sess(day(11), 'interrupted'), sess(day(12), undefined)];
+    expect(streakDays(sessions, [lesson('a1', 11), lesson('a2', 12)], day(12))).toBe(3);
   });
   it('buddy streak counts days both learned', () => {
     const mine = [...days(9, 10, 11, 12)];
