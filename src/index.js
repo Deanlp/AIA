@@ -42,7 +42,7 @@ import {
   dashboard, saveBrainForm, coursePage, lessonPage, lessonGate, isOpenLesson, completeLesson,
   progressApi, brainApi, recordPage, toggleFavourite,
 } from "./learn.js";
-import { findCourse, findLesson, COURSE_ALIASES, LESSON_ALIASES, RETIRED_COURSES } from "./content.js";
+import { courses, findCourse, findLesson, COURSE_ALIASES, LESSON_ALIASES, RETIRED_COURSES } from "./content.js";
 import { isAdmin, adminPage, learnersCsv, formsCsv } from "./admin.js";
 import { json, redirect } from "./views.js";
 import { sharePage } from "./share.js";
@@ -166,6 +166,26 @@ async function handleRegister(request, env) {
   return formRedirect(request.url, `/thanks?i=${encodeURIComponent(interest)}`);
 }
 
+const SITEMAP_PAGES = ["/", "/safe-ai", "/about", "/privacy"];
+
+function sitemap(origin) {
+  const paths = [...SITEMAP_PAGES];
+  for (const c of courses()) {
+    if (c.hidden) continue;
+    paths.push(`/learn/${c.slug}`);
+    for (const l of c.lessons) if (isOpenLesson(c, l)) paths.push(`/learn/${c.slug}/${l.slug}`);
+  }
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const body = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map((p) => `  <url><loc>${esc(origin + p)}</loc></url>`).join("\n")}
+</urlset>
+`;
+  return new Response(body, {
+    headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600" },
+  });
+}
+
 // Reject cross-site form posts (SameSite=Lax cookies already block most).
 function sameOrigin(request) {
   const origin = request.headers.get("origin");
@@ -195,6 +215,13 @@ async function route(request, env) {
     const [, , slug, extra] = path.split("/");
     if (!slug || extra) return null;
     return sharePage(request, env, slug, await currentUser(request, env));
+  }
+
+  // Sitemap for search engines, built from the course catalogue so new courses
+  // appear by themselves. Lists the public pages, every course page and the
+  // lessons anyone can read without an account.
+  if (path === "/sitemap.xml" && (method === "GET" || method === "HEAD")) {
+    return sitemap(new URL(request.url).origin);
   }
 
   // Invite a friend (see src/invite.js).

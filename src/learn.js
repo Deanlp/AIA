@@ -433,7 +433,7 @@ ${saveBox}
 ${modules}
 </div></section>`;
 
-  return html(layout({ title: course.title, user: u, body, active: course.slug === "free-tools" ? "free-tools" : "learn" }));
+  return html(layout({ title: course.title, user: u, body, active: course.slug === "free-tools" ? "free-tools" : "learn", index: !course.hidden }));
 }
 
 // ---------- Lesson page ----------
@@ -537,7 +537,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
 </article>
 </div>`;
 
-  return html(layout({ title: `${lesson.title} · ${course.short}`, user: u, body }));
+  return html(layout({ title: `${lesson.title} · ${course.short}`, user: u, body, index: isOpenLesson(course, lesson) }));
 }
 
 // ---------- Sign-in wall ----------

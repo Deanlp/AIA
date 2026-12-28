@@ -29,6 +29,7 @@ Small-business courses and the agency live on the MAI site. Every page's footer 
 | `tools/make-share-images.py` | Draws the link-preview pictures for shared courses (`public/img/share/`) |
 | `tools/build-content.py` | Checks lesson front matter, updates reading times, builds the `plain-text/` export |
 | `wrangler.jsonc` | Worker settings: static pages, KV, optional D1, redirects |
+| `/sitemap.xml` | Made by the Worker from the catalogue: public pages, every course page and the lessons open without an account. Those pages can be found on Google; everything else is `noindex` |
 
 ## Courses (`/learn`)
 
@@ -60,12 +61,12 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 - While the secret `PROMO_CODES` is set, learners sign in with their **email address and a tester code** instead of a password. Their progress is saved to their email address as usual.
 - **Switch on:** Cloudflare → `aia` → **Settings** → **Variables and Secrets** → add a secret `PROMO_CODES`, e.g. `TESTER2026` or several separated by commas (`TESTER2026, FRIENDS`). Codes are not case sensitive.
 - **Switch off:** delete the `PROMO_CODES` secret. The site goes back to email and password at once.
-- New email address: after the code is accepted, the learner gives a first name and ticks the 18+ and privacy boxes, then lands on My learning. The code they used is saved on their account (`promo_code`).
+- New email address: after the code is accepted, the learner gives a first name and chooses their age group and ticks the privacy box, then lands on My learning. The code they used is saved on their account (`promo_code`).
 - Existing learners keep their account and progress. They can sign in with email + code; their password still works when testing ends.
 - Accounts made in the testing phase have no password. The account page asks them to set one, which they'll need once `PROMO_CODES` is removed (or they can use Forgot password).
 - Sign-up and Forgot password redirect to the sign-in page while the testing phase is on.
 - **Without email set up**, anyone with a tester code and a learner's email address can open that learner's account, so share codes only with testers.
-- **With email set up** (see below), the right code doesn't sign anyone in by itself: it emails a sign-in link to the address typed. So the code decides who may join the test, and the link proves the address is theirs. A new address gets a link to a short "finish your account" form (first name, 18+, privacy).
+- **With email set up** (see below), the right code doesn't sign anyone in by itself: it emails a sign-in link to the address typed. So the code decides who may join the test, and the link proves the address is theirs. A new address gets a link to a short "finish your account" form (first name, age group, privacy).
 
 ### Free lessons and the sign-in wall
 
@@ -74,7 +75,7 @@ Plus the short courses in `src/new-courses.js` (`site-content/courses/`). Five o
 - Any other lesson shows a short "Create a free account to keep going" page with Create account and Log in buttons (Sign in with a tester code in the testing phase). After signing up or in, the learner lands on that lesson.
 - The rule is `isOpenLesson` in `src/learn.js`; the `free` flag is set in `src/content.js`. To open another lesson to everyone, add `FREE` to it in the catalogue.
 - Signed-out readers' ticks and quiz scores were never saved (not even in the browser), so nothing is lost.
-- Sign-up still asks people to confirm they are 18 or older, so under-18s can only read the free lessons until a parent or guardian consent step is added.
+- Sign-up asks for an age: 18 or older, or under 18 with a parent or guardian's agreement (POPIA section 35). Under-18 accounts are saved with `age_group: "under_18"` and `guardian_consent_at`, and never get marketing emails.
 
 ### Favourite courses
 

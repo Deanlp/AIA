@@ -47,7 +47,9 @@ function navItems(active, user) {
 
 // `og` (optional) sets the link preview for pages that are made to be shared:
 // { title, description, url, image (full address), imageAlt }.
-export function layout({ title, body, user = null, active = "learn", description = "", scripts = true, og = null }) {
+// `index` lets search engines list the page. Leave it off for account pages,
+// locked lessons and anything personal; course pages and open lessons turn it on.
+export function layout({ title, body, user = null, active = "learn", description = "", scripts = true, og = null, index = false }) {
   return `<!doctype html>
 <html lang="en-ZA">
 <head>
@@ -55,8 +57,7 @@ export function layout({ title, body, user = null, active = "learn", description
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title.length > 46 ? title : `${title} | ${BRAND}`)}</title>
 <meta name="description" content="${esc(description || "Free, plain-language AI lessons for South Africans. Read, practise and track your progress.")}">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
+${index ? "" : `<meta name="robots" content="noindex">\n`}<meta property="og:type" content="website">
 <meta property="og:site_name" content="${BRAND}">
 ${og ? `<meta property="og:title" content="${esc(og.title)}">
 <meta property="og:description" content="${esc(og.description)}">
