@@ -13,7 +13,7 @@ import { SECTIONS, START_HERE, beforeCourse, nextCourses, sectionKey, sectionNam
 
 // ---------- Access ----------
 
-// Life AI Academy is free. Course pages are open to everyone. Without an
+// Life withAI Academy is free. Course pages are open to everyone. Without an
 // account, a visitor can read the first lesson of each course and any lesson
 // marked FREE in content.js (the free safety guide). Reference sets (Personal
 // Toolbox, Free Tools List and Quick Guides) need an account for every page.

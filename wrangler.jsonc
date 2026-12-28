@@ -1,4 +1,4 @@
-// Cloudflare Worker settings for the Life AI Academy site.
+// Cloudflare Worker settings for the Life withAI Academy site.
 // Cloudflare reads this file on every deploy from GitHub, so bindings live here,
 // not in the dashboard.
 {
@@ -48,7 +48,7 @@
   // Optional settings (in the dashboard: Settings → Variables and Secrets):
   //   RESEND_API_KEY (secret) and MAIL_FROM — send emails: password reset,
   //     "email me a sign-in link" and "confirm your email address".
-  //     MAIL_FROM looks like "Life AI Academy <hello@mail.yourdomain.co.za>", on
+  //     MAIL_FROM looks like "Life withAI Academy <hello@mail.yourdomain.co.za>", on
   //     a domain verified in Resend. Without them, sign-in stays email +
   //     password (or promo code) and the forgotten-password page asks people
   //     to email you instead. See README "Switch on email".

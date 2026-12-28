@@ -1,4 +1,4 @@
-# Life AI Academy: design system
+# Life withAI Academy: design system
 
 The public site (`public/*.html`, `public/css/styles.css`) and the learning area share one
 stylesheet. This file is the source of truth for the visual system; change it here first.
@@ -6,7 +6,7 @@ The December 2026 redesign ("Strike the hype") is the last block of `styles.css`
 
 ## Brief
 
-- **Subject:** Life AI Academy, free and practical AI courses for South African individuals.
+- **Subject:** Life withAI Academy, free and practical AI courses for South African individuals.
 - **Audience:** people who are new to AI or afraid of it, mostly on a phone and paid data.
   Not technical. Many have been put off by hype or worried by scams.
 - **Job:** get a wary visitor to start "AI without the fear", then keep learning with a free
@@ -80,7 +80,7 @@ and grey values.
 - **Ghost buttons:** ink floods in from the left.
 - **Course rows:** a pale chocolate wash floods the row from the left, the round arrow fills
   ink and steps left.
-- **Logo:** a plain LAIA mark that turns chocolate on hover. The strike is kept for hype words only, because a line through our own name reads as cancelled.
+- **Logo:** a plain LwAI mark that turns chocolate on hover. The strike is kept for hype words only, because a line through our own name reads as cancelled.
 - **Inline links:** underline at rest, turns chocolate on hover.
 - **At rest:** the hero word keeps cycling (the idle state). Everything else stays still.
 - **Reduced motion:** no cycling, no scroll strikes; every claim is shown already struck.

@@ -3,7 +3,7 @@
 //
 // Needs two settings in Cloudflare (Settings → Variables and Secrets):
 //   RESEND_API_KEY — secret, from the Resend dashboard
-//   MAIL_FROM      — the sender, e.g. "Life AI Academy <hello@mail.yourdomain.co.za>".
+//   MAIL_FROM      — the sender, e.g. "Life withAI Academy <hello@mail.yourdomain.co.za>".
 //                    The domain must be verified in Resend first.
 // Without them, canSendMail() is false: the site keeps email + password (or
 // email + promo code) sign-in, and the forgotten-password page says "email us".

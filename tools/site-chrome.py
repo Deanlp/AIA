@@ -2,7 +2,7 @@
 """Rewrite the shared header, footer and link-preview tags on every static
 page in public/.
 
-Life AI Academy is one free programme for individuals. The footer also links
+Life withAI Academy is one free programme for individuals. The footer also links
 to the small-business sites listed in src/sister-sites.json (edit that file to
 add their addresses). Run from the repo root after any change:
 
@@ -13,7 +13,7 @@ import re
 from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
-BRAND = "Life AI Academy"
+BRAND = "Life withAI Academy"
 # Full address of the live site. Change this when the custom domain is set up,
 # then re-run the script (link previews need full addresses).
 SITE_URL = "https://aia.dean-lepere.workers.dev"
@@ -21,7 +21,7 @@ SITE_URL = "https://aia.dean-lepere.workers.dev"
 # preview of their own. Made by tools/make-og-image.py from the WhatsApp post.
 # Keep SHARE_IMAGE and SHARE_ALT in step with src/views.js.
 SHARE_IMAGE = "/img/og-life-ai-academy.jpg"
-SHARE_ALT = ("Life AI Academy. AI is not magic, it is a tool. Free, plain-language courses: "
+SHARE_ALT = ("Life withAI Academy. AI is not magic, it is a tool. Free, plain-language courses: "
              "AI without the fear, Spot AI scams, Get more out of AI, WhatsApp Business for a side hustle.")
 # Placeholder until the real contact address is chosen. Change it here and in
 # src/views.js (CONTACT).
@@ -78,7 +78,7 @@ def header(page):
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><span class="brand-mark">LAIA</span>{BRAND}</a>
+    <a class="brand" href="/"><span class="brand-mark">LwAI</span>{BRAND}</a>
     <nav class="nav nav-desktop" aria-label="Main">
       <ul>
 {items}

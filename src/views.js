@@ -5,7 +5,7 @@ import { esc } from "./markdown.js";
 import { TRACKS } from "./content.js";
 import SISTER from "./sister-sites.json";
 
-export const BRAND = "Life AI Academy";
+export const BRAND = "Life withAI Academy";
 // Placeholder until the real contact address is chosen. Change it here and in
 // tools/site-chrome.py (CONTACT), then run the script to update the static pages.
 export const CONTACT = "hello@example.com";
@@ -14,7 +14,7 @@ const SITE_URL = "https://aia.dean-lepere.workers.dev"; // keep in step with too
 // Pages with their own preview (course share pages) pass `og` to layout().
 // Keep in step with SHARE_IMAGE and SHARE_ALT in tools/site-chrome.py.
 export const SHARE_IMAGE = `${SITE_URL}/img/og-life-ai-academy.jpg`;
-export const SHARE_ALT = "Life AI Academy. AI is not magic, it is a tool. Free, plain-language courses: AI without the fear, Spot AI scams, Get more out of AI, WhatsApp Business for a side hustle.";
+export const SHARE_ALT = "Life withAI Academy. AI is not magic, it is a tool. Free, plain-language courses: AI without the fear, Spot AI scams, Get more out of AI, WhatsApp Business for a side hustle.";
 
 // Links to the small-business sites, shown in every footer.
 export function sisterLinks() {
@@ -88,7 +88,7 @@ ${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><span class="brand-mark">LAIA</span>${BRAND}</a>
+    <a class="brand" href="/"><span class="brand-mark">LwAI</span>${BRAND}</a>
     <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user)}</ul></nav>
     <details class="menu">
       <summary>Menu</summary>

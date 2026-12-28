@@ -241,7 +241,7 @@ function ageChoice(values) {
     <label class="check"><input type="radio" name="age" value="adult" required${on("adult")}>
       <span>I am 18 or older.</span></label>
     <label class="check"><input type="radio" name="age" value="minor"${on("minor")}>
-      <span>I am under 18, and my parent or guardian has read the <a href="/privacy#under-18" target="_blank" rel="noopener">privacy notice</a> and agrees that I may use Life AI Academy.</span></label>
+      <span>I am under 18, and my parent or guardian has read the <a href="/privacy#under-18" target="_blank" rel="noopener">privacy notice</a> and agrees that I may use Life withAI Academy.</span></label>
   </fieldset>`;
 }
 
@@ -269,7 +269,7 @@ ${ageChoice(values)}
       title: "Welcome",
       active: "login",
       scripts: false,
-      body: authShell("Welcome to Life AI Academy", "This is your first time here, so we need your first name. Next time, your email address and tester code are all you need.", form),
+      body: authShell("Welcome to Life withAI Academy", "This is your first time here, so we need your first name. Next time, your email address and tester code are all you need.", form),
     }),
     status
   );
@@ -628,40 +628,40 @@ function withCookie(response, cookie) {
 
 const LINK_EMAILS = {
   signin: (name, url, mins) => ({
-    subject: "Your sign-in link for Life AI Academy",
+    subject: "Your sign-in link for Life withAI Academy",
     text: `Hi ${name},
 
-Here's your link to sign in to Life AI Academy. It works once, within the next ${mins} minutes:
+Here's your link to sign in to Life withAI Academy. It works once, within the next ${mins} minutes:
 
 ${url}
 
 If you didn't ask for this, you can ignore this email. Nobody can sign in without the link.
 
-Life AI Academy`,
+Life withAI Academy`,
   }),
   signup: (name, url, mins) => ({
-    subject: "Finish setting up your Life AI Academy account",
+    subject: "Finish setting up your Life withAI Academy account",
     text: `Hi there,
 
-Open this link within the next ${mins} minutes to finish setting up your free Life AI Academy account. It works once:
+Open this link within the next ${mins} minutes to finish setting up your free Life withAI Academy account. It works once:
 
 ${url}
 
 If you didn't ask for this, you can ignore this email. No account is made without the link.
 
-Life AI Academy`,
+Life withAI Academy`,
   }),
   confirm: (name, url) => ({
-    subject: "Confirm your email address for Life AI Academy",
+    subject: "Confirm your email address for Life withAI Academy",
     text: `Hi ${name},
 
-Thanks for creating your Life AI Academy account. Please confirm that this is your email address by opening this link within the next 24 hours:
+Thanks for creating your Life withAI Academy account. Please confirm that this is your email address by opening this link within the next 24 hours:
 
 ${url}
 
 If you didn't create an account, you can ignore this email.
 
-Life AI Academy`,
+Life withAI Academy`,
   }),
 };
 
@@ -753,7 +753,7 @@ ${ageChoice(values)}
       title: "Finish your account",
       active: "login",
       scripts: false,
-      body: authShell("Welcome to Life AI Academy", "Your email address is confirmed. We just need your first name to set up your free account. Next time, ask for a sign-in link again, or set a password on your account page.", form),
+      body: authShell("Welcome to Life withAI Academy", "Your email address is confirmed. We just need your first name to set up your free account. Next time, ask for a sign-in link again, or set a password on your account page.", form),
     }),
     status,
     LINK_HEADERS
@@ -955,16 +955,16 @@ export async function handleForgot(request, env) {
     link = url;
     await sendMail(env, request, {
       to: user.email,
-      subject: "Choose a new password for Life AI Academy",
+      subject: "Choose a new password for Life withAI Academy",
       text: `Hi ${user.first_name},
 
-Someone asked to reset the password for your Life AI Academy account. To choose a new password, open this link within the next hour:
+Someone asked to reset the password for your Life withAI Academy account. To choose a new password, open this link within the next hour:
 
 ${url}
 
 If it wasn't you, you can ignore this email. Your password stays the same.
 
-Life AI Academy`,
+Life withAI Academy`,
     });
   }
   return forgotPage(request, env, { notice: SAME_ANSWER, link });

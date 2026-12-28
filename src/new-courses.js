@@ -1,4 +1,4 @@
-// Short courses written for Life AI Academy: most for people who are new to
+// Short courses written for Life withAI Academy: most for people who are new to
 // AI or wary of it, and the "Get more out of AI" track (series: "more") for
 // people who already use it. Each lesson is a Markdown file in site-content/courses/<course>/.
 //

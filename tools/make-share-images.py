@@ -88,14 +88,14 @@ def draw_card(title, eyebrow, path):
     im = Image.new("RGB", (W, H), GROUND)
     d = ImageDraw.Draw(im)
 
-    # Header: plain LAIA mark (no strike), name, "Free courses"
+    # Header: plain LwAI mark (no strike), name, "Free courses"
     hh = 104
     d.rectangle([0, 0, W, hh], fill=CURTAIN)
     mk = display(30, 900)
-    tw = d.textlength("LAIA", font=mk)
+    tw = d.textlength("LwAI", font=mk)
     d.rounded_rectangle([M, hh / 2 - 25, M + tw + 30, hh / 2 + 25], radius=4, fill=CHOC_HI)
-    d.text((M + 15, hh / 2), "LAIA", font=mk, fill=CURTAIN, anchor="lm")
-    d.text((M + tw + 50, hh / 2), "Life AI Academy", font=display(36, 800), fill="#ffffff", anchor="lm")
+    d.text((M + 15, hh / 2), "LwAI", font=mk, fill=CURTAIN, anchor="lm")
+    d.text((M + tw + 50, hh / 2), "Life withAI Academy", font=display(36, 800), fill="#ffffff", anchor="lm")
     d.text((W - M, hh / 2), "Free AI courses", font=display(28, 650), fill=CHOC_HI, anchor="rm")
 
     # Footer: chocolate field

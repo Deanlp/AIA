@@ -117,7 +117,7 @@ When you have marked every core lesson done, you can print a **course completion
 ### About cost
 
 **How much does the course cost?**
-Nothing. Every Life AI Academy course is free, including all seven lessons, the weekend project and the toolbox. A free account saves your progress.
+Nothing. Every Life withAI Academy course is free, including all seven lessons, the weekend project and the toolbox. A free account saves your progress.
 
 **Do I need to pay for an AI tool?**
 No. Every exercise works on a free plan. Lesson 7 helps you decide, after 30 days, whether a paid plan is worth it for you.

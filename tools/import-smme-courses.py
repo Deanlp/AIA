@@ -23,7 +23,7 @@ OUT = ROOT / "site-content" / "smme"
 JS = ROOT / "src" / "smme-courses.js"
 WPM = 200
 
-# Which courses go on the site. Life AI Academy is free and for individuals, so
+# Which courses go on the site. Life withAI Academy is free and for individuals, so
 # every course here is free. A course in the pack that isn't listed here (the
 # business course "ai-small-business", which moves to Future Forward Skills) is
 # skipped: its JSON stays in app/content, but no lessons are generated for it.

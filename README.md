@@ -1,6 +1,6 @@
-# Life AI Academy — website
+# Life withAI Academy — website
 
-Life AI Academy (LAIA): **free**, practical and safe AI courses for South African individuals. Anyone can read the course pages and the first lesson of every course without an account; a free account opens the other lessons, the Personal Toolbox and the Free Tools guides, saves progress and gives a completion record (see **Free lessons and the sign-in wall** below).
+Life withAI Academy (LwAI): **free**, practical and safe AI courses for South African individuals. Anyone can read the course pages and the first lesson of every course without an account; a free account opens the other lessons, the Personal Toolbox and the Free Tools guides, saves progress and gives a completion record (see **Free lessons and the sign-in wall** below).
 
 Small-business courses and the agency live on the MAI site. Every page's footer links to them; the addresses are in `src/sister-sites.json`.
 
@@ -123,10 +123,10 @@ The free plan allows 100 emails a day and 3,000 a month, on up to 3 of your own 
 3. **API Keys → Create API key** with **Sending access** only. Copy it.
 4. Cloudflare → Workers & Pages → `aia` → **Settings** → **Variables and Secrets**:
    - add a **Secret** `RESEND_API_KEY` = the key
-   - add a **Text** variable `MAIL_FROM` = `Life AI Academy <hello@mail.yourdomain.co.za>` (any name before the @, on the verified domain)
+   - add a **Text** variable `MAIL_FROM` = `Life withAI Academy <hello@mail.yourdomain.co.za>` (any name before the @, on the verified domain)
 5. Try it: on the log-in page, use **Email me a sign-in link** with your own address.
 
-To try Resend before you have a domain: `MAIL_FROM` = `Life AI Academy <onboarding@resend.dev>` sends only to the email address of your own Resend account, so it's good for one test and not for learners.
+To try Resend before you have a domain: `MAIL_FROM` = `Life withAI Academy <onboarding@resend.dev>` sends only to the email address of your own Resend account, so it's good for one test and not for learners.
 
 To switch email off again, delete `RESEND_API_KEY` (or `MAIL_FROM`).
 
@@ -183,7 +183,7 @@ When you have the real brand and domain: **Workers & Pages** → `aia` → **Dom
 
 ## Before going live — replace the placeholders
 
-- [x] Brand name: **Life AI Academy (LAIA)** (Dean, 2026-11-29)
+- [x] Brand name: **Life withAI Academy (LwAI)** (Dean renamed it from Life AI Academy, 2026-12-28)
 - [x] Free for individuals; business courses moved to the Skills site (Dean, 2026-12-11)
 - [ ] Contact email: `hello@example.com` in `src/views.js`, `tools/site-chrome.py` (then run it), `public/about.html` and `public/privacy.html`
 - [ ] Privacy notice: Information Officer name, email provider, "last updated" date, retention for inactive accounts. **Have it checked by a POPIA practitioner.**
