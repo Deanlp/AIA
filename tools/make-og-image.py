@@ -30,11 +30,18 @@ W, H = 1200, 630
 CHOC = "#5b3a29"  # bottom band colour in the post
 # Box around "Reply and tell me" (bottom right of the 1080 x 1080 post).
 REPLY_BOX = (720, 995, 1040, 1065)
+# The post was made with the old "LAIA" letters; the logo goes over them.
+LOGO = ROOT / "public" / "img" / "logo-512.png"
+OLD_MARK_BOX = (60, 30, 180, 88)
+LOGO_SIZE, LOGO_AT = 92, (82, 12)
 
 
 def main():
     post = Image.open(SRC).convert("RGB")
     ImageDraw.Draw(post).rectangle(REPLY_BOX, fill=CHOC)
+    ImageDraw.Draw(post).rectangle(OLD_MARK_BOX, fill=post.getpixel((30, 58)))
+    logo = Image.open(LOGO).convert("RGBA").resize((LOGO_SIZE, LOGO_SIZE), Image.LANCZOS)
+    post.paste(logo, LOGO_AT, logo)
     art = post.resize((H, H), Image.LANCZOS)
     canvas = Image.new("RGB", (W, H))
     left = (W - H) // 2

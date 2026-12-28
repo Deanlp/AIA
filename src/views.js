@@ -79,6 +79,7 @@ ${og ? `<meta property="og:title" content="${esc(og.title)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/display-400_900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/learn.css">
 ${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
@@ -87,7 +88,7 @@ ${scripts ? '<script src="/js/learn.js" defer></script>' : ""}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><span class="brand-mark">LAIA</span>${BRAND}</a>
+    <a class="brand" href="/"><img class="brand-logo" src="/img/logo.svg" width="48" height="48" alt="">${BRAND}</a>
     <nav class="nav nav-desktop" aria-label="Main"><ul>${navItems(active, user)}</ul></nav>
     <details class="menu">
       <summary>Menu</summary>
@@ -101,6 +102,7 @@ ${body}
 <footer class="site-footer">
   <div class="wrap">
     <div>
+      <img class="footer-logo" src="/img/logo.svg" width="112" height="112" alt="" loading="lazy">
       <strong>${BRAND}</strong>
       <p>Free, practical and safe AI courses for South Africans.</p>
     </div>

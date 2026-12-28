@@ -66,6 +66,20 @@ and grey values.
   `clamp(2rem, 5vw, 3.6rem)`, -0.045em.
 - **Body:** the device's own UI sans, 17 px, 1.6 leading.
 
+## Logo
+
+The round Life WithAI Academy logo, in WithAI ink `#0B2230` and protea `#C42D61`. Those two
+colours belong to the logo only; the rest of the site keeps the palette above.
+
+| File in `public/img/` | Use |
+|---|---|
+| `logo.svg` | Header (48 px, beside the name) and footer (112 px). Has its own white disc, so it works on dark |
+| `favicon.svg` | Browser tab: the centre of the logo only, because the lettering can't be read that small |
+| `apple-touch-icon.png` | Home-screen icon on iPhones |
+| `logo-512.png` | Search engines (structured data) and the link-preview pictures |
+
+Don't recolour, stretch or redraw it.
+
 ## Grid, rhythm, shape
 
 - Max width 1160 px, 16 px gutter on phones, 24 px from 700 px.
@@ -80,7 +94,7 @@ and grey values.
 - **Ghost buttons:** ink floods in from the left.
 - **Course rows:** a pale chocolate wash floods the row from the left, the round arrow fills
   ink and steps left.
-- **Logo:** a plain LAIA mark that turns chocolate on hover. The strike is kept for hype words only, because a line through our own name reads as cancelled.
+- **Logo:** stays still, no hover effect. The strike is kept for hype words only, because a line through our own name reads as cancelled.
 - **Inline links:** underline at rest, turns chocolate on hover.
 - **At rest:** the hero word keeps cycling (the idle state). Everything else stays still.
 - **Reduced motion:** no cycling, no scroll strikes; every claim is shown already struck.

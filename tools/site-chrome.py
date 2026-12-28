@@ -53,7 +53,7 @@ def clean(page):
 
 
 # Structured data (JSON-LD) for search engines, per page.
-ORG = {"@type": "Organization", "name": BRAND, "url": SITE_URL + "/", "logo": SITE_URL + "/img/favicon.svg"}
+ORG = {"@type": "Organization", "name": BRAND, "url": SITE_URL + "/", "logo": SITE_URL + "/img/logo-512.png"}
 
 
 def json_ld(page):
@@ -78,7 +78,7 @@ def header(page):
 
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/"><span class="brand-mark">LAIA</span>{BRAND}</a>
+    <a class="brand" href="/"><img class="brand-logo" src="/img/logo.svg" width="48" height="48" alt="">{BRAND}</a>
     <nav class="nav nav-desktop" aria-label="Main">
       <ul>
 {items}
@@ -123,6 +123,7 @@ def footer():
     return f'''<footer class="site-footer">
   <div class="wrap">
     <div>
+      <img class="footer-logo" src="/img/logo.svg" width="112" height="112" alt="" loading="lazy">
       <strong>{BRAND}</strong>
       <p>{BLURB}</p>
     </div>

@@ -105,15 +105,8 @@ main { view-transition-name: page; }
   color: #fff; font-family: var(--display); font-weight: 800; letter-spacing: -.02em; text-decoration: none;
   font-size: 1.15rem; display: flex; align-items: center; gap: 10px; min-height: 44px;
 }
-.brand-mark {
-  min-width: 34px; height: 28px; padding: 0 8px; border-radius: var(--tab-radius) var(--tab-radius) 2px 2px;
-  background: var(--amber); color: var(--navy); border: 2px solid var(--amber);
-  display: grid; place-items: center; font-weight: 900; font-size: .78rem; letter-spacing: .06em;
-  transition: background-color .22s var(--ease), color .22s var(--ease), transform .22s var(--ease);
-}
+.brand-logo { flex: none; width: 48px; height: 48px; }
 .brand:hover { color: #fff; text-decoration: none; }
-@media (hover: hover) { .brand:hover .brand-mark { background: transparent; color: var(--amber); transform: translateY(-2px); } }
-.brand:focus-visible .brand-mark { background: transparent; color: var(--amber); }
 
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; flex-wrap: wrap; }
 .nav a {
@@ -514,6 +507,7 @@ details.faq p { margin: 0; padding: 0 20px 18px; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin-bottom: 2px; }
 .site-footer strong { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; display: block; margin-bottom: 12px; color: #fff; }
+.footer-logo { display: block; width: 112px; height: 112px; margin-bottom: 18px; }
 /* Links to the small-business sites: a full-width row above the fine print. */
 .site-footer .sister { grid-column: 1 / -1; border-top: 1px solid var(--navy-line); padding-top: 18px; }
 .site-footer .sister strong { font-size: 1.1rem; letter-spacing: 0; margin-bottom: 8px; }
@@ -566,18 +560,11 @@ details.faq p { margin: 0; padding: 0 20px 18px; }
 a { color: var(--navy); text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 @media (hover: hover) { a:hover { color: var(--choc); text-decoration-color: var(--choc); } }
 
-/* ---------- Header: black bar, plain brand mark ---------- */
+/* ---------- Header: black bar, round logo ---------- */
 .site-header {
   --navy: var(--curtain); --navy-line: #3a3c43; --amber: var(--choc-hi);
   background: var(--curtain); border-bottom: 1px solid #23252b;
 }
-.brand-mark {
-  position: relative; background: transparent; border: 0; color: #fff; height: auto; padding: 0 2px; min-width: 0;
-  font-size: .8rem; letter-spacing: .1em; transition: color .3s;
-}
-@media (hover: hover) { .brand:hover .brand-mark { background: transparent; color: var(--choc-hi); transform: none; } }
-.brand:focus-visible .brand-mark { background: transparent; color: var(--choc-hi); }
-.brand-mark { border-right: 1px solid #3a3c43; padding-right: 10px; border-radius: 0; }
 
 /* ---------- Type: tighter, bigger, black ink ---------- */
 h1, h2, h3 { color: var(--ink); }

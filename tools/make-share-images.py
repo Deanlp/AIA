@@ -24,6 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "img" / "share"
 FONT = ROOT / "public" / "fonts" / "display-400_900-normal.woff2"
+LOGO = ROOT / "public" / "img" / "logo-512.png"
 SOURCES = ["src/content.js", "src/smme-courses.js", "src/new-courses.js"]
 # Shown at the bottom of every picture. Change it when the custom domain is set
 # up (keep in step with SITE_URL in tools/site-chrome.py), then re-run.
@@ -88,14 +89,13 @@ def draw_card(title, eyebrow, path):
     im = Image.new("RGB", (W, H), GROUND)
     d = ImageDraw.Draw(im)
 
-    # Header: plain LAIA mark (no strike), name, "Free courses"
+    # Header: logo, name, "Free courses"
     hh = 104
     d.rectangle([0, 0, W, hh], fill=CURTAIN)
-    mk = display(30, 900)
-    tw = d.textlength("LAIA", font=mk)
-    d.rounded_rectangle([M, hh / 2 - 25, M + tw + 30, hh / 2 + 25], radius=4, fill=CHOC_HI)
-    d.text((M + 15, hh / 2), "LAIA", font=mk, fill=CURTAIN, anchor="lm")
-    d.text((M + tw + 50, hh / 2), "Life AI Academy", font=display(36, 800), fill="#ffffff", anchor="lm")
+    size = 84
+    logo = Image.open(LOGO).convert("RGBA").resize((size, size), Image.LANCZOS)
+    im.paste(logo, (M, (hh - size) // 2), logo)
+    d.text((M + size + 20, hh / 2), "Life AI Academy", font=display(36, 800), fill="#ffffff", anchor="lm")
     d.text((W - M, hh / 2), "Free AI courses", font=display(28, 650), fill=CHOC_HI, anchor="rm")
 
     # Footer: chocolate field
