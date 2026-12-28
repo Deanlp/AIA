@@ -52,6 +52,10 @@ export default defineConfig({
       devOptions: { enabled: false },
     }),
   ],
+  build: {
+    // The app, and /move for progress from the old address (src/move.ts).
+    rolldownOptions: { input: ['index.html', 'move.html'] },
+  },
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts', 'content-pipeline/**/*.test.ts', 'worker/**/*.test.ts'],

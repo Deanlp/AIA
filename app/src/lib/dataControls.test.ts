@@ -19,4 +19,21 @@ describe('Delete everything', () => {
     expect([...names]).toEqual(['workbox-precache-v2-https://example.com/']);
     expect(replace).toHaveBeenCalledWith('/');
   });
+
+  it('goes by the old address when progress came from there, but only if that page is up', async () => {
+    const store = { getSettings: async () => undefined, deleteAll: async () => undefined } as unknown as ProgressStore;
+    const run = async (moved: boolean, page: () => Promise<{ ok: boolean }>) => {
+      const replace = vi.fn();
+      vi.stubGlobal('caches', { keys: async () => [], delete: async () => true });
+      vi.stubGlobal('localStorage', { getItem: () => (moved ? '1' : null), clear: () => undefined });
+      vi.stubGlobal('location', { replace });
+      vi.stubGlobal('fetch', page);
+      await deleteEverything(store);
+      return replace.mock.calls[0]![0] as string;
+    };
+    expect(await run(true, async () => ({ ok: true }))).toMatch(/^https:\/\/smme-ai-academy\..*\/\?delete-copy$/);
+    expect(await run(true, async () => ({ ok: false }))).toBe('/');
+    expect(await run(true, async () => Promise.reject(new Error('offline')))).toBe('/');
+    expect(await run(false, async () => ({ ok: true }))).toBe('/');
+  });
 });

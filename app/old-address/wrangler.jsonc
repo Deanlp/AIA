@@ -1,0 +1,12 @@
+// The app's old address, https://smme-ai-academy.<your-subdomain>.workers.dev (until 28 December 2026).
+// A few static files that send learners on to the new address, with their progress. See README.md here.
+{
+  "name": "smme-ai-academy",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    // Every old link (/learn, /course/stay-safe, /?buddy=CODE ...) opens index.html, which knows where to go.
+    "not_found_handling": "single-page-application"
+  }
+}

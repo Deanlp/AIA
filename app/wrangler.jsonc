@@ -3,10 +3,11 @@
 // Static assets, plus a small Worker script for /api/* (buddy mode and optional sign-in) with one D1 database.
 // Sign-in by email needs one secret, RESEND_API_KEY, added in the Cloudflare dashboard (see README).
 {
-  "name": "smme-ai-academy",
+  // Must match the Worker's name in Cloudflare. "smme-ai-academy" is the old address, which has its own small Worker (./old-address).
+  "name": "learn",
   "compatibility_date": "2026-11-01",
 
-  // Free address: https://smme-ai-academy.<your-subdomain>.workers.dev
+  // Free address: https://learn.<your-subdomain>.workers.dev
   "workers_dev": true,
 
   // Only /api/* runs this script (buddy mode). Everything else is served straight from ./dist.

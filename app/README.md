@@ -135,27 +135,29 @@ Nobody has to sign in: guests keep everything on the phone, as before. A learner
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create a project (e.g. Life withAI Academy).
 2. **Google Auth Platform → Branding:** app name Life withAI Academy, support email, logo (optional), the app's home page and privacy notice (`/privacy`) links, and the authorised domain. Audience: **External**. Data access: the default `openid`, `email` and `profile` scopes only.
-3. **Clients → Create client → Web application.** Under **Authorised JavaScript origins** add the app's address, e.g. `https://smme-ai-academy.dean-lepere.workers.dev` (and your own domain later).
+3. **Clients → Create client → Web application.** Under **Authorised JavaScript origins** add the app's address, e.g. `https://learn.dean-lepere.workers.dev` (and your own domain later).
 4. Copy the client ID into `GOOGLE_CLIENT_ID` in `wrangler.jsonc` (it isn't a secret) and push, or set it as a variable in the Cloudflare dashboard.
 
 ### Switch on email sign-in (Resend free plan: 100 emails a day)
 
 1. Email needs a domain you own (a `workers.dev` address can't send). Create a free account at resend.com, then **Domains → Add domain** (a subdomain like `mail.yourdomain.co.za`), add the DNS records it shows and wait for **Verified**.
-2. **API Keys → Create** (sending access only). In Cloudflare → `smme-ai-academy` → Settings → Variables and Secrets, add a **Secret** `RESEND_API_KEY`.
+2. **API Keys → Create** (sending access only). In Cloudflare → `learn` → Settings → Variables and Secrets, add a **Secret** `RESEND_API_KEY`.
 3. Set `EMAIL_FROM` in `wrangler.jsonc`, e.g. `Life withAI Academy <hello@mail.yourdomain.co.za>`, and push.
 4. Try it: Me → Save my progress → your email.
 
 ## Deploy to Cloudflare (separate Worker)
 
-The app is its own Worker, `smme-ai-academy` (`app/wrangler.jsonc`), and is separate from the live site's `aia` Worker.
+The app is its own Worker, `learn` (`app/wrangler.jsonc`), and is separate from the live site's `aia` Worker.
 
 1. In the Cloudflare dashboard, go to Workers & Pages → Create → Import a repository → Deanlp/AIA, and fill in:
-   - **Project name:** `smme-ai-academy`
+   - **Project name:** `learn`
    - **Root directory:** `app`
    - **Build command:** `npm run build`
    - **Deploy command:** `npx wrangler deploy`
 2. Go to the Worker's Settings → Build → Branch control and set **Production branch** to `smme-ai-academy-app`.
 3. Every push to `smme-ai-academy-app` builds and deploys the app. To rebuild without changing code, open the Deployments tab and retry the latest build. From a computer with Wrangler logged in, `cd app && npm run deploy` also works.
+
+**The old address.** Until 28 December 2026 the app was at `smme-ai-academy.dean-lepere.workers.dev`. [`old-address/`](old-address/README.md) is a small Worker of its own that sends learners from there to here, with their progress.
 
 `public/_headers` keeps `sw.js` and `index.html` uncached, so learners get updates straight away.
 

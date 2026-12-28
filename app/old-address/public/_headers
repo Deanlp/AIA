@@ -1,0 +1,7 @@
+/*
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
+# The new address checks that this page is up before "Delete everything" goes by it.
+/move.js
+  Access-Control-Allow-Origin: https://learn.dean-lepere.workers.dev
