@@ -8,7 +8,7 @@ A browser keeps saved progress separately for each web address, so without this 
 |---|---|
 | `public/index.html`, `public/move.js` | The page every old link opens |
 | `public/sw.js` | Replaces the old app's service worker, so phones that have the app saved see the page too |
-| `wrangler.jsonc` | A Worker of its own, called `smme-ai-academy` |
+| `wrangler.jsonc` | A Worker of its own, called `smme-ai-academy`, built from the branch `smme-ai-academy-app` |
 
 ## What happens
 
