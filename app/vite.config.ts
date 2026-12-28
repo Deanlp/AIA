@@ -17,8 +17,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: false,
       manifest: {
-        name: 'Lesson a Day',
-        short_name: 'Lesson a Day',
+        name: 'Life withAI Academy',
+        short_name: 'Life withAI',
         description: 'Lesson a day keeps the brain fog away. Short lessons for work, money and life, in a few minutes wherever you wait.',
         lang: 'en-ZA',
         start_url: '/',
