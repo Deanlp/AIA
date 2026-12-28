@@ -159,7 +159,7 @@ test('#82: a week that was never saved still fails offline, on a server error an
   assert.equal((await before.read(other)).status, 503);
   f.setMode('online');
   // The site answers an unknown address with its home page and status 200.
-  f.setBody('<!doctype html><title>Lesson a Day</title>');
+  f.setBody('<!doctype html><title>Life withAI Academy</title>');
   assert.equal((await before.read(other)).status, 503);
   assert.equal(f.saved.size, 0);
 });

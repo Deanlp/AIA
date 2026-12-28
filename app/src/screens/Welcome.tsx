@@ -55,7 +55,7 @@ export function Welcome() {
               <Cover key={c} courseId={c} width={60} />
             ))}
           </div>
-          <img className={s.logo} src="/brand/lessonaday-logo.svg" alt="Lesson a Day" width={234} height={50} />
+          <img className={s.logo} src="/brand/lifewithai-logo.svg" alt="Life withAI Academy" width={300} height={42} />
           <h1 className="display-xl" id={id}>
             What do you want to get better at?
           </h1>

@@ -1,4 +1,4 @@
-# Lesson a Day: course content pack
+# Life withAI Academy: course content pack
 
 Eight courses, 128 lessons, ready to load into the learning app. Every lesson follows the same template, so the app's lesson player works for all of them.
 

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const origin = 'https://laia.test';
-const HOME = '<!doctype html><title>Lesson a Day</title>';
+const HOME = '<!doctype html><title>Life withAI Academy</title>';
 
 type Handler = (event: object) => void;
 interface Entry { url: string; revision: string | null }

@@ -2,7 +2,7 @@ import type { BadgeDef } from './badges.ts';
 import { config } from '../config.ts';
 
 /**
- * Sharing a badge. The image is drawn on the phone in the Lesson a Day look (dark gallery, paper card,
+ * Sharing a badge. The image is drawn on the phone in the Life withAI Academy look (dark gallery, paper card,
  * Newsreader + Instrument Sans) and nothing is uploaded: the learner picks where it goes.
  */
 export type ShareFormat = 'status' | 'square' | 'wide';
@@ -73,18 +73,19 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, max
   return lines;
 }
 
-/** The day page (calendar page, sun rising out of the fog) and the name with an italic "a", as on the logo. */
+/** The day page (calendar page, sun rising out of the fog) and the name with an italic "with", as on the logo. */
 function drawMark(ctx: CanvasRenderingContext2D, cx: number, y: number, scale: number) {
   ctx.save();
   const size = Math.round(44 * scale);
   const roman = `600 ${size}px ${SERIF}`;
   const italic = `italic 500 ${size}px ${SERIF}`;
   const parts: [string, string, string][] = [
-    ['Lesson', roman, C.homeInk],
+    ['Life', roman, C.homeInk],
     [' ', roman, C.homeInk],
-    ['a', italic, C.apricot],
+    ['with', italic, C.apricot],
+    ['AI', roman, C.homeInk],
     [' ', roman, C.homeInk],
-    ['Day', roman, C.homeInk],
+    ['Academy', roman, C.homeInk],
   ];
   const widths = parts.map(([t, f]) => {
     ctx.font = f;
@@ -341,7 +342,7 @@ export function shareMessage(badge: BadgeDef): string {
 }
 
 export function shareFileName(badge: BadgeDef, format: ShareFormat): string {
-  return `${config.appName.toLowerCase()}-${badge.id}-${format}.png`;
+  return `${config.appName.toLowerCase().replace(/\s+/g, '-')}-${badge.id}-${format}.png`;
 }
 
 /** True when this phone's share sheet can take an image (most Android and iPhone browsers). */
