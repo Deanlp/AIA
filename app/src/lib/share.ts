@@ -73,68 +73,32 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, max
   return lines;
 }
 
-/** The day page (calendar page, sun rising out of the fog) and the name with an italic "with", as on the logo. */
-function drawMark(ctx: CanvasRenderingContext2D, cx: number, y: number, scale: number) {
+/** The round logo. Null if it can't be loaded, and then the picture has only the name. */
+async function logoImage(): Promise<HTMLImageElement | null> {
+  try {
+    const img = new Image();
+    img.src = '/brand/lifewithai-logo.svg';
+    await img.decode();
+    return img;
+  } catch {
+    return null;
+  }
+}
+
+/** The logo with the name beside it, because the logo's own letters are hard to read at this size. */
+function drawMark(ctx: CanvasRenderingContext2D, cx: number, y: number, scale: number, logo: HTMLImageElement | null) {
   ctx.save();
-  const size = Math.round(44 * scale);
-  const roman = `600 ${size}px ${SERIF}`;
-  const italic = `italic 500 ${size}px ${SERIF}`;
-  const parts: [string, string, string][] = [
-    ['Life', roman, C.homeInk],
-    [' ', roman, C.homeInk],
-    ['with', italic, C.apricot],
-    ['AI', roman, C.homeInk],
-    [' ', roman, C.homeInk],
-    ['Academy', roman, C.homeInk],
-  ];
-  const widths = parts.map(([t, f]) => {
-    ctx.font = f;
-    return ctx.measureText(t).width;
-  });
-  const wordW = widths.reduce((a, b) => a + b, 0);
-  const u = (54 * scale) / 64; // the mark is drawn on a 64-unit grid, 54px tall at scale 1
-  const markW = 64 * u;
-  const total = markW + 16 * scale + wordW;
-  const ox = cx - total / 2;
-  const oy = y - 60 * u; // page bottom sits on the text baseline
-  const box = (x: number, yy: number, w: number, h: number, r: number, colour: string) => {
-    ctx.fillStyle = colour;
-    ctx.beginPath();
-    ctx.roundRect(ox + x * u, oy + yy * u, w * u, h * u, r * u);
-    ctx.fill();
-  };
-  box(6, 11, 52, 47, 9, C.paper);
-  ctx.save();
-  ctx.beginPath();
-  ctx.roundRect(ox + 6 * u, oy + 11 * u, 52 * u, 47 * u, 9 * u);
-  ctx.clip();
-  ctx.fillStyle = C.navy;
-  ctx.fillRect(ox + 6 * u, oy + 11 * u, 52 * u, 15 * u);
-  ctx.beginPath();
-  ctx.rect(ox + 6 * u, oy + 26 * u, 52 * u, 21 * u);
-  ctx.clip();
-  ctx.fillStyle = C.apricot;
-  ctx.beginPath();
-  ctx.arc(ox + 32 * u, oy + 47 * u, 16 * u, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-  box(17, 5, 6, 13, 3, C.apricot);
-  box(41, 5, 6, 13, 3, C.apricot);
-  ctx.fillStyle = C.paper;
-  ctx.fillRect(ox + 12 * u, oy + 38.6 * u, 40 * u, 2.8 * u);
-  box(12, 46, 40, 3.6, 1.8, C.navy);
-  ctx.globalAlpha = 0.45;
-  box(20, 51.6, 24, 3.6, 1.8, C.navy);
-  ctx.globalAlpha = 1;
+  const fontSize = 44 * scale;
+  ctx.font = `600 ${Math.round(fontSize)}px ${SERIF}`;
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
-  let x = ox + markW + 16 * scale;
-  parts.forEach(([t, f, colour], i) => {
-    ctx.font = f;
-    ctx.fillStyle = colour;
-    ctx.fillText(t, x, y);
-    x += widths[i]!;
-  });
+  const size = logo ? 96 * scale : 0;
+  const gap = logo ? 20 * scale : 0;
+  const left = cx - (size + gap + ctx.measureText(config.appName).width) / 2;
+  // Centred on the capital letters.
+  if (logo) ctx.drawImage(logo, left, y - fontSize * 0.33 - size / 2, size, size);
+  ctx.fillStyle = C.homeInk;
+  ctx.fillText(config.appName, left + size + gap, y);
   ctx.restore();
 }
 
@@ -241,11 +205,11 @@ export async function renderAchievementPng(badge: BadgeDef, details: ShareDetail
   if (!ctx) throw new Error('Canvas not supported');
   await fontsReady();
   const medalRadius = L.wide ? L.medal / 2 + 20 : L.medal;
-  const symbol = await symbolImage(details.symbol, medalRadius);
+  const [symbol, logo] = await Promise.all([symbolImage(details.symbol, medalRadius), logoImage()]);
 
   ctx.fillStyle = C.home;
   ctx.fillRect(0, 0, L.W, L.H);
-  drawMark(ctx, L.W / 2, L.headerY, L.wide ? 0.8 : format === 'square' ? 1.1 : 1.8);
+  drawMark(ctx, L.W / 2, L.headerY, L.wide ? 0.8 : format === 'square' ? 1.1 : 1.8, logo);
 
   const [x, y, w, h] = L.card;
   ctx.fillStyle = C.burgundy;
