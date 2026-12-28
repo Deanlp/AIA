@@ -222,6 +222,29 @@ function promoLoginPage(next, { error = "", email = "", code = "", status = 200,
   );
 }
 
+// Age. Under 18s may learn here with a parent or guardian's agreement
+// (POPIA section 35). They get no marketing emails.
+function readAge(form) {
+  const a = form.get("age");
+  return a === "adult" || a === "minor" ? a : "";
+}
+
+function ageFields(values, now) {
+  if (values.age === "minor") return { age_group: "under_18", guardian_consent_at: now, consent_marketing: false };
+  return { age_group: "18_plus", consent_marketing: values.consent_marketing };
+}
+
+function ageChoice(values) {
+  const on = (a) => (values.age === a ? " checked" : "");
+  return `  <fieldset class="age-choice">
+    <legend>Your age</legend>
+    <label class="check"><input type="radio" name="age" value="adult" required${on("adult")}>
+      <span>I am 18 or older.</span></label>
+    <label class="check"><input type="radio" name="age" value="minor"${on("minor")}>
+      <span>I am under 18, and my parent or guardian has read the <a href="/privacy#under-18" target="_blank" rel="noopener">privacy notice</a> and agrees that I may use Life AI Academy.</span></label>
+  </fieldset>`;
+}
+
 // Step 2, for an email address with no account yet: name and the consent boxes.
 function promoWelcomePage(next, { error = "", values = {}, status = 200 } = {}) {
   const v = (k) => esc(values[k] || "");
@@ -234,12 +257,11 @@ function promoWelcomePage(next, { error = "", values = {}, status = 200 } = {}) 
   <p class="small">Signing in as <b>${v("email")}</b>. <a href="/account/login?next=${encodeURIComponent(next)}">Not you?</a></p>
   <label for="first_name">First name</label>
   <input id="first_name" name="first_name" type="text" autocomplete="given-name" required maxlength="60" value="${v("first_name")}">
-  <label class="check"><input type="checkbox" name="adult" value="yes" required${values.adult ? " checked" : ""}>
-    <span>I am 18 or older.</span></label>
+${ageChoice(values)}
   <label class="check"><input type="checkbox" name="consent_privacy" value="yes" required${values.consent_privacy ? " checked" : ""}>
     <span>I have read the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>. I agree that the academy keeps my account details and course progress so I can use the learning area.</span></label>
   <label class="check"><input type="checkbox" name="consent_marketing" value="yes"${values.consent_marketing ? " checked" : ""}>
-    <span>Optional: email me about new courses and offers. I can unsubscribe at any time.</span></label>
+    <span>Optional, 18 or older only: email me about new courses and offers. I can unsubscribe at any time.</span></label>
   <button class="btn btn-primary" type="submit">Start learning</button>
 </form>`;
   return html(
@@ -267,12 +289,11 @@ export function signupPage(request, { error = "", values = {}, status = 200, env
   <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" value="${v("email")}">
   <label for="password">Password <span class="hint">— at least ${MIN_PASSWORD} characters. A short sentence is easy to remember.</span></label>
   <input id="password" name="password" type="password" autocomplete="new-password" required minlength="${MIN_PASSWORD}">
-  <label class="check"><input type="checkbox" name="adult" value="yes" required${values.adult ? " checked" : ""}>
-    <span>I am 18 or older.</span></label>
+${ageChoice(values)}
   <label class="check"><input type="checkbox" name="consent_privacy" value="yes" required${values.consent_privacy ? " checked" : ""}>
     <span>I have read the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>. I agree that the academy keeps my account details and course progress so I can use the learning area.</span></label>
   <label class="check"><input type="checkbox" name="consent_marketing" value="yes"${values.consent_marketing ? " checked" : ""}>
-    <span>Optional: email me about new courses and offers. I can unsubscribe at any time.</span></label>
+    <span>Optional, 18 or older only: email me about new courses and offers. I can unsubscribe at any time.</span></label>
   <button class="btn btn-primary" type="submit">Create my account</button>
   <p class="small">Already have an account? <a href="/account/login?next=${encodeURIComponent(next)}">Log in</a>.${
     canSendMail(env, request)
@@ -302,7 +323,7 @@ export async function handleSignup(request, env) {
   const values = {
     first_name: clean(form.get("first_name"), 60),
     email: clean(form.get("email"), 120).toLowerCase(),
-    adult: form.get("adult") === "yes",
+    age: readAge(form),
     consent_privacy: form.get("consent_privacy") === "yes",
     consent_marketing: form.get("consent_marketing") === "yes",
     next: safeNext(form.get("next")),
@@ -316,7 +337,7 @@ export async function handleSignup(request, env) {
   if (!EMAIL_RE.test(values.email)) return fail("Please enter a valid email address.");
   if (password.length < MIN_PASSWORD) return fail(`Please choose a password of at least ${MIN_PASSWORD} characters.`);
   if (password.length > 200) return fail("That password is too long.");
-  if (!values.adult) return fail("Please confirm that you are 18 or older.");
+  if (!values.age) return fail("Please tell us whether you are 18 or older, or under 18 with a parent or guardian's agreement.");
   if (!values.consent_privacy) return fail("Please tick the box to confirm you have read the privacy notice.");
 
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
@@ -335,7 +356,7 @@ export async function handleSignup(request, env) {
     password: await hashPassword(password),
     email_verified: false,
     consent_privacy_at: now,
-    consent_marketing: values.consent_marketing,
+    ...ageFields(values, now),
     created: now,
   };
   await putUser(env, user);
@@ -418,7 +439,7 @@ async function handlePromoLogin(request, env, form) {
     email,
     promo_code: code,
     first_name: clean(form.get("first_name"), 60),
-    adult: form.get("adult") === "yes",
+    age: readAge(form),
     consent_privacy: form.get("consent_privacy") === "yes",
     consent_marketing: form.get("consent_marketing") === "yes",
   };
@@ -426,7 +447,7 @@ async function handlePromoLogin(request, env, form) {
   const again = (error) => promoWelcomePage(next, { error, values, status: 400 });
   if (clean(form.get("website"), 200) !== "") return redirect("/learn");
   if (!values.first_name) return again("Please enter your first name.");
-  if (!values.adult) return again("Please confirm that you are 18 or older.");
+  if (!values.age) return again("Please tell us whether you are 18 or older, or under 18 with a parent or guardian's agreement.");
   if (!values.consent_privacy) return again("Please tick the box to confirm you have read the privacy notice.");
   if (await tooMany(env, "signup", ip, 10)) return again("Too many new accounts from this connection. Please try again in an hour.");
 
@@ -442,7 +463,7 @@ async function handlePromoLogin(request, env, form) {
     email_verified: false,
     promo_code: code.toUpperCase(),
     consent_privacy_at: now,
-    consent_marketing: values.consent_marketing,
+    ...ageFields(values, now),
     created: now,
   };
   await putUser(env, user);
@@ -720,12 +741,11 @@ function welcomeForm(token, link, { error = "", values = {}, status = 200 } = {}
   <p class="small">Your email address: <b>${esc(link.email)}</b></p>
   <label for="first_name">First name</label>
   <input id="first_name" name="first_name" type="text" autocomplete="given-name" required maxlength="60" value="${v("first_name")}">
-  <label class="check"><input type="checkbox" name="adult" value="yes" required${values.adult ? " checked" : ""}>
-    <span>I am 18 or older.</span></label>
+${ageChoice(values)}
   <label class="check"><input type="checkbox" name="consent_privacy" value="yes" required${values.consent_privacy ? " checked" : ""}>
     <span>I have read the <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>. I agree that the academy keeps my account details and course progress so I can use the learning area.</span></label>
   <label class="check"><input type="checkbox" name="consent_marketing" value="yes"${values.consent_marketing ? " checked" : ""}>
-    <span>Optional: email me about new courses and offers. I can unsubscribe at any time.</span></label>
+    <span>Optional, 18 or older only: email me about new courses and offers. I can unsubscribe at any time.</span></label>
   <button class="btn btn-primary" type="submit">Start learning</button>
 </form>`;
   return html(
@@ -796,14 +816,14 @@ export async function handleLink(request, env, auth) {
   if (peek.purpose === "signup" && !(await getUser(env, peek.email))) {
     const values = {
       first_name: clean(form.get("first_name"), 60),
-      adult: form.get("adult") === "yes",
+      age: readAge(form),
       consent_privacy: form.get("consent_privacy") === "yes",
       consent_marketing: form.get("consent_marketing") === "yes",
     };
     if (clean(form.get("website"), 200) !== "") return redirect("/learn");
     const again = (error) => welcomeForm(token, peek, { error, values, status: 400 });
     if (!values.first_name) return again("Please enter your first name.");
-    if (!values.adult) return again("Please confirm that you are 18 or older.");
+    if (!values.age) return again("Please tell us whether you are 18 or older, or under 18 with a parent or guardian's agreement.");
     if (!values.consent_privacy) return again("Please tick the box to confirm you have read the privacy notice.");
     if (await tooMany(env, "signup", ip, 10)) return again("Too many new accounts from this connection. Please try again in an hour.");
 
@@ -819,7 +839,7 @@ export async function handleLink(request, env, auth) {
         email_verified: true,
         email_confirmed_at: now,
         consent_privacy_at: now,
-        consent_marketing: values.consent_marketing,
+        ...ageFields(values, now),
         created: now,
       };
       if (link.promo_code) user.promo_code = link.promo_code;
