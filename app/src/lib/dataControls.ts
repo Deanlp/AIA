@@ -1,6 +1,7 @@
 import type { ProgressStore } from './progressStore.ts';
 import { deleteBuddyData } from './buddy.ts';
 import { deleteAccount } from './account.ts';
+import { afterDelete } from './moveProgress.ts';
 
 /** POPIA: give the learner a copy of everything stored about them, as JSON. */
 export async function downloadMyData(store: ProgressStore): Promise<void> {
@@ -36,6 +37,8 @@ export async function deleteEverything(store: ProgressStore): Promise<void> {
   } catch {
     /* continue */
   }
+  // Progress that came from the app's old address still has a copy there. Ask before localStorage is cleared.
+  const next = await afterDelete();
   try {
     await store.deleteAll();
   } catch {
@@ -71,5 +74,5 @@ export async function deleteEverything(store: ProgressStore): Promise<void> {
     const keys = await caches.keys();
     await Promise.all(keys.filter((k) => !isAppShell(k)).map((k) => caches.delete(k)));
   }
-  location.replace('/');
+  location.replace(next);
 }
