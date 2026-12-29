@@ -51,7 +51,7 @@ The stack is Vite + React + TypeScript (strict), with `vite-plugin-pwa` (injectM
 
 The design follows the **Life withAI Academy design system** (formerly the Lesson a Day and SMME AI Academy design system): a shelf of books in a dark gallery.
 
-- **Logo.** A day page from a tear-off calendar with the sun rising out of the fog, beside the name in Newsreader with an italic *with* (`public/brand/lifewithai-logo.svg` for dark grounds, `lifewithai-logo-light.svg` for light ones, `lifewithai-mark.svg` for the page on its own). The app and browser-tab icon is the day page on a navy tile (`public/icons/`); the maskable and Apple touch icons keep it inside the safe zone. See [`BRAND.md`](BRAND.md).
+- **Logo.** The round Life WithAI Academy logo (`public/brand/lifewithai-logo.svg`), which works on dark and light grounds. The app and browser-tab icons (`public/icons/`) use only its ring and dot; the maskable and Apple touch icons keep it inside the safe zone. See [`BRAND.md`](BRAND.md).
 
 - **Home is "Your shelf".** It has an aubergine-black background, and each course is a book with its own original geometric cover and a spine. The books turn slightly as you scroll (a scroll-driven CSS animation that stays still under reduced motion), and a tick rail on the left shows which book is in view.
 - **Course rooms.** Each course opens into a full-height room in its cover colours: apricot and navy, charcoal and off-white, olive gold and dark olive, burgundy and pink, terracotta and navy.
