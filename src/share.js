@@ -90,7 +90,6 @@ export function shareBox(request, course, user, withName) {
 
   return `<section class="share-box no-print" id="share" data-share data-title="${esc(`${course.title} | ${BRAND}`)}" data-text="${esc(words)}" data-url-plain="${esc(plainUrl)}" data-url-named="${esc(namedUrl)}">
   <h2 class="h3">Share your finished course</h2>
-  <p class="small">Tell your friends and family about the course. They get a link to a free page about it, where they can start it themselves.</p>
   ${first ? `<form class="share-name" method="get" action="${here}#share">
     <label><input type="checkbox" name="name" value="1"${on ? " checked" : ""} data-share-name> Add my first name (${esc(first)}) to the shared page</label>
     <button class="btn btn-link js-hide" type="submit">Update the links</button>
@@ -100,7 +99,7 @@ export function shareBox(request, course, user, withName) {
     <button class="share-btn share-copy" type="button" data-share-copy hidden>Copy link</button>
     <button class="share-btn share-more" type="button" data-share-native hidden>More apps</button>
   </div>
-  <p class="small muted share-link">Link: <span data-share-link>${esc(on ? namedUrl : plainUrl)}</span></p>
+  <p class="small muted share-link"><span data-share-link>${esc(on ? namedUrl : plainUrl)}</span></p>
   <p class="small muted share-status" aria-live="polite"></p>
   <p class="fine-print">We only share the course${first ? ", and your first name if you tick the box" : ""}. Never your email address, your quiz scores or anything else from your account. Nothing is posted until you press send or post in the app.</p>
 </section>`;
@@ -135,7 +134,6 @@ export async function sharePage(request, env, slug, user = null) {
   const body = `<section class="section share-page"><div class="wrap narrow">
 <p class="eyebrow">Course finished <span aria-hidden="true">✔</span></p>
 <h1>${name ? `${esc(name)} finished ${esc(course.title)}` : esc(course.title)}</h1>
-${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
 <p class="lead">${esc(course.tagline)}</p>
 <div class="facts">
   <div><b>You leave with</b><span>${esc(course.result)}</span></div>

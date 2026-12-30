@@ -249,7 +249,6 @@ export async function dashboard(request, env, auth) {
     .sort((a, b) => progress.favourites[a.slug].localeCompare(progress.favourites[b.slug]));
   const favSection = favs.length
     ? `<h2>Your favourites</h2>
-<p class="muted small">The courses you starred. Tap the star again to take one off the list.</p>
 ${rows(favs)}`
     : `<p class="muted small fav-tip">Tip: tap the <b>☆</b> star next to any course to keep the ones you want to do at the top of this page.</p>`;
 
@@ -405,7 +404,6 @@ export async function coursePage(request, env, auth, course, { notice = "" } = {
 ${notice ? `<div class="notice" role="status">${esc(notice)}</div>` : ""}
 ${step ? `<p class="eyebrow">Start here: course ${step} of ${START_HERE.length}</p>` : ""}
 <h1>${esc(course.title)}</h1>
-${course.subtitle ? `<p class="subtitle">${esc(course.subtitle)}</p>` : ""}
 <p class="lead">${esc(course.tagline)}</p>
 ${course.reference ? `<div class="facts">
   <div><b>What it's for</b><span>${esc(course.result)}</span></div>
@@ -487,7 +485,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
     ? `<div class="notice" role="status">This lesson is free to try without an account, so your ticks and quiz score won't be saved. <a href="${signup}">Create a free account</a> or <a href="${login}">log in</a> to read the rest of the course and save your progress.</div>`
     : "";
   const doneBox = course.reference
-    ? `<div class="complete-box"><p class="muted small">Keep this page handy and come back whenever you need it.</p>${
+    ? `<div class="complete-box">${
         next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next: ${esc(next.title)}</a>` : `<a class="btn btn-ghost" href="/learn/${course.slug}">Back to ${esc(course.title)}</a>`
       }</div>`
     : preview && promo
@@ -499,7 +497,7 @@ export async function lessonPage(request, env, auth, course, lesson) {
   <p>Create a free account to ${next && !nextOpen ? "read the next lesson and the rest of the course, and " : ""}save the lessons you've finished, your ticks and your quiz scores. It takes a minute, and every course stays free.</p>
   <div class="btn-row">${nextOpen ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next lesson</a>` : ""}<a class="btn ${nextOpen ? "btn-ghost" : "btn-primary"}" href="${signup}">Create my free account</a><a class="btn btn-link" href="${login}">I already have an account</a></div></div>`
     : course.reference
-    ? `<div class="complete-box"><p class="muted small">This is a reference page. Come back whenever you need it.</p>${
+    ? `<div class="complete-box">${
         next ? `<a class="btn btn-primary" href="/learn/${course.slug}/${next.slug}">Next: ${esc(next.title)}</a>` : `<a class="btn btn-ghost" href="/learn">Back to My learning</a>`
       }</div>`
     : st.done

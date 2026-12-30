@@ -31,13 +31,12 @@ export function inviteBox(origin, { heading = "h2", id = "invite" } = {}) {
   const text = `${WORDS} ${url}`;
   return `<section class="share-box invite-box no-print" id="${id}" data-share data-title="${esc(BRAND)}" data-text="${esc(WORDS)}" data-url-plain="${esc(url)}">
   <${heading} class="h3">Invite a friend</${heading}>
-  <p class="small">Know someone who'd like to learn AI without the jargon? Send them the link. The courses are free and work on a phone.</p>
   <div class="share-buttons">
     <a class="share-btn share-whatsapp" href="${esc(`https://wa.me/?text=${encodeURIComponent(text)}`)}" target="_blank" rel="noopener noreferrer">Send on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
     <button class="share-btn share-copy" type="button" data-share-copy hidden>Copy link</button>
     <button class="share-btn share-more" type="button" data-share-native hidden>More apps</button>
   </div>
-  <p class="small muted share-link">Link: <span data-share-link>${esc(url)}</span></p>
+  <p class="small muted share-link"><span data-share-link>${esc(url)}</span></p>
   <p class="small muted share-status" aria-live="polite"></p>
   <p class="fine-print">You send the link yourself. We don't ask for your friend's number or email, and the link carries nothing about you.</p>
 </section>`;
