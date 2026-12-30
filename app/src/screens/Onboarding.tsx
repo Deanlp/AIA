@@ -87,7 +87,6 @@ export function Onboarding() {
         <h1 className="display-lg" id={id}>
           How long can you usually learn for?
         </h1>
-        <p className="body muted">Most people learn in a queue, a taxi or a waiting room.</p>
         <ChoiceGroup
           labelledBy={id}
           className="stack"

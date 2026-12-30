@@ -102,7 +102,7 @@ export function Journey() {
           <h2 className="title" id="tonight-h">
             {first.title}
           </h2>
-          <p className="caption">First lesson, {lessonTime(first)}, {lessonPosition(first)}, no account needed</p>
+          <p className="caption">First lesson, {lessonTime(first)}, {lessonPosition(first)}</p>
         </section>
       )}
     </Screen>
