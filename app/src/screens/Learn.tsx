@@ -123,7 +123,6 @@ export function Learn() {
       <div className="stack">
         {settings?.firstName && <p className="caption">{`Hi ${settings.firstName}`}</p>}
         <h1 className={s.brand}><img src="/brand/lifewithai-logo.svg" alt="Life withAI Academy" width={340} height={48} /></h1>
-        <p className="subtitle muted">Lesson a day keeps the brain fog away.</p>
         {streak && (
           <p className={`body-strong ${s.streak}`}>
             <Flame size={24} aria-hidden="true" /> {streak}-day streak
